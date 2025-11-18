@@ -58,6 +58,7 @@ import CASINO_IMG_4 from "../../assets/images/IMAGE (17).png";
 import CASINO_IMG_5 from "../../assets/images/IMAGE (18).png";
 import CASINO_IMG_6 from "../../assets/images/IMAGE (19).png";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
+import { ROUTES } from "../../constants/routes.ts";
 
 export const SECTIONS = [
   {
@@ -214,42 +215,49 @@ export const SECTIONS = [
 
 const cardsArray = [
   {
+    id: 1,
     name: "Sweet Bonanza",
     img: CASINO_IMG_1,
     subcategories: ["Evolution", "Original"],
+    path: ROUTES.MINES
   },
-  {
-    name: "Wanted Dead or a Wild",
-    img: CASINO_IMG_2,
-    subcategories: ["Original"],
-  },
-  {
-    name: "Gates of Olympus",
-    img: CASINO_IMG_3,
-    subcategories: ["Evolution"],
-  },
-  {
-    name: "Fruit Party",
-    img: CASINO_IMG_4,
-    subcategories: ["Belatra", "Original"],
-  },
-  {
-    name: "Sugar Rush",
-    img: CASINO_IMG_5,
-    subcategories: ["Evolution", "Belatra"],
-  },
-  {
-    name: "Plinko",
-    img: CASINO_IMG_6,
-    subcategories: ["Original"],
-  },
+  // {
+  //   id: 2,
+  //   name: "Wanted Dead or a Wild",
+  //   img: CASINO_IMG_2,
+  //   subcategories: ["Original"],
+  // },
+  // {
+  //   id: 3,
+  //   name: "Gates of Olympus",
+  //   img: CASINO_IMG_3,
+  //   subcategories: ["Evolution"],
+  // },
+  // {
+  //   id: 4,
+  //   name: "Fruit Party",
+  //   img: CASINO_IMG_4,
+  //   subcategories: ["Belatra", "Original"],
+  // },
+  // {
+  //   id: 5,
+  //   name: "Sugar Rush",
+  //   img: CASINO_IMG_5,
+  //   subcategories: ["Evolution", "Belatra"],
+  // },
+  // {
+  //   id: 6,
+  //   name: "Plinko",
+  //   img: CASINO_IMG_6,
+  //   subcategories: ["Original"],
+  // },
 ];
 
-const cardsArray1 = [];
-for (let i = 0; i < 5; i++) {
-  cardsArray1.push(...cardsArray);
-  cardsArray1.push(...cardsArray);
-}
+const cardsArray1 = [...cardsArray];
+// for (let i = 0; i < 5; i++) {
+//   cardsArray1.push(...cardsArray);
+//   cardsArray1.push(...cardsArray);
+// }
 export const DATA_CONTENT = {
   categories: [
     {

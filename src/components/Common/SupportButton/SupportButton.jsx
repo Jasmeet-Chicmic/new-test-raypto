@@ -11,7 +11,9 @@ const SupportButton = () => {
   const isOnSportsPage = pathname.includes("/sports");
 
   return (
-    <Link to="https://t.me/casino_crafters" target="_blank">
+  <button onClick={()=>{
+    console.log("clicked");
+  }}>
       <StyledSupportButton
         style={{
           right: isOnSportsPage
@@ -25,7 +27,7 @@ const SupportButton = () => {
       >
         <SUPPORT />
       </StyledSupportButton>
-    </Link>
+      </button>
   );
 };
 

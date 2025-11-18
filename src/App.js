@@ -60,6 +60,7 @@ import {
 } from "./components/home/MainHome/styles";
 import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
+import MinesGame from "./components/Pages/Casino/MinesGame";
 
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
@@ -83,6 +84,7 @@ const routesBets = [{ path: "/my-bets", component: MyBets }];
 const routesContentLayout = [
   { path: "/", component: HomeAppBar },
   { path: "/casino", component: Casino },
+  { path: "/games/casino/mines", component: MinesGame },
   { path: "/ak-originals", component: AKOriginals },
   { path: "/blackjack", component: Blackjack },
   { path: "/bonus-battles", component: BonusBattles },
@@ -128,6 +130,7 @@ function App() {
         <Routes>
           {routesSportsLayout.map((route) => (
             <Route
+              key={route.path}
               path={route.path}
               element={
                 <SportsContentLayout isTabletScreen={isTabletScreen}>
@@ -141,6 +144,7 @@ function App() {
         <Routes>
           {routesContentLayout.map((route) => (
             <Route
+              key={route.path}
               path={route.path}
               element={
                 <ContentLayout isTabletScreen={isTabletScreen}>
@@ -153,13 +157,18 @@ function App() {
 
         <Routes>
           {routesBets.map((route) => (
-            <Route path={route.path} element={<route.component />} />
+            <Route
+              key={route.path}
+              path={route.path}
+              element={<route.component />}
+            />
           ))}
         </Routes>
 
         <Routes>
           {routesAccountLayout.map((route) => (
             <Route
+              key={route.path}
               path={route.path}
               element={
                 <ContentLayout isTabletScreen={isTabletScreen}>

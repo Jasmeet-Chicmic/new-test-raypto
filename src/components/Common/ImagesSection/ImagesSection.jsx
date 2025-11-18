@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AppContext } from "../../../AppContext";
 import useCardsLoadMore from "../../../hooks/useCardsLoadMore";
 import Button from "../Buttons/Button";
@@ -8,6 +9,7 @@ import { StyledImageSection } from "./styles";
 
 const ImagesSection = ({ category, subcategory, images }) => {
   const { searchState } = useContext(AppContext);
+  const navigate = useNavigate();
   const { visibleCards, filteredImages, loadMoreImages } = useCardsLoadMore(
     category,
     subcategory,
@@ -53,9 +55,16 @@ const ImagesSection = ({ category, subcategory, images }) => {
 
   return (
     <StyledImageSection>
-      <div className="image-cards">
+      <div className="image-cards" >
         {sortedImages?.slice(0, visibleCards).map((image, index) => (
-          <HoverableImage key={index} src={image.img} alt="casino" />
+          <button
+            type="button"
+            key={`${image.name}-${index}`}
+            className="image-card-button"
+            onClick={() => image.path && navigate(image.path)}
+          >
+            <HoverableImage src={image.img} alt="casino" />
+          </button>
         ))}
       </div>
       {sortedImages?.length >= visibleCards && (
