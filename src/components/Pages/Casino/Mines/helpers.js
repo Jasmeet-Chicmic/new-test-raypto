@@ -49,30 +49,46 @@ export const generateBombSet = (count) => {
   return bombs;
 };
 
-export const mergeWithBombs = (bombs, areas, revealBombs) => {
+export const mergeWithBombs = (bombs, areas, options = {}) => {
+  const { revealBombs = false, revealAllSafe = false } = options;
   const map = new Map();
   areas.forEach((area) => {
     map.set(area.point, area);
   });
 
-  bombs.forEach((point) => {
-    if (!map.has(point)) {
+  if (revealBombs) {
+    bombs.forEach((point) => {
+      if (!map.has(point)) {
+        map.set(point, {
+          point,
+          mine: MINE_OBJECT.BOMB,
+          mined: true,
+        });
+      } else {
+        const existing = map.get(point);
+        if (existing) {
+          map.set(point, {
+            ...existing,
+            mine: MINE_OBJECT.BOMB,
+            mined: true,
+          });
+        }
+      }
+    });
+  }
+
+  if (revealAllSafe) {
+    for (let point = 0; point < TOTAL_TILES; point += 1) {
+      if (map.has(point)) continue;
+      if (bombs.has(point)) continue;
+
       map.set(point, {
         point,
-        mine: MINE_OBJECT.BOMB,
-        mined: revealBombs,
+        mine: MINE_OBJECT.GEM,
+        mined: true,
       });
-    } else if (revealBombs) {
-      const existing = map.get(point);
-      if (existing) {
-        map.set(point, {
-          ...existing,
-          mine: MINE_OBJECT.BOMB,
-          mined: existing.mined || revealBombs,
-        });
-      }
     }
-  });
+  }
 
   return Array.from(map.values()).sort((a, b) => a.point - b.point);
 };

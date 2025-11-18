@@ -81,7 +81,7 @@ const MinesGame = () => {
 
   const endRoundWithLoss = useCallback((currentAreas) => {
     const bombs = bombsRef.current ?? new Set();
-    const revealed = mergeWithBombs(bombs, currentAreas, true);
+    const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
     setMineAreas(revealed);
     setStatus(GAME_STATUS.READY);
     setResult({ odds: 0, profit: 0 });
@@ -98,7 +98,7 @@ const MinesGame = () => {
         profit: stats.roundedWinAmount,
       });
       setResultVisible(true);
-      const revealed = mergeWithBombs(bombs, currentAreas, true);
+      const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
       setMineAreas(revealed);
       setStatus(GAME_STATUS.READY);
       bombsRef.current = null;
@@ -226,7 +226,11 @@ const MinesGame = () => {
     }));
 
     const hitBomb = selections.some((area) => area.mine === MINE_OBJECT.BOMB);
-    const merged = mergeWithBombs(bombs, selections, hitBomb);
+    const merged = mergeWithBombs(
+      bombs,
+      selections,
+      hitBomb ? { revealBombs: true, revealAllSafe: true } : undefined
+    );
     setMineAreas(merged);
 
     if (!hitBomb) {
