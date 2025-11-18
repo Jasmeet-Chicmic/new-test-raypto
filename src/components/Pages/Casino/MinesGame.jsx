@@ -460,7 +460,7 @@ const MinesGame = () => {
 
   const renderManualControls = () => (
     <div className="flex flex-col">
-      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
+      {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
       <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
       {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
       {status === GAME_STATUS.LIVE && (
@@ -480,7 +480,7 @@ const MinesGame = () => {
 
   const renderAutoControls = () => (
     <div className="flex flex-col">
-      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
+      {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
       <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
       {renderMineCount()}
       <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
@@ -542,7 +542,7 @@ const MinesGame = () => {
                   <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
                   {renderStopProfitAmount()}
                   {renderStopLossAmount()}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
+                  {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
                 </>
               ) : (
                 <>
@@ -560,7 +560,7 @@ const MinesGame = () => {
                       {renderRandomPickBtn()}
                     </>
                   )}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
+                  {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
                 </>
               )}
             </div>
