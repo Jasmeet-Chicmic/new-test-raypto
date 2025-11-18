@@ -33,7 +33,6 @@ const MinesGame = () => {
   const statusRef = useRef(GAME_STATUS.READY);
   const [resultVisible, setResultVisible] = useState(false);
   const [autoBetCount, setAutoCount] = useState(0);
-  const [isInfinity, setInfinity] = useState(false);
   const [stopProfitA, setStopProfitA] = useState(0);
   const [stopLossA, setStopLossA] = useState(0);
   const [onWinP, setOnWinP] = useState(0);
@@ -44,6 +43,8 @@ const MinesGame = () => {
   const [result, setResult] = useState({ odds: 0, profit: 0 });
   const bombsRef = useRef(null);
   const autoTimerRef = useRef(null);
+  const autoSequenceTimerRef = useRef(null);
+  const autoRoundsRef = useRef(0);
 
   const profitAndOdds = useMemo(
     () => calculateMinesGame(mineCount, mineAreas.length, betAmount),
@@ -56,6 +57,7 @@ const MinesGame = () => {
   const resetGame = useCallback(() => {
     setResultVisible(false);
     setMineAreas([]);
+    statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setLoading(false);
     bombsRef.current = null;
@@ -75,6 +77,7 @@ const MinesGame = () => {
     if (!ensureBetAmount()) return;
     resetGame();
     bombsRef.current = generateBombSet(mineCount);
+    statusRef.current = GAME_STATUS.LIVE;
     setStatus(GAME_STATUS.LIVE);
     setResultVisible(false);
   }, [ensureBetAmount, loading, mineCount, resetGame, status]);
@@ -83,6 +86,7 @@ const MinesGame = () => {
     const bombs = bombsRef.current ?? new Set();
     const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
     setMineAreas(revealed);
+    statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setResult({ odds: 0, profit: 0 });
     setResultVisible(false);
@@ -100,6 +104,7 @@ const MinesGame = () => {
       setResultVisible(true);
       const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
       setMineAreas(revealed);
+      statusRef.current = GAME_STATUS.READY;
       setStatus(GAME_STATUS.READY);
       bombsRef.current = null;
     },
@@ -184,7 +189,7 @@ const MinesGame = () => {
   const handleBetCount = useCallback((value) => {
     if (value >= 0) {
       setAutoCount(value);
-      setInfinity(value === 0);
+      autoRoundsRef.current = value;
     }
   }, []);
 
@@ -193,7 +198,12 @@ const MinesGame = () => {
       clearTimeout(autoTimerRef.current);
       autoTimerRef.current = null;
     }
+    if (autoSequenceTimerRef.current) {
+      clearTimeout(autoSequenceTimerRef.current);
+      autoSequenceTimerRef.current = null;
+    }
     setLoading(false);
+    statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setResultVisible(false);
     setMineAreas([]);
@@ -218,71 +228,105 @@ const MinesGame = () => {
     }
 
     const bombs = generateBombSet(mineCount);
+    bombsRef.current = bombs;
     const picks = autoAreas.map((a) => a.point);
-    const selections = picks.map((point) => ({
-      point,
-      mine: bombs.has(point) ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
-      mined: true,
-    }));
+    if (picks.length === 0) {
+      stopBet();
+      return;
+    }
 
-    const hitBomb = selections.some((area) => area.mine === MINE_OBJECT.BOMB);
-    const merged = mergeWithBombs(
-      bombs,
-      selections,
-      hitBomb ? { revealBombs: true, revealAllSafe: true } : undefined
-    );
-    setMineAreas(merged);
+    const revealDelay = 600;
 
-    if (!hitBomb) {
-      const stats = calculateMinesGame(mineCount, picks.length, betAmount);
-      setResult({
-        odds: stats.probability,
-        profit: stats.roundedWinAmount,
-      });
-      setResultVisible(true);
-      if (stopProfitA) {
+    const finishRound = (hitBomb, revealed) => {
+      const finalBoard = mergeWithBombs(bombs, revealed, { revealBombs: true, revealAllSafe: true });
+      setMineAreas(finalBoard);
+
+      let shouldAbort = false;
+
+      if (hitBomb && stopLossA) {
+        setLossA((prev) => {
+          const next = prev + betAmount;
+          if (next >= stopLossA) {
+            shouldAbort = true;
+            return 0;
+          }
+          return next;
+        });
+      } else if (!hitBomb && stopProfitA) {
         setProfitA((prev) => {
           const next = prev + betAmount;
           if (next >= stopProfitA) {
-            stopBet();
+            shouldAbort = true;
             return 0;
           }
           return next;
         });
       }
-    } else if (stopLossA) {
-      setLossA((prev) => {
-        const next = prev + betAmount;
-        if (next >= stopLossA) {
+
+      if (shouldAbort) {
+        stopBet();
+        return;
+      }
+
+      autoSequenceTimerRef.current = setTimeout(() => {
+        let shouldContinue = false;
+        if (autoRoundsRef.current === 0) {
+          shouldContinue = true;
+        } else if (autoRoundsRef.current > 0) {
+          autoRoundsRef.current -= 1;
+          setAutoCount(autoRoundsRef.current);
+          shouldContinue = autoRoundsRef.current > 0;
+        }
+
+        if (shouldContinue && statusRef.current === GAME_STATUS.LIVE) {
+          scheduleNextAutoRound(runAutoRound);
+        } else {
           stopBet();
-          return 0;
         }
-        return next;
-      });
-    }
+      }, revealDelay);
+    };
 
-    let shouldContinue = isInfinity;
-    if (!isInfinity) {
-      setAutoCount((prev) => {
-        if (prev > 0) {
-          const next = prev - 1;
-          shouldContinue = next > 0;
-          return next;
-        }
-        shouldContinue = false;
-        return prev;
-      });
-    }
+    const revealStep = (index, revealed) => {
+      if (statusRef.current !== GAME_STATUS.LIVE) return;
 
-    if (shouldContinue && statusRef.current === GAME_STATUS.LIVE) {
-      scheduleNextAutoRound(runAutoRound);
-    } else {
-      stopBet();
-    }
+      const point = picks[index];
+      const isBomb = bombs.has(point);
+      const updated = [
+        ...revealed,
+        {
+          point,
+          mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+          mined: true,
+        },
+      ];
+      setMineAreas(updated);
+
+      const stats = calculateMinesGame(mineCount, updated.length, betAmount);
+      setResult({
+        odds: stats.probability,
+        profit: stats.roundedWinAmount,
+      });
+      setResultVisible(true);
+
+      if (isBomb) {
+        setResult({ odds: 0, profit: 0 });
+        setResultVisible(false);
+        autoSequenceTimerRef.current = setTimeout(() => finishRound(true, updated), revealDelay);
+        return;
+      }
+
+      if (index === picks.length - 1) {
+        autoSequenceTimerRef.current = setTimeout(() => finishRound(false, updated), revealDelay);
+        return;
+      }
+
+      autoSequenceTimerRef.current = setTimeout(() => revealStep(index + 1, updated), revealDelay);
+    };
+
+    revealStep(0, []);
   }, [
     autoAreas,
     betAmount,
-    isInfinity,
     mineCount,
     scheduleNextAutoRound,
     stopBet,
@@ -299,11 +343,13 @@ const MinesGame = () => {
     }
     setAreaFlag(true);
     setLoading(true);
+    autoRoundsRef.current = autoBetCount;
+    statusRef.current = GAME_STATUS.LIVE;
     setStatus(GAME_STATUS.LIVE);
     setResultVisible(false);
     setMineAreas([]);
     runAutoRound();
-  }, [autoAreas.length, ensureBetAmount, loading, runAutoRound, status]);
+  }, [autoAreas.length, autoBetCount, ensureBetAmount, loading, runAutoRound, status]);
 
   useEffect(() => {
     statusRef.current = status;
@@ -377,8 +423,11 @@ const MinesGame = () => {
   );
 
   const renderActionButton = () => {
-    const disabledAction =
-      betAmount <= 0 || loading || (isAuto && autoAreas.length === 0 && status !== GAME_STATUS.LIVE);
+    const disabledAction = isAuto
+      ? status === GAME_STATUS.LIVE
+        ? false
+        : betAmount <= 0 || loading || autoAreas.length === 0
+      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading);
     const label =
       status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "CASHOUT") : isAuto ? "Start AutoBet" : "BET";
 
@@ -460,7 +509,7 @@ const MinesGame = () => {
 
   const renderManualControls = () => (
     <div className="flex flex-col">
-      {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
+      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
       <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
       {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
       {status === GAME_STATUS.LIVE && (
@@ -480,7 +529,7 @@ const MinesGame = () => {
 
   const renderAutoControls = () => (
     <div className="flex flex-col">
-      {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
+      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
       <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
       {renderMineCount()}
       <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
@@ -542,7 +591,7 @@ const MinesGame = () => {
                   <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
                   {renderStopProfitAmount()}
                   {renderStopLossAmount()}
-                  {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
+                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
                 </>
               ) : (
                 <>
@@ -560,7 +609,7 @@ const MinesGame = () => {
                       {renderRandomPickBtn()}
                     </>
                   )}
-                  {/* <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} /> */}
+                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
                 </>
               )}
             </div>

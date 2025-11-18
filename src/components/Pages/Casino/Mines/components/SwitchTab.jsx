@@ -1,6 +1,6 @@
 import React from "react";
 
-const SwitchTab = ({ active, options = ["Manual"], disabled, onChange, type }) => (
+const SwitchTab = ({ active, options = ["Manual","Auto"], disabled, onChange, type }) => (
   <div className={`flex flex-row p-1 ${type === "sub" ? "" : "rounded-full"} bg-[#0f212e] mt-3`}>
     {options.map((label, index) => (
       <button
