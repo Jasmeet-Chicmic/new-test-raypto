@@ -2,9 +2,9 @@ import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 
 //assets
-import FULL_LOGO from "../../../../assets/LOGO Gamblify/Full LOGO.png";
-import SMALL_LOGO_NO_BG from "../../../../assets/LOGO Gamblify/LOGO PNG.png";
-// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO Gamblify/LOGO.png";
+import FULL_LOGO from "../../../../assets/LOGO/full-logo.png";
+import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
+// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.png";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import ChatBox from "../../ChatBox/ChatBox";
 
