@@ -61,6 +61,7 @@ import {
 import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
 import MinesGame from "./components/Pages/Casino/MinesGame";
+import KenoGame from "./components/Pages/Casino/Keno/KenoGame";
 
 import { AppKitProvider } from "./providers/AppKitProvider";
 const routesSportsLayout = [
@@ -86,6 +87,7 @@ const routesContentLayout = [
   { path: "/", component: HomeAppBar },
   { path: "/casino", component: Casino },
   { path: "/games/casino/mines", component: MinesGame },
+  { path: "/games/casino/keno", component: KenoGame },
   { path: "/ak-originals", component: AKOriginals },
   { path: "/blackjack", component: Blackjack },
   { path: "/bonus-battles", component: BonusBattles },
