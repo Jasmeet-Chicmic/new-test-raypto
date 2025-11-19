@@ -58,6 +58,7 @@ import CASINO_IMG_4 from "../../assets/images/IMAGE (17).png";
 import CASINO_IMG_5 from "../../assets/images/IMAGE (18).png";
 import CASINO_IMG_6 from "../../assets/images/IMAGE (19).png";
 import MINE_COVER_IMG from "../../assets/images/mine-cover.avif";
+import KENO_COVER_IMG from "../../assets/images/keno-cover.avif";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
 import { ROUTES } from "../../constants/routes.ts";
 
@@ -220,7 +221,14 @@ const cardsArray = [
     name: "Sweet Bonanza",
     img: MINE_COVER_IMG,
     subcategories: ["Evolution", "Original"],
-    path: ROUTES.MINES
+    path: ROUTES.MINES,
+  },
+  {
+    id: 2,
+    name: "Keno",
+    img: KENO_COVER_IMG,
+    subcategories: ["Original"],
+    path: ROUTES.KENO,
   },
   // {
   //   id: 2,

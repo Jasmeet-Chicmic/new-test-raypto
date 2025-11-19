@@ -44,6 +44,14 @@ export const openAppKitModal = (options) => {
   appKitClient?.open?.(options);
 };
 
+export const disconnectWallet = async () => {
+  try {
+    await appKitClient?.disconnect?.();
+  } catch (error) {
+    console.error("Failed to disconnect wallet:", error);
+  }
+};
+
 export function AppKitProvider({ children }) {
   return (
     <WagmiProvider config={wagmiAdapter.wagmiConfig}>
