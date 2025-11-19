@@ -10,7 +10,7 @@ import ChatBox from "../../ChatBox/ChatBox";
 
 import { AppContext } from "../../../../AppContext";
 import Button from "../../../Common/Buttons/Button";
-import RegisterModal from "../../../Common/Modals/RegisterModal";
+import WalletConnectionModal from "../../../Common/Modals/WalletConnectionModal";
 import AccountButton from "../AccountButton/AccountButton";
 // import CashierModal from "./CashierModal/CashierModal";
 import CashierModal from "../../../Modals/CashierModals/CashierModal";
@@ -90,10 +90,7 @@ const NavBar = () => {
 
         <div style={{ display: "flex", alignItems: "center" }}>
           {!isLoggedIn && (
-            <>
-              <RegisterModal modalOption="login" />
-              <RegisterModal modalOption="register" />
-            </>
+            <WalletConnectionModal buttonText="Connect Wallet" />
           )}
 
           {!isTabletScreen && (
