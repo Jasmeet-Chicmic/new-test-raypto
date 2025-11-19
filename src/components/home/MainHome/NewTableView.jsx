@@ -1,12 +1,12 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 //assets
 import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
 
-import { AppContext } from "../../../AppContext";
 import SectionHeader from "../../Common/SectionHeader/SectionHeader";
 import GameInfoItem from "../../Common/TableView/GameInfoItem";
 import { StyleTableView } from "../../Common/TableView/styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const gameInfoData = [
   {
@@ -20,7 +20,7 @@ const gameInfoData = [
 ];
 
 const NewTableView = () => {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
   const filterOptions = ["All Bets", "High Rollers", "Lucky Bets", "Trades"];
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);

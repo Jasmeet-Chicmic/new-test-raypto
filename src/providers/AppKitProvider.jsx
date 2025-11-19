@@ -7,12 +7,12 @@ import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
 const queryClient = new QueryClient();
 
 const projectId =
-  import.meta.env.VITE_REOWN_PROJECT_ID?.trim() || "ee38496724f49ba230cfecd6d3ad76bf";
+  import.meta.env.VITE_REOWN_PROJECT_ID?.trim();
 
 const metadata = {
   name: "Casino Betting",
   description: "Casino Betting wallet integration",
-  url: import.meta.env.VITE_PUBLIC_SITE_URL || "https://casino-betting.local",
+  url: import.meta.env.VITE_PUBLIC_SITE_URL,
   icons: ["https://avatars.githubusercontent.com/u/179229932"],
 };
 
@@ -37,6 +37,12 @@ if (!runtimeScope.__APP_KIT__) {
     },
   });
 }
+
+export const appKitClient = runtimeScope.__APP_KIT__;
+
+export const openAppKitModal = (options) => {
+  appKitClient?.open?.(options);
+};
 
 export function AppKitProvider({ children }) {
   return (

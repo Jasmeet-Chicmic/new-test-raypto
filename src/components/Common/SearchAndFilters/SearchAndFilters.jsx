@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import {
   COLLECTION_OPTIONS,
@@ -8,10 +8,18 @@ import {
 } from "../../../assets/MockData/dropdownsData";
 
 import { useLocation, useNavigate } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import Dropdown from "../Dropdowns/Dropdown";
 import SwitchToggle from "../SwitchToggle/SwitchToggle";
 import { SearchInput, StyledSearchFilters } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import {
+  setSearchQuery,
+  setSelectedProvider,
+  setSelectedSort,
+  setSelectedCollection,
+  setSelectedTrait,
+  resetSearchState,
+} from "../../../store/slices/searchSlice";
 
 const SearchAndFilters = ({
   hasSwitchToggle = false,
@@ -25,15 +33,9 @@ const SearchAndFilters = ({
   collectionOptions = COLLECTION_OPTIONS,
   traitsOptions = TRAITS_OPTIONS,
 }) => {
-  const {
-    selectedOption,
-    searchState,
-    setSearchState,
-    updateProvider,
-    updateSort,
-    updateCollection,
-    updateTrait,
-  } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const selectedOption = useAppSelector((state) => state.ui.selectedOption);
+  const searchState = useAppSelector((state) => state.search);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -81,19 +83,19 @@ const SearchAndFilters = ({
   }, [searchState]);
 
   useEffect(() => {
-    updateProvider(providerOptions?.[0].label); // Reset the provider state
-    updateSort(sortByOptions?.[0].label); // Reset the sort state
-    updateCollection(collectionOptions?.[0].label); // Reset the provider state
-    updateTrait(traitsOptions?.[0].label); // Reset the sort state
+    dispatch(setSelectedProvider(providerOptions?.[0].label));
+    dispatch(setSelectedSort(sortByOptions?.[0].label));
+    dispatch(setSelectedCollection(collectionOptions?.[0].label));
+    dispatch(setSelectedTrait(traitsOptions?.[0].label));
 
     return () => {
-      setSearchState({ type: "UPDATE_SEARCH", payload: "" }); // Reset the search state
-      updateProvider(providerOptions?.[0].label); // Reset the provider state
-      updateSort(sortByOptions?.[0].label); // Reset the sort state
-      updateCollection(collectionOptions?.[0].label); // Reset the provider state
-      updateTrait(traitsOptions?.[0].label); // Reset the sort state
+      dispatch(resetSearchState());
+      dispatch(setSelectedProvider(providerOptions?.[0].label));
+      dispatch(setSelectedSort(sortByOptions?.[0].label));
+      dispatch(setSelectedCollection(collectionOptions?.[0].label));
+      dispatch(setSelectedTrait(traitsOptions?.[0].label));
     };
-  }, []);
+  }, [dispatch, providerOptions, sortByOptions, collectionOptions, traitsOptions]);
 
   return (
     <StyledSearchFilters>
@@ -103,9 +105,7 @@ const SearchAndFilters = ({
           selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"
         }`}
         value={searchState.searchQuery}
-        onChange={(e) =>
-          setSearchState({ type: "UPDATE_SEARCH", payload: e.target.value })
-        }
+        onChange={(e) => dispatch(setSearchQuery(e.target.value))}
       />
       {hasSwitchToggle && (
         <SwitchToggle
@@ -119,7 +119,7 @@ const SearchAndFilters = ({
           options={providerOptions}
           label="Provider"
           selectedOption={searchState.selectedProvider}
-          onSelectOption={updateProvider}
+          onSelectOption={(value) => dispatch(setSelectedProvider(value))}
           hasSearchInput={true}
         />
       )}
@@ -128,7 +128,7 @@ const SearchAndFilters = ({
           options={sortByOptions}
           label="Sort by"
           selectedOption={searchState.selectedSort}
-          onSelectOption={updateSort}
+          onSelectOption={(value) => dispatch(setSelectedSort(value))}
         />
       )}
       {hasCollectionOptions && (
@@ -136,7 +136,7 @@ const SearchAndFilters = ({
           options={collectionOptions}
           label="Collection"
           selectedOption={searchState.selectedCollection}
-          onSelectOption={updateCollection}
+          onSelectOption={(value) => dispatch(setSelectedCollection(value))}
         />
       )}
       {hasTraitsOptions && (
@@ -144,7 +144,7 @@ const SearchAndFilters = ({
           options={traitsOptions}
           label="Traits"
           selectedOption={searchState.selectedTrait}
-          onSelectOption={updateTrait}
+          onSelectOption={(value) => dispatch(setSelectedTrait(value))}
         />
       )}
     </StyledSearchFilters>

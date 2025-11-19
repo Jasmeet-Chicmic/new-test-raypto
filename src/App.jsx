@@ -6,8 +6,7 @@ import HomeAppBar from "./components/home/header/AppBar";
 //reward section models
 
 // deposit section models
-import { useContext } from "react";
-import { AppContext } from "./AppContext";
+ import { useAppSelector } from "./store/hooks";
 import NFTDetails from "./components/Common/NFTDetails/NFTDetails";
 import ScrollToTop from "./components/Common/ScrollToTop";
 import SupportButton from "./components/Common/SupportButton/SupportButton";
@@ -121,7 +120,7 @@ const routesAccountLayout = [
 ];
 
 function App() {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
 
   return (
     <BrowserRouter>

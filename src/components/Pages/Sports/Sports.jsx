@@ -1,8 +1,7 @@
-import React, { useContext } from "react";
+import React from "react";
 
 import SportSection from "./Common/SportSection/SportSection";
 
-import { AppContext } from "../../../AppContext";
 import { ReactComponent as LIVE_MATCHES } from "../../../assets/images/live-matches.svg?react";
 import { ReactComponent as TOP_MATCHES } from "../../../assets/images/top-matches.svg?react";
 import NoSportFound from "./Common/SportSection/NoSportFound";
@@ -11,9 +10,10 @@ import {
   SportsBannerImage,
   StyledSportsContainer,
 } from "./StyledSportsContainer";
+import { useAppSelector } from "../../../store/hooks";
 
 const Sports = () => {
-  const { sportsSelectedOption } = useContext(AppContext);
+  const sportsSelectedOption = useAppSelector((state) => state.ui.sportsSelectedOption);
 
   return (
     <StyledSportsContainer>

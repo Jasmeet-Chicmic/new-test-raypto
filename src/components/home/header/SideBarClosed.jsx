@@ -1,13 +1,13 @@
-import React, { useContext, useState } from "react";
-import { AppContext } from "../../../AppContext";
+import React from "react";
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { ReactComponent as COLLAPSE_IMG } from "../../../assets/images/Frame (34).svg?react";
 import MyPopover from "../../Common/Popover/MyPopover";
 import { StyledClosedSidebar } from "./StyledSidebar";
+import { useAppDispatch } from "../../../store/hooks";
+import { setSelectedOption } from "../../../store/slices/uiSlice";
 
 const SideBarClosed = ({ toggleSideBar }) => {
-  const [sections, setSections] = useState(SECTIONS);
-  const { selectedOption, updateSelectedOption } = useContext(AppContext);
+  const dispatch = useAppDispatch();
 
   return (
     <StyledClosedSidebar>
@@ -18,13 +18,14 @@ const SideBarClosed = ({ toggleSideBar }) => {
         onClick={() => toggleSideBar(true)}
       />
 
-      {sections.map((section) =>
+      {SECTIONS.map((section) =>
         section.options.map((option, optionIndex) => (
           <MyPopover
+            key={`${option.sidebarUrl}-${optionIndex}`}
             parentOption={option}
             subOptions={option?.dropdownOptions}
             position="left"
-            onClick={() => updateSelectedOption(option.sidebarUrl)}
+            onClick={() => dispatch(setSelectedOption(option.sidebarUrl))}
           />
         ))
       )}

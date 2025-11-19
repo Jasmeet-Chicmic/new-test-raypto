@@ -1,12 +1,12 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import { ReactComponent as SUPPORT } from "../../../assets/images/Frame (65).svg?react";
 import { StyledSupportButton } from "./styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const SupportButton = () => {
   const { pathname } = useLocation();
-  const { isChatBoxOpen, isChatBoxCollapsed } = useContext(AppContext);
+  const { isChatBoxOpen, isChatBoxCollapsed } = useAppSelector((state) => state.ui);
 
   const isOnSportsPage = pathname.includes("/sports");
 

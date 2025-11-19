@@ -1,18 +1,19 @@
-import React, { useContext, useState } from "react";
-
-import { AppContext } from "../../../../AppContext";
+import React, { useState } from "react";
 
 import CLOSE from "../../../../assets/modelImages/Frame (3).svg";
 import DModel1 from "../../../models/depositModel/DModel1";
 import Cop from "../../../models/rewardModel/Cop";
 import Model3 from "../../../models/rewardModel/Model3";
 import WModel1 from "../../../models/withdrawalModel/WModel1";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setOpenDropdown } from "../../../../store/slices/uiSlice";
 
 const CashierModal = () => {
-  const { openDropdown, toggleDropdown } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const openDropdown = useAppSelector((state) => state.ui.openDropdown);
 
   const handleBtnClick = () => {
-    toggleDropdown((prev) => (prev ? "" : "cashier"));
+    dispatch(setOpenDropdown(openDropdown === "cashier" ? "" : "cashier"));
   };
 
   const [isFocus, setisFocus] = useState("Button1");
@@ -63,7 +64,7 @@ const CashierModal = () => {
       {openDropdown === "cashier" ? (
         <>
           <div
-            onClick={() => toggleDropdown("")}
+            onClick={() => dispatch(setOpenDropdown(""))}
             style={{
               position: "fixed",
               display: "flex",
@@ -233,7 +234,7 @@ const CashierModal = () => {
               </div>
 
               <div
-                onClick={() => toggleDropdown("")}
+                onClick={() => dispatch(setOpenDropdown(""))}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
