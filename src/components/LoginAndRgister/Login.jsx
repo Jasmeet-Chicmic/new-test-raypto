@@ -4,9 +4,9 @@ import * as Yup from "yup";
 
 //assets
 import { AppContext } from "../../AppContext";
-import { ReactComponent as STEAM } from "../../assets/images/Frame (22).svg";
-import { ReactComponent as TWITCH } from "../../assets/images/Frame (23).svg";
-import { ReactComponent as METAMASK } from "../../assets/images/Frame (24).svg";
+import { ReactComponent as STEAM } from "../../assets/images/Frame (22).svg?react";
+import { ReactComponent as TWITCH } from "../../assets/images/Frame (23).svg?react";
+import { ReactComponent as METAMASK } from "../../assets/images/Frame (24).svg?react";
 import TringleButton from "../../assets/images/Vector.png";
 import SocialMediaButton from "../Common/Buttons/SocialMediaButton/SocialMediaButton";
 

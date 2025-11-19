@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 
 import { AppContext } from "../../../../AppContext";
-import { ReactComponent as ARROW_DOWN } from "../../../../assets/images/Frame (33).svg";
+import { ReactComponent as ARROW_DOWN } from "../../../../assets/images/Frame (33).svg?react";
 import TREASURE from "../../../../assets/images/IMAGE (44).png";
 import Model1 from "../../../models/rewardModel/Model1";
 

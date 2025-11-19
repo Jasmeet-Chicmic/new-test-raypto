@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { NFTS_DATA } from "../../../assets/MockData/mockData";
-import { ReactComponent as ARROW_LEFT } from "../../../assets/images/Arrow-left-1.svg";
+import { ReactComponent as ARROW_LEFT } from "../../../assets/images/Arrow-left-1.svg?react";
 import Collection from "./Collection";
 import DetailsContainer from "./DetailsContainer";
 import Stats from "./Stats";

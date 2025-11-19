@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { BUTTONS_MY_BETS } from "../../../../assets/MockData/mockData";
-import { ReactComponent as MY_BETS } from "../../../../assets/images/MyBets.svg";
+import { ReactComponent as MY_BETS } from "../../../../assets/images/MyBets.svg?react";
 import PageTitle from "../../../Common/PageTitle/PageTitle";
 import MyBetsNavigation from "../Common/MyBetsNavigation/MyBetsNavigation";
 import NoBetsFound from "../Common/NoBetsFound/NoBetsFound";

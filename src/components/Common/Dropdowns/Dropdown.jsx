@@ -1,7 +1,7 @@
 import { Menu, Transition } from "@headlessui/react";
 import { Fragment, useState } from "react";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg";
-import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
+import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg?react";
 import { SearchInput } from "../SearchAndFilters/styles";
 import { StyleDropdown } from "./styles";
 

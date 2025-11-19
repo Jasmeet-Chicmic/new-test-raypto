@@ -15,9 +15,9 @@ import {
 import TeamCard from "./TeamCard";
 
 import { AppContext } from "../../../../../../AppContext";
-import { ReactComponent as ARROW_DOWN } from "../../../../../../assets/images/Arrow-Down.svg";
-import { ReactComponent as ARROW_LEFT } from "../../../../../../assets/images/arrow-left-container.svg";
-import { ReactComponent as ARROW_RIGHT } from "../../../../../../assets/images/arrow-right-container.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../../../../assets/images/Arrow-Down.svg?react";
+import { ReactComponent as ARROW_LEFT } from "../../../../../../assets/images/arrow-left-container.svg?react";
+import { ReactComponent as ARROW_RIGHT } from "../../../../../../assets/images/arrow-right-container.svg?react";
 import BORUSIA_LOGO from "../../../../../../assets/images/borusia-logo.png";
 import CHELSEA_LOGO from "../../../../../../assets/images/chelsea-logo.png";
 import DrawCard from "./DrawCard";

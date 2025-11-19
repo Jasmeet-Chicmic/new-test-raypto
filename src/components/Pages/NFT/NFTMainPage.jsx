@@ -4,7 +4,7 @@ import {
   BUTTONS_NFT_MAIN,
   NFT_BANNER_OPTIONS,
 } from "../../../assets/MockData/mockData";
-import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg";
+import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg?react";
 import NFTBanner from "../../Common/NFTBanner/NFTBanner";
 import NTFSection from "../../Common/NFTCard/NTFSectionWithHeader";
 import HeaderCollection from "../../Common/SupportedCollection/HeaderCollection";

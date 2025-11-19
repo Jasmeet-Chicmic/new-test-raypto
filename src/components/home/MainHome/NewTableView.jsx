@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 
 //assets
-import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg";
+import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
 
 import { AppContext } from "../../../AppContext";
 import SectionHeader from "../../Common/SectionHeader/SectionHeader";

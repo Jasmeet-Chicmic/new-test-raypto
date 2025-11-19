@@ -2,7 +2,7 @@ import React from "react";
 
 import { StyledPageContainer } from "../Casino/styles";
 
-import { ReactComponent as AWARD_IMG } from "../../../assets/images/Frame (17).svg";
+import { ReactComponent as AWARD_IMG } from "../../../assets/images/Frame (17).svg?react";
 import PageIsInDevelopmentStage from "../../Common/PageNotReady/PageIsInDevelopmentStage";
 import PageTitle from "../../Common/PageTitle/PageTitle";
 

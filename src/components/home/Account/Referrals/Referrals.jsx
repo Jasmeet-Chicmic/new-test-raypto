@@ -3,7 +3,7 @@ import React from "react";
 // assest
 
 import { useParams } from "react-router-dom";
-import { ReactComponent as FLOW } from "../../../../assets/images/Frame (49).svg";
+import { ReactComponent as FLOW } from "../../../../assets/images/Frame (49).svg?react";
 import AccountPageTitle from "../Common/AccountPageTitle";
 import AccountTabs from "../Common/AccountTabs/AccountTabs";
 import { StyleProfile } from "../Profile/styles";

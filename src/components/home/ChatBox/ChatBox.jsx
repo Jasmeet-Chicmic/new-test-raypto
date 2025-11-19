@@ -2,12 +2,12 @@
 import { useContext, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AppContext } from "../../../AppContext";
-import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg";
-import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Frame (33).svg";
-import { ReactComponent as COLLAPSE } from "../../../assets/images/Frame (34).svg";
-import { ReactComponent as CROSS } from "../../../assets/images/Frame (35).svg";
-import { ReactComponent as SETTINGS } from "../../../assets/images/Frame (36).svg";
+import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
+import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
+import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Frame (33).svg?react";
+import { ReactComponent as COLLAPSE } from "../../../assets/images/Frame (34).svg?react";
+import { ReactComponent as CROSS } from "../../../assets/images/Frame (35).svg?react";
+import { ReactComponent as SETTINGS } from "../../../assets/images/Frame (36).svg?react";
 import EMOJI from "../../../assets/images/IMAGE (43).png";
 import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
 import CryptoFuturesCoins from "../../Common/CryptoFuturesCoins/CryptoFuturesCoins";

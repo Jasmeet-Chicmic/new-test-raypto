@@ -5,7 +5,7 @@ import { StyledPageContainer } from "../Casino/styles";
 import NFTNavigationHeader from "./NFTNavigationHeader";
 
 import { BUTTONS_NFT_LOOTBOXES } from "../../../assets/MockData/mockData";
-import { ReactComponent as MARKETPLACE } from "../../../assets/images/Marketplace.svg";
+import { ReactComponent as MARKETPLACE } from "../../../assets/images/Marketplace.svg?react";
 import NotFound from "../../Common/NotFound/NotFound";
 import PageTitle from "../../Common/PageTitle/PageTitle";
 

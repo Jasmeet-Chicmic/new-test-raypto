@@ -3,8 +3,8 @@ import React, { useContext } from "react";
 import SportSection from "./Common/SportSection/SportSection";
 
 import { AppContext } from "../../../AppContext";
-import { ReactComponent as LIVE_MATCHES } from "../../../assets/images/live-matches.svg";
-import { ReactComponent as TOP_MATCHES } from "../../../assets/images/top-matches.svg";
+import { ReactComponent as LIVE_MATCHES } from "../../../assets/images/live-matches.svg?react";
+import { ReactComponent as TOP_MATCHES } from "../../../assets/images/top-matches.svg?react";
 import NoSportFound from "./Common/SportSection/NoSportFound";
 import FooterSports from "./MyBets/FooterSports";
 import {

@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactComponent as NO_BETS_FOUND } from "../../../assets/images/no-bets-found.svg";
+import { ReactComponent as NO_BETS_FOUND } from "../../../assets/images/no-bets-found.svg?react";
 import { StyledNoBetsFound } from "../../Pages/Sports/Common/NoBetsFound/styles";
 
 const PageIsInDevelopmentStage = () => {

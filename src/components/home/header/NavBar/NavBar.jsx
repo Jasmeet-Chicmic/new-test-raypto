@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import FULL_LOGO from "../../../../assets/LOGO Gamblify/Full LOGO.png";
 import SMALL_LOGO_NO_BG from "../../../../assets/LOGO Gamblify/LOGO PNG.png";
 // import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO Gamblify/LOGO.png";
-import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg";
+import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import ChatBox from "../../ChatBox/ChatBox";
 
 import { AppContext } from "../../../../AppContext";

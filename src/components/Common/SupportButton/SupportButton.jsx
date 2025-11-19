@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AppContext } from "../../../AppContext";
-import { ReactComponent as SUPPORT } from "../../../assets/images/Frame (65).svg";
+import { ReactComponent as SUPPORT } from "../../../assets/images/Frame (65).svg?react";
 import { StyledSupportButton } from "./styles";
 
 const SupportButton = () => {

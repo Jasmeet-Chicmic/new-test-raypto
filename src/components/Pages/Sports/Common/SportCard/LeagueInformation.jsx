@@ -1,8 +1,8 @@
 import React from "react";
 
-import { ReactComponent as ARROW_RIGHT } from "../../../../../assets/images/arrow-right.svg";
-import { ReactComponent as FOOTBALL } from "../../../../../assets/images/football-icon.svg";
-import { ReactComponent as STATISTICS } from "../../../../../assets/images/statistics.svg";
+import { ReactComponent as ARROW_RIGHT } from "../../../../../assets/images/arrow-right.svg?react";
+import { ReactComponent as FOOTBALL } from "../../../../../assets/images/football-icon.svg?react";
+import { ReactComponent as STATISTICS } from "../../../../../assets/images/statistics.svg?react";
 import { StyledLeagueInformation } from "./StyledSportCard";
 
 const LeagueInformation = ({ sportType, country, league, date }) => {

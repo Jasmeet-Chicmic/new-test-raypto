@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ReactComponent as LIVE_MATCHES } from "../../../../../assets/images/live-matches.svg";
+import { ReactComponent as LIVE_MATCHES } from "../../../../../assets/images/live-matches.svg?react";
 import LeagueInformation from "./LeagueInformation";
 import { StyledCardHeader } from "./StyledSportCard";
 

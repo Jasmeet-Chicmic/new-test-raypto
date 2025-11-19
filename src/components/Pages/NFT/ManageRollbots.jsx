@@ -2,7 +2,7 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 import { BUTTONS_MANAGE_ROLLBOTS } from "../../../assets/MockData/mockData";
-import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg";
+import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg?react";
 import ManageTopSection from "../../Common/NFTSection/ManageTopSection";
 import NFTSection from "../../Common/NFTSection/NFTSection";
 import NotFound from "../../Common/NotFound/NotFound";

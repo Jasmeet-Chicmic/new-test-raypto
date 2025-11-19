@@ -1,7 +1,7 @@
 import React from "react";
 
 import { BUTTONS_NFT_LOOTBOXES } from "../../../assets/MockData/mockData";
-import { ReactComponent as MARKETPLACE } from "../../../assets/images/Marketplace.svg";
+import { ReactComponent as MARKETPLACE } from "../../../assets/images/Marketplace.svg?react";
 import NFTSection from "../../Common/NFTSection/NFTSection";
 import PageTitle from "../../Common/PageTitle/PageTitle";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";

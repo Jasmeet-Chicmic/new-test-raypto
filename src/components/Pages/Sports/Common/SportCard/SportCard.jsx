@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import { ReactComponent as ARROW_DOWN } from "../../../../../assets/images/Arrow-Down.svg";
-import { ReactComponent as ATLETICO_LOGO } from "../../../../../assets/images/Atletico-icon.svg";
-import { ReactComponent as REAL_LOGO } from "../../../../../assets/images/Real-logo.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../../../assets/images/Arrow-Down.svg?react";
+import { ReactComponent as ATLETICO_LOGO } from "../../../../../assets/images/Atletico-icon.svg?react";
+import { ReactComponent as REAL_LOGO } from "../../../../../assets/images/Real-logo.svg?react";
 
 import { DropdownBtn } from "../../../../Common/Buttons/DropdownBtn";
 import ExtendedCard from "./ExtendedCard";

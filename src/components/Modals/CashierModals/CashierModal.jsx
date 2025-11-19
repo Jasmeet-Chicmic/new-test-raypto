@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { AppContext } from "../../../AppContext";
-import { ReactComponent as PORTFOLIO_IMG } from "../../../assets/images/Frame (13).svg";
+import { ReactComponent as PORTFOLIO_IMG } from "../../../assets/images/Frame (13).svg?react";
 import CloseButtonModal from "../CloseButtonModal";
 import Modal from "../Modal";
 import CouponsReferralsContent from "./CouponsReferralsContent";

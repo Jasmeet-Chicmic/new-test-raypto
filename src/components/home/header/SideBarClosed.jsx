@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { AppContext } from "../../../AppContext";
 import { SECTIONS } from "../../../assets/MockData/mockData";
-import { ReactComponent as COLLAPSE_IMG } from "../../../assets/images/Frame (34).svg";
+import { ReactComponent as COLLAPSE_IMG } from "../../../assets/images/Frame (34).svg?react";
 import MyPopover from "../../Common/Popover/MyPopover";
 import { StyledClosedSidebar } from "./StyledSidebar";
 

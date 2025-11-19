@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { AppContext } from "../../../AppContext";
 import { DATA_CONTENT } from "../../../assets/MockData/mockData";
-import { ReactComponent as SEARCH_ICON } from "../../../assets/images/navbar-search-icon.svg";
+import { ReactComponent as SEARCH_ICON } from "../../../assets/images/navbar-search-icon.svg?react";
 import Button from "../../Common/Buttons/Button";
 import ImagesSection from "../../Common/ImagesSection/ImagesSection";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { StyledPageContainer } from "../Casino/styles";
 
-import { ReactComponent as PORTFOLIO_IMG } from "../../../assets/images/Frame (13).svg";
+import { ReactComponent as PORTFOLIO_IMG } from "../../../assets/images/Frame (13).svg?react";
 import PageIsInDevelopmentStage from "../../Common/PageNotReady/PageIsInDevelopmentStage";
 import PageTitle from "../../Common/PageTitle/PageTitle";
 import CryptoTrading from "../../Modals/CryptoTrading";

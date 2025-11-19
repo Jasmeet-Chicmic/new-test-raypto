@@ -4,14 +4,14 @@ import * as Yup from "yup";
 
 // assest
 
-import { ReactComponent as USER } from "../../../../assets/images/Frame (58).svg";
+import { ReactComponent as USER } from "../../../../assets/images/Frame (58).svg?react";
 import SocialMediaButton from "../../../Common/Buttons/SocialMediaButton/SocialMediaButton";
 import { StyleProfile } from "./styles";
 
-import { ReactComponent as STEAM } from "../../../../assets/images/Frame (22).svg";
-import { ReactComponent as TWITCH } from "../../../../assets/images/Frame (23).svg";
-import { ReactComponent as METAMASK } from "../../../../assets/images/Frame (24).svg";
-import { ReactComponent as CHECKMARK } from "../../../../assets/images/checkmark.svg";
+import { ReactComponent as STEAM } from "../../../../assets/images/Frame (22).svg?react";
+import { ReactComponent as TWITCH } from "../../../../assets/images/Frame (23).svg?react";
+import { ReactComponent as METAMASK } from "../../../../assets/images/Frame (24).svg?react";
+import { ReactComponent as CHECKMARK } from "../../../../assets/images/checkmark.svg?react";
 import SwitchToggle from "../../../Common/SwitchToggle/SwitchToggle";
 import AccountPageTitle from "../Common/AccountPageTitle";
 import UserContainer from "./UserContainer";

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg";
-import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg";
-import { ReactComponent as PAY_IMG } from "../../../assets/images/Frame (20).svg";
-import { ReactComponent as GOOGLE_IMG } from "../../../assets/images/Frame (21).svg";
+import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
+import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg?react";
+import { ReactComponent as PAY_IMG } from "../../../assets/images/Frame (20).svg?react";
+import { ReactComponent as GOOGLE_IMG } from "../../../assets/images/Frame (21).svg?react";
 import BitcoinContent from "./BitcoinContent";
 import BuyCryptoContent from "./BuyCryptoContent";
 import ERC20Content from "./ERC20Content";

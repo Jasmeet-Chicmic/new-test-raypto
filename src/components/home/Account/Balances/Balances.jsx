@@ -1,9 +1,9 @@
 import React from "react";
 
 //assets
-import { ReactComponent as MONEY } from "../../../../assets/images/Frame (53).svg";
-import { ReactComponent as SWITCH } from "../../../../assets/images/Frame (55).svg";
-import { ReactComponent as CIRCLE } from "../../../../assets/images/Frame 507.svg";
+import { ReactComponent as MONEY } from "../../../../assets/images/Frame (53).svg?react";
+import { ReactComponent as SWITCH } from "../../../../assets/images/Frame (55).svg?react";
+import { ReactComponent as CIRCLE } from "../../../../assets/images/Frame 507.svg?react";
 import COIN from "../../../../assets/images/IMAGE (47).png";
 import AccountPageTitle from "../Common/AccountPageTitle";
 import { StyleProfile } from "../Profile/styles";

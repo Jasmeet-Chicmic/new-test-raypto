@@ -1,15 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ReactComponent as BASKETBALL } from "../../../../../assets/images/basketball.svg";
-import { ReactComponent as BOXING } from "../../../../../assets/images/boxing.svg";
-import { ReactComponent as E_BASEBALL } from "../../../../../assets/images/eBaseball.svg";
-import { ReactComponent as E_SHOOTER } from "../../../../../assets/images/eShooter.svg";
-import { ReactComponent as FIFA } from "../../../../../assets/images/fifa.svg";
-import { ReactComponent as FOOTBALL } from "../../../../../assets/images/football.svg";
-import { ReactComponent as HANDBALL } from "../../../../../assets/images/handball.svg";
-import { ReactComponent as ICE_HOCKEY } from "../../../../../assets/images/ice-hockey.svg";
-import { ReactComponent as NBA_2K } from "../../../../../assets/images/nba-2k.svg";
-import { ReactComponent as VOLLEYBALL } from "../../../../../assets/images/volleyball.svg";
+import { ReactComponent as BASKETBALL } from "../../../../../assets/images/basketball.svg?react";
+import { ReactComponent as BOXING } from "../../../../../assets/images/boxing.svg?react";
+import { ReactComponent as E_BASEBALL } from "../../../../../assets/images/eBaseball.svg?react";
+import { ReactComponent as E_SHOOTER } from "../../../../../assets/images/eShooter.svg?react";
+import { ReactComponent as FIFA } from "../../../../../assets/images/fifa.svg?react";
+import { ReactComponent as FOOTBALL } from "../../../../../assets/images/football.svg?react";
+import { ReactComponent as HANDBALL } from "../../../../../assets/images/handball.svg?react";
+import { ReactComponent as ICE_HOCKEY } from "../../../../../assets/images/ice-hockey.svg?react";
+import { ReactComponent as NBA_2K } from "../../../../../assets/images/nba-2k.svg?react";
+import { ReactComponent as VOLLEYBALL } from "../../../../../assets/images/volleyball.svg?react";
 import { StyledNavHeaderBtn, StyledNavigationHeader } from "./styles";
 
 const buttons = [

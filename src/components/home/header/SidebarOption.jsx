@@ -1,8 +1,8 @@
 // SidebarOption.js
 import React from "react";
 import { Link } from "react-router-dom";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg";
-import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
+import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg?react";
 import { DropdownBtn } from "../../Common/Buttons/DropdownBtn";
 
 const SidebarOption = ({

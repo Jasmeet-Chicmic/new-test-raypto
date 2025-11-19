@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 //assets
-import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg";
+import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
 import SectionHeader from "../../Common/SectionHeader/SectionHeader";
 import GameInfoItem from "../../Common/TableView/GameInfoItem";
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg";
-import { ReactComponent as LINK_IMG } from "../../../assets/images/link.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
+import { ReactComponent as LINK_IMG } from "../../../assets/images/link.svg?react";
 import { calculateArrowMargin } from "../NFTCard/NFTCard";
 import Description from "./Description";
 

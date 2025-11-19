@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg";
+import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
 import NFT from "../../../assets/images/IMAGE.svg";
 import { StyledNFTCard } from "./styles";
 

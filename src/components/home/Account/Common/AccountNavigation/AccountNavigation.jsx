@@ -2,12 +2,12 @@ import React, { useContext, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { AppContext } from "../../../../../AppContext";
-import { ReactComponent as USER_COLORED } from "../../../../../assets/images/Frame (44).svg";
-import { ReactComponent as FLOW } from "../../../../../assets/images/Frame (49).svg";
-import { ReactComponent as BUGER } from "../../../../../assets/images/Frame (50).svg";
-import { ReactComponent as GEAR } from "../../../../../assets/images/Frame (51).svg";
-import { ReactComponent as OUT } from "../../../../../assets/images/Frame (52).svg";
-import { ReactComponent as MONEY } from "../../../../../assets/images/Frame (53).svg";
+import { ReactComponent as USER_COLORED } from "../../../../../assets/images/Frame (44).svg?react";
+import { ReactComponent as FLOW } from "../../../../../assets/images/Frame (49).svg?react";
+import { ReactComponent as BUGER } from "../../../../../assets/images/Frame (50).svg?react";
+import { ReactComponent as GEAR } from "../../../../../assets/images/Frame (51).svg?react";
+import { ReactComponent as OUT } from "../../../../../assets/images/Frame (52).svg?react";
+import { ReactComponent as MONEY } from "../../../../../assets/images/Frame (53).svg?react";
 import { StyleAccountNavigation } from "./styles";
 
 const links = [

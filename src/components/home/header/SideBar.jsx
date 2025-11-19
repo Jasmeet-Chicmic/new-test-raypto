@@ -1,13 +1,13 @@
 import React, { useContext, useState } from "react";
-import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg";
+import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg?react";
 
 import { AppContext } from "../../../AppContext";
 import { SECTIONS } from "../../../assets/MockData/mockData";
-import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg";
-import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg";
-import { ReactComponent as ARROW_ICON } from "../../../assets/images/Frame (2).svg";
-import { ReactComponent as PAY_IMG } from "../../../assets/images/Frame (20).svg";
-import { ReactComponent as GOOGLE_IMG } from "../../../assets/images/Frame (21).svg";
+import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
+import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg?react";
+import { ReactComponent as ARROW_ICON } from "../../../assets/images/Frame (2).svg?react";
+import { ReactComponent as PAY_IMG } from "../../../assets/images/Frame (20).svg?react";
+import { ReactComponent as GOOGLE_IMG } from "../../../assets/images/Frame (21).svg?react";
 import Button from "../../Common/Buttons/Button";
 import DropdownOptions from "./DropdownOptions";
 import SideBarClosed from "./SideBarClosed";

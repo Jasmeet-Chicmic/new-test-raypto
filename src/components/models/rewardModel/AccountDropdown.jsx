@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppContext } from "../../../AppContext";
 import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
-import { ReactComponent as OUT } from "../../../assets/modelImages/Frame (12).svg";
+import { ReactComponent as OUT } from "../../../assets/modelImages/Frame (12).svg?react";
 import { StyledAccountDropdown } from "./styles";
 
 const AccountDropdown = ({ userName }) => {

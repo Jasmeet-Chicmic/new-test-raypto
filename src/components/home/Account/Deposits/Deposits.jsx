@@ -2,7 +2,7 @@ import React from "react";
 
 // assest
 
-import { ReactComponent as BUGER } from "../../../../assets/images/Frame (50).svg";
+import { ReactComponent as BUGER } from "../../../../assets/images/Frame (50).svg?react";
 
 import { useParams } from "react-router-dom";
 import AccountPageTitle from "../Common/AccountPageTitle";

@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import * as Yup from "yup";
 
 // Importing SVG icons
-import { ReactComponent as GEAR } from "../../../../assets/images/Frame (51).svg";
+import { ReactComponent as GEAR } from "../../../../assets/images/Frame (51).svg?react";
 import AccountPageTitle from "../Common/AccountPageTitle";
 import { StyleProfile } from "../Profile/styles";
 

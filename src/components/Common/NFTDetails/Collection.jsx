@@ -1,6 +1,6 @@
 import React from "react";
-import { ReactComponent as ARROW_RIGHT } from "../../../assets/images/arrow-line-right.svg";
-import { ReactComponent as LINK_IMG } from "../../../assets/images/link.svg";
+import { ReactComponent as ARROW_RIGHT } from "../../../assets/images/arrow-line-right.svg?react";
+import { ReactComponent as LINK_IMG } from "../../../assets/images/link.svg?react";
 import { StyleCollection } from "./styles";
 
 const Collection = () => {

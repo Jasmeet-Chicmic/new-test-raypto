@@ -3,7 +3,7 @@ import React, { useContext } from "react";
 import { AppContext } from "../../../../AppContext";
 //assets
 import HEXAGON from "../../../../assets/images/IMAGE (46).png";
-import { ReactComponent as USER } from "../../../../assets/modelImages/Frame (6).svg";
+import { ReactComponent as USER } from "../../../../assets/modelImages/Frame (6).svg?react";
 import Button from "../../../Common/Buttons/Button";
 import AccountDropdown from "../../../models/rewardModel/AccountDropdown";
 import { StyleAccountButton } from "./StyledAccountButton";

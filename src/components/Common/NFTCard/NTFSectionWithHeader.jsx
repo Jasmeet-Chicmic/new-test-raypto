@@ -4,7 +4,7 @@ import NFTCard from "./NFTCard";
 
 import { Link } from "react-router-dom";
 import { NFTS_DATA } from "../../../assets/MockData/mockData";
-import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg";
+import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg?react";
 import useSlider from "../../../hooks/useSlider";
 import Slider from "../Slider/Slider";
 
