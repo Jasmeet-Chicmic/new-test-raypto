@@ -64,20 +64,20 @@ import { ROUTES } from "../../constants/routes.ts";
 
 export const SECTIONS = [
   {
-    name: "PLAY AK GAMES",
+    name: "PLAY RAYPTO GAMES",
     selectedOption: null,
     options: [
       {
         icon: CASINO_IMG,
         text: "Casino",
-        hasDropdown: true,
+        hasDropdown: false,
         selectedSubOption: null,
-        isOpenedDropdown: false,
+        isOpenedDropdown: true,
         sidebarUrl: "/casino",
         dropdownOptions: [
           {
             icon: AK_ORIGINALS,
-            text: "AK Originals",
+            text: "Raypto Originals",
             sidebarUrl: "/ak-originals",
           },
           {
@@ -187,32 +187,50 @@ export const SECTIONS = [
       // },
     ],
   },
-  // {
-  //   name: "OTHER",
-  //   selectedOption: null,
-  //   options: [
-  //     {
-  //       icon: LOTTERY_IMG,
-  //       text: "Lottery",
-  //       number: "$5.03K",
-  //       count: "64",
-  //       sidebarUrl: "/lottery",
-  //     },
-  //     {
-  //       icon: JACKPOT_IMG,
-  //       text: "Jackpot",
-  //       number: "$31.2",
-  //       count: "10",
-  //       sidebarUrl: "/jackpot",
-  //     },
-  //     { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
-  //   ],
-  // },
-  // {
-  //   name: "EVENTS",
-  //   selectedOption: null,
-  //   options: [{ icon: AWARD_IMG, text: "$25K Race", sidebarUrl: "/25k-race" }],
-  // },
+  {
+    // name: "OTHER",
+    selectedOption: null,
+    options: [
+      {
+        icon: LOTTERY_IMG,
+        text: "Promotions",
+        // number: "$5.03K",
+        // count: "64",
+        sidebarUrl: "/casino1",
+      },
+      {
+        icon: JACKPOT_IMG,
+        text: "Affiliate",
+        // number: "$31.2",
+        // count: "10",
+        sidebarUrl: "/casino2",
+      },
+       {
+        icon: JACKPOT_IMG,
+        text: "VIP Club",
+        // number: "$31.2",
+        // count: "10",
+        sidebarUrl: "/casino3",
+      },
+       {
+        icon: JACKPOT_IMG,
+        text: "Blog",
+        // number: "$31.2",
+        // count: "10",
+        sidebarUrl: "/casino4",
+      },
+      // { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
+    ],
+  },
+  {
+    // name: "EVENTS",
+    selectedOption: null,
+    options: [
+      { icon: AWARD_IMG, text: "Sponsorships", sidebarUrl: "/casino5", },
+      { icon: AWARD_IMG, text: "Live Support", sidebarUrl: "/casino6", },
+      { icon: AWARD_IMG, text: "Forum", sidebarUrl: "/casino7", },
+    ],
+  },
 ];
 
 const cardsArray = [
