@@ -24,7 +24,7 @@ const BuyCryptoContent = ({ handleBack }) => {
         crypto using your card via the recommended third-party services below.
         After purchasing the crypto, you can{" "}
         <span className="underline-text">
-          deposit it directly to your Rollbit account
+          deposit it directly to your Raypto account
         </span>
         .
       </div>

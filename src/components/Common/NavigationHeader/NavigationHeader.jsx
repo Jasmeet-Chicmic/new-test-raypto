@@ -12,7 +12,7 @@ import { setSelectedOption } from "../../../store/slices/uiSlice";
 
 const BUTTONS_CASINO = [
   { icon: <CASINO_IMG />, label: "Lobby", url: "/casino" },
-  { icon: <AK_ORIGINALS />, label: "Rollbit", url: "/ak-originals" },
+  { icon: <AK_ORIGINALS />, label: "Raypto", url: "/ak-originals" },
   { icon: <CASINO_IMG />, label: "Slots", url: "/slots" },
   { icon: <GAME_SHOWS />, label: "Shows", url: "/game-shows" },
   { icon: <LIVE_CASINO />, label: "Live", url: "/live-casino" },
@@ -22,7 +22,7 @@ const BUTTONS_CASINO = [
 
 const BUTTONS_NFT = [
   { label: "Lobby", url: "/casino" },
-  { label: "Rollbit", url: "/ak-originals" },
+  { label: "Raypto", url: "/ak-originals" },
   { label: "Slots", url: "/slots" },
   { label: "Shows", url: "/game-shows" },
   { label: "Live", url: "/live-casino" },

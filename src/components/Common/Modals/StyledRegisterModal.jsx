@@ -16,22 +16,23 @@ export const StyledRegisterModal = styled.div`
     cursor: pointer;
     user-select: none;
     height: 40px;
-    padding: 0px 24px;
+    padding: 0px 12px;
     border-radius: 8px;
-    font-weight: 800;
-    font-style: normal;
-    font-size: 14px;
-    color: rgb(20, 23, 34);
-    background: rgb(255, 232, 26);
-    box-shadow: rgba(255, 176, 25, 0.4) 0px 0px 10px,
-      rgba(255, 255, 255, 0.2) 0px 1px 0px inset,
-      rgba(0, 0, 0, 0.15) 0px -3px 0px inset,
-      rgb(255, 135, 25) 0px 0px 15px inset;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
     width: 100%;
     margin: 24px 0px;
 
     &:hover {
       filter: brightness(110%);
+    }
+    span{
+      font-weight: 800;
+      font-style: normal;
+      font-size: 16px;
+      color: #FFFFFF;
+      text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     }
   }
 

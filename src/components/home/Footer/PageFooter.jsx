@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 
 //assets
-import LOGO from "../../../assets/LOGO Gamblify/Full LOGO.png";
+import LOGO from "../../../assets/LOGO/full-logo.png";
 
 const FooterWrapper = styled.footer`
   display: flex;

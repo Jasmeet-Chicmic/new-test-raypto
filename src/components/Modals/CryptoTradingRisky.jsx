@@ -11,7 +11,7 @@ const CryptoTradingRisky = ({ isOpen, onClose }) => {
         <h1 className="heading">CRYPTO TRADING CAN BE RISKY!</h1>
         <div className="description">
           <p>
-            Crypto Portfolio is an exciting way for Rollbit users to build a
+            Crypto Portfolio is an exciting way for Raypto users to build a
             cryptocurrency portfolio.
           </p>
           <p>
@@ -21,7 +21,7 @@ const CryptoTradingRisky = ({ isOpen, onClose }) => {
           </p>
           <p>
             When adding a cryptocurrency to your Crypto Portfolio, the specified
-            USD value is taken from your main Rollbit balance and you will
+            USD value is taken from your main Raypto balance and you will
             receive the equivalent value in your desired cryptocurrency.{" "}
           </p>
           <p>
