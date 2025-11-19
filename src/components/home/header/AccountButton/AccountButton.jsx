@@ -1,23 +1,23 @@
-import React, { useContext } from "react";
-
-import { AppContext } from "../../../../AppContext";
+import React from "react";
 //assets
 import HEXAGON from "../../../../assets/images/IMAGE (46).png";
 import { ReactComponent as USER } from "../../../../assets/modelImages/Frame (6).svg?react";
 import Button from "../../../Common/Buttons/Button";
 import AccountDropdown from "../../../models/rewardModel/AccountDropdown";
 import { StyleAccountButton } from "./StyledAccountButton";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setOpenDropdown } from "../../../../store/slices/uiSlice";
 
 //model assetss
 
 //models
 
 const AccountButton = () => {
-  const { openDropdown, toggleDropdown, isTabletScreen } =
-    useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { openDropdown, isTabletScreen } = useAppSelector((state) => state.ui);
 
   const handleBtnClick = () => {
-    toggleDropdown((prev) => (prev ? "" : "account"));
+    dispatch(setOpenDropdown(openDropdown === "account" ? "" : "account"));
   };
 
   return (
@@ -53,7 +53,7 @@ const AccountButton = () => {
       {openDropdown === "account" ? (
         <>
           <div
-            onClick={() => toggleDropdown("")}
+            onClick={() => dispatch(setOpenDropdown(""))}
             style={{
               position: "fixed",
               display: "flex",

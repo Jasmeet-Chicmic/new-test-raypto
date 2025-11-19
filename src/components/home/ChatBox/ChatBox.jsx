@@ -1,7 +1,6 @@
 //assets
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
 import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
 import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Frame (33).svg?react";
@@ -19,12 +18,13 @@ import {
   StyledIconSection,
   SwitchContainer,
 } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setChatBoxCollapsed } from "../../../store/slices/uiSlice";
 
 const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const { pathname } = useLocation();
-
-  const { isTabletScreen, isChatBoxCollapsed, updateChatBoxCollapsed } =
-    useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { isTabletScreen, isChatBoxCollapsed } = useAppSelector((state) => state.ui);
 
   const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
@@ -45,7 +45,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   };
 
   const handleCollapse = () => {
-    updateChatBoxCollapsed(!isChatBoxCollapsed);
+    dispatch(setChatBoxCollapsed(!isChatBoxCollapsed));
   };
 
   const handleInputKeyPress = (e) => {

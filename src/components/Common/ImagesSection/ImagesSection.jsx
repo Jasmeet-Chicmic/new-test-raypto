@@ -1,14 +1,14 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import useCardsLoadMore from "../../../hooks/useCardsLoadMore";
 import Button from "../Buttons/Button";
 import HoverableImage from "../HoverableImage/HoverableImage";
 import NotFound from "../NotFound/NotFound";
 import { StyledImageSection } from "./styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const ImagesSection = ({ category, subcategory, images }) => {
-  const { searchState } = useContext(AppContext);
+  const searchState = useAppSelector((state) => state.search);
   const navigate = useNavigate();
   const { visibleCards, filteredImages, loadMoreImages } = useCardsLoadMore(
     category,

@@ -1,9 +1,10 @@
 import { Popover } from "@headlessui/react";
-import React, { useContext, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import CryptoFuturesCoins from "../CryptoFuturesCoins/CryptoFuturesCoins";
 import { StyledPopover } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setSelectedOption } from "../../../store/slices/uiSlice";
 
 const MyPopover = ({
   parentOption,
@@ -14,7 +15,8 @@ const MyPopover = ({
   onClick,
 }) => {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-  const { selectedOption, updateSelectedOption } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const selectedOption = useAppSelector((state) => state.ui.selectedOption);
 
   const buttonRef = useRef(null);
 
@@ -73,7 +75,7 @@ const MyPopover = ({
                     <Link
                       to={option.sidebarUrl}
                       className="option"
-                      onClick={() => updateSelectedOption(option.sidebarUrl)}
+                      onClick={() => dispatch(setSelectedOption(option.sidebarUrl))}
                     >
                       {option.icon && (
                         <div class="icon">

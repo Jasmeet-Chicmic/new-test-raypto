@@ -1,10 +1,10 @@
-import React, { useContext } from "react";
+import React from "react";
 
-import { AppContext } from "../../../AppContext";
 import { StyledBitcoinContent } from "./styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const BitcoinContent = ({ handleBack }) => {
-  const { isMobileScreen } = useContext(AppContext);
+  const isMobileScreen = useAppSelector((state) => state.ui.isMobileScreen);
 
   return (
     <StyledBitcoinContent>

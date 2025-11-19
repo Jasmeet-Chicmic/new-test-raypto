@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { Provider } from "react-redux";
 import App from "./App";
-import { AppProvider } from "./AppContext";
+import { store } from "./store";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 
@@ -12,9 +13,9 @@ if (!rootElement) {
 
 const root = ReactDOM.createRoot(rootElement);
 root.render(
-  <AppProvider>
+  <Provider store={store}>
     <App />
-  </AppProvider>
+  </Provider>
 );
 
 function sendToGoogleAnalytics(metric) {

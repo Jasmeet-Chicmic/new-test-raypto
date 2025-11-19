@@ -1,15 +1,13 @@
-import React, { useContext, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
 import { ReactComponent as OUT } from "../../../assets/modelImages/Frame (12).svg?react";
 import { StyledAccountDropdown } from "./styles";
+import { useAppDispatch } from "../../../store/hooks";
+import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
 
 const AccountDropdown = ({ userName }) => {
-  const { updateLoggedIn, toggleDropdown } = useContext(AppContext);
-  const [dropdownOptions, setDropdownOptions] = useState(
-    ACCOUNT_DROPDOWN_OPTIONS
-  );
+  const dispatch = useAppDispatch();
 
   return (
     <StyledAccountDropdown>
@@ -20,7 +18,7 @@ const AccountDropdown = ({ userName }) => {
           className="dropdown-option link"
           to={option.route}
           key={index}
-          onClick={() => toggleDropdown("")}
+          onClick={() => dispatch(setOpenDropdown(""))}
         >
           <option.icon />
           <span>{option.label}</span>
@@ -31,8 +29,8 @@ const AccountDropdown = ({ userName }) => {
         className="dropdown-option link"
         to={"/"}
         onClick={() => {
-          updateLoggedIn(false);
-          toggleDropdown("");
+          dispatch(setLoggedIn(false));
+          dispatch(setOpenDropdown(""));
         }}
       >
         <OUT />

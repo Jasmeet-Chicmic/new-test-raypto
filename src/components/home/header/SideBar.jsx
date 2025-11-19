@@ -1,7 +1,6 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg?react";
 
-import { AppContext } from "../../../AppContext";
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
 import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg?react";
@@ -13,16 +12,13 @@ import DropdownOptions from "./DropdownOptions";
 import SideBarClosed from "./SideBarClosed";
 import SidebarOption from "./SidebarOption";
 import { StyledOpenedSidebar } from "./StyledSidebar";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setSelectedOption, setSidebarOpen } from "../../../store/slices/uiSlice";
 
 const SideBar = () => {
   const [sections, setSections] = useState(SECTIONS);
-  const {
-    isTabletScreen,
-    selectedOption,
-    isSidebarOpen,
-    updateSelectedOption,
-    updateSidebar,
-  } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
 
   const handleDropdownClick = (sectionIndex, optionIndex, sidebarUrl) => {
     const updatedSections = [...sections];
@@ -37,7 +33,7 @@ const SideBar = () => {
       !updatedSections[sectionIndex].options[optionIndex].isOpenedDropdown
     ) {
       updatedSections[sectionIndex].selectedOption = sidebarUrl;
-      updateSelectedOption(sidebarUrl);
+      dispatch(setSelectedOption(sidebarUrl));
     } else if (
       selectedSubOption !== null &&
       updatedSections[sectionIndex].options[optionIndex].isOpenedDropdown
@@ -58,7 +54,7 @@ const SideBar = () => {
       selectedOption: idx === sectionIndex ? sidebarUrl : null,
     }));
     setSections(updatedSections);
-    updateSelectedOption(sidebarUrl);
+    dispatch(setSelectedOption(sidebarUrl));
   };
 
   const handleDropdownOptionClick = (
@@ -78,7 +74,7 @@ const SideBar = () => {
             : null,
       })),
     }));
-    updateSelectedOption(sidebarUrl);
+    dispatch(setSelectedOption(sidebarUrl));
     setSections(updatedSections);
   };
 
@@ -96,7 +92,7 @@ const SideBar = () => {
             {sectionIndex === 0 ? (
               <div className="w-38 flex justify-between items-center cursor-pointer">
                 <span className="other-text">{section.name}</span>
-                <ARROW_ICON onClick={() => updateSidebar(false)} />
+                <ARROW_ICON onClick={() => dispatch(setSidebarOpen(false))} />
               </div>
             ) : (
               <span className="other-text">{section.name}</span>
@@ -161,7 +157,7 @@ const SideBar = () => {
       </div>
     </StyledOpenedSidebar>
   ) : (
-    <SideBarClosed toggleSideBar={updateSidebar} />
+    <SideBarClosed toggleSideBar={(value) => dispatch(setSidebarOpen(value))} />
   );
 };
 

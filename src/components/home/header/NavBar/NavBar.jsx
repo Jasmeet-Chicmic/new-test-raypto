@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 
 //assets
@@ -8,7 +8,6 @@ import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import ChatBox from "../../ChatBox/ChatBox";
 
-import { AppContext } from "../../../../AppContext";
 import Button from "../../../Common/Buttons/Button";
 import WalletConnectionModal from "../../../Common/Modals/WalletConnectionModal";
 import AccountButton from "../AccountButton/AccountButton";
@@ -18,16 +17,12 @@ import SearchModal from "../../../Modals/SearchModal/SearchModal";
 import RewardsButton from "../RewardsButton/RewardsButton";
 import TotalMoneyContainer from "../TotalMoneyContainer";
 import { StyledNavBar } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
 
 const NavBar = () => {
-  const {
-    isChatBoxOpen,
-    isLoggedIn,
-    isMobileScreen,
-    isTabletScreen,
-    updateChatBox,
-    updateLoggedIn,
-  } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen } = useAppSelector((state) => state.ui);
 
   return (
     <StyledNavBar>
@@ -100,7 +95,7 @@ const NavBar = () => {
 
               <SearchModal />
               {isChatBoxOpen === false ? (
-                <Button className="mr-5" onClick={() => updateChatBox(true)}>
+                <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                   <MESSAGE_ICON />
                 </Button>
               ) : null}
@@ -109,7 +104,10 @@ const NavBar = () => {
         </div>
       </div>
 
-      <ChatBox isChatBox={isChatBoxOpen} setIsChatBox={updateChatBox} />
+      <ChatBox
+        isChatBox={isChatBoxOpen}
+        setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+      />
     </StyledNavBar>
   );
 };

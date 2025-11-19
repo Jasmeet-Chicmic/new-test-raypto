@@ -1,23 +1,22 @@
-import React, { useContext, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import {
   StyledNavHeaderBtn,
   StyledNavigationHeader,
 } from "../../Common/NavigationHeader/styles";
-import { AppContext } from "../../../AppContext";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setSelectedOption } from "../../../store/slices/uiSlice";
 
 const NFTNavigationHeader = (props) => {
-  const { selectedOption, updateSelectedOption } = useContext(AppContext);
-  const [buttons, setButtons] = useState(props.buttons);
+  const dispatch = useAppDispatch();
+  const selectedOption = useAppSelector((state) => state.ui.selectedOption);
+  const buttons = props.buttons;
 
   return (
     <StyledNavigationHeader>
       <div className="content-wrapper">
         {buttons.map((button, index) => (
-          <Link
-            to={button.url}
-            onClick={() => updateSelectedOption(button.url)}
-          >
+          <Link to={button.url} onClick={() => dispatch(setSelectedOption(button.url))}>
             <StyledNavHeaderBtn
               className={button.url === selectedOption ? "active" : ""}
               style={{ textTransform: "uppercase" }}

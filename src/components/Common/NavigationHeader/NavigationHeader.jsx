@@ -1,6 +1,5 @@
-import React, { useContext, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import { ReactComponent as AK_ORIGINALS } from "../../../assets/images/AK Originals.svg?react";
 import { ReactComponent as BONUS_BATTLES } from "../../../assets/images/Bonus_Battle.svg?react";
 import { ReactComponent as CASINO_IMG } from "../../../assets/images/Frame (9).svg?react";
@@ -8,6 +7,8 @@ import { ReactComponent as GAME_SHOWS } from "../../../assets/images/Hat.svg?rea
 import { ReactComponent as LIVE_CASINO } from "../../../assets/images/Live Casino.svg?react";
 import { ReactComponent as WITH_SIDEBETS } from "../../../assets/images/WithSidebets.svg?react";
 import { StyledNavHeaderBtn, StyledNavigationHeader } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setSelectedOption } from "../../../store/slices/uiSlice";
 
 const BUTTONS_CASINO = [
   { icon: <CASINO_IMG />, label: "Lobby", url: "/casino" },
@@ -30,19 +31,15 @@ const BUTTONS_NFT = [
 ];
 
 const NavigationHeader = ({ isNftPage }) => {
-  const { selectedOption, updateSelectedOption } = useContext(AppContext);
-  const [buttons, setButtons] = useState(
-    isNftPage ? BUTTONS_NFT : BUTTONS_CASINO
-  );
+  const dispatch = useAppDispatch();
+  const selectedOption = useAppSelector((state) => state.ui.selectedOption);
+  const buttons = isNftPage ? BUTTONS_NFT : BUTTONS_CASINO;
 
   return (
     <StyledNavigationHeader>
       <div className="content-wrapper">
         {buttons.map((button, index) => (
-          <Link
-            to={button.url}
-            onClick={() => updateSelectedOption(button.url)}
-          >
+          <Link to={button.url} onClick={() => dispatch(setSelectedOption(button.url))}>
             <StyledNavHeaderBtn
               className={button.url === selectedOption ? "active" : ""}
             >
