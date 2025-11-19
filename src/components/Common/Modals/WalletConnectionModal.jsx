@@ -7,6 +7,7 @@ import LOGO1 from "../../../assets/images/LOGO.png";
 import CloseButtonModal from "../../Modals/CloseButtonModal";
 import Modal from "../../Modals/Modal";
 import { StyledRegisterModal } from "./StyledRegisterModal";
+import { AppKitConnectButton } from "@reown/appkit/react";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { isTabletScreen } = useContext(AppContext);
@@ -76,28 +77,7 @@ const WalletConnectionModal = ({ buttonText }) => {
                   gap: "12px",
                 }}
               >
-                <button
-                  style={{
-                    width: "100%",
-                    padding: "14px 24px",
-                    backgroundColor: "rgba(203, 215, 255, 0.08)",
-                    border: "1px solid rgba(203, 215, 255, 0.2)",
-                    borderRadius: "8px",
-                    color: "#FFFFC1",
-                    fontSize: "16px",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                    transition: "all 0.3s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.backgroundColor = "rgba(203, 215, 255, 0.15)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.backgroundColor = "rgba(203, 215, 255, 0.08)";
-                  }}
-                >
-                  Connect Wallet
-                </button>
+                <AppKitConnectButton />
                 <p
                   style={{
                     fontSize: "12px",
@@ -106,8 +86,7 @@ const WalletConnectionModal = ({ buttonText }) => {
                     marginTop: "8px",
                   }}
                 >
-                  Wallet integration coming soon. You will be able to connect your
-                  preferred wallet here.
+                  Choose a wallet above to connect securely via AppKit.
                 </p>
               </div>
             </div>
