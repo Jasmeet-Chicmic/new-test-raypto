@@ -1,5 +1,5 @@
 //assets
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
 import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
@@ -9,6 +9,7 @@ import { ReactComponent as CROSS } from "../../../assets/images/Frame (35).svg?r
 import { ReactComponent as SETTINGS } from "../../../assets/images/Frame (36).svg?react";
 import EMOJI from "../../../assets/images/IMAGE (43).png";
 import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
+import EmojiPicker from "emoji-picker-react";
 import CryptoFuturesCoins from "../../Common/CryptoFuturesCoins/CryptoFuturesCoins";
 import CardMessage from "./CardMessage";
 import {
@@ -29,6 +30,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
+  const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
+
+  const emojiPickerRef = useRef(null);
+  const emojiButtonRef = useRef(null);
 
   const handleButtonClick = (button) => {
     setActiveButton(button);
@@ -53,6 +58,34 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
       handleSend();
     }
   };
+
+  const toggleEmojiPicker = () => {
+    setIsEmojiPickerVisible((prev) => !prev);
+  };
+
+  const handleEmojiSelect = (emojiData) => {
+    const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
+    if (emojiValue) {
+      setMessage((prev) => `${prev}${emojiValue}`);
+    }
+  };
+
+  useEffect(() => {
+    if (!isEmojiPickerVisible) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        emojiPickerRef.current &&
+        !emojiPickerRef.current.contains(event.target) &&
+        !emojiButtonRef.current?.contains(event.target)
+      ) {
+        setIsEmojiPickerVisible(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [isEmojiPickerVisible]);
 
   return (
     <>
@@ -135,7 +168,28 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
 
               <StyledIconSection>
                 <div className="icons">
-                  <img src={EMOJI} alt="emoji" className="emoji" />
+                  <button
+                    type="button"
+                    aria-label="Choose emoji"
+                    className="emoji-button"
+                    onClick={toggleEmojiPicker}
+                    ref={emojiButtonRef}
+                  >
+                    <img src={EMOJI} alt="emoji" className="emoji" />
+                  </button>
+                  {isEmojiPickerVisible && (
+                    <div className="emoji-popover" ref={emojiPickerRef}>
+                      <EmojiPicker
+                        lazyLoadEmojis
+                        theme="dark"
+                        width={280}
+                        height={360}
+                        emojiVersion="5.0"
+                        onEmojiClick={handleEmojiSelect}
+                        autoFocusSearch={false}
+                      />
+                    </div>
+                  )}
                   <SETTINGS className="settings" />
                   <p>Rules</p>
                 </div>

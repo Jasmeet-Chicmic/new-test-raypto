@@ -108,6 +108,13 @@ const routesContentLayout = [
   { path: "/nft/lobby/:tab", component: AKBots },
   { path: "/nft/loans", component: NFTLoans },
   { path: "/nft/details/:nftId", component: NFTDetails },
+  { path: "/casino1", component: Casino },
+  { path: "/casino2", component: Casino },
+  { path: "/casino3", component: Casino },
+  { path: "/casino4", component: Casino },
+  { path: "/casino5", component: Casino },
+  { path: "/casino6", component: Casino },
+  { path: "/casino7", component: Casino },
 ];
 
 const routesAccountLayout = [
