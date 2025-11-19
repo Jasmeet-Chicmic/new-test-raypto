@@ -1,0 +1,262 @@
+.page {
+  width: 100%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.title {
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-align: center;
+}
+
+.gridContainer {
+  width: min(100%, 36rem);
+  background: rgba(21, 31, 45, 0.9);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.svgGrid {
+  width: 100%;
+  height: auto;
+}
+
+.rectGroup {
+  transition: transform 120ms ease;
+}
+
+.rectGroup:hover {
+  transform: translateY(-1px);
+  cursor: pointer;
+}
+
+.rect {
+  fill: #1f2d3d;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 0.3;
+  transition: fill 140ms ease, stroke 140ms ease, stroke-width 140ms ease;
+}
+
+.text {
+  fill: #fcfcfc;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 6px;
+  pointer-events: none;
+}
+
+.selected {
+  fill: #a855f7;
+  stroke: #c084fc;
+}
+
+.drawn {
+  stroke: #f87171;
+  stroke-width: 1.5;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  transition: transform 120ms ease, opacity 120ms ease, box-shadow 120ms ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.primary {
+  background: linear-gradient(120deg, #ef4444, #f97316);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.secondary {
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  color: #bfdbfe;
+}
+
+.infoContainer {
+  width: min(95vw, 48rem);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.infoMessage {
+  background: #0ea5e9;
+  color: #0f172a;
+  text-align: center;
+  padding: 0.65rem;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.infoPanel {
+  padding: 0.65rem 0.85rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 3.5rem;
+  font-size: 0.95rem;
+}
+
+.infoPanel strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.notes {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.notes a {
+  color: #f472b6;
+  text-decoration: underline;
+}
+
+.payoutOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.95);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 250ms ease, opacity 250ms ease;
+}
+
+.overlayVisible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.tableWrapper {
+  width: min(90vw, 64rem);
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.payoutTable {
+  width: 100%;
+  border-collapse: collapse;
+  color: #e2e8f0;
+}
+
+.payoutTable th,
+.payoutTable td {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.3rem 0.45rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.payoutTable thead {
+  background: rgba(15, 118, 110, 0.6);
+}
+
+.stickyColumn {
+  position: sticky;
+  left: 0;
+  background: rgba(30, 41, 59, 0.95);
+  font-weight: 600;
+}
+
+.yAxisTitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.overlayButton {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  padding: 0.5rem 1.5rem;
+  color: #dbeafe;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.linksRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  color: #94a3b8;
+}
+
+.linksRow a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 2rem 2rem 4rem;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .gridContainer {
+    padding: 1.5rem;
+  }
+
+  .controls {
+    justify-content: flex-start;
+  }
+
+  .button {
+    padding: 0.65rem 2rem;
+  }
+
+  .infoPanel {
+    min-height: 4rem;
+  }
+}
+
