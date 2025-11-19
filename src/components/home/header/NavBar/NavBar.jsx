@@ -34,7 +34,7 @@ const NavBar = () => {
           top: "0",
           left: "0",
           right: "0",
-          background: "#1A1D29",
+          background: "linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%)",
           zIndex: 11,
         }}
       >
