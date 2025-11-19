@@ -1,5 +1,4 @@
-import React, { useContext, useState } from "react";
-import { AppContext } from "../../../AppContext";
+import React, { useState } from "react";
 import { ReactComponent as PORTFOLIO_IMG } from "../../../assets/images/Frame (13).svg?react";
 import CloseButtonModal from "../CloseButtonModal";
 import Modal from "../Modal";
@@ -7,9 +6,13 @@ import CouponsReferralsContent from "./CouponsReferralsContent";
 import DepositWithdrawContent from "./DepositWithdrawContent";
 import NavigationCashier from "./NavigationCashier";
 import { StyledCashierModal } from "./styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const CashierModal = ({ button }) => {
-  const { selectedOptionCashier, isTabletScreen } = useContext(AppContext);
+  const { selectedOptionCashier, isTabletScreen } = useAppSelector((state) => ({
+    selectedOptionCashier: state.ui.selectedOptionCashier,
+    isTabletScreen: state.ui.isTabletScreen,
+  }));
 
   const [isOpen, setIsOpen] = useState(false);
   const handleOpenModal = () => {

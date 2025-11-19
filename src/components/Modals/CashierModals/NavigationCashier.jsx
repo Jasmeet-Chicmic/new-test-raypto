@@ -1,10 +1,12 @@
-import React, { useContext } from "react";
-import { AppContext } from "../../../AppContext";
+import React from "react";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { setSelectedOptionCashier } from "../../../store/slices/uiSlice";
 import { StyledNavigationCashier } from "./styles";
 const options = ["Deposit", "Withdraw", "Coupons", "Referrals"];
 
 const NavigationCashier = () => {
-  const { selectedOptionCashier, updateCashierOption } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const selectedOptionCashier = useAppSelector((state) => state.ui.selectedOptionCashier);
 
   return (
     <StyledNavigationCashier>
@@ -15,7 +17,7 @@ const NavigationCashier = () => {
             className={`option ${
               selectedOptionCashier === option ? "active-option" : ""
             }`}
-            onClick={() => updateCashierOption(option)}
+            onClick={() => dispatch(setSelectedOptionCashier(option))}
           >
             {option}
           </div>

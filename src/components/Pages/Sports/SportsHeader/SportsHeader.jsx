@@ -1,8 +1,7 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { StyledSportNavOption, StyledSportsHeader } from "./StyledSportsHeader";
 
 import { Link, useLocation } from "react-router-dom";
-import { AppContext } from "../../../../AppContext";
 import { ReactComponent as ARROW_DOWN } from "../../../../assets/images/Arrow-Down.svg?react";
 import { ReactComponent as MY_BETS } from "../../../../assets/images/MyBets.svg?react";
 import { ReactComponent as AMERICAN_FOOTBALL } from "../../../../assets/images/american-football.svg?react";
@@ -31,6 +30,8 @@ import { ReactComponent as TENNIS } from "../../../../assets/images/tennis-icon.
 import { ReactComponent as VOLLEYBALL } from "../../../../assets/images/volleyball.svg?react";
 import FireIcon from "../Common/SportCard/FireIcon";
 import SportHeaderDropdown from "../Common/SportCard/SportHeaderDropdown";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setSportsSelectedOption } from "../../../../store/slices/uiSlice";
 
 export const optionsSport = [
   { name: "Home", isFire: false, icon: <HOME />, url: "/home" },
@@ -110,9 +111,8 @@ export const optionsSport = [
 
 const SportsHeader = () => {
   const location = useLocation();
-
-  const { isMobileScreen, sportsSelectedOption, updateSportsSelectedOption } =
-    useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { isMobileScreen, sportsSelectedOption } = useAppSelector((state) => state.ui);
 
   const [numOptionsToDisplay, setNumOptionsToDisplay] = useState(
     optionsSport.length
@@ -131,7 +131,7 @@ const SportsHeader = () => {
       const urlParams = new URLSearchParams(location.search);
       const param = urlParams.get("bt-path");
       if (param) {
-        updateSportsSelectedOption(param); // Update the global state
+        dispatch(setSportsSelectedOption(param)); // Update the global state
       }
     };
 
@@ -139,9 +139,9 @@ const SportsHeader = () => {
     updateQueryParams();
 
     return () => {
-      updateSportsSelectedOption("/home");
+      dispatch(setSportsSelectedOption("/home"));
     };
-  }, []);
+  }, [dispatch, location.search]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -175,7 +175,7 @@ const SportsHeader = () => {
           return (
             <Link
               to={`/sports?bt-path=${encodeURIComponent(button.url)}`}
-              onClick={() => updateSportsSelectedOption(button.url)}
+              onClick={() => dispatch(setSportsSelectedOption(button.url))}
               key={index}
             >
               <StyledSportNavOption isActive={buttonIsActive}>
@@ -202,15 +202,12 @@ const SportsHeader = () => {
         </div>
       </div>
       <div className="navigation-actions"></div>
-      <Link
-        to={"/my-bets"}
-        onClick={() => updateSportsSelectedOption("myBets")}
-      >
+      <Link to={"/my-bets"} onClick={() => dispatch(setSportsSelectedOption("myBets"))}>
         <StyledSportNavOption isActive={sportsSelectedOption === "myBets"}>
           <MY_BETS />
         </StyledSportNavOption>
       </Link>
-      <Link to={"#"} onClick={() => updateSportsSelectedOption("search")}>
+      <Link to={"#"} onClick={() => dispatch(setSportsSelectedOption("search"))}>
         <StyledSportNavOption isActive={sportsSelectedOption === "search"}>
           <SEARCH />
         </StyledSportNavOption>

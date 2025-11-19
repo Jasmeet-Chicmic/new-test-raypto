@@ -1,10 +1,10 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { StyledSupportedCollectionSection } from "./styles";
 import SupportedCollectionCard from "./SupportedCollectionCard";
-import { AppContext } from "../../../AppContext";
+import { useAppSelector } from "../../../store/hooks";
 
 const SupportedCollectionSection = () => {
-  const { isSidebarOpen, isChatBoxOpen } = useContext(AppContext);
+  const { isSidebarOpen, isChatBoxOpen } = useAppSelector((state) => state.ui);
 
   const containerRef = useRef(null);
   const [cardWidth, setCardWidth] = useState("100%");

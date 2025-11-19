@@ -1,18 +1,19 @@
-import React, { useContext, useState } from "react";
-
-import { AppContext } from "../../../../AppContext";
+import React, { useState } from "react";
 
 import CLOSE from "../../../../assets/modelImages/Frame (3).svg";
 import Cop from "../../../models/rewardModel/Cop";
 import Model3 from "../../../models/rewardModel/Model3";
 import Model4 from "../../../models/rewardModel/Model4";
 import WModel1 from "../../../models/withdrawalModel/WModel1";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setOpenDropdown } from "../../../../store/slices/uiSlice";
 
 const BuyCryptoModal = () => {
-  const { openDropdown, toggleDropdown } = useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const openDropdown = useAppSelector((state) => state.ui.openDropdown);
 
   const handleBtnClick = () => {
-    toggleDropdown((prev) => (prev ? "" : "crypto"));
+    dispatch(setOpenDropdown(openDropdown === "crypto" ? "" : "crypto"));
   };
 
   const [isFocus, setisFocus] = useState("Button2");
@@ -62,7 +63,7 @@ const BuyCryptoModal = () => {
       {openDropdown === "crypto" ? (
         <>
           <div
-            onClick={() => toggleDropdown("")}
+            onClick={() => dispatch(setOpenDropdown(""))}
             style={{
               position: "fixed",
               display: "flex",
@@ -235,7 +236,7 @@ const BuyCryptoModal = () => {
  =================================
 ====================================== */}
               <div
-                onClick={() => toggleDropdown("")}
+                onClick={() => dispatch(setOpenDropdown(""))}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

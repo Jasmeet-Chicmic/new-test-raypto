@@ -1,17 +1,17 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import Register from "../../LoginAndRgister/Register";
 
 //model images
-import { AppContext } from "../../../AppContext";
 import Image from "../../../assets/images/IMAGE.jpg";
 import LOGO1 from "../../../assets/images/LOGO.png";
 import Login from "../../LoginAndRgister/Login";
 import CloseButtonModal from "../../Modals/CloseButtonModal";
 import Modal from "../../Modals/Modal";
 import { StyledRegisterModal } from "./StyledRegisterModal";
+import { useAppSelector } from "../../../store/hooks";
 
 const RegisterModal = ({ buttonText, modalOption }) => {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
 
   const [showModal, setShowModal] = useState(false);
   const [openedModal, setOpenedModal] = useState(modalOption);

@@ -1,5 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
-import { AppContext } from "../../../../../AppContext";
+import React, { useEffect, useRef, useState } from "react";
 import SportCard from "../SportCard/SportCard";
 import SportsNavigation from "../SportsNavigation/SportsNavigation";
 import NoSportFound from "./NoSportFound";
@@ -9,13 +8,14 @@ import {
   StyledSportSection,
 } from "./StyledSportSection";
 import TopMatch from "./TopMatch/TopMatch";
+import { useAppSelector } from "../../../../../store/hooks";
 
 const SportSection = ({
   titleIcon,
   isLive = false,
   hasBigContainer = true,
 }) => {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
 
   const containerRef = useRef(null);
   const [numColumns, setNumColumns] = useState(1);
