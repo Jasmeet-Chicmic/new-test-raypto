@@ -16,15 +16,3 @@ export const baseApi = createApi({
 
 export const emptySplitApi = baseApi;
 
-export const healthApi = baseApi.injectEndpoints({
-  endpoints: (builder) => ({
-    healthCheck: builder.query({
-      query: () => "/health",
-      providesTags: ["Example"],
-    }),
-  }),
-  overrideExisting: false,
-});
-
-export const { useHealthCheckQuery } = healthApi;
-

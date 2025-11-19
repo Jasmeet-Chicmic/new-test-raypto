@@ -1,20 +1,43 @@
-import React from "react";
+
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import { useAppKitAccount } from "@reown/appkit/react";
-import { openAppKitModal } from "../../../providers/AppKitProvider";
+import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProvider";
+import { useEffect, useRef, useState } from "react";
+import { useLoginMutation } from "../../../store/api/authApi";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
+  const [login] = useLoginMutation();
+  const lastWalletRef = useRef(null);
+  const [walletVerified, setWalletVerified] = useState(false);
 
-  React.useEffect(() => {
-    if (isConnected && address) {
-      // Replace console.log with your backend call
-      console.log("Wallet connected:", address);
+  const handleLogin = async (address) => {
+    try {
+      await login({ wallet: address }).unwrap();
+      setWalletVerified(true);
+    } catch (error) {
+      console.error("Wallet login failed:", error);
+      setWalletVerified(false);
     }
-  }, [isConnected, address]);
+  };
+  useEffect(() => {
+    if (isConnected && address && lastWalletRef.current !== address) {
+      lastWalletRef.current = address;
+      handleLogin(address);
+    }
+  }, [isConnected, address, login]);
+
+  useEffect(() => {
+    if (!isConnected) {
+      setWalletVerified(false);
+      lastWalletRef.current = null;
+    }
+  }, [isConnected]);
 
   const label =
-    isConnected && address ? `${address.slice(0, 6)}...${address.slice(-4)}` : buttonText ?? "Connect Wallet";
+    walletVerified && address
+      ? `${address.slice(0, 6)}...${address.slice(-4)}`
+      : buttonText ?? "Connect Wallet";
 
   return (
     <StyledRegisterModal>
