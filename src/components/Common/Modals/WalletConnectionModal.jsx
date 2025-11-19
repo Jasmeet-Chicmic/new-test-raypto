@@ -4,35 +4,44 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProvider";
 import { useEffect, useRef, useState } from "react";
 import { useLoginMutation } from "../../../store/api/authApi";
+import { useAppSelector } from "../../../store/hooks";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
-  const [login] = useLoginMutation();
+  const [login, { isLoading }] = useLoginMutation();
+  const token = useAppSelector((state) => state.auth.token);
   const lastWalletRef = useRef(null);
   const [walletVerified, setWalletVerified] = useState(false);
 
-  const handleLogin = async (address) => {
+  const handleLogin = async (walletAddress) => {
     try {
-      await login({ wallet: address }).unwrap();
-      setWalletVerified(true);
+      const response = await login({ wallet: walletAddress }).unwrap();
+      if (response?.status && response?.data?.token) {
+        setWalletVerified(true);
+      } else {
+        throw new Error("Invalid login response");
+      }
     } catch (error) {
       console.error("Wallet login failed:", error);
       setWalletVerified(false);
+      lastWalletRef.current = null;
+      disconnectWallet();
     }
   };
+
   useEffect(() => {
     if (isConnected && address && lastWalletRef.current !== address) {
       lastWalletRef.current = address;
       handleLogin(address);
     }
-  }, [isConnected, address, login]);
+  }, [isConnected, address]);
 
   useEffect(() => {
-    if (!isConnected) {
+    if (!isConnected || !token) {
       setWalletVerified(false);
       lastWalletRef.current = null;
     }
-  }, [isConnected]);
+  }, [isConnected, token]);
 
   const label =
     walletVerified && address
@@ -42,7 +51,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <StyledRegisterModal>
       <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
-        {label}
+        {isLoading ? "Connecting..." : label}
       </button>
     </StyledRegisterModal>
   );

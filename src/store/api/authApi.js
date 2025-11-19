@@ -1,5 +1,6 @@
 import { baseApi } from "./baseApi";
 import { API_ENDPOINTS, HTTP_METHODS } from "../constants/apiEndpoints";
+import { setAuthToken, clearAuthToken } from "../slices/authSlice";
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -9,6 +10,20 @@ export const authApi = baseApi.injectEndpoints({
         method: HTTP_METHODS.POST,
         body: credentials,
       }),
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          const token = data?.data?.token;
+          if (token) {
+            dispatch(setAuthToken(token));
+          } else {
+            dispatch(clearAuthToken());
+          }
+        } catch (error) {
+          dispatch(clearAuthToken());
+          throw error;
+        }
+      },
     }),
     getCurrentUser: builder.query({
       query: () => ({
