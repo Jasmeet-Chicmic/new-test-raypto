@@ -6,9 +6,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
 body {
-  font-family: "Geogrotesque Cyr SemiBold", sans-serif;
-  background-color: #1a1d29;
+  /* font-family: "Geogrotesque Cyr SemiBold", sans-serif; */
+  background-color: #1D1E20;
+  font-family: "Inter", sans-serif;
 }
 
 html {
@@ -22,7 +26,7 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-track {
-  background: #1a1d29;
+  background: #1D1E20;
 }
 
 html::-webkit-scrollbar-thumb {

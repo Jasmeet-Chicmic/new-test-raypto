@@ -848,9 +848,9 @@ export const sharedNFTData = {
     },
     descriptionPart2: ". Total holder count is more than 4,000.",
     descriptionPart3:
-      "A collection of 10,000 unique robots generated algorithmically using over 600 traits with proof of ownership on the Ethereum blockchain and a focus on utility. Inspired by Rollbit's first NFT project and other popular utility NFT projects, Sports Rollbots are based on the ERC-721 standard that underlies most digital collectible and utility projects.",
+      "A collection of 10,000 unique robots generated algorithmically using over 600 traits with proof of ownership on the Ethereum blockchain and a focus on utility. Inspired by Raypto's first NFT project and other popular utility NFT projects, Sports Rollbots are based on the ERC-721 standard that underlies most digital collectible and utility projects.",
     descriptionPart4:
-      "Each Rollbot is a sports-themed piece of digital art that doubles up as a personalised VIP membership for Rollbit's new sportsbook. Own a part of Rollbit's sportsbook and enjoy the perks!",
+      "Each Rollbot is a sports-themed piece of digital art that doubles up as a personalised VIP membership for Raypto's new sportsbook. Own a part of Raypto's sportsbook and enjoy the perks!",
     prices: ["$749", "$1.22K", "$1.99K"],
   },
   stats: [

@@ -34,7 +34,7 @@ const CouponsReferralsContent = ({ option }) => {
         <div className="info-text">
           {option === "Coupons"
             ? "We regularly post these on our"
-            : 'Don\'t have a code? Enter "Rollbit"'}{" "}
+            : 'Don\'t have a code? Enter "Raypto"'}{" "}
           {option === "Coupons" && (
             <a
               href="https://twitter.com/rollbitcom"

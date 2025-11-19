@@ -2112,7 +2112,7 @@ const DModel1 = () => {
                   lineHeight: "16.8px",
                 }}
               >
-                Rollbit Coin (RLB)
+                Raypto Coin (RLB)
               </p>
             </div>
 

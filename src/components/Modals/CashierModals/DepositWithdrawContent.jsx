@@ -141,7 +141,7 @@ const DepositWithdrawContent = ({ option }) => {
                 </svg>
               </div>
               <div class="option-title">
-                Rollbit Coin<div class="option-subtitle">RLB</div>
+                Raypto Coin<div class="option-subtitle">RLB</div>
               </div>
             </div>
             <div class="option" onClick={() => handleOptionClick("ERC-20")}>

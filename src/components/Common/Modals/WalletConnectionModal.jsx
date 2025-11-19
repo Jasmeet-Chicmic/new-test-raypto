@@ -2,6 +2,7 @@ import React from "react";
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { openAppKitModal } from "../../../providers/AppKitProvider";
+import walletIcon from '../../../assets/images/wallet-icon.svg';
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
@@ -19,7 +20,8 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <StyledRegisterModal>
       <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
-        {label}
+        <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2" />
+        <span>{label}</span>
       </button>
     </StyledRegisterModal>
   );

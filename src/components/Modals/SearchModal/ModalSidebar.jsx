@@ -11,7 +11,7 @@ import { ReactComponent as WITH_SIDEBETS } from "../../../assets/images/WithSide
 const BUTTONS_CASINO = [
   { icon: <BONUS_BATTLES />, category: "Casino", label: "Casino" },
   { icon: <CASINO_IMG />, category: "Casino", label: "All Games" },
-  { icon: <AK_ORIGINALS />, category: "Casino", label: "Rollbit" },
+  { icon: <AK_ORIGINALS />, category: "Casino", label: "Raypto" },
   { icon: <CASINO_IMG />, category: "Casino", label: "Slots" },
   { icon: <GAME_SHOWS />, category: "Casino", label: "Shows" },
   { icon: <LIVE_CASINO />, category: "Casino", label: "Live" },
