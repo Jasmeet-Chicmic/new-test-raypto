@@ -112,107 +112,107 @@ export const SECTIONS = [
           },
         ],
       },
-      {
-        icon: SPORTS_IMG,
-        text: "Sports",
-        hasDropdown: true,
-        selectedSubOption: null,
-        isOpenedDropdown: false,
-        sidebarUrl: "/sports",
-        dropdownOptions: [
-          { icon: MY_BETS, text: "My Bets", sidebarUrl: "/my-bets" },
-        ],
-      },
-      {
-        icon: NFT_IMG,
-        text: "NFT",
-        hasDropdown: true,
-        selectedSubOption: null,
-        isOpenedDropdown: false,
-        sidebarUrl: "/nft",
-        dropdownOptions: [
-          { icon: NFT_IMG, text: "My NFTs", sidebarUrl: "/nft/portfolio" },
-          { icon: NFT_LOANS, text: "NFT Loans", sidebarUrl: "/nft/loans" },
-          {
-            icon: MARKETPLACE,
-            text: "Marketplace",
-            sidebarUrl: "/nft/marketplace",
-          },
-          {
-            icon: NFT_LOOTBOXES,
-            text: "NFT Lootboxes",
-            sidebarUrl: "/nft/lootboxes/play",
-          },
-          {
-            icon: SETTINGS_TOOL,
-            text: "Manage bots",
-            sidebarUrl: "/nft/rollbot/portfolio",
-          },
-          {
-            icon: SETTINGS_TOOL,
-            text: "Manage Sportsbots",
-            sidebarUrl: "/nft/sportsbots/portfolio",
-          },
-        ],
-      },
-      {
-        icon: FEATURES_IMG,
-        text: "Crypto Futures",
-        hasDropdown: true,
-        selectedSubOption: null,
-        isOpenedDropdown: false,
-        dropdownOptions: [
-          {
-            icon: NFT_IMG,
-            text: "Crypto Futures",
-            sidebarUrl: "/nft/portfolio",
-          },
-        ], // Add dropdown options and sidebarUrl as needed
-      },
-      {
-        icon: PORTFOLIO_IMG,
-        text: "Crypto Portfolio",
-        hasDropdown: false,
-        selectedSubOption: null,
-        isOpenedDropdown: false,
-        sidebarUrl: "/crypto-portfolio",
-      },
-      {
-        icon: CLANS_IMG,
-        text: "Clans",
-        hasDropdown: false,
-        selectedSubOption: null,
-        isOpenedDropdown: false,
-        sidebarUrl: "/clans",
-      },
+      // {
+      //   icon: SPORTS_IMG,
+      //   text: "Sports",
+      //   hasDropdown: true,
+      //   selectedSubOption: null,
+      //   isOpenedDropdown: false,
+      //   sidebarUrl: "/sports",
+      //   dropdownOptions: [
+      //     { icon: MY_BETS, text: "My Bets", sidebarUrl: "/my-bets" },
+      //   ],
+      // },
+      // {
+      //   icon: NFT_IMG,
+      //   text: "NFT",
+      //   hasDropdown: true,
+      //   selectedSubOption: null,
+      //   isOpenedDropdown: false,
+      //   sidebarUrl: "/nft",
+      //   dropdownOptions: [
+      //     { icon: NFT_IMG, text: "My NFTs", sidebarUrl: "/nft/portfolio" },
+      //     { icon: NFT_LOANS, text: "NFT Loans", sidebarUrl: "/nft/loans" },
+      //     {
+      //       icon: MARKETPLACE,
+      //       text: "Marketplace",
+      //       sidebarUrl: "/nft/marketplace",
+      //     },
+      //     {
+      //       icon: NFT_LOOTBOXES,
+      //       text: "NFT Lootboxes",
+      //       sidebarUrl: "/nft/lootboxes/play",
+      //     },
+      //     {
+      //       icon: SETTINGS_TOOL,
+      //       text: "Manage bots",
+      //       sidebarUrl: "/nft/rollbot/portfolio",
+      //     },
+      //     {
+      //       icon: SETTINGS_TOOL,
+      //       text: "Manage Sportsbots",
+      //       sidebarUrl: "/nft/sportsbots/portfolio",
+      //     },
+      //   ],
+      // },
+      // {
+      //   icon: FEATURES_IMG,
+      //   text: "Crypto Futures",
+      //   hasDropdown: true,
+      //   selectedSubOption: null,
+      //   isOpenedDropdown: false,
+      //   dropdownOptions: [
+      //     {
+      //       icon: NFT_IMG,
+      //       text: "Crypto Futures",
+      //       sidebarUrl: "/nft/portfolio",
+      //     },
+      //   ], // Add dropdown options and sidebarUrl as needed
+      // },
+      // {
+      //   icon: PORTFOLIO_IMG,
+      //   text: "Crypto Portfolio",
+      //   hasDropdown: false,
+      //   selectedSubOption: null,
+      //   isOpenedDropdown: false,
+      //   sidebarUrl: "/crypto-portfolio",
+      // },
+      // {
+      //   icon: CLANS_IMG,
+      //   text: "Clans",
+      //   hasDropdown: false,
+      //   selectedSubOption: null,
+      //   isOpenedDropdown: false,
+      //   sidebarUrl: "/clans",
+      // },
     ],
   },
-  {
-    name: "OTHER",
-    selectedOption: null,
-    options: [
-      {
-        icon: LOTTERY_IMG,
-        text: "Lottery",
-        number: "$5.03K",
-        count: "64",
-        sidebarUrl: "/lottery",
-      },
-      {
-        icon: JACKPOT_IMG,
-        text: "Jackpot",
-        number: "$31.2",
-        count: "10",
-        sidebarUrl: "/jackpot",
-      },
-      { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
-    ],
-  },
-  {
-    name: "EVENTS",
-    selectedOption: null,
-    options: [{ icon: AWARD_IMG, text: "$25K Race", sidebarUrl: "/25k-race" }],
-  },
+  // {
+  //   name: "OTHER",
+  //   selectedOption: null,
+  //   options: [
+  //     {
+  //       icon: LOTTERY_IMG,
+  //       text: "Lottery",
+  //       number: "$5.03K",
+  //       count: "64",
+  //       sidebarUrl: "/lottery",
+  //     },
+  //     {
+  //       icon: JACKPOT_IMG,
+  //       text: "Jackpot",
+  //       number: "$31.2",
+  //       count: "10",
+  //       sidebarUrl: "/jackpot",
+  //     },
+  //     { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
+  //   ],
+  // },
+  // {
+  //   name: "EVENTS",
+  //   selectedOption: null,
+  //   options: [{ icon: AWARD_IMG, text: "$25K Race", sidebarUrl: "/25k-race" }],
+  // },
 ];
 
 const cardsArray = [

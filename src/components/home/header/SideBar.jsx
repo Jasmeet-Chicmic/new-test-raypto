@@ -144,7 +144,7 @@ const SideBar = () => {
         ))}
         <div className="divider" />
 
-        <div className="payment">
+        {/* <div className="payment">
           <Button className="buy-crypto">Buy Crypto</Button>
 
           <div className="payment-methods">
@@ -153,7 +153,7 @@ const SideBar = () => {
             <PAY_IMG />
             <GOOGLE_IMG />
           </div>
-        </div>
+        </div> */}
       </div>
     </StyledOpenedSidebar>
   ) : (

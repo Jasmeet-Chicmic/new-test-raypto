@@ -18,38 +18,39 @@ const LiveWinsSection = ({ icon: Icon, title, hasFilters }) => {
   const selectedCards = WINNER_CARDS[activeOption] || [];
 
   return (
-    <>
-      <LiveWinsSectionStyled>
-        <div className="dot-section">
-          {hasFilters ? (
-            <img src={DOT} alt="dot" className="dot-icon" />
-          ) : (
-            <Icon className="wins-icon" />
-          )}
-          {/* {icon && <img src={DOT} alt="dot" className="dot-icon" />} */}
-          {title && <span className="live-wins-text uppercase">{title}</span>}
-        </div>
+    <></>
+    // <>
+    //   <LiveWinsSectionStyled>
+    //     <div className="dot-section">
+    //       {hasFilters ? (
+    //         <img src={DOT} alt="dot" className="dot-icon" />
+    //       ) : (
+    //         <Icon className="wins-icon" />
+    //       )}
+    //       {/* {icon && <img src={DOT} alt="dot" className="dot-icon" />} */}
+    //       {title && <span className="live-wins-text uppercase">{title}</span>}
+    //     </div>
 
-        {hasFilters && (
-          <FilterButtonGroup
-            options={timeFilterOptions}
-            onOptionChange={handleOptionChange} // Pass the callback for option change
-          />
-        )}
-      </LiveWinsSectionStyled>
+    //     {hasFilters && (
+    //       <FilterButtonGroup
+    //         options={timeFilterOptions}
+    //         onOptionChange={handleOptionChange} // Pass the callback for option change
+    //       />
+    //     )}
+    //   </LiveWinsSectionStyled>
 
-      <StyledCardsContainer>
-        {selectedCards.map((card, index) => (
-          <WinnerCard
-            key={index}
-            imgSrc={card.imgSrc}
-            cartIconSrc={card.cartIconSrc}
-            username={card.username}
-            price={card.price}
-          />
-        ))}
-      </StyledCardsContainer>
-    </>
+    //   <StyledCardsContainer>
+    //     {selectedCards.map((card, index) => (
+    //       <WinnerCard
+    //         key={index}
+    //         imgSrc={card.imgSrc}
+    //         cartIconSrc={card.cartIconSrc}
+    //         username={card.username}
+    //         price={card.price}
+    //       />
+    //     ))}
+    //   </StyledCardsContainer>
+    // </>
   );
 };
 
