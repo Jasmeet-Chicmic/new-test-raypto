@@ -70,14 +70,14 @@ export const SECTIONS = [
       {
         icon: CASINO_IMG,
         text: "Casino",
-        hasDropdown: true,
+        hasDropdown: false,
         selectedSubOption: null,
-        isOpenedDropdown: false,
+        isOpenedDropdown: true,
         sidebarUrl: "/casino",
         dropdownOptions: [
           {
             icon: AK_ORIGINALS,
-            text: "AK Originals",
+            text: "Raypto Originals",
             sidebarUrl: "/ak-originals",
           },
           {
