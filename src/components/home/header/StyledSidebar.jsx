@@ -20,7 +20,10 @@ export const StyledOpenedSidebar = styled.div`
     flex-direction: column;
     padding: 20px 16px;
     height: 100%;
-    background-color: rgb(31, 35, 48);
+    background: #1E1E1E;
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
     overflow: hidden auto;
 
     &::-webkit-scrollbar {
@@ -78,7 +81,10 @@ export const StyledOpenedSidebar = styled.div`
   }
 
   .option-active {
-    background: rgba(203, 215, 255, 0.03);
+    // background: rgba(203, 215, 255, 0.03);
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 6px;
   }
 
   .numbers-spacer {
@@ -89,8 +95,13 @@ export const StyledOpenedSidebar = styled.div`
   }
 
   .activated {
-    filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
-    color: rgb(255, 255, 193) !important;
+    // filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
+    filter: 0px 2px 3px rgba(45, 114, 13, 0.6);
+    color: rgb(255, 255, 193) !important; 
+    font-style: normal;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 18px;
   }
 
   .icon-img {

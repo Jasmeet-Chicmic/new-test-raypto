@@ -27,7 +27,7 @@ const NavBar = () => {
   return (
     <StyledNavBar>
       <div
-        className="h-16 flex justify-between items-center p-3"
+        className="h-16 flex justify-between items-center p-0"
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
           position: "fixed",

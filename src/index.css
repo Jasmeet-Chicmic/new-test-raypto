@@ -17,6 +17,15 @@ body {
   font-family: "Inter", sans-serif;
 }
 
+h1,h2,h3,h4,h5,h6{
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+}
+div,p,span,label,input,button,a,li,ul,ol,a,button,input,select,textarea{
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+}
+
 html {
   overflow-x: hidden;
   scroll-padding-top: 9rem;
@@ -42,4 +51,14 @@ html::-webkit-scrollbar-thumb {
 
 .font-inter{
   font-family: "Inter", sans-serif !important;
+}
+
+.logo-container {
+    display: flex;
+    height: 100%;
+    max-width: 240px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
 }
