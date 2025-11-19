@@ -62,6 +62,7 @@ import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
 import MinesGame from "./components/Pages/Casino/MinesGame";
 
+import { AppKitProvider } from "./providers/AppKitProvider";
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
   { path: "/nft/marketplace", component: Marketplace },
@@ -122,9 +123,10 @@ function App() {
 
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <NavBar />
-      <SideBar />
+      <AppKitProvider>
+        <ScrollToTop />
+        <NavBar />
+        <SideBar />
 
       <PageLayout>
         <Routes>
@@ -184,6 +186,7 @@ function App() {
         </Routes>
         {!isTabletScreen && <SupportButton />}
       </PageLayout>
+      </AppKitProvider>
     </BrowserRouter>
   );
 }
