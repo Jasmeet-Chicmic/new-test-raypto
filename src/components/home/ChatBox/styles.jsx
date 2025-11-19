@@ -265,6 +265,7 @@ export const StyledIconSection = styled.div`
   justify-content: space-between;
   margin: 12px auto;
   width: 100%;
+  position: relative;
 
   & > div {
     display: inline-flex;
@@ -292,6 +293,25 @@ export const StyledIconSection = styled.div`
     width: 21px;
     height: 20px;
     flex-shrink: 0;
+  }
+
+  .emoji-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .emoji-popover {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    z-index: 20;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    overflow: hidden;
   }
 
   .settings {
