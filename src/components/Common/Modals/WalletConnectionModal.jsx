@@ -2,6 +2,7 @@
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProvider";
+import walletIcon from '../../../assets/images/wallet-icon.svg';
 import { useEffect, useRef, useState } from "react";
 import { useLoginMutation } from "../../../store/api/authApi";
 import { useAppSelector } from "../../../store/hooks";
@@ -51,7 +52,8 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <StyledRegisterModal>
       <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
-        {isLoading ? "Connecting..." : label}
+        <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
+        <span>{isLoading ? "Connecting..." : label}</span>
       </button>
     </StyledRegisterModal>
   );

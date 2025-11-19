@@ -10,7 +10,7 @@ const BonusBattlesWelcome = ({ isOpen, onClose }) => {
       <StyleBonusBattleWelcome>
         <h1 className="heading">Welcome to Bonus Battles!</h1>
         <div className="description">
-          <p>Rollbit is excited to launch their exclusive Bonus Battles.</p>
+          <p>Raypto is excited to launch their exclusive Bonus Battles.</p>
           <p>
             Since Bonus Battles are a new concept and it's your first time here.
             We'd appreciate it if you could read the information below and let

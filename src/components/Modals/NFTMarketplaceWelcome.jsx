@@ -15,7 +15,7 @@ const NFTMarketplaceWelcome = ({ isOpen, onClose }) => {
           </h1>
           <p>
             NFT Marketplace is not an activity covered by our gaming license and
-            is offered by Rollbit independently.
+            is offered by Raypto independently.
           </p>
           <button class="acknowledge-button" onClick={onClose}>
             I Acknowledge

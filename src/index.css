@@ -6,9 +6,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+
 body {
-  font-family: "Geogrotesque Cyr SemiBold", sans-serif;
-  background-color: #1a1d29;
+  /* font-family: "Geogrotesque Cyr SemiBold", sans-serif; */
+  background-color: #1D1E20;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+}
+div,p,span,label,input,button,a,li,ul,ol,a,button,input,select,textarea{
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
 }
 
 html {
@@ -22,7 +37,7 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-track {
-  background: #1a1d29;
+  background: #1D1E20;
 }
 
 html::-webkit-scrollbar-thumb {
@@ -32,4 +47,20 @@ html::-webkit-scrollbar-thumb {
 
 .uppercase {
   text-transform: uppercase;
+}
+
+.font-inter{
+  font-family: "Inter", sans-serif !important;
+}
+
+.logo-container {
+    display: flex;
+    height: 100%;
+    max-width: 240px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    /* background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.
+    08%); */
+    background: #222721;
 }

@@ -13,7 +13,7 @@ const SidebetsWelcome = ({ isOpen, onClose }) => {
             <div style={{ fontSize: "24px", paddingBottom: "6px" }}>
               Welcome to Sidebets
             </div>
-            <div style={{ fontSize: "16" }}>exclusive to Rollbit</div>
+            <div style={{ fontSize: "16" }}>exclusive to Raypto</div>
           </div>
         </h1>
         <div class="description">

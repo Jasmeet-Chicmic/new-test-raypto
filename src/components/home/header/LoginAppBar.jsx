@@ -278,7 +278,7 @@ const LoginAppBar = () => {
                 margin: "18px 0",
               }}
             >
-              <img src={ROLLBIT} alt="rollbit" />
+              <img src={ROLLBIT} alt="Raypto" />
             </div>
 
             {/* text area */}

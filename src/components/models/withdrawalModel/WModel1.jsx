@@ -566,7 +566,7 @@ const WModel1 = () => {
                     <div style={{ display: "inline-flex", margin: "30px 35px", flexDirection: "column", alignItems: "center", gap: "26 px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)" }}>
 
                         <img src={RLB} alt="rlb" style={{ marginTop: "25px" }} />
-                        <p style={{ color: "#B1B6C6", textAlign: "center", width: "108px", margin: "35px 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Rollbit Coin (RLB)</p>
+                        <p style={{ color: "#B1B6C6", textAlign: "center", width: "108px", margin: "35px 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Raypto Coin (RLB)</p>
                     </div>
 
                     <div style={{ display: "inline-flex", margin: "30px -22px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)" }}>

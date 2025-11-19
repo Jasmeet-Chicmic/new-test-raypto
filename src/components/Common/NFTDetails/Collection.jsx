@@ -51,14 +51,14 @@ const Collection = () => {
         <br />
         A collection of 10,000 unique robots generated algorithmically using
         over 600 traits with proof of ownership on the Ethereum blockchain and a
-        focus on utility. Inspired by Rollbit's first NFT project and other
+        focus on utility. Inspired by Raypto's first NFT project and other
         popular utility NFT projects, Sports Rollbots are based on the ERC-721
         standard that underlies most digital collectible and utility projects.
         <br />
         <br />
         Each Rollbot is a sports-themed piece of digital art that doubles up as
-        a personalised VIP membership for Rollbit's new sportsbook. Own a part
-        of Rollbit's sportsbook and enjoy the perks!
+        a personalised VIP membership for Raypto's new sportsbook. Own a part
+        of Raypto's sportsbook and enjoy the perks!
       </div>
       <div style={{ display: "flex" }}>
         <a
