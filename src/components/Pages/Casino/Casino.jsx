@@ -6,6 +6,7 @@ import NavigationHeader from "../../Common/NavigationHeader/NavigationHeader";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import { StyledPageContainer } from "./styles";
+import CasinoSlider from "./CasinoSlider";
 
 const Casino = () => {
   const category = "Casino";
@@ -14,7 +15,7 @@ const Casino = () => {
   return (
     <StyledPageContainer>
       <LiveWinsSection title="Live wins" hasFilters={true} />
-
+      <CasinoSlider />
       <NavigationHeader isNftPage={false} />
       <div className="content-container">
         <SearchAndFilters />
