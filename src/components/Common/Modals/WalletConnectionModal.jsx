@@ -5,6 +5,7 @@ import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProv
 import { useEffect, useRef, useState } from "react";
 import { useLoginMutation } from "../../../store/api/authApi";
 import { useAppSelector } from "../../../store/hooks";
+import WalletProfileModal from "./WalletProfileModal";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
@@ -12,12 +13,18 @@ const WalletConnectionModal = ({ buttonText }) => {
   const token = useAppSelector((state) => state.auth.token);
   const lastWalletRef = useRef(null);
   const [walletVerified, setWalletVerified] = useState(false);
+  const [isProfileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileCompleted, setProfileCompleted] = useState(false);
+  const [isProfileSubmitting, setProfileSubmitting] = useState(false);
 
   const handleLogin = async (walletAddress) => {
     try {
       const response = await login({ wallet: walletAddress }).unwrap();
       if (response?.status && response?.data?.token) {
         setWalletVerified(true);
+        if (!profileCompleted) {
+          setProfileModalOpen(true);
+        }
       } else {
         throw new Error("Invalid login response");
       }
@@ -40,8 +47,27 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (!isConnected || !token) {
       setWalletVerified(false);
       lastWalletRef.current = null;
+      setProfileModalOpen(false);
+      setProfileCompleted(false);
     }
   }, [isConnected, token]);
+
+  const handleSkipProfile = () => {
+    setProfileModalOpen(false);
+    setProfileCompleted(true);
+  };
+
+  const handleProfileSubmit = async (values) => {
+    try {
+      setProfileSubmitting(true);
+      // Placeholder for API integration
+      console.log("Profile info submitted:", values);
+      setProfileCompleted(true);
+      setProfileModalOpen(false);
+    } finally {
+      setProfileSubmitting(false);
+    }
+  };
 
   const label =
     walletVerified && address
@@ -49,11 +75,20 @@ const WalletConnectionModal = ({ buttonText }) => {
       : buttonText ?? "Connect Wallet";
 
   return (
-    <StyledRegisterModal>
-      <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
-        {isLoading ? "Connecting..." : label}
-      </button>
-    </StyledRegisterModal>
+    <>
+      <StyledRegisterModal>
+        <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
+          {isLoading ? "Connecting..." : label}
+        </button>
+      </StyledRegisterModal>
+
+      <WalletProfileModal
+        visible={isProfileModalOpen}
+        onClose={handleSkipProfile}
+        onSubmit={handleProfileSubmit}
+        isSubmitting={isProfileSubmitting}
+      />
+    </>
   );
 };
 
