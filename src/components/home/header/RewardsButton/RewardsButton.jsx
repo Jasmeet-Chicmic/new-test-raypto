@@ -1,24 +1,24 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
-
-import { AppContext } from "../../../../AppContext";
+import React, { useEffect, useRef, useState } from "react";
 import { ReactComponent as ARROW_DOWN } from "../../../../assets/images/Frame (33).svg?react";
 import TREASURE from "../../../../assets/images/IMAGE (44).png";
 import Model1 from "../../../models/rewardModel/Model1";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setOpenDropdown } from "../../../../store/slices/uiSlice";
 
 const RewardsButton = () => {
-  const { openDropdown, toggleDropdown, isTabletScreen } =
-    useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { openDropdown, isTabletScreen } = useAppSelector((state) => state.ui);
 
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   const dropdownRef = useRef(null);
 
   const handleBtnClick = () => {
-    toggleDropdown((prev) => (prev ? "" : "rewards"));
+    dispatch(setOpenDropdown(openDropdown === "rewards" ? "" : "rewards"));
   };
 
   const handleCloseDropdown = (event) => {
     if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-      toggleDropdown("");
+      dispatch(setOpenDropdown(""));
     }
   };
 

@@ -1,13 +1,13 @@
-import React, { useContext, useMemo } from "react";
+import React, { useMemo } from "react";
 import { NFTS_DATA } from "../../../assets/MockData/mockData";
 import NFTCard from "../NFTCard/NFTCard";
 import { StyledNFTSection } from "./styles";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import Button from "../Buttons/Button";
 import NotFound from "../NotFound/NotFound";
+import { useAppSelector } from "../../../store/hooks";
 
 const useNFTsLoadMore = (initialItems, itemsPerPage = 14) => {
   const [visibleItems, setVisibleItems] = useState(itemsPerPage);
@@ -33,7 +33,7 @@ const multiplyArray = (array, multiplier) => {
 };
 
 const NFTSection = ({ isLootbox }) => {
-  const { searchState } = useContext(AppContext);
+  const searchState = useAppSelector((state) => state.search);
 
   // Multiply the NFTS_DATA array by 5
   const multipliedNFTS_DATA = useMemo(() => multiplyArray(NFTS_DATA, 5), []);

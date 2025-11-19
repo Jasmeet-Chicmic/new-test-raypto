@@ -1,28 +1,28 @@
-import React, { useContext, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AppContext } from "../../../../../AppContext";
 import { optionsSport } from "../../SportsHeader/SportsHeader";
 import FireIcon from "./FireIcon";
 import { StyledHeaderDropdown } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../../../store/hooks";
+import { setSportsSelectedOption } from "../../../../../store/slices/uiSlice";
 
 const SportHeaderDropdown = ({ isOpen }) => {
   const location = useLocation();
-
-  const { isMobileScreen, sportsSelectedOption, updateSportsSelectedOption } =
-    useContext(AppContext);
+  const dispatch = useAppDispatch();
+  const { isMobileScreen, sportsSelectedOption } = useAppSelector((state) => state.ui);
 
   useEffect(() => {
     const updateQueryParams = () => {
       const urlParams = new URLSearchParams(location.search);
       const param = urlParams.get("bt-path");
       if (param) {
-        updateSportsSelectedOption(param); // Update the global state
+        dispatch(setSportsSelectedOption(param)); // Update the global state
       }
     };
 
     // Call the function when the component mounts
     updateQueryParams();
-  }, []);
+  }, [dispatch, location.search]);
 
   return (
     <StyledHeaderDropdown isOpen={isOpen} id="nav2">
@@ -35,7 +35,7 @@ const SportHeaderDropdown = ({ isOpen }) => {
               return (
                 <Link
                   to={`/sports?bt-path=${encodeURIComponent(item.url)}`}
-                  onClick={() => updateSportsSelectedOption(item.url)}
+                  onClick={() => dispatch(setSportsSelectedOption(item.url))}
                   key={index}
                 >
                   <div className="bt7963">

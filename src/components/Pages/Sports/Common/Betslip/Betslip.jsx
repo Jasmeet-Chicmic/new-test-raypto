@@ -1,10 +1,10 @@
-import React, { useContext, useState } from "react";
-import { AppContext } from "../../../../../AppContext";
+import React, { useState } from "react";
 import SwitchToggleBets from "../../../../Common/SwitchToggle/SwitchToggleBets";
 import { StyledBetslip } from "./styles";
+import { useAppSelector } from "../../../../../store/hooks";
 
 const Betslip = () => {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
   const [isQuickBetToggle, setIsQuickBetToggle] = useState(false);
   const [isBetsOpen, setIsBetsOpen] = useState(false);
 

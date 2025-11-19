@@ -1,13 +1,24 @@
-import React, { useContext, useEffect } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { AppContext } from "../../../AppContext";
 import Betslip from "../../Pages/Sports/Common/Betslip/Betslip";
 import SportsHeader from "../../Pages/Sports/SportsHeader/SportsHeader";
 import PageFooter from "../Footer/PageFooter";
 import MobileNavBar from "../header/MobileNavBar/MobileNavBar";
 import { StyledPageLayout } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import {
+  setChatBoxOpen,
+  setChatBoxCollapsed,
+  setMobileScreen,
+  setTabletScreen,
+  setSidebarOpen,
+  setPrevSidebarOpen,
+  setPrevChatBoxOpen,
+  setSelectedOption,
+} from "../../../store/slices/uiSlice";
 
 const PageLayout = ({ children }) => {
+  const dispatch = useAppDispatch();
   const {
     isSidebarOpen,
     isChatBoxOpen,
@@ -15,14 +26,7 @@ const PageLayout = ({ children }) => {
     prevSidebarOpen,
     prevChatBoxOpen,
     isTabletScreen,
-    updateChatBox,
-    updateMobileScreen,
-    updateTabletScreen,
-    updateSidebar,
-    updatePrevSidebar,
-    updatePrevChatBox,
-    updateSelectedOption,
-  } = useContext(AppContext);
+  } = useAppSelector((state) => state.ui);
   const location = useLocation();
 
   const isOnSportsPage =
@@ -30,29 +34,20 @@ const PageLayout = ({ children }) => {
       location.pathname.includes("/my-bets")) &&
     !location.pathname.includes("/nft");
 
-  const handleWindowResize = () => {
-    if (window.innerWidth < 576) {
-      updateMobileScreen(true);
-    } else {
-      updateMobileScreen(false);
-    }
-
-    if (window.innerWidth < 1024) {
-      updateTabletScreen(true);
-    } else {
-      updateTabletScreen(false);
-    }
-  };
+  const handleWindowResize = useCallback(() => {
+    dispatch(setMobileScreen(window.innerWidth < 576));
+    dispatch(setTabletScreen(window.innerWidth < 1024));
+  }, [dispatch]);
 
   useEffect(() => {
     // Call handleWindowResize when the component mounts to set isTabletScreen initially
     handleWindowResize();
 
     if (!isTabletScreen) {
-      updateSidebar(true);
+      dispatch(setSidebarOpen(true));
     }
 
-    updateSelectedOption(location.pathname);
+    dispatch(setSelectedOption(location.pathname));
 
     // Attach the event listener when the component mounts
     window.addEventListener("resize", handleWindowResize);
@@ -61,26 +56,33 @@ const PageLayout = ({ children }) => {
     return () => {
       window.removeEventListener("resize", handleWindowResize);
     };
-  }, []);
+  }, [dispatch, handleWindowResize, isTabletScreen, location.pathname]);
 
   // Open the sidebar and chatbox only if their previous state was set on true
   useEffect(() => {
     if (isTabletScreen) {
-      if (isSidebarOpen) updatePrevSidebar(true);
-      if (isChatBoxOpen) updatePrevChatBox(true);
-      updateChatBox(false);
-      updateSidebar(false);
+      if (isSidebarOpen) dispatch(setPrevSidebarOpen(true));
+      if (isChatBoxOpen) dispatch(setPrevChatBoxOpen(true));
+      dispatch(setChatBoxOpen(false));
+      dispatch(setSidebarOpen(false));
     } else {
       if (prevChatBoxOpen) {
-        updateChatBox(true);
-        updatePrevChatBox(false);
+        dispatch(setChatBoxOpen(true));
+        dispatch(setPrevChatBoxOpen(false));
       }
       if (prevSidebarOpen) {
-        updateSidebar(true);
-        updatePrevSidebar(false);
+        dispatch(setSidebarOpen(true));
+        dispatch(setPrevSidebarOpen(false));
       }
     }
-  }, [isTabletScreen]);
+  }, [
+    dispatch,
+    isTabletScreen,
+    isSidebarOpen,
+    isChatBoxOpen,
+    prevChatBoxOpen,
+    prevSidebarOpen,
+  ]);
 
   return (
     <StyledPageLayout

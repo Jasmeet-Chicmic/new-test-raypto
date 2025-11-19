@@ -1,5 +1,4 @@
-import React, { useContext, useState } from "react";
-import { AppContext } from "../../../AppContext";
+import React, { useState } from "react";
 import { DATA_CONTENT } from "../../../assets/MockData/mockData";
 import { ReactComponent as SEARCH_ICON } from "../../../assets/images/navbar-search-icon.svg?react";
 import Button from "../../Common/Buttons/Button";
@@ -9,9 +8,10 @@ import CloseButtonModal from "../CloseButtonModal";
 import Modal from "../Modal";
 import ModalSidebar from "./ModalSidebar";
 import { StyledSearchContent } from "./styles";
+import { useAppSelector } from "../../../store/hooks";
 
 const SearchModal = () => {
-  const { isTabletScreen } = useContext(AppContext);
+  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
 
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("Casino");
