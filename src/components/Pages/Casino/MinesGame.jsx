@@ -19,6 +19,48 @@ import { BombSvg, EthSvg } from "./Mines/svgs";
 const MinesWrapper = styled.section`
   width: 100%;
   color: #ffffff;
+
+  @keyframes gemPulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 rgba(0, 255, 170, 0);
+    }
+    50% {
+      transform: scale(1.06);
+      box-shadow: 0 0 20px rgba(0, 255, 170, 0.45);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 rgba(0, 255, 170, 0);
+    }
+  }
+
+  @keyframes bombShock {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 rgba(255, 87, 87, 0);
+    }
+    30% {
+      transform: scale(0.95);
+      box-shadow: 0 0 25px rgba(255, 87, 87, 0.5);
+    }
+    60% {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px rgba(255, 87, 87, 0.6);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 rgba(255, 87, 87, 0);
+    }
+  }
+
+  .reveal-gem {
+    animation: gemPulse 450ms ease;
+  }
+
+  .reveal-bomb {
+    animation: bombShock 480ms ease;
+  }
 `;
 
 const MinesGame = () => {
@@ -45,6 +87,8 @@ const MinesGame = () => {
   const autoTimerRef = useRef(null);
   const autoSequenceTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
+  const revealTimeoutRef = useRef(null);
+  const [revealState, setRevealState] = useState(null);
 
   const profitAndOdds = useMemo(
     () => calculateMinesGame(mineCount, mineAreas.length, betAmount),
@@ -61,6 +105,7 @@ const MinesGame = () => {
     setStatus(GAME_STATUS.READY);
     setLoading(false);
     bombsRef.current = null;
+    setRevealState(null);
   }, []);
 
   const ensureBetAmount = useCallback(() => {
@@ -111,6 +156,14 @@ const MinesGame = () => {
     [betAmount, mineCount]
   );
 
+  const triggerRevealAnimation = useCallback((point, type) => {
+    if (revealTimeoutRef.current) {
+      clearTimeout(revealTimeoutRef.current);
+    }
+    setRevealState({ point, type });
+    revealTimeoutRef.current = setTimeout(() => setRevealState(null), 500);
+  }, []);
+
   const placeBet = useCallback(
     (point) => {
       if (status !== GAME_STATUS.LIVE || loading) return;
@@ -126,6 +179,8 @@ const MinesGame = () => {
           mined: true,
         },
       ];
+      triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
+
       if (isBomb) {
         endRoundWithLoss(updated);
         return;
@@ -135,7 +190,7 @@ const MinesGame = () => {
         endRoundWithWin(updated);
       }
     },
-    [endRoundWithLoss, endRoundWithWin, loading, mineAreas, mineCount, status]
+    [endRoundWithLoss, endRoundWithWin, loading, mineAreas, mineCount, status, triggerRevealAnimation]
   );
 
   const cashout = useCallback(() => {
@@ -202,11 +257,16 @@ const MinesGame = () => {
       clearTimeout(autoSequenceTimerRef.current);
       autoSequenceTimerRef.current = null;
     }
+    if (revealTimeoutRef.current) {
+      clearTimeout(revealTimeoutRef.current);
+      revealTimeoutRef.current = null;
+    }
     setLoading(false);
     statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setResultVisible(false);
     setMineAreas([]);
+    setRevealState(null);
   }, []);
 
   const scheduleNextAutoRound = useCallback((callback) => {
@@ -300,6 +360,7 @@ const MinesGame = () => {
         },
       ];
       setMineAreas(updated);
+      triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
 
       const stats = calculateMinesGame(mineCount, updated.length, betAmount);
       setResult({
@@ -332,6 +393,7 @@ const MinesGame = () => {
     stopBet,
     stopLossA,
     stopProfitA,
+    triggerRevealAnimation,
   ]);
 
   const autoBet = useCallback(() => {
@@ -355,14 +417,19 @@ const MinesGame = () => {
     statusRef.current = status;
   }, [status]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    return () => {
       if (autoTimerRef.current) {
         clearTimeout(autoTimerRef.current);
       }
-    },
-    []
-  );
+      if (autoSequenceTimerRef.current) {
+        clearTimeout(autoSequenceTimerRef.current);
+      }
+      if (revealTimeoutRef.current) {
+        clearTimeout(revealTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (autoAreas.length > 0) {
@@ -552,12 +619,20 @@ const MinesGame = () => {
                   const mine = mineAreas.find((m) => m.point === index);
                   const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
                   const handler = isAuto ? selectArea : placeBet;
+                  const isRevealing = revealState?.point === index;
                   return (
                     <div
                       key={index}
                       className={`overflow-hidden max-h-[126px] ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
                     >
-                      <MineButton point={index} mine={mine} isAuto={auto} onClick={handler} />
+                      <MineButton
+                        point={index}
+                        mine={mine}
+                        isAuto={auto}
+                        onClick={handler}
+                        isRevealing={isRevealing}
+                        revealType={revealState?.type}
+                      />
                     </div>
                   );
                 })}
