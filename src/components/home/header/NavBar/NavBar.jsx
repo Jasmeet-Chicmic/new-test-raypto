@@ -7,6 +7,7 @@ import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
 // import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.png";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import ChatBox from "../../ChatBox/ChatBox";
+import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 
 import Button from "../../../Common/Buttons/Button";
 import WalletConnectionModal from "../../../Common/Modals/WalletConnectionModal";
@@ -49,6 +50,9 @@ const NavBar = () => {
               alt="logo"
             />
           </Link>
+          <button className="menu-btn">
+            <img src={hamburgerIcon} alt="treasure" />
+          </button>
           {/* Rewards Button */}
           {isLoggedIn && (
             <div className="money-container">

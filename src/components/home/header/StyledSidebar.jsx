@@ -20,10 +20,10 @@ export const StyledOpenedSidebar = styled.div`
     flex-direction: column;
     padding: 20px 16px;
     height: 100%;
-    background: #1E1E1E;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
     border: 1px solid #355421;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
 
     &::-webkit-scrollbar {
@@ -70,6 +70,9 @@ export const StyledOpenedSidebar = styled.div`
     font-style: normal;
     cursor: pointer;
     user-select: none;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 10px;
 
     &:hover {
       background: rgba(203, 215, 255, 0.03);
