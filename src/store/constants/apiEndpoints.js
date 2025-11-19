@@ -1,0 +1,19 @@
+export const HTTP_METHODS = {
+  GET: "GET",
+  POST: "POST",
+  PUT: "PUT",
+  PATCH: "PATCH",
+  DELETE: "DELETE",
+};
+const API_VERSION = "v1";
+export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: {
+      url: `${API_VERSION}/user/login`,
+    },
+    CURRENT_USER: {
+      url: `${API_VERSION}/user/me`,
+    },
+  },
+};
+
