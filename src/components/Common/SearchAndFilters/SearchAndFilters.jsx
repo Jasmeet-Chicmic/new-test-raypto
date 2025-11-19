@@ -101,9 +101,9 @@ const SearchAndFilters = ({
     <StyledSearchFilters>
       <SearchInput
         type="text"
-        placeholder={`Search ${
-          selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"
-        }`}
+        // placeholder={`Search ${
+        //   selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"
+        // }`}
         value={searchState.searchQuery}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
       />
