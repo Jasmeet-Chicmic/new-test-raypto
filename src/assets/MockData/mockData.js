@@ -78,7 +78,7 @@ export const SECTIONS = [
           {
             icon: AK_ORIGINALS,
             text: "Raypto Originals",
-            sidebarUrl: "/ak-originals",
+            sidebarUrl: "/raypto-originals",
           },
           {
             icon: BONUS_BATTLES,

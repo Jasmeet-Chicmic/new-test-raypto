@@ -7,6 +7,7 @@ import PageIsInDevelopmentStage from "../../Common/PageNotReady/PageIsInDevelopm
 import PageTitle from "../../Common/PageTitle/PageTitle";
 import CryptoTrading from "../../Modals/CryptoTrading";
 import CryptoTradingRisky from "../../Modals/CryptoTradingRisky";
+import CasinoSlider from "./CasinoSlider";
 
 const CryptoPortfolio = () => {
   const [isRiskyModalOpen, setIsRiskyModalOpen] = useState(true);
@@ -22,6 +23,7 @@ const CryptoPortfolio = () => {
   return (
     <StyledPageContainer>
       <PageTitle icon={PORTFOLIO_IMG} title="Crypto Portfolio" />
+      <CasinoSlider />
 
       <PageIsInDevelopmentStage />
 

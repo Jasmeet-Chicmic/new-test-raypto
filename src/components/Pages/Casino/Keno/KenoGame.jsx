@@ -4,6 +4,7 @@ import { PAYOUT_COLUMNS, PAYOUT_ROWS, PAYTABLE } from "./paytable";
 import clickSound from "@/assets/sounds/keno/click.wav";
 import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
+import CasinoSlider from "../CasinoSlider";
 
 const ROWS = 8;
 const COLS = 10;
@@ -296,6 +297,7 @@ const KenoGame = () => {
   return (
     <section className={styles.page}>
       {renderPayoutTable()}
+      <CasinoSlider />
       <h1 className={styles.title}>Keno</h1>
 
       <div className={styles.gridContainer}>

@@ -87,7 +87,7 @@ const routesContentLayout = [
   { path: "/casino", component: Casino },
   { path: "/games/casino/mines", component: MinesGame },
   { path: "/games/casino/keno", component: KenoGame },
-  { path: "/ak-originals", component: AKOriginals },
+  { path: "/raypto-originals", component: AKOriginals },
   { path: "/blackjack", component: AKOriginals /*component: Blackjack*/ },
   { path: "/bonus-battles", component: AKOriginals/*component: BonusBattles*/ },
   { path: "/challenges", component: AKOriginals /*component: Challenges*/ },

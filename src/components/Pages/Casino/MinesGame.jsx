@@ -15,6 +15,7 @@ import {
 import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg, EthSvg } from "./Mines/svgs";
+import CasinoSlider from "./CasinoSlider";
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -610,6 +611,7 @@ const MinesGame = () => {
 
   return (
     <MinesWrapper>
+      <CasinoSlider />
       <div className="flex w-full justify-center">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           <div className="flex items-center w-full">
