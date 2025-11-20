@@ -207,11 +207,12 @@ function App() {
             ))}
           </Routes>
           {!isTabletScreen && <SupportButton />}
-        </PageLayout>
-        <ChatBox
+            <ChatBox
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
         />
+        </PageLayout>
+      
       </AppKitProvider>
     </BrowserRouter>
   );
