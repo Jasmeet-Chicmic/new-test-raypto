@@ -1,4 +1,5 @@
 import React from "react";
+import { useAppKitAccount } from "@reown/appkit/react";
 
 //components
 import Banner from "../../Common/Banner/Banner";
@@ -29,13 +30,16 @@ const steps = [
 ];
 
 const MainHome = ({ update }) => {
+  const { isConnected } = useAppKitAccount();
   return (
-      <div className="@container">
-        {/* <Banner /> */}
+    <div className="@container">
+      {/* <Banner /> */}
+      <CasinoSlider />
+      {isConnected && (
         <div className="mt-4">
           <VipProgress />
         </div>
-        <CasinoSlider />
+      )}
 
       {/* Homepage main image area */}
 

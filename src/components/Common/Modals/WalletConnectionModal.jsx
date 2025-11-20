@@ -7,17 +7,24 @@ import { useEffect, useRef, useState } from "react";
 // import { useLoginMutation } from "../../../store/api/authApi";
 // import { useAppSelector } from "../../../store/hooks";
 import WalletProfileModal from "./WalletProfileModal";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { clearWalletProfile, setWalletProfile } from "../../../store/slices/walletSlice";
 
 const PROFILE_SKIPPED_KEY = "wallet_profile_skipped";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
+  const dispatch = useAppDispatch();
   // const [login, { isLoading }] = useLoginMutation();
   // const token = useAppSelector((state) => state.auth.token);
   const lastWalletRef = useRef(null);
   const [walletVerified, setWalletVerified] = useState(false);
   const [isProfileModalOpen, setProfileModalOpen] = useState(false);
   const [profileCompleted, setProfileCompleted] = useState(false);
+  const walletProfile = useAppSelector((state) => {
+    if (!address) return null;
+    return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
+  });
   const [isProfileSubmitting, setProfileSubmitting] = useState(false);
   const [profileSkipped, setProfileSkipped] = useState(false);
 
@@ -73,6 +80,9 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (isConnected && address) {
       // Set wallet as verified when connected
       setWalletVerified(true);
+      if (walletProfile) {
+        setProfileCompleted(true);
+      }
       
       // Check if profile was previously skipped for this wallet
       const wasSkipped = checkProfileSkipped(address);
@@ -89,14 +99,18 @@ const WalletConnectionModal = ({ buttonText }) => {
         lastWalletRef.current = address;
       }
     } else {
+      const previousAddress = lastWalletRef.current;
       // Reset when wallet is disconnected
       setWalletVerified(false);
       lastWalletRef.current = null;
       setProfileModalOpen(false);
       setProfileCompleted(false);
       setProfileSkipped(false);
+      if (previousAddress) {
+        dispatch(clearWalletProfile({ address: previousAddress }));
+      }
     }
-  }, [isConnected, address, profileCompleted]);
+  }, [isConnected, address, profileCompleted, walletProfile, dispatch]);
 
   // TODO: Add login API logic in future
   // useEffect(() => {
@@ -140,6 +154,19 @@ const WalletConnectionModal = ({ buttonText }) => {
       // Placeholder for API integration
       console.log("Profile info submitted:", values);
       setProfileCompleted(true);
+      if (address) {
+        const trimmedProfile = {
+          ...values,
+          name: values.name?.trim() ?? "",
+        };
+        dispatch(
+          setWalletProfile({
+            address,
+            profile: trimmedProfile,
+          })
+        );
+      }
+      markProfileAsSkipped(address);
       setProfileModalOpen(false);
     } finally {
       setProfileSubmitting(false);
@@ -148,7 +175,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   const label =
     walletVerified && address
-      ? `${address.slice(0, 6)}...${address.slice(-4)}`
+      ? walletProfile?.name?.trim() || `${address.slice(0, 6)}...${address.slice(-4)}`
       : buttonText ?? "Connect Wallet";
 
   return (

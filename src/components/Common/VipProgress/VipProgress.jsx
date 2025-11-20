@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useMemo } from "react";
 import IMAGES from "../../../assets/images";
+import { useAppKitAccount } from "@reown/appkit/react";
+import { useAppSelector } from "../../../store/hooks";
 
 const clampProgress = (value) => {
   if (Number.isNaN(value)) {
@@ -17,11 +19,32 @@ const clampProgress = (value) => {
 
 
 const VipProgress = ({
-  profileName = "Kapilsahil023",
+  profileName: profileNameProp = "",
   currentTier = "Platinum IV",
   nextTier = "Platinum V",
   progress = 0.5944,
 }) => {
+  const { address, isConnected } = useAppKitAccount();
+  const fallbackAddress =
+    address && address.length > 10 ? `${address.slice(0, 6)}...${address.slice(-4)}` : address;
+
+  const walletProfile = useAppSelector((state) => {
+    if (!address) return null;
+    return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
+  });
+
+  if (!isConnected || !address) {
+    return null;
+  }
+
+  const storedProfileName = walletProfile?.name?.trim();
+
+  const displayName = useMemo(() => {
+    if (profileNameProp?.trim()) return profileNameProp.trim();
+    if (storedProfileName) return storedProfileName;
+    return fallbackAddress ?? "Player";
+  }, [fallbackAddress, profileNameProp, storedProfileName]);
+
   const progressPercent = clampProgress(progress) * 100;
 
   return (
@@ -30,7 +53,7 @@ const VipProgress = ({
         <div className="flex flex-1 flex-wrap items-center gap-3">
           <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
 
-          <span className="text-base font-semibold text-white">{profileName}</span>
+          <span className="text-base font-semibold text-white">{displayName}</span>
 
           <span className="rounded-full border border-[#365836] bg-[#18351c] px-4 py-1 font-semibold text-white">
             Your VIP Progress
