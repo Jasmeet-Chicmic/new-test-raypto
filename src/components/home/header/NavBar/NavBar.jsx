@@ -44,7 +44,7 @@ const NavBar = () => {
             isTabletScreen ? "logo-container-mobile" : ""
           }`}
         >
-          <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
+          {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
             <img
               src={isMobileScreen ? SMALL_LOGO_NO_BG : FULL_LOGO}
               alt="logo"
@@ -52,7 +52,7 @@ const NavBar = () => {
           </Link>
           <button className="menu-btn">
             <img src={hamburgerIcon} alt="treasure" />
-          </button>
+          </button> */}
           {/* Rewards Button */}
           {isLoggedIn && (
             <div className="money-container">

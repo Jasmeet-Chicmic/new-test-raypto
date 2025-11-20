@@ -14,6 +14,7 @@ import SidebarOption from "./SidebarOption";
 import { StyledOpenedSidebar } from "./StyledSidebar";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setSelectedOption, setSidebarOpen } from "../../../store/slices/uiSlice";
+import IMAGES from "../../../assets/images";
 
 const SideBar = () => {
   const [sections, setSections] = useState(SECTIONS);
@@ -83,22 +84,28 @@ const SideBar = () => {
   return isSidebarOpen ? (
     <StyledOpenedSidebar>
       <div className="sidebar-content">
+        <div className="main-logo-container justify-between items-center flex">
+          <img src={IMAGES.fullLogo} alt="treasure" />
+          <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
+            <img src={IMAGES.hamburgerIcon} alt="treasure" />
+          </button>
+        </div> 
         <div>
           {/* <BALANCE_IMG width={"100%"} /> */}
         </div>
 
         {sections.map((section, sectionIndex) => (
-          <div key={sectionIndex}>
+          <div className="menu-items p-4" key={sectionIndex}>
             {sectionIndex === 0 ? (
               <div className="w-38 flex justify-between items-center cursor-pointer">
                 {/* <span className="other-text">{section.name}</span> */}
-                <ARROW_ICON onClick={() => dispatch(setSidebarOpen(false))} />
+                {/* <ARROW_ICON  /> */}
               </div>
             ) : (
               <span className="other-text">{section.name}</span>
             )}
 
-            <div className="other-section">
+            <div className="other-section flex border-b border-green">
               {section.options.map((option, optionIndex) => (
                 <>
                   <SidebarOption

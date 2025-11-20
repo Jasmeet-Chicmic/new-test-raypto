@@ -154,7 +154,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <>
       <StyledRegisterModal>
-        <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
+        <button type="button" className={`${address?"address-connected-button":"register-button uppercase"}`} onClick={() => openAppKitModal()}>
         <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
         <span>{label}</span>
         </button>

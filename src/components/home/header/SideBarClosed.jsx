@@ -5,18 +5,23 @@ import MyPopover from "../../Common/Popover/MyPopover";
 import { StyledClosedSidebar } from "./StyledSidebar";
 import { useAppDispatch } from "../../../store/hooks";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
+import IMAGES from "../../../assets/images";
 
 const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
 
   return (
     <StyledClosedSidebar>
-      <MyPopover
+      {/* <MyPopover
         icon={<COLLAPSE_IMG style={{ width: "25px", height: "25px" }} />}
-        position="left"
+      position="left"
         title="Collapse"
         onClick={() => toggleSideBar(true)}
-      />
+      /> */}
+
+      <button className="menu-btn mobile-menubtn" onClick={() => toggleSideBar(true)}>
+        <img src={IMAGES.hamburgerIcon} alt="treasure" />
+      </button>
 
       {SECTIONS.map((section) =>
         section.options.map((option, optionIndex) => (
