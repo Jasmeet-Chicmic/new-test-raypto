@@ -47,6 +47,7 @@ import SidebarEarphone from "./icons/sudebarearphone.svg"
 import starIcon from "./icons/star-icon.svg"
 import CloseIcon from "./icons/close-icon.svg"
 import DownArrow from "./icons/down-arrow.svg"
+import UpArrow from "./icons/up-arrow.svg"
 import SendWhite from "./icons/send-white.svg"
 
 import User1 from "./images/users/User1.png"
@@ -65,6 +66,7 @@ import profileIcon from "./icons/profile.png"
 const IMAGES = {
     User1,
     User2,
+    UpArrow,
     FooterLogo,
     EmojiIcon,
     User3,
