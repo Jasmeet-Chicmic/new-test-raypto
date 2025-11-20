@@ -6,7 +6,6 @@ import FULL_LOGO from "../../../../assets/LOGO/full-logo.png";
 import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
 // import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.png";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
-import ChatBox from "../../ChatBox/ChatBox";
 import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 
 import Button from "../../../Common/Buttons/Button";
@@ -108,11 +107,6 @@ const NavBar = () => {
           )}
         </div>
       </div>
-
-      <ChatBox
-        isChatBox={isChatBoxOpen}
-        setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
-      />
     </StyledNavBar>
   );
 };
