@@ -192,3 +192,9 @@ html::-webkit-scrollbar-thumb {
     height: calc(100% - 68px);
     margin-top: 62px !important;
 } */
+
+.sidebar-open .sidebar-open-full {
+    width: calc(100% - 256px) !important;
+    left: 256px !important;
+    right: 0px;
+}

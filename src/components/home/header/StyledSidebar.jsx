@@ -185,7 +185,7 @@ export const StyledOpenedSidebar = styled.div`
 `;
 
 export const StyledClosedSidebar = styled.div`
-  height: calc(100vh - 64px);
+  height: calc(100vh - 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -197,7 +197,7 @@ export const StyledClosedSidebar = styled.div`
 
   width: 72px;
   position: fixed;
-  top: 64px;
+  top: 0px;
   z-index: 10;
 
   .link {
