@@ -3,7 +3,7 @@ import exclamationIcon from "./icons/exclamatory.svg"
 import hamburgerIcon from "./icons/hamburger.svg"
 import fullLogo from "../assets/LOGO/full-logo.png"
 import smallLogo from "../assets/LOGO/small-logo.png"
-
+import SideBarFavIcon from "./icons/sidebar-fav.svg"
 import Affilate from "./icons/affilate.svg"
 import Blog from "./icons/blog.svg"
 import Challenges from "./icons/challenges.svg"
@@ -31,6 +31,19 @@ import Transactions from "./icons/transactions.svg"
 import Vip from "./icons/vip.svg"
 import Wallet from "./icons/wallet.svg"
 import WalletIcon from "./icons/wallet-icon.svg"
+import SidebarLive from "./icons/sidebarlive.svg"
+import SidebarLottery from "./icons/sidebarlottery.svg"
+import SidebarNft from "./icons/sidebarnft.svg"
+import SidebarPredictive from "./icons/sidebarmarket.svg"
+import SidebarBlog from "./icons/sidebarblog.svg"
+import SidebarCrash from "./icons/sidebarcrash.svg"
+import SidebarForum from "./icons/sidebarforum.svg"
+import Sidebarheart from "./icons/sidebarheart.svg"
+import Sidebarpromotions from "./icons/sidebarpromotions.svg"
+import SidebarTable from "./icons/sidebartable.svg"
+import SidebarVip from "./icons/sidebarvip.svg"
+import SidebarSlots from "./icons/slots.svg"
+import SidebarEarphone from "./icons/sudebarearphone.svg"
 import starIcon from "./icons/star-icon.svg"
 import CloseIcon from "./icons/close-icon.svg"
 import DownArrow from "./icons/down-arrow.svg"
@@ -90,7 +103,21 @@ const IMAGES = {
     Vip,
     Wallet,
     Live,
-    WalletIcon
+    WalletIcon,
+    SideBarFavIcon,
+    SidebarLive,
+    SidebarLottery,
+    SidebarNft,
+    SidebarCrash,
+    SidebarPredictive,
+    SidebarBlog,
+    SidebarForum,
+    Sidebarheart,
+    Sidebarpromotions,
+    SidebarTable,
+    SidebarVip,
+    SidebarSlots,
+    SidebarEarphone
 }
 
 export default IMAGES;
