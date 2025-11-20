@@ -12,22 +12,15 @@ import useSlider from "../../../hooks/useSlider";
 import HoverableImgMainHome from "../HoverableImage/HoverableImgMainHome";
 import Slider from "../Slider/Slider";
 import { StyledCasinoSection } from "./StyledCasinoSection";
-
+import IMAGES_ALIAS from "../../../assets/images.js";
 const casinoImages = [
-  CASINO_IMG_1,
-  CASINO_IMG_2,
-  CASINO_IMG_3,
-  CASINO_IMG_4,
-  CASINO_IMG_5,
-  CASINO_IMG_1,
-  CASINO_IMG_6,
-  CASINO_IMG_1,
-  CASINO_IMG_2,
-  CASINO_IMG_3,
-  CASINO_IMG_4,
-  CASINO_IMG_5,
-  CASINO_IMG_1,
-  CASINO_IMG_6,
+  IMAGES_ALIAS.BlackJackBanner,
+  IMAGES_ALIAS.CrashBanner,
+  IMAGES_ALIAS.DailyLotteryBanner,
+  IMAGES_ALIAS.PlinkoBanner,
+  IMAGES_ALIAS.ProgressivePlayBanner,
+  IMAGES_ALIAS.SlotBanner,
+  IMAGES_ALIAS.VideoSlotBanner,
 ];
 
 const CasinoSection = ({
