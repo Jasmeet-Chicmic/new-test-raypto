@@ -10,7 +10,7 @@ export const StyledPageLayout = styled.div`
   margin-top: 64px;
 
   @media (min-width: 1024px) {
-    padding-left: ${({ isSidebarOpen }) => (isSidebarOpen ? "256px" : "55px")};
+    padding-left: ${({ isSidebarOpen }) => (isSidebarOpen ? "256px" : "72px")};
     padding-right: ${({ isChatBoxOpen, isChatBoxCollapsed }) =>
       isChatBoxOpen ? (isChatBoxCollapsed ? "248px" : "340px") : "0"};
   }

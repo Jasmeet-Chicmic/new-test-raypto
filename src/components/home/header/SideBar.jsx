@@ -102,7 +102,8 @@ const SideBar = () => {
                 {/* <ARROW_ICON  /> */}
               </div>
             ) : (
-              <span className="other-text">{section.name}</span>
+              // <span className="other-text">{section.name}</span>
+              <span className=""></span>
             )}
 
             <div className="other-section flex border-b border-green">
