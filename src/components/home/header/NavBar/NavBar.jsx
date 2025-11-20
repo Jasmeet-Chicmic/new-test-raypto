@@ -22,12 +22,13 @@ import { StyledNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
 import { useAppKitAccount } from "@reown/appkit/react";
+import IMAGES from "../../../../assets/images";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
   const { isConnected } = useAppKitAccount();
   return (
-    <StyledNavBar className={`navbar ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
+    <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
       <div
         // className="h-16 flex justify-between items-center p-0"
         className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
@@ -44,7 +45,7 @@ const NavBar = () => {
           zIndex: 11,
         }}
       >
-        <div className="2xl:container">
+        <div className="page-container flex justify-between items-center w-full">
               <div
               className={`logo-container ${
                 isTabletScreen ? "logo-container-mobile" : ""
@@ -94,39 +95,46 @@ const NavBar = () => {
               </>
             )}
 
-            <div className="top-navbar" style={{ display: "flex", alignItems: "center" }}>
+            <div className="top-navbar flex justify-between items-center p-0 w-full" style={{ display: "flex", alignItems: "center" }}>
               <div className="logo">
                 <img src={FULL_LOGO} alt="logo" />
               </div>
+
+              <div className="centerbx">
+                <div className="wallet-currency">
+                  {isConnected &&<WalletDropdownButton />}
+                </div>
+              </div>
               
+              <div className="rightbx flex justify-between items-center">
+                {!isTabletScreen && (
+                  <>
+                    <div className="top-buttons flex justify-between items-center gap-2">
+                          <div className="header-search">
+                            <SearchModal className="search-btn" />
+                          </div>
+                          <div className="notifications">
+                            {isConnected &&<NotificationButton />}
+                          </div>
+                          <div className="profile-details">
+                            {isConnected &&<AccountButton />}
+                          </div>
+                          <div className="chatbox-btn">
+                            <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                                {/* <MESSAGE_ICON /> */}
+                                <img src={IMAGES.ChatIcon} alt="" />
+                              </Button>
+                          </div>
+                    </div>
+                    <div className="connect-wallet-bx ml-5">
+                      {!isLoggedIn && (
+                        <WalletConnectionModal buttonText="Connect Wallet" />
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
 
-              {!isTabletScreen && (
-                <>
-                  <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                        <div className="wallet-currency">
-                          {isConnected &&<WalletDropdownButton />}
-                        </div>
-                        <div className="header-search">
-                          <SearchModal className="search-btn" />
-                        </div>
-                        <div className="notifications">
-                          {isConnected &&<NotificationButton />}
-                        </div>
-                        <div className="profile-details">
-                          {isConnected &&<AccountButton />}
-                        </div>
-                  </div>
-                  <div>
-                    <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                        {/* <MESSAGE_ICON /> */}
-                      </Button>
-                  </div>
-                </>
-              )}
-
-              {!isLoggedIn && (
-                <WalletConnectionModal buttonText="Connect Wallet" />
-              )}
             </div>
         </div>
       </div>

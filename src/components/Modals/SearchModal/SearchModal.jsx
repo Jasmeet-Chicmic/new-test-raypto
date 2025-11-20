@@ -8,6 +8,7 @@ import Modal from "../Modal";
 import ModalSidebar from "./ModalSidebar";
 import { StyledSearchContent, StyledSearchTrigger } from "./styles";
 import { useAppSelector } from "../../../store/hooks";
+import IMAGES from "../../../assets/images";
 
 const SearchModal = () => {
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
@@ -31,12 +32,15 @@ const SearchModal = () => {
 
   return (
     <>
-      <StyledSearchTrigger type="button" onClick={() => setIsOpen(true)}>
-        <span className="placeholder">Search Your Game</span>
-        <span className="icon">
-          <SEARCH_ICON />
-        </span>
-      </StyledSearchTrigger>
+      <div className="searchbar-top">
+        <StyledSearchTrigger type="button" onClick={() => setIsOpen(true)}>
+          <span className="placeholder">Search Your Game</span>
+          <img src={IMAGES.SearchIcon} alt="" />
+          {/* <span className="icon">
+            <SEARCH_ICON />
+          </span> */}
+        </StyledSearchTrigger>
+      </div>
 
       <Modal
         maxWidth={1408}

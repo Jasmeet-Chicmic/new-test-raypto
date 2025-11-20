@@ -30,7 +30,7 @@ const AccountButton = () => {
       ) : (
         <Button className="account-button" onClick={handleBtnClick}>
          
-          <div style={{ margin: "-2px 10px 0px 1px", minWidth: "50px", display: "flex", alignItems: "center", gap: "6px" }}>
+          <div className="profile-icon">
             <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
           </div>
        
