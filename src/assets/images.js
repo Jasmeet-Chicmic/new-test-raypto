@@ -74,6 +74,8 @@ import ProgressivePlayBanner from "./images/games/progressive-play-banner.png"
 import SlotBanner from "./images/games/slot-banner.png"
 import VideoSlotBanner from "./images/games/video-slot-banner.png"
 import profileIcon from "./icons/profile.png"
+import Game from "./icons/game.svg"
+import DICE from "./icons/dice.svg"
 const IMAGES = {
     User1,
     ChatIcon,
@@ -146,7 +148,9 @@ const IMAGES = {
     PlinkoBanner,
     ProgressivePlayBanner,
     SlotBanner,
-    VideoSlotBanner
+    VideoSlotBanner,
+    Game,
+    DICE
 }
 
 export default IMAGES;

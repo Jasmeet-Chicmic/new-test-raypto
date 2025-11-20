@@ -35,7 +35,7 @@ const SidebarOption = ({
           onClickDropdown();
         }}
       >
-        {Icon && (
+        {(Icon && !hasDropdown) && (
           <div
             style={{ color: isBiggerOption ? "#97B588" : "" }}
             className={`icon-img ${isActive ? "activated" : ""}`}
