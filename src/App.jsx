@@ -6,7 +6,7 @@ import HomeAppBar from "./components/home/header/AppBar";
 //reward section models
 
 // deposit section models
- import { useAppSelector } from "./store/hooks";
+import { useAppDispatch, useAppSelector } from "./store/hooks";
 import NFTDetails from "./components/Common/NFTDetails/NFTDetails";
 import ScrollToTop from "./components/Common/ScrollToTop";
 import SupportButton from "./components/Common/SupportButton/SupportButton";
@@ -61,6 +61,8 @@ import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
 import MinesGame from "./components/Pages/Casino/MinesGame";
 import KenoGame from "./components/Pages/Casino/Keno/KenoGame";
+import ChatBox from "./components/home/ChatBox/ChatBox";
+import { setChatBoxOpen } from "./store/slices/uiSlice";
 
 import { AppKitProvider } from "./providers/AppKitProvider";
 const routesSportsLayout = [
@@ -127,73 +129,77 @@ const routesAccountLayout = [
 ];
 
 function App() {
-  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
+  const dispatch = useAppDispatch();
+  const { isTabletScreen, isChatBoxOpen } = useAppSelector((state) => state.ui);
 
   return (
     <BrowserRouter>
       <AppKitProvider>
         <ScrollToTop />
-        <NavBar />
         <SideBar />
+        <PageLayout>
+          <NavBar />
+          <Routes>
+            {routesSportsLayout.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={
+                  <SportsContentLayout isTabletScreen={isTabletScreen}>
+                    <route.component />
+                  </SportsContentLayout>
+                }
+              />
+            ))}
+          </Routes>
 
-      <PageLayout>
-        <Routes>
-          {routesSportsLayout.map((route) => (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={
-                <SportsContentLayout isTabletScreen={isTabletScreen}>
-                  <route.component />
-                </SportsContentLayout>
-              }
-            />
-          ))}
-        </Routes>
+          <Routes>
+            {routesContentLayout.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={
+                  <ContentLayout isTabletScreen={isTabletScreen}>
+                    <route.component />
+                  </ContentLayout>
+                }
+              />
+            ))}
+          </Routes>
 
-        <Routes>
-          {routesContentLayout.map((route) => (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={
-                <ContentLayout isTabletScreen={isTabletScreen}>
-                  <route.component />
-                </ContentLayout>
-              }
-            />
-          ))}
-        </Routes>
+          <Routes>
+            {routesBets.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={<route.component />}
+              />
+            ))}
+          </Routes>
 
-        <Routes>
-          {routesBets.map((route) => (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={<route.component />}
-            />
-          ))}
-        </Routes>
-
-        <Routes>
-          {routesAccountLayout.map((route) => (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={
-                <ContentLayout isTabletScreen={isTabletScreen}>
-                  <ProtectedRoute>
-                    <AccountPageLayout>
-                      <route.component />
-                    </AccountPageLayout>
-                  </ProtectedRoute>
-                </ContentLayout>
-              }
-            />
-          ))}
-        </Routes>
-        {!isTabletScreen && <SupportButton />}
-      </PageLayout>
+          <Routes>
+            {routesAccountLayout.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={
+                  <ContentLayout isTabletScreen={isTabletScreen}>
+                    <ProtectedRoute>
+                      <AccountPageLayout>
+                        <route.component />
+                      </AccountPageLayout>
+                    </ProtectedRoute>
+                  </ContentLayout>
+                }
+              />
+            ))}
+          </Routes>
+          {!isTabletScreen && <SupportButton />}
+        </PageLayout>
+        <ChatBox
+          isChatBox={isChatBoxOpen}
+          setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+        />
       </AppKitProvider>
     </BrowserRouter>
   );
