@@ -31,8 +31,8 @@ const PromoGrid = styled.div`
   gap: 16px;
   width: 100%;
   max-width: 1221px;
-  height: 444px;
-  min-height: 360px;
+  height: 300px;
+  min-height: 200px;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
@@ -187,26 +187,21 @@ const promoSlides = [
     id: "new-arrivals",
     cards: [
       {
-        id: "originals",
-        image: "https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=900&q=60",
-        tag: "Raypto Originals",
-        headline: "New live originals dropping every week",
-        ctaLabel: "View games",
+        id: "bonus",
+        image: CONTAINER_IMG_4,
+        tag: "Featured",
+        headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Claim Bonus",
       },
       {
-        id: "leaderboard",
-        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=60",
-        headline: "Climb the leaderboard",
-        subline: "Compete for premium loot",
-        ctaLabel: "Track progress",
+        id: "help",
+        image: CONTAINER_IMG_1,
+        headline: "Need help?",
+        subline: "Get all info you need",
+        ctaLabel: "Learn more",
       },
-      {
-        id: "missions",
-        image: "https://images.unsplash.com/photo-1470229538611-16ba8c7ffbd7?auto=format&fit=crop&w=600&q=60",
-        headline: "Daily missions",
-        subline: "Complete tasks • Unlock XP",
-        ctaLabel: "View missions",
-      },
+     
     ],
   },
 ];
@@ -225,11 +220,11 @@ const PromoSlide = ({ cards }) => {
         <PromoCard key={card.id ?? index} $area={`card${index}`}>
           {card.image && <CardImage src={card.image} alt={card.headline || ""} />}
           <CardContent>
-            {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null}
+            {card.tag ? <CardTag>{card.tag}</CardTag> : null}
             {card.headline ? <h3>{card.headline}</h3> : null}
-            {card.subline ? <p>{card.subline}</p> : null} */}
+            {card.subline ? <p>{card.subline}</p> : null}
             {}
-            {/* {card.ctaLabel ? <CardCta type="button">{card.ctaLabel}</CardCta> : null} */}
+            {card.ctaLabel ? <CardCta type="button">{card.ctaLabel}</CardCta> : null}
           </CardContent>
         </PromoCard>
       ))}
