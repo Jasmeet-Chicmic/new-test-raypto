@@ -91,6 +91,7 @@ export const StyledChatBoxContainer = styled.div`
     overflow-wrap: break-word;
     color: rgb(177, 182, 198);
     overflow: hidden auto;
+    margin:0 16px 0;
 
     &::-webkit-scrollbar {
       height: 5px;

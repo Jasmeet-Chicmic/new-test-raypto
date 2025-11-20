@@ -33,7 +33,7 @@ const NavBar = () => {
         className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
-          width: "100%",
+          // width: "100%",
           // marginleft: "0px",
           position: "fixed",
           top: "0",
@@ -44,79 +44,81 @@ const NavBar = () => {
           zIndex: 11,
         }}
       >
-        <div
-          className={`logo-container ${
-            isTabletScreen ? "logo-container-mobile" : ""
-          }`}
-        >
-          {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
-            <img
-              src={isMobileScreen ? SMALL_LOGO_NO_BG : FULL_LOGO}
-              alt="logo"
-            />
-          </Link>
-          <button className="menu-btn">
-            <img src={hamburgerIcon} alt="treasure" />
-          </button> */}
-          {/* Rewards Button */}
-          {isLoggedIn && (
-            <div className="money-container">
-              {isTabletScreen && !isMobileScreen ? (
-                <TotalMoneyContainer money="$0.00" />
-              ) : null}
-              <RewardsButton />
-            </div>
-          )}
-        </div>
-        
-
-        {isLoggedIn && (
-          <>
-            {/* Coins / Cashier / Buy Crypto Section */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "15px",
-              }}
+        <div className="2xl:container">
+              <div
+              className={`logo-container ${
+                isTabletScreen ? "logo-container-mobile" : ""
+              }`}
             >
+              {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
+                <img
+                  src={isMobileScreen ? SMALL_LOGO_NO_BG : FULL_LOGO}
+                  alt="logo"
+                />
+              </Link>
+              <button className="menu-btn">
+                <img src={hamburgerIcon} alt="treasure" />
+              </button> */}
+              {/* Rewards Button */}
+              {isLoggedIn && (
+                <div className="money-container">
+                  {isTabletScreen && !isMobileScreen ? (
+                    <TotalMoneyContainer money="$0.00" />
+                  ) : null}
+                  <RewardsButton />
+                </div>
+              )}
+            </div>
+            
+
+            {isLoggedIn && (
+              <>
+                {/* Coins / Cashier / Buy Crypto Section */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "15px",
+                  }}
+                >
+                  {!isTabletScreen && (
+                    <>
+                      <TotalMoneyContainer money="$0.00" />
+
+                      <CashierModal button={"Cashier"} />
+
+                      <CashierModal button={"Buy Crypto"} />
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+
+            <div className="top-navbar" style={{ display: "flex", alignItems: "center" }}>
+              {!isLoggedIn && (
+                <WalletConnectionModal buttonText="Connect Wallet" />
+              )}
+
               {!isTabletScreen && (
-                <>
-                  <TotalMoneyContainer money="$0.00" />
+                <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  {/* Account Section */}
+                  {isConnected && (
+                    <>
+                      <WalletDropdownButton />
+                      <NotificationButton />
+                      <AccountButton />
+                    </>
+                  )}
 
-                  <CashierModal button={"Cashier"} />
-
-                  <CashierModal button={"Buy Crypto"} />
-                </>
+                  <SearchModal className="search-btn" />
+                  {isChatBoxOpen === false ? (
+                    <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                      {/* <MESSAGE_ICON /> */}
+                    </Button>
+                  ) : null}
+                </div>
               )}
             </div>
-          </>
-        )}
-
-        <div className="top-navbar" style={{ display: "flex", alignItems: "center" }}>
-          {!isLoggedIn && (
-            <WalletConnectionModal buttonText="Connect Wallet" />
-          )}
-
-          {!isTabletScreen && (
-            <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              {/* Account Section */}
-              {isConnected && (
-                <>
-                  <WalletDropdownButton />
-                  <NotificationButton />
-                  <AccountButton />
-                </>
-              )}
-
-              <SearchModal className="search-btn" />
-              {isChatBoxOpen === false ? (
-                <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                  {/* <MESSAGE_ICON /> */}
-                </Button>
-              ) : null}
-            </div>
-          )}
         </div>
       </div>
     </StyledNavBar>
