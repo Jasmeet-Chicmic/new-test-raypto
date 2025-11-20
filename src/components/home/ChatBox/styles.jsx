@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledChatBoxContainer = styled.div`
   width: 253px;
-  height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px - 0px)" : "calc(100vh - 0px)"};
+  height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px - 0px)" : "calc(100vh - 60px)"};
   // padding: 0px 16px 16px;
   display: flex;
   flex-direction: column;
@@ -252,7 +252,7 @@ export const MessageInput = styled.input`
   width: 100%;
   padding: 6px 5px 6px 15px;
   border-radius: 6px;
-  border: 1px solid transparent;
+  border: 1px solid #4AAF2780;
   background: rgba(15, 17, 26, 0.55);
   transition: background 0.1s ease 0s;
   position: relative;

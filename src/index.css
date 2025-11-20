@@ -331,3 +331,12 @@ html::-webkit-scrollbar-thumb {
     width: auto;
     min-width: unset !important;
 }
+.chatbox-footer input:focus{
+  border: 1px solid #4AAF27 !important;
+}
+
+.wallet-currency{  
+  background: #3C1D4442;
+  border-radius: 6px;
+  padding: 6px 15px;
+}

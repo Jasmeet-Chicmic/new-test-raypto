@@ -8,12 +8,12 @@ export const StyleWalletDropdownButton = styled.div`
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    height: 42px;
-    padding: 0 10px 0 8px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, #12261a 0%, #0b130d 100%);
-    border: 1px solid rgba(85, 253, 121, 0.25);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    // height: 42px;
+    // padding: 0 10px 0 8px;
+    // border-radius: 12px;
+    // background: linear-gradient(180deg, #12261a 0%, #0b130d 100%);
+    // border: 1px solid rgba(85, 253, 121, 0.25);
+    // box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     cursor: pointer;
 
     .token-icon {
@@ -49,11 +49,11 @@ export const StyleWalletDropdownButton = styled.div`
     }
 
     .wallet-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #8aff45, #5efe4f);
-      box-shadow: 0 5px 12px rgba(40, 255, 118, 0.35);
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;

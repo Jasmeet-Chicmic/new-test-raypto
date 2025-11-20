@@ -26,8 +26,10 @@ const WalletDropdownButton = () => {
 
   return (
     <StyleWalletDropdownButton>
-      <button type="button" className="wallet-pill" onClick={toggleDropdown}>
-        <span className="token-icon">S</span>
+      <button type="button" className="wallet-pill wallet-currency" onClick={toggleDropdown}>
+        <span className="token-icon">
+          <img src={IMAGES.WalletIcon} alt="Wallet" />
+        </span>
         <span className="balance">{previewValue}</span>
         <span className={`caret ${openDropdown === "wallet" ? "open" : ""}`} />
         <span className="wallet-icon">
