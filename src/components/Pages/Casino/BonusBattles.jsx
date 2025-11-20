@@ -8,6 +8,8 @@ import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import BonusBattlesWelcome from "../../Modals/BonusBattlesWelcome";
 import { StyledPageContainer } from "./styles";
 import CasinoSlider from "./CasinoSlider";
+import VipProgress from "../../Common/VipProgress/VipProgress";
+import { useAppKitAccount } from "@reown/appkit/react";
 
 const BonusBattle = () => {
   const [isWelcomeModalOpen, setIsWelcomeModalOpen] = useState(true);
@@ -19,9 +21,16 @@ const BonusBattle = () => {
   const category = "Casino";
   const subcategory = "BONUS_BATTLE";
 
+  const { isConnected } = useAppKitAccount();
+
   return (
     <StyledPageContainer>
       <LiveWinsSection title="Live wins" hasFilters={true} />
+      {isConnected && (
+        <div className="mt-4">
+          <VipProgress />
+        </div>
+      )}
       <CasinoSlider />
 
       <NavigationHeader isNftPage={false} />
