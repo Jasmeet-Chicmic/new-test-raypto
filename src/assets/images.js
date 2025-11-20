@@ -31,7 +31,7 @@ import Transactions from "./icons/transactions.svg"
 import Vip from "./icons/vip.svg"
 import Wallet from "./icons/wallet.svg"
 import WalletIcon from "./icons/wallet-icon.svg"
-
+import starIcon from "./icons/star-icon.svg"
 import CloseIcon from "./icons/close-icon.svg"
 import DownArrow from "./icons/down-arrow.svg"
 
