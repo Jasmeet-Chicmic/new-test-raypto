@@ -8,7 +8,7 @@ export const StyledChatBoxContainer = styled.div`
   flex-direction: column;
   position: fixed;
   right: 0;
-  top: 0px;
+  top: 60px;
   // background: #1f2330;
   z-index: 8;
 
