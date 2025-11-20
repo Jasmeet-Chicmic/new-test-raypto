@@ -30,7 +30,14 @@ const casinoImages = [
   CASINO_IMG_6,
 ];
 
-const CasinoSection = () => {
+const CasinoSection = ({
+  title = "CASINO",
+  icon: Icon = CASINO,
+  buttonLabel,
+  buttonLink,
+  showRecommended = true,
+  showArrows = true,
+}) => {
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
   const CardsComponent = casinoImages.map((image, index) => {
@@ -42,11 +49,12 @@ const CasinoSection = () => {
   return (
     <StyledCasinoSection>
       <SectionHeader
-        iconHeader={CASINO}
-        casinoText="CASINO"
-        sideButton="View All"
-        sideButtonLink="/casino"
-        hasRecommended={true}
+        iconHeader={Icon}
+        casinoText={title}
+        sideButton={buttonLabel}
+        sideButtonLink={buttonLink}
+        hasRecommended={showRecommended}
+        hasArrows={showArrows}
         scrollLeft={scrollLeft}
         scrollRight={scrollRight}
       />

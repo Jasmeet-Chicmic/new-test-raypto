@@ -24,11 +24,11 @@ const SectionHeader = ({
       <div className="icon-group">
         {Icon && <Icon className="icon-header" />}
         <span className="casino-text">{casinoText}</span>
-        {sideButton && (
+        {sideButton && sideButtonLink ? (
           <Link to={sideButtonLink}>
             <span className="view-all-text">{sideButton}</span>
           </Link>
-        )}
+        ) : null}
       </div>
 
       <div style={{ display: "flex" }}>

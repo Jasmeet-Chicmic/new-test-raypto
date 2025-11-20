@@ -8,6 +8,8 @@ import PageTitle from "../../Common/PageTitle/PageTitle";
 import CryptoTrading from "../../Modals/CryptoTrading";
 import CryptoTradingRisky from "../../Modals/CryptoTradingRisky";
 import CasinoSlider from "./CasinoSlider";
+import VipProgress from "../../Common/VipProgress/VipProgress";
+import { useAppKitAccount } from "@reown/appkit/react";
 
 const CryptoPortfolio = () => {
   const [isRiskyModalOpen, setIsRiskyModalOpen] = useState(true);
@@ -20,9 +22,16 @@ const CryptoPortfolio = () => {
     setIsWelcomeModalOpen(false);
   };
 
+  const { isConnected } = useAppKitAccount();
+
   return (
     <StyledPageContainer>
       <PageTitle icon={PORTFOLIO_IMG} title="Crypto Portfolio" />
+      {isConnected && (
+        <div className="mt-4">
+          <VipProgress />
+        </div>
+      )}
       <CasinoSlider />
 
       <PageIsInDevelopmentStage />
