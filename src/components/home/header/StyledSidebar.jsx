@@ -4,7 +4,7 @@ export const StyledOpenedSidebar = styled.div`
   width: 240px;
   height: calc(100vh - 65px);
   flex: 0 0 auto;
-  background: #1a1d29;
+  // background: #1a1d29;
   top: 65px;
   left: 0;
   scroll-padding-top: 9rem;
@@ -20,14 +20,14 @@ export const StyledOpenedSidebar = styled.div`
     flex-direction: column;
     padding: 20px 16px;
     height: 100%;
-    background: #1E1E1E;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
     border: 1px solid #355421;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
 
     &::-webkit-scrollbar {
-      width: 0.6rem;
+      width: 10px;
     }
 
     &::-webkit-scrollbar-track {
@@ -59,25 +59,29 @@ export const StyledOpenedSidebar = styled.div`
     display: flex;
     -webkit-box-align: center;
     align-items: center;
-    font-size: 14px;
     height: 40px;
     min-height: 40px;
     border-radius: 8px;
-    color: #b1b6c6;
+    font-size: 15px;
+    color: #97B588;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
     transition: all 0.1s ease 0s;
-    padding-right: 6px;
-    font-weight: 500;
+    padding-right: 6px; 
     font-style: normal;
     cursor: pointer;
     user-select: none;
+    border-radius: 6px;
 
     &:hover {
-      background: rgba(203, 215, 255, 0.03);
+      // background: rgba(203, 215, 255, 0.03);
+      filter:brightness(110%);
     }
   }
 
   .opened-dropdown {
-    background: rgb(26, 29, 41) !important;
+    // background: rgb(26, 29, 41) !important;
+    // background:  linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%)!important;
   }
 
   .option-active {
@@ -181,7 +185,12 @@ export const StyledClosedSidebar = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #1f2330;
+  // background: #1f2330;
+  
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+
   width: 55px;
   position: fixed;
   top: 64px;

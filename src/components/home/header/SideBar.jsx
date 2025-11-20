@@ -91,7 +91,7 @@ const SideBar = () => {
           <div key={sectionIndex}>
             {sectionIndex === 0 ? (
               <div className="w-38 flex justify-between items-center cursor-pointer">
-                <span className="other-text">{section.name}</span>
+                {/* <span className="other-text">{section.name}</span> */}
                 <ARROW_ICON onClick={() => dispatch(setSidebarOpen(false))} />
               </div>
             ) : (

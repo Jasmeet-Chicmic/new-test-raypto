@@ -15,15 +15,18 @@ export const StyledButton = styled(MuiButton)`
     cursor: pointer;
     user-select: none;
     height: 40px;
+    width:40px;
     border-radius: 8px;
     padding: 0px 12px;
-    background: rgba(203, 215, 255, 0.03);
-    color: #fff;
+    color: #ffffff;
     font-weight: 800;
     font-size: 14px;
     font-style: normal;
     text-transform: uppercase;
     min-width: 40px;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
 
     &:hover {
       background: rgba(203, 215, 255, 0.055);

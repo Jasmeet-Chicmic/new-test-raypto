@@ -10,7 +10,7 @@ const FooterWrapper = styled.footer`
   max-width: 100%;
   bottom: 0;
   padding-inline: 20px;
-  background: #141622;
+  // background: #141622;
 
   .logo {
     margin-bottom: 20px;
