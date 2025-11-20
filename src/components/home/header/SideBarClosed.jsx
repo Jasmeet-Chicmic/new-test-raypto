@@ -11,7 +11,7 @@ const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
 
   return (
-    <StyledClosedSidebar>
+    <StyledClosedSidebar className="sidebar-closed">
       {/* <MyPopover
         icon={<COLLAPSE_IMG style={{ width: "25px", height: "25px" }} />}
       position="left"

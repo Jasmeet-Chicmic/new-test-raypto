@@ -76,7 +76,7 @@ export const SECTIONS = [
         sidebarUrl: "/casino",
         dropdownOptions: [
           {
-            icon: IMAGES_ALIAS.SideBarFavIcon,
+            icon: IMAGES_ALIAS.Favourites,
             text: "Favourites",
             sidebarUrl: "/raypto-originals",
           },
