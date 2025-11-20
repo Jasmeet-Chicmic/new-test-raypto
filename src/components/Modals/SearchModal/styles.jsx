@@ -91,3 +91,43 @@ export const StyledModalSidebar = styled.div`
     text-shadow: rgb(255, 93, 0) 0px 0px 8px;
   }
 `;
+
+export const StyledSearchTrigger = styled.button`
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 260px;
+  height: 46px;
+  padding: 0 6px 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(12, 23, 17, 0.9), rgba(4, 8, 6, 0.95));
+  border: 1px solid rgba(81, 255, 132, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  color: #d0e0cc;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.12s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(92, 255, 135, 0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(45, 115, 62, 0.2), rgba(18, 63, 33, 0.4));
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: #87ff7c;
+    }
+  }
+`;
