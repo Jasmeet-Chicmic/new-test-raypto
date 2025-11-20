@@ -7,7 +7,7 @@ export const StyledPageLayout = styled.div`
   min-height: calc(100vh - 64px);
   justify-content: space-between;
   transition: all 250ms ease 0s;
-  margin-top: 0px;
+  margin-top: 45px;
 
   @media (min-width: 1024px) {
     padding-left: ${({ isSidebarOpen }) => (isSidebarOpen ? "256px" : "72px")};

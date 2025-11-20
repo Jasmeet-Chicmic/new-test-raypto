@@ -30,10 +30,12 @@ const NavBar = () => {
         className="h-16 flex justify-between items-center p-0"
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
-          // position: "sticky",
-          // top: "0",
-          // left: "0",
-          // right: "0",
+          width: "calc(100% - 256px)",
+          marginleft: "256px",
+          position: "fixed",
+          top: "0",
+          left: "256px",
+          right: "0",
           background: "linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%)",
           zIndex: 11,
         }}
