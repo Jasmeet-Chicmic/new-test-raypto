@@ -139,7 +139,7 @@ const layoutConfigs = {
     areas: ["card0 card1", "card0 card2"],
   },
   4: {
-    columns: "40% 30% 30%",
+    columns: "35% 30% 30%",
     rows: "repeat(2, minmax(0, 1fr))",
     areas: ["card0 card1 card3", "card0 card2 card3"],
   },
