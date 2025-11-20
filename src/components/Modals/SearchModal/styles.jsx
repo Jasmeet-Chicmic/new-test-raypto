@@ -97,36 +97,59 @@ export const StyledSearchTrigger = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 182px;
-  height: 38px;
-  padding: 12px;
-  border-radius: 6px;
+  min-width: 60px;
+  width: 60px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: transform 0.12s ease;  
-  background: rgba(27, 30, 26, 1); 
+  transition: width 0.3s ease, padding 0.2s ease;
+  background: rgba(27, 30, 26, 1);
   color: rgba(151, 181, 136, 0.5);
-  border-radius: 6px;
+  border: 1px solid rgba(81, 255, 132, 0.15);
 
-  &:hover {
-    transform: translateY(-1px);
+  &.expanded {
+    width: 220px;
+    padding: 4px 8px;
   }
 
-  .icon {
-    width: 36px;
-    height: 36px;
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #d0e0cc;
+    font-size: 0.92rem;
+    opacity: 0;
+    width: 0;
+    transition: width 0.25s ease, opacity 0.25s ease;
+
+    &::placeholder {
+      color: rgba(151, 181, 136, 0.6);
+    }
+  }
+
+  &.expanded input {
+    width: 100%;
+    opacity: 1;
+  }
+
+  .search-icon {
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 2px solid rgba(92, 255, 135, 0.65);
+    border: 1px solid rgba(92, 255, 135, 0.5);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(145deg, rgba(45, 115, 62, 0.2), rgba(18, 63, 33, 0.4));
+    cursor: pointer;
 
-    svg {
-      width: 18px;
-      height: 18px;
-      color: #87ff7c;
+    img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
     }
   }
 `;

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { DATA_CONTENT } from "../../../assets/MockData/mockData";
-import { ReactComponent as SEARCH_ICON } from "../../../assets/images/navbar-search-icon.svg?react";
 import ImagesSection from "../../Common/ImagesSection/ImagesSection";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";
 import CloseButtonModal from "../CloseButtonModal";
@@ -17,6 +16,8 @@ const SearchModal = () => {
   const [selectedCategory, setSelectedCategory] = useState("Casino");
   const [selectedSubcategory, setSelectedSubcategory] =
     useState("AK_ORIGINALS");
+  const [query, setQuery] = useState("");
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -32,54 +33,70 @@ const SearchModal = () => {
 
   return (
     <>
-      <div className="searchbar-top relative">
-        <StyledSearchTrigger type="button" onClick={() => setIsOpen(true)}>
-          <span className="placeholder">Search Your Game</span>
-          <span className="seachbox-icon">
-            {/* <SEARCH_ICON /> */}
-            <img src={IMAGES.SearchIcon} alt="" />
-          </span>
-        </StyledSearchTrigger>
+        <div className="searchbar-top relative">
+          <StyledSearchTrigger className={isExpanded ? "expanded" : ""}>
+            <input
+              type="text"
+              placeholder="Search Your Game"
+              value={query}
+              onFocus={() => setIsExpanded(true)}
+              onBlur={() => {
+                if (!query.trim()) {
+                  setIsExpanded(false);
+                }
+              }}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <button
+              type="button"
+              className="search-icon"
+              onClick={() => setIsExpanded((prev) => !prev || Boolean(query))}
+            >
+              <img src={IMAGES.SearchIcon} alt="Search" />
+            </button>
+          </StyledSearchTrigger>
       </div>
 
-      <Modal
-        maxWidth={1408}
-        maxHeight={"90vh"}
-        isOpen={isOpen}
-        onClose={handleClose}
-      >
-        <StyledSearchContent
-          url={
-            "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
-          }
+        {/* 
+        <Modal
+          maxWidth={1408}
+          maxHeight={"90vh"}
+          isOpen={isOpen}
+          onClose={handleClose}
         >
-          <CloseButtonModal onClick={handleClose} />
-          <div class="content-container">
-            <div className="div-container">
-              {!isTabletScreen && (
-                <ModalSidebar
-                  selectedCategory={selectedCategory}
-                  onCategoryChange={handleCategoryChange}
-                />
-              )}
-              <div className="game-container">
-                <h1 class="title">Select Game</h1>
+          <StyledSearchContent
+            url={
+              "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
+            }
+          >
+            <CloseButtonModal onClick={handleClose} />
+            <div class="content-container">
+              <div className="div-container">
+                {!isTabletScreen && (
+                  <ModalSidebar
+                    selectedCategory={selectedCategory}
+                    onCategoryChange={handleCategoryChange}
+                  />
+                )}
+                <div className="game-container">
+                  <h1 class="title">Select Game</h1>
 
-                <SearchAndFilters
-                  hasSortByOptions={true}
-                  hasProviderOptions={true}
-                />
+                  <SearchAndFilters
+                    hasSortByOptions={true}
+                    hasProviderOptions={true}
+                  />
 
-                <ImagesSection
-                  category={selectedCategory}
-                  subcategory={selectedSubcategory}
-                  images={DATA_CONTENT}
-                />
+                  <ImagesSection
+                    category={selectedCategory}
+                    subcategory={selectedSubcategory}
+                    images={DATA_CONTENT}
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        </StyledSearchContent>
-      </Modal>
+          </StyledSearchContent>
+        </Modal> 
+        */}
     </>
   );
 };
