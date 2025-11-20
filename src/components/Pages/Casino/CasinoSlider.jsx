@@ -215,6 +215,8 @@ const PromoSlide = ({ cards }) => {
   const config = layoutConfigs[limitedCards.length] ?? layoutConfigs[1];
 
   return (
+    <>
+    
     <PromoGrid $columns={config.columns} $rows={config.rows} $areas={config.areas}>
       {limitedCards.map((card, index) => (
         <PromoCard key={card.id ?? index} $area={`card${index}`}>
@@ -229,6 +231,28 @@ const PromoSlide = ({ cards }) => {
         </PromoCard>
       ))}
     </PromoGrid>
+    
+     <div className="banner-bxs banner-item banner-card3 !hidden">
+      <div class="promo-grid">
+          <div class="promo-item big-left">
+            <img src="IMAGES.Banner1" alt="banner" />
+          </div>
+
+          <div class="promo-item help-box">
+            <img src="IMAGES.Banner2" alt="banner" />
+          </div>
+
+          <div class="promo-item bonus-box">
+            <img src="IMAGES.Banner3" alt="banner" />
+          </div>
+
+          <div class="promo-item big-right">
+            <img src="IMAGES.Banner4" alt="banner" />
+          </div>
+      </div>
+    </div>
+
+    </>
   );
 };
 
