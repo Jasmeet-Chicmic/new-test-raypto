@@ -44,7 +44,6 @@ import User6 from "./images/users/User6.png"
 import User7 from "./images/users/User7.png"
 
 const IMAGES = {
-    container1,
     User1,
     User2,
     User3,
@@ -53,7 +52,9 @@ const IMAGES = {
     User6,
     User7,
     CloseIcon,
-    DownArrow,
+    DownArrow, 
+    container1,
+    starIcon,
     exclamationIcon,
     hamburgerIcon,
     fullLogo,

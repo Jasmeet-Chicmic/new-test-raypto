@@ -61,14 +61,14 @@ import MINE_COVER_IMG from "../../assets/images/mine-cover.avif";
 import KENO_COVER_IMG from "../../assets/images/keno-cover.avif";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
 import { ROUTES } from "../../constants/routes.ts";
-
+import IMAGES_ALIAS from "../images.js";
 export const SECTIONS = [
   {
     name: "PLAY RAYPTO GAMES",
     selectedOption: null,
     options: [
       {
-        icon: CASINO_IMG,
+        icon: IMAGES_ALIAS.Affilate,
         text: "Casino",
         hasDropdown: false,
         selectedSubOption: null,
@@ -76,7 +76,7 @@ export const SECTIONS = [
         sidebarUrl: "/casino",
         dropdownOptions: [
           {
-            icon: AK_ORIGINALS,
+            icon: IMAGES_ALIAS.Affilate,
             text: "Raypto Originals",
             sidebarUrl: "/raypto-originals",
           },
