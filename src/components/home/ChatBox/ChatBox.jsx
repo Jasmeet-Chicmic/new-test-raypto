@@ -1,5 +1,5 @@
 //assets
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
 import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
@@ -10,6 +10,8 @@ import { ReactComponent as SETTINGS } from "../../../assets/images/Frame (36).sv
 import EMOJI from "../../../assets/images/IMAGE (43).png";
 import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
 import EmojiPicker from "emoji-picker-react";
+import Select from "react-select";
+import countryList from "react-select-country-list";
 import CryptoFuturesCoins from "../../Common/CryptoFuturesCoins/CryptoFuturesCoins";
 import CardMessage from "./CardMessage";
 import {
@@ -35,6 +37,68 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
 
   const emojiPickerRef = useRef(null);
   const emojiButtonRef = useRef(null);
+  const countryOptions = useMemo(() => countryList().getData(), []);
+  const [selectedCountry, setSelectedCountry] = useState(() => {
+    const defaultCountry =
+      countryOptions.find((option) => option.value === "ID") ??
+      countryOptions[0];
+    return defaultCountry;
+  });
+  const menuPortalTarget =
+    typeof document !== "undefined" ? document.body : undefined;
+  const selectStyles = useMemo(
+    () => ({
+      control: (provided, state) => ({
+        ...provided,
+        backgroundColor: "rgba(15, 17, 26, 0.55)",
+        borderColor: state.isFocused ? "#9EF837" : "rgba(255,255,255,0.15)",
+        minHeight: "36px",
+        boxShadow: "none",
+        ":hover": {
+          borderColor: "#9EF837",
+        },
+      }),
+      menu: (provided) => ({
+        ...provided,
+        backgroundColor: "#1f1f1f",
+        zIndex: 15,
+      }),
+      singleValue: (provided) => ({
+        ...provided,
+        color: "#FFFFFF",
+        fontWeight: 600,
+        fontSize: "13px",
+      }),
+      option: (provided, state) => ({
+        ...provided,
+        backgroundColor: state.isFocused
+          ? "rgba(158, 248, 55, 0.12)"
+          : "transparent",
+        color: "#FFFFFF",
+        cursor: "pointer",
+      }),
+      valueContainer: (provided) => ({
+        ...provided,
+        padding: "0 8px",
+      }),
+      indicatorsContainer: (provided) => ({
+        ...provided,
+        svg: { fill: "#9EF837" },
+      }),
+      dropdownIndicator: (provided, state) => ({
+        ...provided,
+        color: state.isFocused ? "#9EF837" : "#9EF837",
+        padding: "0 6px",
+      }),
+      clearIndicator: (provided) => ({
+        ...provided,
+        color: "#9EF837",
+        padding: "0 6px",
+      }),
+      menuPortal: (base) => ({ ...base, zIndex: 20 }),
+    }),
+    []
+  );
 
   const handleButtonClick = (button) => {
     setActiveButton(button);
@@ -53,6 +117,22 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const handleCollapse = () => {
     dispatch(setChatBoxCollapsed(!isChatBoxCollapsed));
   };
+
+  const handleCountryChange = (option) => {
+    if (option) {
+      setSelectedCountry(option);
+    }
+  };
+
+  const formatCountryOption = ({ label, value }) => (
+    <div className="country-option">
+      <img
+        src={`https://flagcdn.com/w20/${value.toLowerCase()}.png`}
+        alt={`${label} flag`}
+      />
+      <span>{label}</span>
+    </div>
+  );
 
   const handleInputKeyPress = (e) => {
     if (e.key === "Enter") {
@@ -123,6 +203,20 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 Trades
                 <ARROW_DOWN className="arrow-icon" />
               </div> */}
+            </div>
+
+            <div className="language-select">
+              <Select
+                classNamePrefix="country-select"
+                value={selectedCountry}
+                options={countryOptions}
+                onChange={handleCountryChange}
+                styles={selectStyles}
+                formatOptionLabel={formatCountryOption}
+                isSearchable
+                menuPortalTarget={menuPortalTarget}
+                placeholder="Select country"
+              />
             </div>
 
             <SwitchContainer>
