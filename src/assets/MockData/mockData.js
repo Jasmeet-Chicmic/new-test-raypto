@@ -68,7 +68,7 @@ export const SECTIONS = [
     selectedOption: null,
     options: [
       {
-        icon: null,
+        icon: IMAGES_ALIAS.Game,
         text: "Casino",
         hasDropdown: true,
         selectedSubOption: null,
@@ -115,7 +115,7 @@ export const SECTIONS = [
         ],
       },
       {
-        icon: null,
+        icon: IMAGES_ALIAS.DICE,
         text: "Game category",
         hasDropdown: true,
         selectedSubOption: null,

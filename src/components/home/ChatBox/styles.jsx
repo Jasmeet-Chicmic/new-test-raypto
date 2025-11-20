@@ -39,6 +39,28 @@ export const StyledChatBoxContainer = styled.div`
     overflow: auto hidden;
   }
 
+  .language-select {
+    min-width: 180px;
+    max-width: 220px;
+    .country-select__control {
+      background: rgba(15, 17, 26, 0.55);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  .country-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #000;
+    }
+  }
+
   .btn-chatbox {
     display: flex;
     -webkit-box-align: center;
