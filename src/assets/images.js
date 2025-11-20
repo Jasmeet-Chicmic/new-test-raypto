@@ -1,4 +1,5 @@
 import container1 from "./images/casinoslider/container1.png"
+import exclamationIcon from "./icons/exclamatory.svg"
 import hamburgerIcon from "./icons/hamburger.svg"
 import fullLogo from "../assets/LOGO/full-logo.png"
 import smallLogo from "../assets/LOGO/small-logo.png"
@@ -33,6 +34,7 @@ import walletIcon from "./icons/wallet-icon.svg"
 
 const IMAGES = {
     container1,
+    exclamationIcon,
     hamburgerIcon,
     fullLogo,
     smallLogo,

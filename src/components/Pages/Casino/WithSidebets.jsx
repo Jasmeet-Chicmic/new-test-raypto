@@ -7,6 +7,7 @@ import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import SidebetsWelcome from "../../Modals/SidebetsWelcome";
 import { StyledPageContainer } from "./styles";
+import CasinoSlider from "./CasinoSlider";
 
 const WithSidebets = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
@@ -20,6 +21,7 @@ const WithSidebets = () => {
   return (
     <StyledPageContainer>
       <LiveWinsSection title="Live wins" hasFilters={true} />
+      <CasinoSlider />
 
       <NavigationHeader isNftPage={false} />
       <div className="content-container">

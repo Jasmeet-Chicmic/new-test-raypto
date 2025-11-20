@@ -1,4 +1,5 @@
 import React from "react";
+import { useAppKitAccount } from "@reown/appkit/react";
 
 //components
 import Banner from "../../Common/Banner/Banner";
@@ -10,6 +11,8 @@ import NTFSection from "../../Common/NFTCard/NTFSectionWithHeader";
 import StepsSection from "../../Common/StepSection/StepsSection";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import NewTableView from "./NewTableView";
+import CasinoSlider from "../../Pages/Casino/CasinoSlider";
+import VipProgress from "../../Common/VipProgress/VipProgress";
 
 const steps = [
   {
@@ -27,9 +30,16 @@ const steps = [
 ];
 
 const MainHome = ({ update }) => {
+  const { isConnected } = useAppKitAccount();
   return (
     <div className="@container">
-      <Banner />
+      {/* <Banner /> */}
+      <CasinoSlider />
+      {isConnected && (
+        <div className="mt-4">
+          <VipProgress />
+        </div>
+      )}
 
       {/* Homepage main image area */}
 

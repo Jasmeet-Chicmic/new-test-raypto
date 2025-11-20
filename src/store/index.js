@@ -5,19 +5,21 @@ import { persistStore, persistReducer } from "redux-persist";
 import uiReducer from "./slices/uiSlice";
 import searchReducer from "./slices/searchSlice";
 import authReducer from "./slices/authSlice";
+import walletReducer from "./slices/walletSlice";
 import { baseApi } from "./api/baseApi";
 
 const rootReducer = combineReducers({
   ui: uiReducer,
   search: searchReducer,
   auth: authReducer,
+  wallet: walletReducer,
   [baseApi.reducerPath]: baseApi.reducer,
 });
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth"],
+  whitelist: ["auth", "wallet"],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
