@@ -27,7 +27,7 @@ export const StyledOpenedSidebar = styled.div`
     overflow: hidden auto;
 
     &::-webkit-scrollbar {
-      width: 0.6rem;
+      width: 10px;
     }
 
     &::-webkit-scrollbar-track {
@@ -65,6 +65,7 @@ export const StyledOpenedSidebar = styled.div`
     font-size: 15px;
     color: #97B588;
     font-weight: 600;
+    font-family: "Inter", sans-serif;
     transition: all 0.1s ease 0s;
     padding-right: 6px; 
     font-style: normal;
@@ -73,12 +74,14 @@ export const StyledOpenedSidebar = styled.div`
     border-radius: 6px;
 
     &:hover {
-      background: rgba(203, 215, 255, 0.03);
+      // background: rgba(203, 215, 255, 0.03);
+      filter:brightness(110%);
     }
   }
 
   .opened-dropdown {
-    background: rgb(26, 29, 41) !important;
+    // background: rgb(26, 29, 41) !important;
+    // background:  linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%)!important;
   }
 
   .option-active {
