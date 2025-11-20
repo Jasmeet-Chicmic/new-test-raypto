@@ -47,6 +47,8 @@ import User7 from "./images/users/User7.png"
 import EmojiIcon from "./icons/emoji.png"
 import FooterLogo from "./images/footer-logo.png"
 
+
+import profileIcon from "./icons/profile.png"
 const IMAGES = {
     User1,
     User2,
@@ -92,7 +94,8 @@ const IMAGES = {
     Vip,
     Wallet,
     Live,
-    WalletIcon
+    WalletIcon,
+    profileIcon
 }
 
 export default IMAGES;

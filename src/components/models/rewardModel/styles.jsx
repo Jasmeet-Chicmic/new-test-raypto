@@ -1,37 +1,72 @@
 import styled from "styled-components";
 
 export const StyledAccountDropdown = styled.div`
-  .hello-text {
-    color: #b1b6c6;
-    margin: 20px 15px;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
+  width: 220px;
+  padding: 12px 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(20, 46, 26, 0.95) 0%, rgba(9, 16, 10, 0.95) 100%);
+  border: 1px solid rgba(103, 198, 103, 0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  position: absolute;
+  top: 50px;
+  right: 0;
+  z-index: 10;
+
+  .menu-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  .dropdown-option {
-    list-style: none;
-    font-size: 14px;
+  .menu-link {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .menu-option {
     display: flex;
-    margin: 10px 15px;
-    width: 170px;
-    padding: 10px 17px;
     align-items: center;
-    border-radius: 8px;
-    background: rgba(203, 215, 255, 0.03);
-    color: rgb(255, 255, 255);
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: transparent;
+    color: #d9f5dc;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
 
     &:hover {
-      color: rgb(255, 255, 255);
-      background: rgba(203, 215, 255, 0.055);
+      background: rgba(119, 206, 119, 0.15);
+      color: #ffffff;
     }
   }
 
-  .link {
-    text-decoration: none;
+  .menu-option--highlight {
+    background: rgba(119, 206, 119, 0.2);
+    color: #ffffff;
+  }
+
+  .menu-icon {
+    width: 22px;
+    height: 22px;
     display: flex;
-    flex-direction: row;
-    gap: 10px;
-    color: #fff;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .logout-button .menu-option {
+    color: #ffb3b3;
   }
 `;
+

@@ -19,11 +19,11 @@ import TotalMoneyContainer from "../TotalMoneyContainer";
 import { StyledNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
-
+import { useAppKitAccount } from "@reown/appkit/react";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen } = useAppSelector((state) => state.ui);
-
+  const { isConnected } = useAppKitAccount();
   return (
     <StyledNavBar>
       <div
@@ -97,7 +97,7 @@ const NavBar = () => {
           {!isTabletScreen && (
             <div style={{ display: "flex" }}>
               {/* Account Section */}
-              {isLoggedIn && <AccountButton />}
+              {isConnected && <AccountButton />}
 
               <SearchModal />
               {isChatBoxOpen === false ? (

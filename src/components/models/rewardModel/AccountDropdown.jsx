@@ -1,41 +1,59 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
-import { ReactComponent as OUT } from "../../../assets/modelImages/Frame (12).svg?react";
 import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
 import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
+import IMAGES from "../../../assets/images";
 
-const AccountDropdown = ({ userName }) => {
+const PROFILE_MENU_OPTIONS = [
+  { label: "Wallet", icon: IMAGES.Wallet, route: "/wallet" },
+  { label: "VIP", icon: IMAGES.Vip, route: "/vip", variant: "highlight" },
+  { label: "Affiliate", icon: IMAGES.Affilate, route: "/affiliate" },
+  { label: "Transactions", icon: IMAGES.Transactions, route: "/transactions" },
+  { label: "Casino Bets", icon: IMAGES.Table, route: "/casino-bets" },
+  { label: "Statistics", icon: IMAGES.Statistics, route: "/statistics" },
+  { label: "Settings", icon: IMAGES.Settings, route: "/settings" },
+  { label: "Live Support", icon: IMAGES.LiveSupport, route: "/support" },
+];
+
+const AccountDropdown = () => {
   const dispatch = useAppDispatch();
+
+  const handleClose = () => {
+    dispatch(setOpenDropdown(""));
+  };
+
+  const handleLogout = () => {
+    dispatch(setLoggedIn(false));
+    handleClose();
+  };
+
+  const renderOptionContent = (label, icon, variant) => (
+    <div className={`menu-option ${variant === "highlight" ? "menu-option--highlight" : ""}`}>
+      <span className="menu-icon">
+        <img src={icon} alt={label} />
+      </span>
+      <span className="menu-label">{label}</span>
+    </div>
+  );
 
   return (
     <StyledAccountDropdown>
-      <p className="hello-text">Hello, {userName}</p>
-
-      {ACCOUNT_DROPDOWN_OPTIONS.map((option, index) => (
-        <Link
-          className="dropdown-option link"
-          to={option.route}
-          key={index}
-          onClick={() => dispatch(setOpenDropdown(""))}
-        >
-          <option.icon />
-          <span>{option.label}</span>
-        </Link>
-      ))}
-
-      <Link
-        className="dropdown-option link"
-        to={"/"}
-        onClick={() => {
-          dispatch(setLoggedIn(false));
-          dispatch(setOpenDropdown(""));
-        }}
-      >
-        <OUT />
-        <span>Log Out</span>
-      </Link>
+      <div className="menu-wrapper">
+        {PROFILE_MENU_OPTIONS.map((option) => (
+          <button
+            type="button"
+            key={option.label}
+            className="menu-link"
+            onClick={handleClose}
+          >
+            {renderOptionContent(option.label, option.icon, option.variant)}
+          </button>
+        ))}
+        <button type="button" className="menu-link logout-button" onClick={handleLogout}>
+          {renderOptionContent("Log out", IMAGES.Logout)}
+        </button>
+      </div>
     </StyledAccountDropdown>
   );
 };
