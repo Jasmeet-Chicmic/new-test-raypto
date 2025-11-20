@@ -33,13 +33,14 @@ const MainHome = ({ update }) => {
   const { isConnected } = useAppKitAccount();
   return (
     <div className="@container">
-      {/* <Banner /> */}
-      <CasinoSlider />
-      {isConnected && (
+        {isConnected && (
         <div className="mt-4">
           <VipProgress />
         </div>
       )}
+      {/* <Banner /> */}
+      <CasinoSlider />
+    
 
       {/* Homepage main image area */}
 
@@ -55,27 +56,37 @@ const MainHome = ({ update }) => {
 
       {/* casino view */}
 
-      <CasinoSection />
+      <CasinoSection showRecommended={false} showArrows={false} />
+      <CasinoSection
+        title="Recently Played"
+        showRecommended={false}
+        showArrows={false}
+      />
+      <CasinoSection
+        title="Recommended Games"
+        showRecommended={false}
+        showArrows={false}
+      />
 
       {/* Crypto view */}
 
-      <CryptoSection />
+      {/* <CryptoSection /> */}
 
       {/* Bonus */}
 
-      <BonusCardSection />
+      {/* <BonusCardSection /> */}
 
       {/* Daily Bonuses */}
 
-      <BoxesSection />
+      {/* <BoxesSection /> */}
 
       {/* NFT LOOT BOXES */}
-
+{/* 
       <NTFSection
         title="NFT Lootboxes"
         buttonText="View All"
         buttonLink="/nft/lootboxes/play"
-      />
+      /> */}
 
       {/* table view */}
       <NewTableView />
