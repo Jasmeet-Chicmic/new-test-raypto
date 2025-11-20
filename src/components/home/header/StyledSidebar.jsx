@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
   width: 256px;
-  height: calc(100vh - 0px);
+  height: calc(100vh - 60px);
   flex: 0 0 auto;
   // background: #1a1d29;
   top: 0px;
@@ -185,7 +185,8 @@ export const StyledOpenedSidebar = styled.div`
 `;
 
 export const StyledClosedSidebar = styled.div`
-  height: calc(100vh - 0px);
+  // sidebar-menu-closed
+height: calc(100vh - 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -218,7 +219,7 @@ export const StyledClosedSidebar = styled.div`
   }
 
   .activated {
-    filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
+    filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
     color: rgb(255, 255, 193);
     text-shadow: rgb(255, 93, 0) 0px 0px 8px;
   }

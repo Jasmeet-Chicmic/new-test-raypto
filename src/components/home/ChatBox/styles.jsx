@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const StyledChatBoxContainer = styled.div`
+//chatbox
   width: 253px;
-  height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px - 0px)" : "calc(100vh - 0px)"};
+  height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px)" : "calc(100vh - 60px)"};
   // padding: 0px 16px 16px;
   display: flex;
   flex-direction: column;

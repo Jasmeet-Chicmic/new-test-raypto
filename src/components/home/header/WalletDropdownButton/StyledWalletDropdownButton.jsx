@@ -90,11 +90,7 @@ export const StyledWalletPanel = styled.div`
   border-radius: 6px;
   padding: 0px;
   z-index: 25;
-  // background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%);
-  background: rgba(60, 29, 68, 0.5);
-  border: 1px solid #355421;
-  box-shadow: 0px 3.47826px 13.0435px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(30px);
+  background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(40px) saturate(180%);
