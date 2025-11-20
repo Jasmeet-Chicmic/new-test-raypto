@@ -39,11 +39,22 @@ const MyPopover = ({
         {parentOption ? (
           <Link to={parentOption.sidebarUrl} className="link" onClick={onClick}>
             {parentOption.icon && (
-              <parentOption.icon
-                className={
-                  parentOption.sidebarUrl === selectedOption ? "activated" : ""
-                }
-              />
+              typeof parentOption.icon === "string" ? (
+                <img
+                  src={parentOption.icon}
+                  alt={`${parentOption.text} icon`}
+                  className={
+                    parentOption.sidebarUrl === selectedOption ? "activated" : ""
+                  }
+                  style={{ width: "24px", height: "24px" }}
+                />
+              ) : (
+                <parentOption.icon
+                  className={
+                    parentOption.sidebarUrl === selectedOption ? "activated" : ""
+                  }
+                />
+              )
             )}
             {/* <img src={IMAGES.hamburgerIcon} alt="treasure" /> */}
           </Link>
@@ -81,14 +92,27 @@ const MyPopover = ({
                     >
                       {option.icon && (
                         <div class="icon">
-                          <option.icon
-                            className={
-                              option.sidebarUrl === selectedOption
-                                ? "activated"
-                                : ""
-                            }
-                            style={{ marginLeft: "-4px" }}
-                          />
+                          {typeof option.icon === "string" ? (
+                            <img
+                              src={option.icon}
+                              alt={`${option.text} icon`}
+                              className={
+                                option.sidebarUrl === selectedOption
+                                  ? "activated"
+                                  : ""
+                              }
+                              style={{ width: "20px", height: "20px" }}
+                            />
+                          ) : (
+                            <option.icon
+                              className={
+                                option.sidebarUrl === selectedOption
+                                  ? "activated"
+                                  : ""
+                              }
+                              style={{ marginLeft: "-4px" }}
+                            />
+                          )}
                         </div>
                       )}
                       {option.text}

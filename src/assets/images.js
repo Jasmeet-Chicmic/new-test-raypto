@@ -31,9 +31,10 @@ import Transactions from "./icons/transactions.svg"
 import Vip from "./icons/vip.svg"
 import Wallet from "./icons/wallet.svg"
 import walletIcon from "./icons/wallet-icon.svg"
-
+import starIcon from "./icons/star-icon.svg"
 const IMAGES = {
     container1,
+    starIcon,
     exclamationIcon,
     hamburgerIcon,
     fullLogo,
