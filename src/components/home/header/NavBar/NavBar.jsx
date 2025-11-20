@@ -27,10 +27,10 @@ const NavBar = () => {
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
   const { isConnected } = useAppKitAccount();
   return (
-    <StyledNavBar className={`navbar ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : ""}`}>
+    <StyledNavBar className={`navbar ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
       <div
         // className="h-16 flex justify-between items-center p-0"
-        className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : ""}`}
+        className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
           width: "100%",

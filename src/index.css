@@ -19,6 +19,7 @@
 :root{
   --sidebar-width: 256px;
   --chatbox-width: 253px;
+  --sidebar-closed:72px;
 }
 
 body {
@@ -193,10 +194,22 @@ html::-webkit-scrollbar-thumb {
 .icon-img.activated{
   filter: invert(1) sepia(1) saturate(0) brightness(200);
 }
+.top-navbar {
+    padding: 10px;
+    max-height: 60px;
+}
 .sidebar-open .sidebar-open-full {
-    width: calc(100% - var(--sidebar-width)) !important;
+    width: calc(100% - var(--sidebar-width));
 }
-.chat-box-open .chat-box-open-full {
-    width: calc(100% - var(--chatbox-width)) !important;
+.sidebar-closed-small .sidebar-closed-small-full {
+    width: 100%;
 }
- 
+.sidebar-closed-small .chat-box-open-full.sidebar-closed-small-full{
+  width: calc(100% - var(--sidebar-closed));
+}
+.sidebar-closed-small .chat-box-open-full.sidebar-closed-small-full{
+  width: calc(100% - var(--sidebar-closed) - var(--sidebar-width));
+}
+.sidebar-open .chat-box-open-full.sidebar-open-full{
+    width: calc(100% - var(--sidebar-width) - var(--chatbox-width));
+}
