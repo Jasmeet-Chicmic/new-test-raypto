@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
-  width: 240px;
+  width: 256px;
   height: calc(100vh - 65px);
   flex: 0 0 auto;
   // background: #1a1d29;
@@ -18,7 +18,7 @@ export const StyledOpenedSidebar = styled.div`
   .sidebar-content {
     display: flex;
     flex-direction: column;
-    padding: 20px 16px;
+    // padding: 20px 16px;
     height: 100%;
     background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
     border: 1px solid #355421;
@@ -53,6 +53,7 @@ export const StyledOpenedSidebar = styled.div`
   .other-section {
     display: flex;
     flex-direction: column;
+    padding:0px 0 16px;
   }
 
   .option-sidebar {
@@ -106,6 +107,7 @@ export const StyledOpenedSidebar = styled.div`
     font-weight: 600;
     font-size: 15px;
     line-height: 18px;
+    text-shadow:  0px 2px 3px rgba(45, 114, 13, 0.6);
   }
 
   .icon-img {
@@ -126,9 +128,9 @@ export const StyledOpenedSidebar = styled.div`
 
   .info-text {
     width: 100%;
-    font-size: 14px;
+    font-size: 15px;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 16.8px;
   }
 
@@ -191,7 +193,7 @@ export const StyledClosedSidebar = styled.div`
   border: 1px solid #355421;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
 
-  width: 55px;
+  width: 72px;
   position: fixed;
   top: 64px;
   z-index: 10;
@@ -203,7 +205,7 @@ export const StyledClosedSidebar = styled.div`
     align-items: center;
     -webkit-box-pack: center;
     justify-content: center;
-    width: 55px;
+    width: 72px;
     height: 40px;
     cursor: pointer;
     user-select: none;

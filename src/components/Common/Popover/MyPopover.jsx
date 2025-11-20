@@ -5,6 +5,7 @@ import CryptoFuturesCoins from "../CryptoFuturesCoins/CryptoFuturesCoins";
 import { StyledPopover } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
+import IMAGES from "../../../assets/images";
 
 const MyPopover = ({
   parentOption,
@@ -44,6 +45,7 @@ const MyPopover = ({
                 }
               />
             )}
+            {/* <img src={IMAGES.hamburgerIcon} alt="treasure" /> */}
           </Link>
         ) : (
           <div className="link" onClick={onClick}>

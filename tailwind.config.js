@@ -1,9 +1,21 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
+    fontSize: {
+      base: "15px",
+      sm: "0.875rem",
+      lg: "1.125rem",
+      xl: "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+    },
     extend: {
-      colors: {},
+      fontFamily: {
+        inter: ["Inter", "sans-serif"],
+      },
+      colors: {
+        green: "#7AC753",
+      },
     },
   },
   plugins: [require("@tailwindcss/container-queries")],

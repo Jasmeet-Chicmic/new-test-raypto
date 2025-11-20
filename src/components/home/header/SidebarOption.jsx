@@ -34,14 +34,14 @@ const SidebarOption = ({
       >
         {Icon && (
           <div
-            style={{ color: isBiggerOption ? "#fff" : "" }}
+            style={{ color: isBiggerOption ? "#97B588" : "" }}
             className={`icon-img ${isActive ? "activated" : ""}`}
           >
             <Icon />
           </div>
         )}
         <span
-          style={{ color: isBiggerOption ? "#fff" : "" }}
+          style={{ color: isBiggerOption ? "#97B588" : "" }}
           className={`info-text ${isActive ? "activated" : ""}`}
         >
           {text}
