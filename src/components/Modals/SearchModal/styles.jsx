@@ -112,7 +112,8 @@ export const StyledSearchTrigger = styled.button`
 
   &.expanded {
     width: 220px;
-    padding: 4px 8px;
+    // width: 100%;
+    padding: 0px 0 0 15px;
   }
 
   input {
@@ -136,14 +137,16 @@ export const StyledSearchTrigger = styled.button`
   }
 
   .search-icon {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid rgba(92, 255, 135, 0.5);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, rgba(45, 115, 62, 0.2), rgba(18, 63, 33, 0.4));
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 50px;
     cursor: pointer;
 
     img {

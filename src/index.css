@@ -298,7 +298,7 @@ html::-webkit-scrollbar-thumb {
 
 .searchbar-top {
     position: relative;
-    padding: 0 20px 0 0;
+    padding: 0px 0 0;
 }
 
 .seachbox-icon {
@@ -321,11 +321,13 @@ html::-webkit-scrollbar-thumb {
     margin-right: 30px;
 }
 
-.searchbar-top button {
-    padding: 0px 30px 0 12px;
-    max-width: none;
-    height: 40px;
-}
 .searchbar-top button:hover {
     transform: none;
+}
+.searchbar-top button {
+    padding: 0px;
+    max-width: none;
+    height: 40px;
+    width: auto;
+    min-width: unset !important;
 }
