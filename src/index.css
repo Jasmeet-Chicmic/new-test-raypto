@@ -199,4 +199,10 @@ html::-webkit-scrollbar-thumb {
 .chat-box-open .chat-box-open-full {
     width: calc(100% - var(--chatbox-width)) !important;
 }
- 
+
+.info-text.hasdropdown {
+    color: white !important;
+}
+.arrow-dropdown * {
+    background: none !important;
+}
