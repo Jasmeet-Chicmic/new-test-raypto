@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import { DATA_CONTENT } from "../../../assets/MockData/mockData";
 import { ReactComponent as SEARCH_ICON } from "../../../assets/images/navbar-search-icon.svg?react";
-import Button from "../../Common/Buttons/Button";
 import ImagesSection from "../../Common/ImagesSection/ImagesSection";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";
 import CloseButtonModal from "../CloseButtonModal";
 import Modal from "../Modal";
 import ModalSidebar from "./ModalSidebar";
-import { StyledSearchContent } from "./styles";
+import { StyledSearchContent, StyledSearchTrigger } from "./styles";
 import { useAppSelector } from "../../../store/hooks";
 
 const SearchModal = () => {
@@ -32,12 +31,12 @@ const SearchModal = () => {
 
   return (
     <>
-      <Button
-        style={{ marginLeft: "1rem", marginRight: "1rem" }}
-        onClick={() => setIsOpen(true)}
-      >
-        <SEARCH_ICON />
-      </Button>
+      <StyledSearchTrigger type="button" onClick={() => setIsOpen(true)}>
+        <span className="placeholder">Search Your Game</span>
+        <span className="icon">
+          <SEARCH_ICON />
+        </span>
+      </StyledSearchTrigger>
 
       <Modal
         maxWidth={1408}
