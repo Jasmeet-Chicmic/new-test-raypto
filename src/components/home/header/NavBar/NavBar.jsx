@@ -11,6 +11,7 @@ import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 import Button from "../../../Common/Buttons/Button";
 import WalletConnectionModal from "../../../Common/Modals/WalletConnectionModal";
 import AccountButton from "../AccountButton/AccountButton";
+import NotificationButton from "../NotificationButton/NotificationButton";
 // import CashierModal from "./CashierModal/CashierModal";
 import CashierModal from "../../../Modals/CashierModals/CashierModal";
 import SearchModal from "../../../Modals/SearchModal/SearchModal";
@@ -96,9 +97,14 @@ const NavBar = () => {
           )}
 
           {!isTabletScreen && (
-            <div style={{ display: "flex" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               {/* Account Section */}
-              {isConnected && <AccountButton />}
+              {isConnected && (
+                <>
+                  <NotificationButton />
+                  <AccountButton />
+                </>
+              )}
 
               <SearchModal />
               {isChatBoxOpen === false ? (
