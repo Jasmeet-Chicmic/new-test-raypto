@@ -38,18 +38,32 @@ html {
   /* scroll-behavior: smooth; */
 }
 
-html::-webkit-scrollbar,
-.sidebar-content::-webkit-scrollbar{
+html::-webkit-scrollbar{
   width: 6px;
 }
 
-html::-webkit-scrollbar-track,
-.sidebar-content::-webkit-scrollbar-track {
+html::-webkit-scrollbar-track {
   background: #7ac753;
 }
 
-html::-webkit-scrollbar-thumb,
-.sidebar-content::-webkit-scrollbar-thum {
+html::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: #426e2c;
+}
+
+.custom-scroll{
+  overflow: auto;
+}
+
+.custom-scroll::-webkit-scrollbar{
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #7ac753;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
   border-radius: 6px;
   background: #426e2c;
 }
@@ -104,4 +118,20 @@ html::-webkit-scrollbar-thumb,
     width: 256px;
     background: #232821;
     height: 63px;
+}
+
+.chatboxmain{
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+}
+
+.message-item{
+  padding: 16px !important;
+  background: #222324 !important;
+  border-radius: 13px;
+}
+.message-text {
+    margin-top: 8px;
 }

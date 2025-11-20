@@ -30,10 +30,30 @@ import Table from "./icons/table.svg"
 import Transactions from "./icons/transactions.svg"
 import Vip from "./icons/vip.svg"
 import Wallet from "./icons/wallet.svg"
-import walletIcon from "./icons/wallet-icon.svg"
+import WalletIcon from "./icons/wallet-icon.svg"
+
+import CloseIcon from "./icons/close-icon.svg"
+import DownArrow from "./icons/down-arrow.svg"
+
+import User1 from "./images/users/User1.png"
+import User2 from "./images/users/User2.png"
+import User3 from "./images/users/User3.png"
+import User4 from "./images/users/User4.png"
+import User5 from "./images/users/User5.png"
+import User6 from "./images/users/User6.png"
+import User7 from "./images/users/User7.png"
 
 const IMAGES = {
     container1,
+    User1,
+    User2,
+    User3,
+    User4,
+    User5,
+    User6,
+    User7,
+    CloseIcon,
+    DownArrow,
     exclamationIcon,
     hamburgerIcon,
     fullLogo,
@@ -64,7 +84,7 @@ const IMAGES = {
     Vip,
     Wallet,
     Live,
-    walletIcon
+    WalletIcon
 }
 
 export default IMAGES;
