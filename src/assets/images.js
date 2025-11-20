@@ -34,6 +34,7 @@ import WalletIcon from "./icons/wallet-icon.svg"
 import starIcon from "./icons/star-icon.svg"
 import CloseIcon from "./icons/close-icon.svg"
 import DownArrow from "./icons/down-arrow.svg"
+import SendWhite from "./icons/send-white.svg"
 
 import User1 from "./images/users/User1.png"
 import User2 from "./images/users/User2.png"
@@ -43,14 +44,18 @@ import User5 from "./images/users/User5.png"
 import User6 from "./images/users/User6.png"
 import User7 from "./images/users/User7.png"
 
+import EmojiIcon from "./icons/emoji.png"
+
 const IMAGES = {
     User1,
     User2,
+    EmojiIcon,
     User3,
     User4,
     User5,
     User6,
     User7,
+    SendWhite,
     CloseIcon,
     DownArrow, 
     container1,

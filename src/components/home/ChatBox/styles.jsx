@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
 export const StyledChatBoxContainer = styled.div`
-  width: 340px;
+  width: 253px;
   height: ${(props) =>
     props.isTabletScreen ? "calc(100vh - 64px - 50px)" : "calc(100vh - 64px)"};
-  padding: 0px 16px 16px;
+  // padding: 0px 16px 16px;
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -25,7 +25,8 @@ export const StyledChatBoxContainer = styled.div`
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    margin-block: 10px;
+    margin-bottom: 18px;
+    padding:16px;
     gap: 10px;
   }
 
@@ -164,10 +165,10 @@ export const ChatContainer = styled.div`
   background: rgba(203, 215, 255, 0.03);
   border-radius: 6px;
 
-  img {
-    height: 12px;
-    width: 11px;
-  }
+  // img {
+  //   height: 12px;
+  //   width: 11px;
+  // }
 
   p {
     width: 30px;
@@ -223,14 +224,15 @@ export const SwitchContainer = styled.div`
 
 export const ImagePart = styled.div`
   display: inline-flex;
-  padding: 30px 40px;
+  padding: 15px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   border-radius: 8px;
-  background: rgba(15, 17, 26, 0.55);
-  margin: 0 auto;
-  width: 100%;
+  // background: rgba(60, 29, 68, 0.26);
+  background: #242422;
+  margin: 0 16px;
+  width: calc(100% - 32px);
 
   p {
     color: #b1b6c6;
@@ -263,8 +265,9 @@ export const MessageInput = styled.input`
 export const StyledIconSection = styled.div`
   display: flex;
   justify-content: space-between;
-  margin: 12px auto;
+  margin: 16px auto 0;
   width: 100%;
+  gap:10px;
   position: relative;
 
   & > div {
@@ -273,15 +276,15 @@ export const StyledIconSection = styled.div`
     gap: 12px;
   }
 
-  img {
-    width: 21px;
-    height: 20px;
-    flex-shrink: 0;
-  }
+  // img {
+  //   width: 21px;
+  //   height: 20px;
+  //   flex-shrink: 0;
+  // }
 
   p {
     width: 37px;
-    color: #b1b6c6;
+    // color: #ffffff;
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
@@ -290,9 +293,9 @@ export const StyledIconSection = styled.div`
   }
 
   .emoji {
-    width: 21px;
-    height: 20px;
-    flex-shrink: 0;
+    // width: 21px;
+    // height: 20px;
+    // flex-shrink: 0;
   }
 
   .emoji-button {
@@ -315,9 +318,9 @@ export const StyledIconSection = styled.div`
   }
 
   .settings {
-    width: 13px;
-    height: 13px;
-    flex-shrink: 0;
+    // width: 13px;
+    // height: 13px;
+    // flex-shrink: 0;
   }
 
   .info {
@@ -327,31 +330,33 @@ export const StyledIconSection = styled.div`
 
     .info-value {
       width: 24px;
-      color: #b1b6c6;
+      color: #97B588;
       font-size: 12px;
       font-style: normal;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 14.4px;
       text-transform: uppercase;
     }
 
     .send-button {
       display: inline-flex;
-      padding: 4px 8px;
-      align-items: flex-start;
+      padding: 8px 16px;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
-      border-radius: 6px;
-      background: #86f454;
-      box-shadow: 0px 0px 10px 0px rgba(118, 255, 25, 0.4);
-      cursor: pointer;
-
-      color: #141722;
-      font-size: 12px;
+      color: #fff;
+      font-weight: 600;
       font-style: normal;
-      font-weight: 400;
-      line-height: 14.4px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      font-size: 12px;
+      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25), inset 0px 1.62069px 3.24138px #C9FFB1, inset 0px -1.62069px 0px #48AE25;
+      border-radius: 6px;
+      cursor: pointer;
+      filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
+      img{
+        filter:invert(0) brightness(100%) contrast(100%);
+      }
+      
 
       &:not(:disabled) {
         &:hover {
@@ -360,7 +365,7 @@ export const StyledIconSection = styled.div`
       }
 
       &:disabled {
-        opacity: 0.5;
+        // opacity: 0.8;
         cursor: default;
       }
     }
