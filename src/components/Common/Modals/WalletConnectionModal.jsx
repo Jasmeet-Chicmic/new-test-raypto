@@ -38,11 +38,21 @@ const WalletConnectionModal = ({ buttonText }) => {
   };
 
   useEffect(() => {
-    if (isConnected && address && lastWalletRef.current !== address) {
-      lastWalletRef.current = address;
-      handleLogin(address);
+    if (isConnected && address) {
+      // If token already exists, skip login API call
+      if (token) {
+        setWalletVerified(true);
+        lastWalletRef.current = address;
+        return;
+      }
+      
+      // Only call login if wallet address has changed and no token exists
+      if (lastWalletRef.current !== address) {
+        lastWalletRef.current = address;
+        handleLogin(address);
+      }
     }
-  }, [isConnected, address]);
+  }, [isConnected, address, token]);
 
   useEffect(() => {
     if (!isConnected || !token) {
