@@ -61,7 +61,13 @@ import User7 from "./images/users/User7.png"
 import EmojiIcon from "./icons/emoji.png"
 import FooterLogo from "./images/footer-logo.png"
 
-
+import BlackJackBanner from "./images/games/black-jack-banner.png"
+import CrashBanner from "./images/games/crash-banner.png"
+import DailyLotteryBanner from "./images/games/daily-lottery-banner.png"
+import PlinkoBanner from "./images/games/plinko-banner.png"
+import ProgressivePlayBanner from "./images/games/progressive-play-banner.png"
+import SlotBanner from "./images/games/slot-banner.png"
+import VideoSlotBanner from "./images/games/video-slot-banner.png"
 import profileIcon from "./icons/profile.png"
 const IMAGES = {
     User1,
@@ -124,7 +130,14 @@ const IMAGES = {
     SidebarTable,
     SidebarVip,
     SidebarSlots,
-    SidebarEarphone
+    SidebarEarphone,
+    BlackJackBanner,
+    CrashBanner,
+    DailyLotteryBanner,
+    PlinkoBanner,
+    ProgressivePlayBanner,
+    SlotBanner,
+    VideoSlotBanner
 }
 
 export default IMAGES;

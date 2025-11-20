@@ -10,5 +10,5 @@ export const StyledSlider = styled.div`
   }
 
   width: 100%;
-  gap: 12px;
+  gap: 0px;
 `;
