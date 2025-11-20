@@ -101,7 +101,7 @@ const NavBar = () => {
               <SearchModal />
               {isChatBoxOpen === false ? (
                 <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                  <MESSAGE_ICON />
+                  {/* <MESSAGE_ICON /> */}
                 </Button>
               ) : null}
             </div>

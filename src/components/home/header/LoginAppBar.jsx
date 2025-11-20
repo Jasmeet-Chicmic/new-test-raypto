@@ -856,7 +856,7 @@ const LoginAppBar = () => {
             <div
               style={{
                 height: "625px",
-                background: "#1F2330",
+                // background: "#1F2330",
                 width: "420px",
                 position: "absolute",
                 top: "3.9pc",
@@ -895,7 +895,7 @@ const LoginAppBar = () => {
                 top: "3.7pc",
                 left: "91.3pc",
                 cursor: "pointer",
-                background: "#1F2330",
+                // background: "#1F2330",
                 borderRadius: "6px",
                 boxShadow: " 0px 5px 8px 0px rgba(0, 0, 0, 0.25)",
                 width: "200px",

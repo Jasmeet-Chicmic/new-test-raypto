@@ -6,7 +6,7 @@ export const StyleProfile = styled.div`
   width: 100%;
   max-width: 1170px;
   gap: 12px;
-  background: #1a1d29;
+  // background: #1a1d29;
   color: #b1b6c6;
 
   .section-container {

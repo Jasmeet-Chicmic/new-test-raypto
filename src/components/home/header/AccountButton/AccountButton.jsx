@@ -72,7 +72,7 @@ const AccountButton = () => {
               position: "absolute",
               top: isTabletScreen ? "auto" : "50px",
               bottom: isTabletScreen ? "50px" : "auto",
-              background: "#1F2330",
+              // background: "#1F2330",
               borderRadius: "6px",
               boxShadow: " 0px 5px 8px 0px rgba(0, 0, 0, 0.25)",
               width: "200px",

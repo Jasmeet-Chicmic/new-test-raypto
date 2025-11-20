@@ -35,7 +35,7 @@ export const ContentLayout = styled.div`
   max-width: 1170px;
   padding: ${({ isTabletScreen }) =>
     isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
-  background: #1a1d29;
+  // background: #1a1d29;
 `;
 
 export const SportsContentLayout = styled.div`
@@ -46,5 +46,5 @@ export const SportsContentLayout = styled.div`
   flex: 1;
   padding: ${({ isTabletScreen }) =>
     isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
-  background: #1a1d29;
+  // background: #1a1d29;
 `;

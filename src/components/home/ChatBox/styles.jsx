@@ -10,7 +10,7 @@ export const StyledChatBoxContainer = styled.div`
   position: fixed;
   right: 0;
   top: 64px;
-  background: #1f2330;
+  // background: #1f2330;
   z-index: 8;
 
   color: #b1b6c6;
