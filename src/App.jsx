@@ -116,7 +116,18 @@ const routesContentLayout = [
   { path: "/casino4", component: Casino },
   { path: "/casino5", component: Casino },
   { path: "/casino6", component: Casino },
-  { path: "/casino7", component: Casino },
+  { path: "/casino8", component: Casino },
+  { path: "/casino9", component: Casino },
+  { path: "/casino10", component: Casino },
+  { path: "/casino11", component: Casino },
+  { path: "/casino12", component: Casino },
+  { path: "/casino13", component: Casino },
+  { path: "/casino14", component: Casino },
+  { path: "/casino15", component: Casino },
+  { path: "/casino16", component: Casino },
+  { path: "/casino17", component: Casino },
+  { path: "/casino18", component: Casino },
+
 ];
 
 const routesAccountLayout = [
