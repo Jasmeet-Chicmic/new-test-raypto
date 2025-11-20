@@ -57,7 +57,7 @@ import CASINO_IMG_3 from "../../assets/images/IMAGE (16).png";
 import CASINO_IMG_4 from "../../assets/images/IMAGE (17).png";
 import CASINO_IMG_5 from "../../assets/images/IMAGE (18).png";
 import CASINO_IMG_6 from "../../assets/images/IMAGE (19).png";
-import MINE_COVER_IMG from "../../assets/images/mine-cover.avif";
+import MINE_COVER_IMG from "../../assets/images/mine-cover.png";
 import KENO_COVER_IMG from "../../assets/images/keno-cover.avif";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
 import { ROUTES } from "../../constants/routes.ts";
@@ -253,13 +253,49 @@ const cardsArray = [
     subcategories: ["Evolution", "Original"],
     path: ROUTES.MINES,
   },
+  // {
+  //   id: 2,
+  //   name: "Keno",
+  //   img: KENO_COVER_IMG,
+  //   subcategories: ["Original"],
+  //   path: ROUTES.KENO,
+  // },
   {
-    id: 2,
-    name: "Keno",
-    img: KENO_COVER_IMG,
+    id: 3,
+    name: "Blackjack",
+    img: IMAGES_ALIAS.BlackJackBanner,
     subcategories: ["Original"],
-    path: ROUTES.KENO,
+    path: ROUTES.BLACKJACK,
   },
+  {
+    id: 4,
+    name: "Crash",
+    img: IMAGES_ALIAS.CrashBanner,
+    subcategories: ["Original"],
+    path: ROUTES.CRASH,
+  },
+  {
+    id: 5,
+    name: "Daily Lottery",
+    img: IMAGES_ALIAS.DailyLotteryBanner,
+    subcategories: ["Original"],
+    path: ROUTES.DAILY_LOTTERY,
+  },
+  {
+    id: 6,
+    name: "Plinko",
+    img: IMAGES_ALIAS.PlinkoBanner,
+    subcategories: ["Original"],
+    path: ROUTES.PLINKO,
+  },
+  {
+    id: 7,
+    name: "Progressive Play",
+    img: IMAGES_ALIAS.ProgressivePlayBanner,
+    subcategories: ["Original"],
+    path: ROUTES.PROGRESSIVE_PLAY,
+  },
+
   // {
   //   id: 2,
   //   name: "Wanted Dead or a Wild",
@@ -293,10 +329,10 @@ const cardsArray = [
 ];
 
 const cardsArray1 = [...cardsArray];
-// for (let i = 0; i < 5; i++) {
-//   cardsArray1.push(...cardsArray);
-//   cardsArray1.push(...cardsArray);
-// }
+for (let i = 0; i < 5; i++) {
+  cardsArray1.push(...cardsArray.slice(1));
+  cardsArray1.push(...cardsArray.slice(1));
+}
 export const DATA_CONTENT = {
   categories: [
     {
