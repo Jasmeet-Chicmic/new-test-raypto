@@ -376,13 +376,11 @@ export const StyledCardMessage = styled.div`
   position: relative;
   padding: 8px;
   background: rgba(203, 215, 255, 0.03);
-  border-radius: 6px;
+  // border-radius: 6px;
   margin-bottom: 8px;
 
   .container-name {
-    align-items: center;
     cursor: pointer;
-    column-gap: 5.5794px;
     font-size: 13px;
     overflow: hidden;
     white-space: nowrap;
@@ -396,10 +394,10 @@ export const StyledCardMessage = styled.div`
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 19.5px;
-      width: 19.5px;
-      min-height: 19.5px;
-      height: 19.5px;
+      min-width: 42px;
+      width: 42px;
+      min-height: 42px;
+      height: 42px;
 
       img {
         width: 80%;
@@ -419,9 +417,15 @@ export const StyledCardMessage = styled.div`
 
   .message {
     vertical-align: middle;
-    line-height: 22px;
-    font-weight: 500;
+    line-height: 15px;
+    font-weight: 600;
     font-style: normal;
-    font-size: 13px;
+    font-size: 12px;
+    color: #93949D;
+    white-space: normal;
+    overflow-wrap: break-word;
+    // word-break: break-all;
+    text-transform: none;
+    margin-bottom:8px;
   }
 `;

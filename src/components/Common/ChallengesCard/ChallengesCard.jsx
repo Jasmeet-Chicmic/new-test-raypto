@@ -4,6 +4,7 @@ import { StyleChallengesCard } from "./styles";
 import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
 import CHALLENGES_ROLLBIT from "../../../assets/images/roll-bit-challenges.webp";
 import FEATURED_TITLE from "../../../assets/images/tile-label-featured.svg";
+import IMAGES from "../../../assets/images";
 
 const ChallengesCard = () => {
   return (
@@ -21,7 +22,7 @@ const ChallengesCard = () => {
           <div class="key">Creator</div>
           <div class="value" size="12">
             <div size="18" class="rank-icon">
-              <img src={RANK_ICON} alt="Gold 1" scale="0.72" />
+              <img src={IMAGES.usericon} alt="Gold 1" scale="0.72" />
             </div>
             <div class="name">Razer</div>
           </div>

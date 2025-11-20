@@ -82,7 +82,7 @@ const SideBar = () => {
   if (isTabletScreen && !isSidebarOpen) return null;
 
   return isSidebarOpen ? (
-    <StyledOpenedSidebar>
+    <StyledOpenedSidebar className="custom-scroll">
       <div className="sidebar-content">
         <div className="main-logo-container justify-between items-center flex">
           <img src={IMAGES.fullLogo} alt="treasure" />
@@ -106,7 +106,7 @@ const SideBar = () => {
               <span className=""></span>
             )}
 
-            <div className="other-section flex border-b border-green">
+            <div className="other-section flex border-b border-green/30">
               {section.options.map((option, optionIndex) => (
                 <>
                   <SidebarOption

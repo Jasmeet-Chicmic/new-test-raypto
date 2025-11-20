@@ -21,6 +21,7 @@ import {
 } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setChatBoxCollapsed } from "../../../store/slices/uiSlice";
+import IMAGES from "../../../assets/images";
 
 const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const { pathname } = useLocation();
@@ -91,6 +92,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     <>
       {isChatBox ? (
         <StyledChatBoxContainer
+        className="chatboxmain"
           isTabletScreen={isTabletScreen}
           style={{
             padding: pathname.includes("/sports")
@@ -99,7 +101,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
             width: isChatBoxCollapsed ? "248px" : "340px",
           }}
         >
-          <div className="top-actions-container">
+          <div className="top-actions-container border-b border-green/30">
             <div className="chat-trades">
               <div
                 className={`btn-chatbox ${
@@ -110,7 +112,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 <MSG />
                 Chat
               </div>
-              <div
+              {/* <div
                 className={`btn-chatbox ${
                   activeButton === "trades" ? "active-btn" : ""
                 }`}
@@ -120,21 +122,24 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 <CANDLE_ICON className="switch-icon" />
                 Trades
                 <ARROW_DOWN className="arrow-icon" />
-              </div>
+              </div> */}
             </div>
 
             <SwitchContainer>
               <div className="container-buttons">
-                <COLLAPSE
+                {/* <COLLAPSE
                   className={`collapse-icon ${
                     isChatBoxCollapsed ? "collapsed" : ""
                   }`}
                   onClick={handleCollapse}
-                />
-                <CROSS
+                /> */}
+                <button>
+                  <img src={IMAGES.CloseIcon} alt="close" onClick={() => setIsChatBox(false)} />
+                </button>
+                {/* <CROSS
                   className="cross-icon"
                   onClick={() => setIsChatBox(false)}
-                />
+                /> */}
               </div>
             </SwitchContainer>
           </div>
