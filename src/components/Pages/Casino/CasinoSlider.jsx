@@ -46,11 +46,8 @@ const PromoCard = styled.article`
   flex-direction: column;
   justify-content: flex-end;
   max-height: 444px;
-  background: ${({ $fallback }) => $fallback};
+  background: #00ff85;
   grid-area: ${({ $area }) => $area};
-  background-image: ${({ $image }) => ($image ? `url(${$image})` : "none")};
-  background-size: cover;
-  background-position: center;
   color: #fff;
   isolation: isolate;
 
@@ -61,6 +58,17 @@ const PromoCard = styled.article`
     background: linear-gradient(180deg, rgba(7, 12, 19, 0.2) 0%, rgba(4, 7, 12, 0.85) 100%);
     z-index: 0;
   }
+`;
+
+const CardImage = styled.img`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1;
 `;
 
 const CardContent = styled.div`
@@ -212,8 +220,8 @@ const PromoSlide = ({ cards }) => {
   return (
     <PromoGrid $columns={config.columns} $rows={config.rows} $areas={config.areas}>
       {limitedCards.map((card, index) => (
-        <PromoCard key={card.id ?? index} $area={`card${index}`} $image={card.image} $fallback={FALLBACK_BACKGROUNDS[index % FALLBACK_BACKGROUNDS.length]}>
-            {/* {card.image && <img src={card.image} alt={card.headline} />} */}
+        <PromoCard key={card.id ?? index} $area={`card${index}`}>
+          {card.image && <CardImage src={card.image} alt={card.headline || ""} />}
           <CardContent>
             {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null}
             {card.headline ? <h3>{card.headline}</h3> : null}
