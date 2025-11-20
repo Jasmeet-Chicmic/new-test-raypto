@@ -4,58 +4,134 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProvider";
 import walletIcon from '../../../assets/images/wallet-icon.svg';
 import { useEffect, useRef, useState } from "react";
-import { useLoginMutation } from "../../../store/api/authApi";
-import { useAppSelector } from "../../../store/hooks";
+// import { useLoginMutation } from "../../../store/api/authApi";
+// import { useAppSelector } from "../../../store/hooks";
 import WalletProfileModal from "./WalletProfileModal";
+
+const PROFILE_SKIPPED_KEY = "wallet_profile_skipped";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount();
-  const [login, { isLoading }] = useLoginMutation();
-  const token = useAppSelector((state) => state.auth.token);
+  // const [login, { isLoading }] = useLoginMutation();
+  // const token = useAppSelector((state) => state.auth.token);
   const lastWalletRef = useRef(null);
   const [walletVerified, setWalletVerified] = useState(false);
   const [isProfileModalOpen, setProfileModalOpen] = useState(false);
   const [profileCompleted, setProfileCompleted] = useState(false);
   const [isProfileSubmitting, setProfileSubmitting] = useState(false);
+  const [profileSkipped, setProfileSkipped] = useState(false);
 
-  const handleLogin = async (walletAddress) => {
+  // Check if profile was skipped for current wallet address
+  const checkProfileSkipped = (walletAddress) => {
+    if (!walletAddress) return false;
     try {
-      const response = await login({ wallet: walletAddress }).unwrap();
-      if (response?.status && response?.data?.token) {
-        setWalletVerified(true);
-        if (!profileCompleted) {
-          setProfileModalOpen(true);
-        }
-      } else {
-        throw new Error("Invalid login response");
-      }
+      const skippedWallets = JSON.parse(localStorage.getItem(PROFILE_SKIPPED_KEY) || "[]");
+      return skippedWallets.includes(walletAddress.toLowerCase());
     } catch (error) {
-      console.error("Wallet login failed:", error);
-      setWalletVerified(false);
-      lastWalletRef.current = null;
-      disconnectWallet();
+      console.error("Error reading profile skipped state:", error);
+      return false;
     }
   };
 
-  useEffect(() => {
-    if (isConnected && address && lastWalletRef.current !== address) {
-      lastWalletRef.current = address;
-      handleLogin(address);
+  // Mark profile as skipped for current wallet address
+  const markProfileAsSkipped = (walletAddress) => {
+    if (!walletAddress) return;
+    try {
+      const skippedWallets = JSON.parse(localStorage.getItem(PROFILE_SKIPPED_KEY) || "[]");
+      const addressLower = walletAddress.toLowerCase();
+      if (!skippedWallets.includes(addressLower)) {
+        skippedWallets.push(addressLower);
+        localStorage.setItem(PROFILE_SKIPPED_KEY, JSON.stringify(skippedWallets));
+      }
+      setProfileSkipped(true);
+    } catch (error) {
+      console.error("Error saving profile skipped state:", error);
     }
-  }, [isConnected, address]);
+  };
+
+  // TODO: Add login API logic in future
+  // const handleLogin = async (walletAddress) => {
+  //   try {
+  //     const response = await login({ wallet: walletAddress }).unwrap();
+  //     if (response?.status && response?.data?.token) {
+  //       setWalletVerified(true);
+  //       if (!profileCompleted) {
+  //         setProfileModalOpen(true);
+  //       }
+  //     } else {
+  //       throw new Error("Invalid login response");
+  //     }
+  //   } catch (error) {
+  //     console.error("Wallet login failed:", error);
+  //     setWalletVerified(false);
+  //     lastWalletRef.current = null;
+  //     disconnectWallet();
+  //   }
+  // };
 
   useEffect(() => {
-    if (!isConnected || !token) {
+    if (isConnected && address) {
+      // Set wallet as verified when connected
+      setWalletVerified(true);
+      
+      // Check if profile was previously skipped for this wallet
+      const wasSkipped = checkProfileSkipped(address);
+      setProfileSkipped(wasSkipped);
+      
+      // Show profile modal only if:
+      // 1. Wallet address changed
+      // 2. Profile not completed
+      // 3. Profile was not previously skipped
+      if (lastWalletRef.current !== address && !profileCompleted && !wasSkipped) {
+        lastWalletRef.current = address;
+        setProfileModalOpen(true);
+      } else if (lastWalletRef.current !== address) {
+        lastWalletRef.current = address;
+      }
+    } else {
+      // Reset when wallet is disconnected
       setWalletVerified(false);
       lastWalletRef.current = null;
       setProfileModalOpen(false);
       setProfileCompleted(false);
+      setProfileSkipped(false);
     }
-  }, [isConnected, token]);
+  }, [isConnected, address, profileCompleted]);
+
+  // TODO: Add login API logic in future
+  // useEffect(() => {
+  //   if (isConnected && address) {
+  //     // If token already exists, skip login API call
+  //     if (token) {
+  //       setWalletVerified(true);
+  //       lastWalletRef.current = address;
+  //       return;
+  //     }
+  //     
+  //     // Only call login if wallet address has changed and no token exists
+  //     if (lastWalletRef.current !== address) {
+  //       lastWalletRef.current = address;
+  //       handleLogin(address);
+  //     }
+  //   }
+  // }, [isConnected, address, token]);
+
+  // useEffect(() => {
+  //   if (!isConnected || !token) {
+  //     setWalletVerified(false);
+  //     lastWalletRef.current = null;
+  //     setProfileModalOpen(false);
+  //     setProfileCompleted(false);
+  //   }
+  // }, [isConnected, token]);
 
   const handleSkipProfile = () => {
     setProfileModalOpen(false);
     setProfileCompleted(true);
+    // Mark profile as skipped for this wallet address
+    if (address) {
+      markProfileAsSkipped(address);
+    }
   };
 
   const handleProfileSubmit = async (values) => {
@@ -80,7 +156,7 @@ const WalletConnectionModal = ({ buttonText }) => {
       <StyledRegisterModal>
         <button type="button" className="register-button uppercase" onClick={() => openAppKitModal()}>
         <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
-        <span>{isLoading ? "Connecting..." : label}</span>
+        <span>{label}</span>
         </button>
       </StyledRegisterModal>
 
