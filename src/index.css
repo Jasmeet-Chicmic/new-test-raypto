@@ -16,6 +16,11 @@
   }
 }
 
+:root{
+  --sidebar-width: 256px;
+  --chatbox-width: 253px;
+}
+
 body {
   /* font-family: "Geogrotesque Cyr SemiBold", sans-serif; */
   background-color: #1D1E20;
@@ -188,13 +193,10 @@ html::-webkit-scrollbar-thumb {
 .icon-img.activated{
   filter: invert(1) sepia(1) saturate(0) brightness(200);
 }
-/* .custom-scroll.sidebar-scroll {
-    height: calc(100% - 68px);
-    margin-top: 62px !important;
-} */
-
 .sidebar-open .sidebar-open-full {
-    width: calc(100% - 256px) !important;
-    left: 256px !important;
-    right: 0px;
+    width: calc(100% - var(--sidebar-width)) !important;
 }
+.chat-box-open .chat-box-open-full {
+    width: calc(100% - var(--chatbox-width)) !important;
+}
+ 

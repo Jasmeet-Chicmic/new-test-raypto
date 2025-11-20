@@ -147,9 +147,9 @@ function App() {
     <BrowserRouter>
       <AppKitProvider>
         <ScrollToTop />
-        <SideBar />
-        <PageLayout>
-          <NavBar />
+        <SideBar className="main-sidebar"/>
+        <PageLayout className="main-page-layout">
+          <NavBar className="main-navigation-bar" />
           <Routes>
             {routesSportsLayout.map((route) => (
               <Route
@@ -165,6 +165,7 @@ function App() {
           </Routes>
 
           <Routes>
+
             {routesContentLayout.map((route) => (
               <Route
                 key={route.path}

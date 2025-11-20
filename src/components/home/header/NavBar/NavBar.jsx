@@ -33,12 +33,13 @@ const NavBar = () => {
         className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : ""}`}
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
-          width: "calc(100% - 0px)",
-          marginleft: "0px",
+          width: "100%",
+          // marginleft: "0px",
           position: "fixed",
           top: "0",
-          left: "0px",
-          right: "0",
+          left: "auto",
+          maxHeight: "64px",
+          right: "auto",
           background: "linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%)",
           zIndex: 11,
         }}
@@ -92,13 +93,13 @@ const NavBar = () => {
           </>
         )}
 
-        <div style={{ display: "flex", alignItems: "center" }}>
+        <div className="top-navbar" style={{ display: "flex", alignItems: "center" }}>
           {!isLoggedIn && (
             <WalletConnectionModal buttonText="Connect Wallet" />
           )}
 
           {!isTabletScreen && (
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               {/* Account Section */}
               {isConnected && (
                 <>
@@ -108,7 +109,7 @@ const NavBar = () => {
                 </>
               )}
 
-              <SearchModal />
+              <SearchModal className="search-btn" />
               {isChatBoxOpen === false ? (
                 <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                   {/* <MESSAGE_ICON /> */}

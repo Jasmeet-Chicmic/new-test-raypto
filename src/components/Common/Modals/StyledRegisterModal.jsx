@@ -22,7 +22,7 @@ export const StyledRegisterModal = styled.div`
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
     border-radius: 6px;
     width: 100%;
-    margin: 24px 0px;
+    // margin: 24px 0px;
 
     &:hover {
       filter: brightness(110%);

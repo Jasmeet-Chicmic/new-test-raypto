@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
 import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg?react";
 import { DropdownBtn } from "../../Common/Buttons/DropdownBtn";
+import IMAGES from "../../../assets/images";
 
 const SidebarOption = ({
   icon: Icon,
@@ -69,7 +70,7 @@ const SidebarOption = ({
         {hasDropdown && (
           <div>
             <DropdownBtn onClick={handleDropdownClick}>
-              {isOpenedDropdown ? <ARROW_UP /> : <ARROW_DOWN />}
+              {isOpenedDropdown ? <><img src={IMAGES.DownArrow} alt="arrow-up"/> </> : <><img src={IMAGES.UpArrow} alt="arrow-up"/> </>}
             </DropdownBtn>
           </div>
         )}
