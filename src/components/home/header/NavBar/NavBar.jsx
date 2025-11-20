@@ -95,28 +95,37 @@ const NavBar = () => {
             )}
 
             <div className="top-navbar" style={{ display: "flex", alignItems: "center" }}>
-              {!isLoggedIn && (
-                <WalletConnectionModal buttonText="Connect Wallet" />
-              )}
+              <div className="logo">
+                <img src={FULL_LOGO} alt="logo" />
+              </div>
+              
 
               {!isTabletScreen && (
-                <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                  {/* Account Section */}
-                  {isConnected && (
-                    <>
-                      <WalletDropdownButton />
-                      <NotificationButton />
-                      <AccountButton />
-                    </>
-                  )}
-
-                  <SearchModal className="search-btn" />
-                  {isChatBoxOpen === false ? (
+                <>
+                  <div className="top-buttons" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <div className="wallet-currency">
+                          {isConnected &&<WalletDropdownButton />}
+                        </div>
+                        <div className="header-search">
+                          <SearchModal className="search-btn" />
+                        </div>
+                        <div className="notifications">
+                          {isConnected &&<NotificationButton />}
+                        </div>
+                        <div className="profile-details">
+                          {isConnected &&<AccountButton />}
+                        </div>
+                  </div>
+                  <div>
                     <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                      {/* <MESSAGE_ICON /> */}
-                    </Button>
-                  ) : null}
-                </div>
+                        {/* <MESSAGE_ICON /> */}
+                      </Button>
+                  </div>
+                </>
+              )}
+
+              {!isLoggedIn && (
+                <WalletConnectionModal buttonText="Connect Wallet" />
               )}
             </div>
         </div>
