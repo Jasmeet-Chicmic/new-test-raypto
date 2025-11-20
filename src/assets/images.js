@@ -76,8 +76,15 @@ import VideoSlotBanner from "./images/games/video-slot-banner.png"
 import profileIcon from "./icons/profile.png"
 import Game from "./icons/game.svg"
 import DICE from "./icons/dice.svg"
+
+import WalletIcon2 from "./icons/wallet-icon2.svg"
+
+import CurrencySol from "./currency/sol.svg"
+
 const IMAGES = {
     User1,
+    WalletIcon2,
+    CurrencySol,
     ChatIcon,
     SearchIcon,
     gamepadIcon,

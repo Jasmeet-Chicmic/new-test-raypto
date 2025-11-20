@@ -121,9 +121,12 @@ export const StyledSearchTrigger = styled.button`
     border: none;
     background: transparent;
     color: #d0e0cc;
+    height:30px;
     font-size: 0.92rem;
     opacity: 0;
     width: 0;
+    // position: absolute;
+    outline: none;
     transition: width 0.25s ease, opacity 0.25s ease;
 
     &::placeholder {

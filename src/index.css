@@ -65,10 +65,12 @@ html {
 
 html::-webkit-scrollbar {
   width: 6px;
+  border-radius: 6px;
 }
 
 html::-webkit-scrollbar-track {
   background: #7ac753;
+  border-radius: 6px;
 }
 
 html::-webkit-scrollbar-thumb {
@@ -78,17 +80,23 @@ html::-webkit-scrollbar-thumb {
 
 .custom-scroll {
   overflow: auto;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar {
+.custom-scroll::-webkit-scrollbar,
+.currency-list::-webkit-scrollbar {
   width: 6px;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar-track {
+.custom-scroll::-webkit-scrollbar-track,
+.currency-list::-webkit-scrollbar-track {
   background: #7ac753;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar-thumb {
+.custom-scroll::-webkit-scrollbar-thumb,
+.currency-list::-webkit-scrollbar-thumb {
   border-radius: 6px;
   background: #426e2c;
 }
@@ -331,12 +339,36 @@ html::-webkit-scrollbar-thumb {
     width: auto;
     min-width: unset !important;
 }
+.searchbar-top button input:focus{
+    outline:none !important;
+    border:none !important;
+}
 .chatbox-footer input:focus{
   border: 1px solid #4AAF27 !important;
 }
 
 .wallet-currency{  
-  background: #3C1D4442;
+  background: #1C201A;
   border-radius: 6px;
-  padding: 6px 15px;
+  border-radius: 6px;
+  padding: 4px 4px 4px 8px;
+  filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5));
+}
+.page-container{
+    max-width: 100%;
+    margin-left: 11%;
+}
+.main-page-container{
+    max-width: 75%;
+    margin: 0 auto;
+}
+
+.search-bar::placeholder{
+  color:#7AC753 !important;
+}
+
+.wallet-settings{
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 0px 0px 6px 6px;
 }

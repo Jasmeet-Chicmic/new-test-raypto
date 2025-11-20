@@ -32,9 +32,8 @@ export const ContentLayout = styled.div`
   justify-content: space-between;
   margin: 0px auto;
   width: 100%;
-  max-width: 1170px;
-  padding: ${({ isTabletScreen }) =>
-    isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
+  // padding: ${({ isTabletScreen }) => isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
+  // max-width: 1170px;
   // background: #1a1d29;
 `;
 
@@ -44,7 +43,6 @@ export const SportsContentLayout = styled.div`
   justify-content: space-between;
   width: 100%;
   flex: 1;
-  padding: ${({ isTabletScreen }) =>
-    isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
+  // padding: ${({ isTabletScreen }) => isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
   // background: #1a1d29;
 `;

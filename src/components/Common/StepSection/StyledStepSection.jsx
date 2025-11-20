@@ -4,8 +4,8 @@ import ARROW_HOME from "../../../assets/images/IMAGE (1).png";
 export const StyledStepSection = styled.div`
   margin: 0px auto;
   width: 100%;
-  max-width: 1040px;
-  padding: 24px 24px 48px;
+  // max-width: 1040px;
+  // padding: 24px 24px 48px;
   color: #b1b6c6;
 
   .class-1 {

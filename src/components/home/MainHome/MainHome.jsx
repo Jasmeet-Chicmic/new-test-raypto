@@ -32,65 +32,69 @@ const steps = [
 const MainHome = ({ update }) => {
   const { isConnected } = useAppKitAccount();
   return (
-    <div className="@container">
-        {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
+    <>
+      <div className="main-page-container">
+        <div className="@container">
+          {isConnected && (
+          <div className="mt-4">
+            <VipProgress />
+          </div>
+        )}
+        {/* <Banner /> */}
+        <CasinoSlider />
+      
+
+        {/* Homepage main image area */}
+
+        {/* <StepsSection
+          hasMarginBottom={true}
+          steps={steps}
+          className="@xl:block hidden"
+        /> */}
+
+        {/* image area frame main */}
+
+        <LiveWinsSection title="Live wins" hasFilters={true} />
+
+        {/* casino view */}
+
+        <CasinoSection showRecommended={false} showArrows={false} />
+        <CasinoSection
+          title="Recently Played"
+          showRecommended={false}
+          showArrows={false}
+        />
+        <CasinoSection
+          title="Recommended Games"
+          showRecommended={false}
+          showArrows={false}
+        />
+
+        {/* Crypto view */}
+
+        {/* <CryptoSection /> */}
+
+        {/* Bonus */}
+
+        {/* <BonusCardSection /> */}
+
+        {/* Daily Bonuses */}
+
+        {/* <BoxesSection /> */}
+
+        {/* NFT LOOT BOXES */}
+  {/* 
+        <NTFSection
+          title="NFT Lootboxes"
+          buttonText="View All"
+          buttonLink="/nft/lootboxes/play"
+        /> */}
+
+        {/* table view */}
+        <NewTableView />
         </div>
-      )}
-      {/* <Banner /> */}
-      <CasinoSlider />
-    
-
-      {/* Homepage main image area */}
-
-      {/* <StepsSection
-        hasMarginBottom={true}
-        steps={steps}
-        className="@xl:block hidden"
-      /> */}
-
-      {/* image area frame main */}
-
-      <LiveWinsSection title="Live wins" hasFilters={true} />
-
-      {/* casino view */}
-
-      <CasinoSection showRecommended={false} showArrows={false} />
-      <CasinoSection
-        title="Recently Played"
-        showRecommended={false}
-        showArrows={false}
-      />
-      <CasinoSection
-        title="Recommended Games"
-        showRecommended={false}
-        showArrows={false}
-      />
-
-      {/* Crypto view */}
-
-      {/* <CryptoSection /> */}
-
-      {/* Bonus */}
-
-      {/* <BonusCardSection /> */}
-
-      {/* Daily Bonuses */}
-
-      {/* <BoxesSection /> */}
-
-      {/* NFT LOOT BOXES */}
-{/* 
-      <NTFSection
-        title="NFT Lootboxes"
-        buttonText="View All"
-        buttonLink="/nft/lootboxes/play"
-      /> */}
-
-      {/* table view */}
-      <NewTableView />
-    </div>
+      </div>
+    </>
   );
 };
 

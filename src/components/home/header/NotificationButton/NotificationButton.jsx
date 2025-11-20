@@ -3,6 +3,7 @@ import Button from "../../../Common/Buttons/Button";
 import { StyleNotificationButton, StyledNotificationPanel, StyledNotificationCard } from "./StyledNotificationButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown } from "../../../../store/slices/uiSlice";
+import IMAGES from "../../../../assets/images";
 
 const notifications = [
   {
@@ -66,12 +67,12 @@ const NotificationButton = () => {
     <StyleNotificationButton>
       {isTabletScreen ? (
         <button className="icon-button" onClick={handleToggle} type="button">
-          <BellIcon />
+          {/* <BellIcon /> */}
+          <img src={IMAGES.NotificationIcon} alt=""/>
         </button>
       ) : (
         <Button className="notification-button" onClick={handleToggle}>
-          <BellIcon />
-
+          <img src={IMAGES.NotificationIcon} alt=""/>
         </Button>
       )}
 

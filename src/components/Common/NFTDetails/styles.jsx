@@ -3,8 +3,8 @@ import styled from "styled-components";
 export const StyleNFTDetails = styled.div`
   margin: 0px auto;
   width: 100%;
-  max-width: 980px;
-  padding: 24px 24px 48px;
+  // max-width: 980px;
+  // padding: 24px 24px 48px;
   color: #b1b6c6;
 
   svg {
