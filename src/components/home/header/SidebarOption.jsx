@@ -23,7 +23,6 @@ const SidebarOption = ({
     e.stopPropagation(); // Stop event propagation to prevent triggering onClick
     onClickDropdown();
   };
-
   return (
     <Link to={sidebarUrl}>
       <div
@@ -37,7 +36,15 @@ const SidebarOption = ({
             style={{ color: isBiggerOption ? "#97B588" : "" }}
             className={`icon-img ${isActive ? "activated" : ""}`}
           >
-            <Icon />
+            {typeof Icon === "string" ? (
+              <img
+                src={Icon}
+                alt={`${text} icon`}
+                className="h-5 w-5 object-contain"
+              />
+            ) : (
+              <Icon />
+            )}
           </div>
         )}
         <span
