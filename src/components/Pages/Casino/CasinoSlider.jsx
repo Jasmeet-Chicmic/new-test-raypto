@@ -1,0 +1,245 @@
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import styled from "styled-components";
+import "swiper/css";
+import "swiper/css/pagination";
+import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png";
+import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
+import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
+import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
+
+const SliderWrapper = styled.section`
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+
+  .swiper {
+    width: 100%;
+  }
+
+  .swiper-pagination-bullet {
+    background: #3e536d;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #f7f24a;
+  }
+`;
+
+const PromoGrid = styled.div`
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-height: 360px;
+  grid-template-columns: ${({ $columns }) => $columns};
+  grid-template-rows: ${({ $rows }) => $rows};
+  grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
+  transition: opacity 0.2s ease;
+`;
+
+const PromoCard = styled.article`
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: 444px;
+  background: ${({ $fallback }) => $fallback};
+  grid-area: ${({ $area }) => $area};
+  background-image: ${({ $image }) => ($image ? `url(${$image})` : "none")};
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  isolation: isolate;
+
+  &::after {
+    // content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 12, 19, 0.2) 0%, rgba(4, 7, 12, 0.85) 100%);
+    z-index: 0;
+  }
+`;
+
+const CardContent = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: #e1e5f3;
+  }
+`;
+
+const CardTag = styled.span`
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(4, 7, 12, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+`;
+
+const CardCta = styled.button`
+  align-self: flex-start;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  background: linear-gradient(135deg, #00ff85, #7cffc6);
+  color: #020509;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px) scale(1.01);
+  }
+`;
+
+const layoutConfigs = {
+  0: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(1, minmax(0, 1fr))",
+    areas: ["card0"],
+  },
+  1: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(1, minmax(0, 1fr))",
+    areas: ["card0"],
+  },
+  2: {
+    columns: "repeat(2, minmax(0, 1fr))",
+    rows: "repeat(1, minmax(0, 1fr))",
+    areas: ["card0 card1"],
+  },
+  3: {
+    columns: "repeat(2, minmax(0, 1fr))",
+    rows: "repeat(2, minmax(0, 1fr))",
+    areas: ["card0 card1", "card0 card2"],
+  },
+  4: {
+    columns: "40% 30% 30%",
+    rows: "repeat(2, minmax(0, 1fr))",
+    areas: ["card0 card1 card3", "card0 card2 card3"],
+  },
+};
+
+const FALLBACK_BACKGROUNDS = ["linear-gradient(135deg, #1d2b55, #162037)", "linear-gradient(135deg, #1f5135, #122721)", "linear-gradient(135deg, #1b1f4b, #0e111c)", "linear-gradient(135deg, #4c1e30, #1a0b11)"];
+
+const promoSlides = [
+  {
+    id: "bonus-pack",
+    cards: [
+      {
+        id: "bonus",
+        image: CONTAINER_IMG_4,
+        tag: "Featured",
+        headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Claim Bonus",
+      },
+      {
+        id: "help",
+        image: CONTAINER_IMG_1,
+        headline: "Need help?",
+        subline: "Get all info you need",
+        ctaLabel: "Learn more",
+      },
+      {
+        id: "bonuses",
+        image: CONTAINER_IMG_2,
+        headline: "Check our selected bonuses",
+        ctaLabel: "Claim",
+      },
+      {
+        id: "rank",
+        image:CONTAINER_IMG_3,
+        headline: "Rank board",
+        subline: "Play games and get 1st",
+        ctaLabel: "Play now",
+      },
+    ],
+  },
+  {
+    id: "new-arrivals",
+    cards: [
+      {
+        id: "originals",
+        image: "https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=900&q=60",
+        tag: "Raypto Originals",
+        headline: "New live originals dropping every week",
+        ctaLabel: "View games",
+      },
+      {
+        id: "leaderboard",
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=60",
+        headline: "Climb the leaderboard",
+        subline: "Compete for premium loot",
+        ctaLabel: "Track progress",
+      },
+      {
+        id: "missions",
+        image: "https://images.unsplash.com/photo-1470229538611-16ba8c7ffbd7?auto=format&fit=crop&w=600&q=60",
+        headline: "Daily missions",
+        subline: "Complete tasks • Unlock XP",
+        ctaLabel: "View missions",
+      },
+    ],
+  },
+];
+
+const PromoSlide = ({ cards }) => {
+  if (!cards?.length) {
+    return null;
+  }
+
+  const limitedCards = cards.slice(0, 4);
+  const config = layoutConfigs[limitedCards.length] ?? layoutConfigs[1];
+
+  return (
+    <PromoGrid $columns={config.columns} $rows={config.rows} $areas={config.areas}>
+      {limitedCards.map((card, index) => (
+        <PromoCard key={card.id ?? index} $area={`card${index}`} $image={card.image} $fallback={FALLBACK_BACKGROUNDS[index % FALLBACK_BACKGROUNDS.length]}>
+            {/* {card.image && <img src={card.image} alt={card.headline} />} */}
+          <CardContent>
+            {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null}
+            {card.headline ? <h3>{card.headline}</h3> : null}
+            {card.subline ? <p>{card.subline}</p> : null} */}
+            {}
+            {/* {card.ctaLabel ? <CardCta type="button">{card.ctaLabel}</CardCta> : null} */}
+          </CardContent>
+        </PromoCard>
+      ))}
+    </PromoGrid>
+  );
+};
+
+const CasinoSlider = () => {
+  return (
+    <SliderWrapper>
+      <Swiper slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
+        {promoSlides.map((slide) => (
+          <SwiperSlide key={slide.id}>
+            <PromoSlide cards={slide.cards} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </SliderWrapper>
+  );
+};
+
+export default CasinoSlider;
+
