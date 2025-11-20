@@ -135,3 +135,19 @@ html::-webkit-scrollbar-thumb {
 .message-text {
     margin-top: 8px;
 }
+.chatbox-footer {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+}
+.send-button{
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25), inset 0px 1.62069px 3.24138px #C9FFB1, inset 0px -1.62069px 0px #48AE25;
+    border-radius: 4.86207px;
+    font-size: 12px;
+    font-weight: 600;
+    filter:drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
+    border: 1px solid #355421;
+}
