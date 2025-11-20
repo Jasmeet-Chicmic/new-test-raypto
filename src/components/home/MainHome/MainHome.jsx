@@ -10,6 +10,8 @@ import NTFSection from "../../Common/NFTCard/NTFSectionWithHeader";
 import StepsSection from "../../Common/StepSection/StepsSection";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import NewTableView from "./NewTableView";
+import CasinoSlider from "../../Pages/Casino/CasinoSlider";
+import VipProgress from "../../Common/VipProgress/VipProgress";
 
 const steps = [
   {
@@ -28,8 +30,12 @@ const steps = [
 
 const MainHome = ({ update }) => {
   return (
-    <div className="@container">
-      <Banner />
+      <div className="@container">
+        {/* <Banner /> */}
+        <div className="mt-4">
+          <VipProgress />
+        </div>
+        <CasinoSlider />
 
       {/* Homepage main image area */}
 
