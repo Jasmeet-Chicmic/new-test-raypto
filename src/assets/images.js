@@ -61,6 +61,7 @@ import User7 from "./images/users/User7.png"
 import ChatIcon from "./icons/chat-icon.svg"
 import SearchIcon from "./icons/search-icon.svg"
 import NotificationIcon from "./icons/notification-icon.svg"
+import gamepadIcon from "../assets/icons/gamepad.svg"
 
 import EmojiIcon from "./icons/emoji.png"
 import FooterLogo from "./images/footer-logo.png"
@@ -77,6 +78,7 @@ const IMAGES = {
     User1,
     ChatIcon,
     SearchIcon,
+    gamepadIcon,
     NotificationIcon,
     User2,
     UpArrow,

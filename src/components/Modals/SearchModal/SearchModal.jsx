@@ -32,13 +32,13 @@ const SearchModal = () => {
 
   return (
     <>
-      <div className="searchbar-top">
+      <div className="searchbar-top relative">
         <StyledSearchTrigger type="button" onClick={() => setIsOpen(true)}>
           <span className="placeholder">Search Your Game</span>
-          <img src={IMAGES.SearchIcon} alt="" />
-          {/* <span className="icon">
-            <SEARCH_ICON />
-          </span> */}
+          <span className="seachbox-icon">
+            {/* <SEARCH_ICON /> */}
+            <img src={IMAGES.SearchIcon} alt="" />
+          </span>
         </StyledSearchTrigger>
       </div>
 

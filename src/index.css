@@ -123,6 +123,7 @@ html::-webkit-scrollbar-thumb {
   align-items: center;
   justify-content: center;
   border-radius: 0px;
+  margin-left: -16px;
 }
 .address-connected-button {
   background: linear-gradient(
@@ -150,6 +151,9 @@ html::-webkit-scrollbar-thumb {
   background: #232821;
   height: 63px;
   z-index: 9;
+  padding: 16px;
+  border:1px solid #355421;
+  border-bottom: none;
 }
 
 .chatboxmain {
@@ -278,4 +282,44 @@ html::-webkit-scrollbar-thumb {
 }
 .profile-icon img {
     width: 100%;
+}
+.casino-button{
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1px solid rgba(74, 175, 39, 0.5);
+  border-radius: 6px;
+}
+.casino-btn{
+  border-radius: 6px;
+  padding: 10px 20px;
+}
+
+.searchbar-top {
+    position: relative;
+    padding: 0 20px 0 0;
+}
+
+.seachbox-icon {
+    display: flex;
+    height: 40px;
+    width: 40px;
+    align-items: center;
+    /* Ellipse 20 */
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 56px;
+    justify-content: center;
+    position: absolute;
+    right: 0px;
+}
+
+.placeholder {
+    padding: 0 24px 0 0;
+    white-space: nowrap;
+    margin-right: 30px;
+}
+
+.searchbar-top button {
+    padding: 0px 30px 0 12px;
+    max-width: none;
+    height: 32px;
 }
