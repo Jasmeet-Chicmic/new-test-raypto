@@ -34,7 +34,7 @@ const MainHome = ({ update }) => {
   return (
     <>
       <div className="main-page-container">
-        <div className="@container">
+        <div className="container">
           {isConnected && (
           <div className="mt-4">
             <VipProgress />

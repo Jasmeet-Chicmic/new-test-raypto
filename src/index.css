@@ -20,6 +20,7 @@
   --sidebar-width: 256px;
   --chatbox-width: 253px;
   --sidebar-closed: 72px;
+  --space-left:11%;
 }
 
 body {
@@ -165,6 +166,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .chatboxmain {
+  
   background: linear-gradient(
     270.03deg,
     rgba(17, 95, 0, 0.15) -154.88%,
@@ -351,12 +353,12 @@ html::-webkit-scrollbar-thumb {
   background: #1C201A;
   border-radius: 6px;
   border-radius: 6px;
-  padding: 4px 4px 4px 8px;
+  /* padding: 4px 4px 4px 8px; */
   filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5));
 }
 .page-container{
-    max-width: 100%;
-    margin-left: 11%;
+    max-width: calc(100% - var(--space-left));
+    margin-left: var(--space-left);
 }
 .main-page-container{
     max-width: 75%;
@@ -371,4 +373,36 @@ html::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
     border-radius: 0px 0px 6px 6px;
+}
+
+.top-actions-container .language-select .country-select__control{
+  background: none !important;
+  border: none !important;
+}
+.top-actions-container .language-select .country-select__control .country-select__indicator-separator{
+  display: none !important;
+}
+.country-select__menu{
+    background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%) !important;
+    border: 1px solid #355421;
+    box-shadow: 0px 3.47826px 13.0435px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(30px);
+    border-radius: 6px;
+    padding: 12px;
+    min-width: 220px;
+}
+
+.country-select__option .country-option {
+    display:flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+}
+.sidebar-closed .menu-btn.mobile-menubtn {
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border: 1px solid #355421;
 }

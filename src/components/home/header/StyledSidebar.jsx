@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
   width: 256px;
-  height: calc(100vh - 60px);
+  height: calc(100vh - 0px);
   flex: 0 0 auto;
   // background: #1a1d29;
   top: 0px;
@@ -185,7 +185,7 @@ export const StyledOpenedSidebar = styled.div`
 `;
 
 export const StyledClosedSidebar = styled.div`
-  height: calc(100vh - 60px);
+  height: calc(100vh - 0px);
   display: flex;
   flex-direction: column;
   align-items: center;

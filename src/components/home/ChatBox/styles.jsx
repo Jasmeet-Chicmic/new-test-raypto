@@ -25,8 +25,9 @@ export const StyledChatBoxContainer = styled.div`
     align-items: center;
     justify-content: space-between;
     margin-bottom: 18px;
-    padding:16px;
+    padding: 16px 0;
     gap: 10px;
+    margin: 0 16px 16px;
   }
 
   .chat-trades {
