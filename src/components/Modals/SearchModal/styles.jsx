@@ -97,18 +97,17 @@ export const StyledSearchTrigger = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  width: 260px;
-  height: 46px;
-  padding: 0 6px 0 18px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(12, 23, 17, 0.9), rgba(4, 8, 6, 0.95));
-  border: 1px solid rgba(81, 255, 132, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: 182px;
+  height: 38px;
+  padding: 12px;
+  border-radius: 6px;
   cursor: pointer;
-  color: #d0e0cc;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease;  
+  background: rgba(27, 30, 26, 1); 
+  color: rgba(151, 181, 136, 0.5);
+  border-radius: 6px;
 
   &:hover {
     transform: translateY(-1px);

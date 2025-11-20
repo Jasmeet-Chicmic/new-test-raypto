@@ -58,6 +58,11 @@ import User5 from "./images/users/User5.png"
 import User6 from "./images/users/User6.png"
 import User7 from "./images/users/User7.png"
 
+import ChatIcon from "./icons/chat-icon.svg"
+import SearchIcon from "./icons/search-icon.svg"
+import NotificationIcon from "./icons/notification-icon.svg"
+import gamepadIcon from "../assets/icons/gamepad.svg"
+
 import EmojiIcon from "./icons/emoji.png"
 import FooterLogo from "./images/footer-logo.png"
 
@@ -71,6 +76,10 @@ import VideoSlotBanner from "./images/games/video-slot-banner.png"
 import profileIcon from "./icons/profile.png"
 const IMAGES = {
     User1,
+    ChatIcon,
+    SearchIcon,
+    gamepadIcon,
+    NotificationIcon,
     User2,
     UpArrow,
     FooterLogo,

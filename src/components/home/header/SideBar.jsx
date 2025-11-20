@@ -84,10 +84,16 @@ const SideBar = () => {
   return isSidebarOpen ? (
     <StyledOpenedSidebar className="sidebar-container">
       <div className="main-logo-container justify-between items-center flex">
-          <img src={IMAGES.fullLogo} alt="treasure" />
+          {/* <img src={IMAGES.fullLogo} alt="treasure" /> */}
           <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
             <img src={IMAGES.hamburgerIcon} alt="treasure" />
           </button>
+          <div className="casino-button">
+            <button className="casino-btn flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753]" onClick={() => dispatch(setSidebarOpen(false))}>
+              Casino
+              <img src={IMAGES.gamepadIcon} alt="Casino" />
+            </button>
+          </div>
         </div> 
       <div className="custom-scroll sidebar-scroll">
         <div className="sidebar-content">
