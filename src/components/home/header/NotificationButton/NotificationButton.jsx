@@ -3,6 +3,7 @@ import Button from "../../../Common/Buttons/Button";
 import { StyleNotificationButton, StyledNotificationPanel, StyledNotificationCard } from "./StyledNotificationButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown } from "../../../../store/slices/uiSlice";
+import IMAGES from "../../../../assets/images";
 
 const notifications = [
   {
@@ -66,12 +67,12 @@ const NotificationButton = () => {
     <StyleNotificationButton>
       {isTabletScreen ? (
         <button className="icon-button" onClick={handleToggle} type="button">
-          <BellIcon />
+          {/* <BellIcon /> */}
+          <img src={IMAGES.NotificationIcon} alt=""/>
         </button>
       ) : (
         <Button className="notification-button" onClick={handleToggle}>
-          <BellIcon />
-
+          <img src={IMAGES.NotificationIcon} alt=""/>
         </Button>
       )}
 
@@ -89,22 +90,28 @@ const NotificationButton = () => {
           <StyledNotificationPanel>
             <header className="panel-header">
               <div className="title">
-                <BellIcon hasUnread />
+                {/* <BellIcon hasUnread /> */}
+                <img src={IMAGES.NotificationIcon} alt=""/>
                 <span>Notifications</span>
               </div>
               <div className="panel-actions">
-                <button type="button">New</button>
-                <button type="button">Mark all as read</button>
+                <button type="button new-notification !text-[#7AC753]">New</button>
+                <button type="button text-[#97B588]">Mark all as read</button>
               </div>
             </header>
             <div className="notification-list">
               {notifications.map((item) => (
                 <StyledNotificationCard key={item.id} $type={item.type}>
                   <div className="card-header">
-                    <div className="icon">
-                      <span />
+                    <div>
+                      <img src={IMAGES.WalletIcon3} alt=""/>
                     </div>
-                    <span className="time">{item.daysAgo}</span>
+                    <div className="flex gap-2 justify-center items-center">
+                      <div className="icon">
+                        <span />
+                      </div>
+                      <span className="time">{item.daysAgo}</span>
+                    </div>
                   </div>
                   <div className="card-content">
                     <strong>{item.title}</strong>

@@ -113,11 +113,11 @@ const NavBar = () => {
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
-                          <div className="notifications">
-                            {isConnected &&<NotificationButton />}
-                          </div>
                           <div className="profile-details">
                             {isConnected &&<AccountButton />}
+                          </div>
+                          <div className="notifications">
+                            {isConnected &&<NotificationButton />}
                           </div>
                           <div className="chatbox-btn">
                             <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>

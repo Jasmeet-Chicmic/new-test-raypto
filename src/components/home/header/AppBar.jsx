@@ -6,7 +6,7 @@ import MainHome from "../MainHome/MainHome";
 //assets
 
 const Home = () => {
-  return <MainHome />;
+  return <MainHome className="mainpage" />;
 };
 
 export default Home;

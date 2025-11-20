@@ -182,7 +182,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
           }}
         >
           <div className="top-actions-container border-b border-green/30">
-            <div className="chat-trades">
+            <div className="chat-trades !hidden">
               <div
                 className={`btn-chatbox ${
                   activeButton === "chat" ? "active-btn" : ""
@@ -216,6 +216,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 isSearchable
                 menuPortalTarget={menuPortalTarget}
                 placeholder="Select country"
+                // menuIsOpen={true}
               />
             </div>
 

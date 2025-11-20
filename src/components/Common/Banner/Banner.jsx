@@ -12,7 +12,7 @@ import { StyledBanner } from "./StyledBanner";
 
 const Banner = () => {
   return (
-    <StyledBanner className="@container">
+    <StyledBanner className="container">
       <div className="main-content w-full @xl:w-auto">
         <img src={FULL_LOGO} alt="logo" style={{ maxHeight: "40px" }} />
         <p className="main-heading">

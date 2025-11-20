@@ -48,39 +48,43 @@ const VipProgress = ({
   const progressPercent = clampProgress(progress) * 100;
 
   return (
-    <section className="w-full rounded-[24px] border border-[#1f3c24] bg-gradient-to-r from-[#122712] to-[#132d19] p-4 text-white shadow-[0px_10px_40px_rgba(0,0,0,0.35)]">
+    <section className="w-full rounded-[6px] border border-[#1f3c24] p-4 bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] shadow-[0px_10px_40px_rgba(0,0,0,0.35)]">
       <div className="flex flex-col gap-4 text-sm text-[#d2f0d2] lg:flex-row lg:items-center lg:gap-6">
-        <div className="flex flex-1 flex-wrap items-center gap-3">
-          <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
+        <div className="flex flex-1 flex-wrap items-center gap-3 justify-between">
+          <div className="flex gap-3 max-w-[40%]">
+            <div className="flex justify-start items-center gap-3">
+              <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
+              <span className="text-[15px] font-semibold text-[#97B588]">{displayName}</span>
+            </div>
+            <div className="rounded-[6px] border border-[#365836] bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] px-4 py-2 font-semibold text-white text-[13px] flex items-center gap-2">
+              Your VIP Progress
+            </div>
+          </div>
 
-          <span className="text-base font-semibold text-white">{displayName}</span>
-
-          <span className="rounded-full border border-[#365836] bg-[#18351c] px-4 py-1 font-semibold text-white">
-            Your VIP Progress
-          </span>
-
-          <div className="min-w-[220px] flex-1">
-            <div className="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#9fb89f]">
-              <span className="flex items-center gap-2">
+          <div className="min-w-[220px] flex w-full flex-col gap-2 max-w-[50%]">
+            <div className="mb-0 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#9fb89f]">
+              <span className="flex items-center gap-2 ">
                 <img src={IMAGES.starIcon} alt="current tier" className="w-4 h-4" />
                 {currentTier}
               </span>
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 normal-case">
                 <img src={IMAGES.starIcon} alt="next tier" className="w-4 h-4" />
                 {nextTier}
               </span>
             </div>
-            <div className="h-3 rounded-full bg-[#1b331f]">
+            <div className="h-3 rounded-full bg-[#263F23]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#7eff58] via-[#7bfd3e] to-[#53c321] shadow-[0px_0px_10px_rgba(83,195,33,0.55)] transition-[width] duration-300 ease-out"
+                className="h-full rounded-full bg-[linear-gradient(180deg,#3B9B00_3.17%,#9EF837_100%)] shadow-[0_0_6px_rgba(132,23,201,0.25),inset_0_2px_4px_#C9FFB1,inset_0_-2px_0px_#48AE25]  transition-[width] duration-300 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
 
-          <span className="text-base font-semibold text-[#e2ffe2]">{progressPercent.toFixed(2)}%</span>
-          <img src={IMAGES.exclamationIcon} alt="exclamation" className="w-5 h-5" />
-          {/* <StarIcon className="text-[#53c321]" /> */}
+          <div className="flex max-w-[10%] gap-2 items-center justfy-end mt-5">
+            <span className="text-base font-semibold text-[#97B588] normal-case">{progressPercent.toFixed(2)}%</span>
+            <img src={IMAGES.exclamationIcon} alt="exclamation" className="w-5 h-5" />
+            {/* <StarIcon className="text-[#53c321]" /> */}
+          </div>
         </div>
       </div>
     </section>

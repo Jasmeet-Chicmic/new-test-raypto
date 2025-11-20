@@ -26,12 +26,14 @@ const WalletDropdownButton = () => {
 
   return (
     <StyleWalletDropdownButton>
-      <button type="button" className="wallet-pill" onClick={toggleDropdown}>
-        <span className="token-icon">S</span>
+      <button type="button" className="wallet-pill wallet-currency" onClick={toggleDropdown}>
+        <span className="token-icon">
+          <img src={IMAGES.CurrencySol} alt="Wallet" />
+        </span>
         <span className="balance">{previewValue}</span>
         <span className={`caret ${openDropdown === "wallet" ? "open" : ""}`} />
         <span className="wallet-icon">
-          <img src={IMAGES.WalletIcon} alt="Wallet" />
+          <img src={IMAGES.WalletIcon2} alt="Wallet" />
         </span>
       </button>
 
@@ -45,16 +47,7 @@ const WalletDropdownButton = () => {
             <div className="search-bar">
               <input placeholder="Search Currencies" />
               <button type="button">
-                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M9 16a7 7 0 100-14 7 7 0 000 14z"
-                    stroke="#8cf78b"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path d="M19 19l-4-4" stroke="#8cf78b" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
+                <img src={IMAGES.SearchIcon} alt="search" />
               </button>
             </div>
 

@@ -15,25 +15,29 @@ const Casino = () => {
   const subcategory = "AK_ORIGINALS";
   const { isConnected } = useAppKitAccount();
   return (
-    <StyledPageContainer>
-      <LiveWinsSection title="Live wins" hasFilters={true} />
-      {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      <CasinoSlider />
-      <NavigationHeader isNftPage={false} />
-      <div className="content-container">
-        <SearchAndFilters />
+    <>
+    <div className="main-page-container">
+      <StyledPageContainer>
+        <LiveWinsSection title="Live wins" hasFilters={true} />
+        {isConnected && (
+          <div className="mt-4">
+            <VipProgress />
+          </div>
+        )}
+        <CasinoSlider />
+        <NavigationHeader isNftPage={false} />
+        <div className="content-container">
+          <SearchAndFilters />
 
-        <ImagesSection
-          category={category}
-          subcategory={subcategory}
-          images={DATA_CONTENT}
-        />
-      </div>
-    </StyledPageContainer>
+          <ImagesSection
+            category={category}
+            subcategory={subcategory}
+            images={DATA_CONTENT}
+          />
+        </div>
+      </StyledPageContainer>
+    </div>
+    </>
   );
 };
 

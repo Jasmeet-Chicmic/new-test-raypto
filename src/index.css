@@ -20,6 +20,7 @@
   --sidebar-width: 256px;
   --chatbox-width: 253px;
   --sidebar-closed: 72px;
+  --space-left:11%;
 }
 
 body {
@@ -65,10 +66,12 @@ html {
 
 html::-webkit-scrollbar {
   width: 6px;
+  border-radius: 6px;
 }
 
 html::-webkit-scrollbar-track {
   background: #7ac753;
+  border-radius: 6px;
 }
 
 html::-webkit-scrollbar-thumb {
@@ -78,17 +81,23 @@ html::-webkit-scrollbar-thumb {
 
 .custom-scroll {
   overflow: auto;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar {
+.custom-scroll::-webkit-scrollbar,
+.currency-list::-webkit-scrollbar {
   width: 6px;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar-track {
+.custom-scroll::-webkit-scrollbar-track,
+.currency-list::-webkit-scrollbar-track {
   background: #7ac753;
+  border-radius: 6px;
 }
 
-.custom-scroll::-webkit-scrollbar-thumb {
+.custom-scroll::-webkit-scrollbar-thumb,
+.currency-list::-webkit-scrollbar-thumb {
   border-radius: 6px;
   background: #426e2c;
 }
@@ -157,6 +166,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .chatboxmain {
+  
   background: linear-gradient(
     270.03deg,
     rgba(17, 95, 0, 0.15) -154.88%,
@@ -245,19 +255,22 @@ html::-webkit-scrollbar-thumb {
   max-height: 60px;
 }
 .sidebar-open .sidebar-open-full {
-  width: calc(100% - var(--sidebar-width));
+    width: calc(100% - var(--sidebar-width));
 }
 .sidebar-closed-small .sidebar-closed-small-full {
-  width: 100%;
+  width: calc(100% - var(--sidebar-width));
 }
 .sidebar-closed-small .chat-box-open-full.sidebar-closed-small-full {
   width: calc(100% - var(--sidebar-closed));
-}
-.sidebar-closed-small .chat-box-open-full.sidebar-closed-small-full {
-  width: calc(100% - var(--sidebar-closed) - var(--sidebar-width));
-}
+} 
 .sidebar-open .chat-box-open-full.sidebar-open-full {
-  width: calc(100% - var(--sidebar-width) - var(--chatbox-width));
+  width: calc(100% - var(--sidebar-closed));
+}
+.sidebar-closed-small .sidebar-closed-small-full {
+    width: calc(100% - var(--sidebar-closed));
+}
+.chat-box-open.sidebar-open .sidebar-open-full{
+  width: calc(100% - var(--sidebar-width));
 }
 
 .info-text.hasdropdown {
@@ -295,7 +308,7 @@ html::-webkit-scrollbar-thumb {
 
 .searchbar-top {
     position: relative;
-    padding: 0 20px 0 0;
+    padding: 0px 0 0;
 }
 
 .seachbox-icon {
@@ -318,8 +331,155 @@ html::-webkit-scrollbar-thumb {
     margin-right: 30px;
 }
 
+.searchbar-top button:hover {
+    transform: none;
+}
 .searchbar-top button {
-    padding: 0px 30px 0 12px;
+    padding: 0px;
     max-width: none;
-    height: 32px;
+    height: 40px;
+    width: auto;
+    min-width: unset !important;
+}
+.searchbar-top button input:focus{
+    outline:none !important;
+    border:none !important;
+}
+.chatbox-footer input:focus{
+  border: 1px solid #4AAF27 !important;
+}
+
+.wallet-currency{  
+  background: #1C201A;
+  border-radius: 6px;
+  border-radius: 6px;
+  /* padding: 4px 4px 4px 8px; */
+  filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5));
+}
+.page-container{
+    max-width: calc(100% - var(--space-left));
+    margin-left: var(--space-left);
+}
+.main-page-container{
+    max-width: 75%;
+    margin: 0 auto;
+}
+
+.search-bar::placeholder{
+  color:#7AC753 !important;
+}
+
+.wallet-settings{
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 0px 0px 6px 6px;
+}
+
+.top-actions-container .language-select .country-select__control{
+  background: none !important;
+  border: none !important;
+}
+.top-actions-container .language-select .country-select__control .country-select__indicator-separator{
+  display: none !important;
+}
+.country-select__menu{
+    background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%) !important;
+    border: 1px solid #355421;
+    box-shadow: 0px 3.47826px 13.0435px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(30px);
+    border-radius: 6px;
+    padding: 12px;
+    min-width: 220px;
+}
+
+.country-select__option .country-option {
+    display:flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+}
+.sidebar-closed .menu-btn.mobile-menubtn {
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border: 1px solid #355421;
+}
+
+.banner-bxs{
+  width: 100%;
+  display: grid;
+  height: 440px;
+}
+.banner-item{
+  position: relative;
+}
+.promo-grid {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+    "big-left help big-right"
+    "big-left bonus big-right";
+}
+
+/* GRID AREA DEFINITIONS */
+.big-left { grid-area: big-left; }
+.help-box { grid-area: help; }
+.bonus-box { grid-area: bonus; }
+.big-right { grid-area: big-right; }
+
+/* COMMON STYLES */
+.promo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+}
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1024px) {
+  .promo-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "big-left big-left"
+      "help big-right"
+      "bonus big-right";
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "big-left"
+      "help"
+      "bonus"
+      "big-right";
+  }
+}
+.image-card-button img{
+  /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25), inset 0px 0px 8px 2px rgba(114, 255, 0, 0.6); */
+  /* border-radius: 6px; */
+}
+.menu-link.logout-button {
+    margin-top: 15px !important;
+    position: relative;
+}
+
+.menu-link.logout-button .menu-label {
+    color: white;
+}
+.menu-link.logout-button::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    top: -10px;
+    left: 0px;
+    height: 1px;
+    background: rgba(122, 199, 83, 1);
 }
