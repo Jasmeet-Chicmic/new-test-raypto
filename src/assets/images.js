@@ -78,6 +78,7 @@ import Game from "./icons/game.svg"
 import DICE from "./icons/dice.svg"
 
 import WalletIcon2 from "./icons/wallet-icon2.svg"
+import WalletIcon3 from "./icons/wallet-icon3.svg"
 
 import CurrencySol from "./currency/sol.svg"
 
@@ -90,6 +91,7 @@ import Banner5 from "./banners/banner-lady.png"
 const IMAGES = {
     User1,
     Banner1,
+    WalletIcon3,
     Banner2,
     Banner3,
     Banner4,

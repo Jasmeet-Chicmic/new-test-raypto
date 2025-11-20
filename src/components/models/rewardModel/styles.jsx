@@ -3,10 +3,11 @@ import styled from "styled-components";
 export const StyledAccountDropdown = styled.div`
   width: 220px;
   padding: 12px 10px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(20, 46, 26, 0.95) 0%, rgba(9, 16, 10, 0.95) 100%);
-  border: 1px solid rgba(103, 198, 103, 0.3);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(30px);
+  border-radius: 6px;
   position: absolute;
   top: 50px;
   right: 0;
@@ -41,14 +42,16 @@ export const StyledAccountDropdown = styled.div`
     transition: background 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background: rgba(119, 206, 119, 0.15);
+      // background: rgba(119, 206, 119, 0.15);
+      background: rgba(64, 124, 56, 0.52);
+      border-radius: 6px;
       color: #ffffff;
     }
   }
 
   .menu-option--highlight {
-    background: rgba(119, 206, 119, 0.2);
-    color: #ffffff;
+    background: rgba(64, 124, 56, 0.52);
+    border-radius: 6px;
   }
 
   .menu-icon {
