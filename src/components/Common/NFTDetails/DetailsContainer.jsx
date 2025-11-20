@@ -91,7 +91,7 @@ const DetailsContainer = ({ nftDetails }) => {
             </svg>
           </div>
         </div>
-        <div style={{ maxWidth: "340px" }}>
+        <div style={{ maxWidth: "253px" }}>
           <div style={{ marginTop: "14px", marginBottom: "4px" }}>
             <div className="prices">
               {prices.map((price, index) => (

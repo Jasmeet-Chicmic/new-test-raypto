@@ -12,7 +12,7 @@ export const StyledPageLayout = styled.div`
   @media (min-width: 1024px) {
     padding-left: ${({ isSidebarOpen }) => (isSidebarOpen ? "256px" : "72px")};
     padding-right: ${({ isChatBoxOpen, isChatBoxCollapsed }) =>
-      isChatBoxOpen ? (isChatBoxCollapsed ? "248px" : "340px") : "0"};
+      isChatBoxOpen ? (isChatBoxCollapsed ? "248px" : "253px") : "0"};
   }
 
   .background-overlay {

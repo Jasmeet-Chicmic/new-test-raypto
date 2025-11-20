@@ -95,10 +95,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
         className="chatboxmain"
           isTabletScreen={isTabletScreen}
           style={{
-            padding: pathname.includes("/sports")
-              ? "0px 16px 64px"
-              : "0px 16px 16px",
-            width: isChatBoxCollapsed ? "248px" : "340px",
+            // padding: pathname.includes("/sports")
+            //   ? "0px 16px 64px"
+            //   : "0px 16px 16px",
+            width: isChatBoxCollapsed ? "248px" : "253px",
           }}
         >
           <div className="top-actions-container border-b border-green/30">
@@ -163,7 +163,8 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 </div>
               )}
 
-              <MessageInput
+              <div className="chatbox-footer">
+                <MessageInput
                 type="text"
                 placeholder="Type a message..."
                 value={message}
@@ -180,7 +181,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                     onClick={toggleEmojiPicker}
                     ref={emojiButtonRef}
                   >
-                    <img src={EMOJI} alt="emoji" className="emoji" />
+                    <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
                   </button>
                   {isEmojiPickerVisible && (
                     <div className="emoji-popover" ref={emojiPickerRef}>
@@ -195,8 +196,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                       />
                     </div>
                   )}
-                  <SETTINGS className="settings" />
-                  <p>Rules</p>
+                  {/* <SETTINGS className="settings" /> */}
+                  <img src={IMAGES.Settings} alt="emoji" className="settings" />
+                  <img src={IMAGES.exclamationIcon} alt="emoji" className="Rules" />
+                  {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
                 </div>
 
                 <div className="info">
@@ -207,9 +210,11 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                     disabled={!message}
                   >
                     Send
+                    <img src={IMAGES.SendWhite} alt="send" />
                   </button>
                 </div>
               </StyledIconSection>
+              </div>
             </>
           ) : (
             <div className="container-bets">
