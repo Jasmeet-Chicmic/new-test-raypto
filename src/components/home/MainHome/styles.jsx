@@ -4,10 +4,10 @@ export const StyledPageLayout = styled.div`
   padding-left: 0;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 45px);
   justify-content: space-between;
   transition: all 250ms ease 0s;
-  margin-top: 64px;
+  margin-top: 45px;
 
   @media (min-width: 1024px) {
     padding-left: ${({ isSidebarOpen }) => (isSidebarOpen ? "256px" : "72px")};
