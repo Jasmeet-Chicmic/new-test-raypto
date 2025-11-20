@@ -90,10 +90,10 @@ html::-webkit-scrollbar-thumb {
   padding: 0 10px;
 }
 .mobile-menubtn{
-  height: 52px;
-  width: 52px;
-  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
-  border: 1px solid #355421;
+  height: 62px;
+  width: 62px;
+  /* background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%); */
+  /* border: 1px solid #355421; */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,6 +118,7 @@ html::-webkit-scrollbar-thumb {
     width: 256px;
     background: #232821;
     height: 63px;
+    z-index: 9;
 }
 
 .chatboxmain{
@@ -183,3 +184,11 @@ html::-webkit-scrollbar-thumb {
   filter: brightness(150%);
   text-decoration: none;
 }
+
+.icon-img.activated{
+  filter: invert(1) sepia(1) saturate(0) brightness(200);
+}
+/* .custom-scroll.sidebar-scroll {
+    height: calc(100% - 68px);
+    margin-top: 62px !important;
+} */
