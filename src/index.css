@@ -213,3 +213,10 @@ html::-webkit-scrollbar-thumb {
 .sidebar-open .chat-box-open-full.sidebar-open-full{
     width: calc(100% - var(--sidebar-width) - var(--chatbox-width));
 }
+
+.info-text.hasdropdown {
+    color: white !important;
+}
+.arrow-dropdown * {
+    background: none !important;
+}
