@@ -43,7 +43,7 @@ const NavigationHeader = ({ isNftPage }) => {
             <StyledNavHeaderBtn
               className={button.url === selectedOption ? "active" : ""}
             >
-              {button.icon && (
+              {/* {button.icon && (
                 <div
                   className={`btn-icon ${
                     button.url === selectedOption ? "active-icon" : ""
@@ -51,7 +51,7 @@ const NavigationHeader = ({ isNftPage }) => {
                 >
                   {button.icon}
                 </div>
-              )}
+              )} */}
               {button.label}
             </StyledNavHeaderBtn>
           </Link>

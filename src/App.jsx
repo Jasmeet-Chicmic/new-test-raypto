@@ -141,7 +141,7 @@ const routesAccountLayout = [
 
 function App() {
   const dispatch = useAppDispatch();
-  const { isTabletScreen, isChatBoxOpen } = useAppSelector((state) => state.ui);
+  const { isTabletScreen, isChatBoxOpen  } = useAppSelector((state) => state.ui);
 
   return (
     <BrowserRouter>

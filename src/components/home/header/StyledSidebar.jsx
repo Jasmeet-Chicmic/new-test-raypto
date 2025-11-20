@@ -2,10 +2,10 @@ import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
   width: 256px;
-  height: calc(100vh - 65px);
+  height: calc(100vh - 0px);
   flex: 0 0 auto;
   // background: #1a1d29;
-  top: 65px;
+  top: 0px;
   left: 0;
   scroll-padding-top: 9rem;
 
@@ -19,24 +19,26 @@ export const StyledOpenedSidebar = styled.div`
     display: flex;
     flex-direction: column;
     // padding: 20px 16px;
-    height: 100%;
+    // height: 100%;
     background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
     border: 1px solid #355421;
     backdrop-filter: blur(35px);
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
+    margin-top: 62px;
+    height: calc(100vh - 62px);
 
     &::-webkit-scrollbar {
-      width: 10px;
+      width: 6px;
     }
 
     &::-webkit-scrollbar-track {
-      background: #1a1d29;
+      background:#426e2c;
     }
 
     &::-webkit-scrollbar-thumb {
       border-radius: 6px;
-      background: rgba(203, 215, 255, 0.08);
+      background: #7ac753;
     }
   }
 
@@ -183,7 +185,7 @@ export const StyledOpenedSidebar = styled.div`
 `;
 
 export const StyledClosedSidebar = styled.div`
-  height: calc(100vh - 64px);
+  height: calc(100vh - 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -195,7 +197,7 @@ export const StyledClosedSidebar = styled.div`
 
   width: 72px;
   position: fixed;
-  top: 64px;
+  top: 0px;
   z-index: 10;
 
   .link {

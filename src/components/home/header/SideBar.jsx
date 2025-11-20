@@ -82,86 +82,89 @@ const SideBar = () => {
   if (isTabletScreen && !isSidebarOpen) return null;
 
   return isSidebarOpen ? (
-    <StyledOpenedSidebar className="custom-scroll">
-      <div className="sidebar-content">
-        <div className="main-logo-container justify-between items-center flex">
+    <StyledOpenedSidebar className="sidebar-container">
+      <div className="main-logo-container justify-between items-center flex">
           <img src={IMAGES.fullLogo} alt="treasure" />
           <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
             <img src={IMAGES.hamburgerIcon} alt="treasure" />
           </button>
         </div> 
-        <div>
-          {/* <BALANCE_IMG width={"100%"} /> */}
-        </div>
+      <div className="custom-scroll sidebar-scroll">
+        <div className="sidebar-content">
+          
+          <div>
+            {/* <BALANCE_IMG width={"100%"} /> */}
+          </div>
 
-        {sections.map((section, sectionIndex) => (
-          <div className="menu-items p-4" key={sectionIndex}>
-            {sectionIndex === 0 ? (
-              <div className="w-38 flex justify-between items-center cursor-pointer">
-                {/* <span className="other-text">{section.name}</span> */}
-                {/* <ARROW_ICON  /> */}
-              </div>
-            ) : (
-              // <span className="other-text">{section.name}</span>
-              <span className=""></span>
-            )}
+          {sections.map((section, sectionIndex) => (
+            <div className="menu-items p-4" key={sectionIndex}>
+              {sectionIndex === 0 ? (
+                <div className="w-38 flex justify-between items-center cursor-pointer">
+                  {/* <span className="other-text">{section.name}</span> */}
+                  {/* <ARROW_ICON  /> */}
+                </div>
+              ) : (
+                // <span className="other-text">{section.name}</span>
+                <span className=""></span>
+              )}
 
-            <div className="other-section flex border-b border-green/30">
-              {section.options.map((option, optionIndex) => (
-                <>
-                  <SidebarOption
-                    key={optionIndex}
-                    onClick={() =>
-                      handleSidebarOptionClick(
-                        sectionIndex,
-                        optionIndex,
-                        option.sidebarUrl
-                      )
-                    }
-                    onClickDropdown={() =>
-                      handleDropdownClick(
-                        sectionIndex,
-                        optionIndex,
-                        option.sidebarUrl
-                      )
-                    }
-                    {...option}
-                    isActive={option.sidebarUrl === selectedOption}
-                    sidebarUrl={option.sidebarUrl}
-                    isBiggerOption={true}
-                  />
-
-                  {option.isOpenedDropdown && option.dropdownOptions && (
-                    <DropdownOptions
-                      options={option.dropdownOptions}
-                      onSubOptionClick={(subOptionIndex, sidebarUrl) =>
-                        handleDropdownOptionClick(
+              <div className="other-section flex border-b border-green/30">
+                {section.options.map((option, optionIndex) => (
+                  <>
+                    <SidebarOption
+                      key={optionIndex}
+                      onClick={() =>
+                        handleSidebarOptionClick(
                           sectionIndex,
                           optionIndex,
-                          subOptionIndex,
-                          sidebarUrl
+                          option.sidebarUrl
                         )
                       }
-                      activeSubOptionIndex={selectedOption}
+                      onClickDropdown={() =>
+                        handleDropdownClick(
+                          sectionIndex,
+                          optionIndex,
+                          option.sidebarUrl
+                        )
+                      }
+                      {...option}
+                      isActive={option.sidebarUrl === selectedOption}
+                      sidebarUrl={option.sidebarUrl}
+                      isBiggerOption={true}
                     />
-                  )}
-                </>
-              ))}
+
+                    {option.isOpenedDropdown && option.dropdownOptions && (
+                      <DropdownOptions
+                        options={option.dropdownOptions}
+                        onSubOptionClick={(subOptionIndex, sidebarUrl) =>
+                          handleDropdownOptionClick(
+                            sectionIndex,
+                            optionIndex,
+                            subOptionIndex,
+                            sidebarUrl
+                          )
+                        }
+                        activeSubOptionIndex={selectedOption}
+                      />
+                    )}
+                  </>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-        <div className="divider" />
+          ))}
+          {/* <div className="divider" /> */}
 
-        {/* <div className="payment">
-          <Button className="buy-crypto">Buy Crypto</Button>
+          {/* <div className="payment">
+            <Button className="buy-crypto">Buy Crypto</Button>
 
-          <div className="payment-methods">
-            <VISA_IMG />
-            <DEBIT_IMG />
-            <PAY_IMG />
-            <GOOGLE_IMG />
-          </div>
-        </div> */}
+            <div className="payment-methods">
+              <VISA_IMG />
+              <DEBIT_IMG />
+              <PAY_IMG />
+              <GOOGLE_IMG />
+            </div>
+          </div> */}
+        </div>
       </div>
     </StyledOpenedSidebar>
   ) : (

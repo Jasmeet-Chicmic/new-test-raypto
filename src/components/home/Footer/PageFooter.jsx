@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 //assets
 import LOGO from "../../../assets/LOGO/full-logo.png";
+import IMAGES from "../../../assets/images";
 
 const FooterWrapper = styled.footer`
   display: flex;
@@ -92,36 +93,20 @@ const PageFooter = () => {
   return (
     <FooterWrapper>
       <div className="footer-container">
-        <div className="footer-column">
-          <img src={LOGO} alt="" className="logo" />
-          <StyledCopyrightText>
-            Copyright © chicmic studios.
-          </StyledCopyrightText>
+        <div className="footer-logo text-center flex justify-center items-center">
+          <img src={IMAGES.FooterLogo} alt="" className="logo" />
         </div>
-
-        <div className="footer-column">
-          <StyledP>PLATFORM</StyledP>
-          <StyledLink href="#">Support</StyledLink>
-          <StyledLink href="#">FAQ</StyledLink>
-          <StyledLink href="#">Partnership Program</StyledLink>
-          <StyledLink href="#">Blog</StyledLink>
-          <StyledLink href="#">Help Center</StyledLink>
+        <div className="footer-menu">
+          <StyledLink href="#">ABOUT US</StyledLink>
+          <StyledLink href="#">PRIVACY POLICY</StyledLink>
+          <StyledLink href="#">RESPONSIBLE GAMING</StyledLink>
+          <StyledLink href="#">TERMS & CONDITIONS</StyledLink> 
         </div>
-        <div className="footer-column">
-          <StyledP>ABOUT US</StyledP>
-          <StyledLink href="#">AML Policy</StyledLink>
-          <StyledLink href="#">Sports Policy</StyledLink>
-          <StyledLink href="#">Responsible Gaming</StyledLink>
-          <StyledLink href="#">Privacy Policy</StyledLink>
-          <StyledLink href="#">Terms and Conditions</StyledLink>
-        </div>
-        <div className="footer-column">
-          <StyledP>COMMUNITY</StyledP>
-          <StyledLink href="#">Facebook</StyledLink>
-          <StyledLink href="#">Twitter</StyledLink>
-          <StyledLink href="#">Instagram</StyledLink>
-          <StyledLink href="#">Discord</StyledLink>
-        </div>
+        <div className="footer-seperator mt-3 mb-4"></div>
+        <div className="footer-terms text-center text-greentext leading-2">
+          <p>This site and the brand Praise Casino is run and operated by N1 interactive LTD, a company registered in Malta with the registration number C 89632 and with registered address at Level 0, Spinola Park, Triq Mikiel Ang Borg, St Julians SPK 1000, Matta. Hero Bet Ltd is licensed and regulated by MGA (Malta Gaming Authority) under licence number MGA/CRP/253/2013 to offer type 1 and type 2 gaming services, issued on the 23rd of May 2019. More information about MGA can be found at www.mga.org.mt</p>
+          <p><span className="text-red-600">Gambling can be addictive, </span>please play responsibly.</p>
+        </div> 
       </div>
     </FooterWrapper>
   );

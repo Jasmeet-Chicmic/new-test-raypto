@@ -11,6 +11,7 @@ import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 import Button from "../../../Common/Buttons/Button";
 import WalletConnectionModal from "../../../Common/Modals/WalletConnectionModal";
 import AccountButton from "../AccountButton/AccountButton";
+import NotificationButton from "../NotificationButton/NotificationButton";
 // import CashierModal from "./CashierModal/CashierModal";
 import CashierModal from "../../../Modals/CashierModals/CashierModal";
 import SearchModal from "../../../Modals/SearchModal/SearchModal";
@@ -19,20 +20,23 @@ import TotalMoneyContainer from "../TotalMoneyContainer";
 import { StyledNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
-
+import { useAppKitAccount } from "@reown/appkit/react";
 const NavBar = () => {
   const dispatch = useAppDispatch();
-  const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen } = useAppSelector((state) => state.ui);
-
+  const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
+  const { isConnected } = useAppKitAccount();
   return (
-    <StyledNavBar>
+    <StyledNavBar className={`navbar ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : ""}`}>
       <div
-        className="h-16 flex justify-between items-center p-0"
+        // className="h-16 flex justify-between items-center p-0"
+        className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : ""}`}
         style={{
           boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
+          width: "calc(100% - 0px)",
+          marginleft: "0px",
           position: "fixed",
           top: "0",
-          left: "0",
+          left: "0px",
           right: "0",
           background: "linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%)",
           zIndex: 11,
@@ -93,9 +97,14 @@ const NavBar = () => {
           )}
 
           {!isTabletScreen && (
-            <div style={{ display: "flex" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               {/* Account Section */}
-              {isLoggedIn && <AccountButton />}
+              {isConnected && (
+                <>
+                  <NotificationButton />
+                  <AccountButton />
+                </>
+              )}
 
               <SearchModal />
               {isChatBoxOpen === false ? (
