@@ -116,6 +116,15 @@ import CHEST from "./images/casinoslider/chest.png"
 import COIN from "./images/casinoslider/coin.png"
 import LADY from "./images/casinoslider/laddy.png"
 import PANDA from "./images/casinoslider/panda.png"
+
+import currency0 from "./images/currency/currency0.svg"
+import currency1 from "./images/currency/currency1.svg"
+import currency2 from "./images/currency/currency2.svg"
+import currency3 from "./images/currency/currency3.svg"
+import currency4 from "./images/currency/currency4.svg"
+import currency5 from "./images/currency/currency5.svg"
+import currency6 from "./images/currency/currency6.svg"
+
 const IMAGES = {
     User1,
     Banner1,
@@ -223,6 +232,13 @@ const IMAGES = {
     COIN,
     LADY,
     PANDA,
+    currency0,
+    currency1,
+    currency2,
+    currency3,
+    currency4,
+    currency5,
+    currency6,
 }
 
 export default IMAGES;
