@@ -31,7 +31,7 @@ const PromoGrid = styled.div`
   display: grid;
   gap: 16px;
   width: 100%;
-  max-width: 1221px;
+  max-width: 1200px;
   height: 444px;
   min-height: 200px;
   grid-template-columns: ${({ $columns }) => $columns};
@@ -143,7 +143,7 @@ const layoutConfigs = {
     areas: ["card0 card1", "card0 card2"],
   },
   4: {
-    columns: "40% 27% 29%",
+    columns: "45% 25% 30%",
     rows: "repeat(2, minmax(0, 1fr))",
     areas: ["card0 card1 card3", "card0 card2 card3"],
   },
