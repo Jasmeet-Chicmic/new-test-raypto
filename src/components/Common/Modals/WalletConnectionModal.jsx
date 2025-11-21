@@ -180,7 +180,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   return (
     <>
-      <StyledRegisterModal>
+      <StyledRegisterModal className="register-modal">
         <button type="button" className={`${address?"address-connected-button":"register-button uppercase"}`} onClick={() => openAppKitModal()}>
         {/* <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" /> */}
         <span>{label}</span>
@@ -188,6 +188,7 @@ const WalletConnectionModal = ({ buttonText }) => {
       </StyledRegisterModal>
 
       <WalletProfileModal
+        className="register-modal"
         visible={isProfileModalOpen}
         onClose={handleSkipProfile}
         onSubmit={handleProfileSubmit}

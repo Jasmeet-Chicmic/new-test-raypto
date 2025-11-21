@@ -28,12 +28,12 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
 
   return (
     <Modal maxWidth={500} isOpen={visible} onClose={onClose}>
-      <StyledRegisterModal>
+      <StyledRegisterModal className="wallet-profilie-modal">
         <div className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-white">Complete Your Profile</h2>
-              <p className="text-sm text-[#B1B6C6] mt-1">
+              <p className="text-sm text-[#ffffff] mt-1">
                 Share your basic details to unlock bonus rewards. You can skip if you prefer.
               </p>
             </div>
@@ -41,57 +41,59 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
           </div>
 
           <form onSubmit={formik.handleSubmit} className="space-y-4">
-            <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-[#B1B6C6] uppercase">Name</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-[14px] text-[#97B588]">Name</label>
               <input
                 name="name"
                 type="text"
-                className="bg-[#0F141E] border border-[#2A3442] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#FFE81A]"
+                className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70  p-3"
                 placeholder="Enter your name"
                 value={formik.values.name}
                 onChange={formik.handleChange}
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-[#B1B6C6] uppercase">Email</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-[14px] text-[#97B588]">Email</label>
               <input
                 name="email"
                 type="email"
-                className="bg-[#0F141E] border border-[#2A3442] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#FFE81A]"
+                className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70  p-3"
                 placeholder="user@example.com"
                 value={formik.values.email}
                 onChange={formik.handleChange}
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-[#B1B6C6] uppercase">Phone Number</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-[14px] text-[#97B588]">Phone Number</label>
               <input
                 name="phoneNumber"
                 type="text"
-                className="bg-[#0F141E] border border-[#2A3442] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#FFE81A]"
+                className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70  p-3"
                 placeholder="Enter phone number"
                 value={formik.values.phoneNumber}
                 onChange={formik.handleChange}
               />
             </div>
 
-            <div className="flex flex-col gap-3 pt-2">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="register-button uppercase disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? "Saving..." : "Save & Continue"}
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-sm text-[#B1B6C6] hover:text-white transition-colors"
-              >
-                Skip for now
-              </button>
+            <div className="flex flex-col gap-3 pt-2 items-end justify-center">
+              <div className="flex items-center justify-end gap-3">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="register-button uppercase disabled:opacity-60 disabled:cursor-not-allowed button-save"
+                >
+                  {isSubmitting ? "Saving..." : "Save & Continue"}
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="text-sm text-[#ffffff] hover:text-white transition-colors whitespace-nowrap px-5"
+                >
+                  Skip for now
+                </button>
+              </div>
             </div>
           </form>
         </div>

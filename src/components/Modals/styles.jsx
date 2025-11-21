@@ -9,11 +9,12 @@ export const StyleModal = styled.div`
     max-height: 88vh;
     vertical-align: middle;
     border-radius: 10px;
-    background: rgb(26, 29, 41);
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 20px,
-      rgba(255, 255, 255, 0.04) 0px 1px 0px inset,
-      rgba(0, 0, 0, 0.25) 0px -4px 0px inset;
-    color: #b1b6c6;
+    color: #ffffff;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    border-radius: 10px;
   }
 
   .overflow-modal {
@@ -351,6 +352,8 @@ export const StyledCloseButton = styled.div`
     border-radius: 99px;
     cursor: pointer;
     background: rgb(26, 29, 41);
+    position: absolute;
+    top: -30px;
 
     svg {
       vertical-align: middle;
