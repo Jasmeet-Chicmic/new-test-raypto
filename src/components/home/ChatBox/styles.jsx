@@ -334,7 +334,8 @@ export const StyledIconSection = styled.div`
   .emoji-popover {
     position: absolute;
     bottom: 60px;
-    left: 0;
+    left: auto;
+    right: 10px;
     z-index: 20;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     border-radius: 12px;
