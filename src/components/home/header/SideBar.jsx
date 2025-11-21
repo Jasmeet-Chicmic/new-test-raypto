@@ -15,8 +15,10 @@ import { StyledOpenedSidebar } from "./StyledSidebar";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setSelectedOption, setSidebarOpen } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
-
+import { ROUTES } from "../../../constants/routes";
+import { useNavigate } from "react-router-dom";
 const SideBar = () => {
+  const navigate = useNavigate();
   const [sections, setSections] = useState(SECTIONS);
   const dispatch = useAppDispatch();
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
@@ -89,7 +91,7 @@ const SideBar = () => {
             <img src={IMAGES.hamburgerIcon} alt="treasure" />
           </button>
           <div className="casino-button">
-            <button className="casino-btn flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753]" onClick={() => dispatch(setSidebarOpen(false))}>
+            <button className="casino-btn flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753]" onClick={() =>navigate(ROUTES.CASINO)}>
               Casino
               <img src={IMAGES.gamepadIcon} alt="Casino" />
             </button>
