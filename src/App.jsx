@@ -208,7 +208,7 @@ function App() {
               />
             ))}
           </Routes>
-          {!isTabletScreen && <SupportButton />}
+          {/* {!isTabletScreen && <SupportButton />} */}
             <ChatBox
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
