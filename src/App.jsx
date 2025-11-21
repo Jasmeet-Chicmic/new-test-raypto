@@ -65,6 +65,8 @@ import ChatBox from "./components/home/ChatBox/ChatBox";
 import { setChatBoxOpen } from "./store/slices/uiSlice";
 
 import { AppKitProvider } from "./providers/AppKitProvider";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
   { path: "/nft/marketplace", component: Marketplace },
@@ -210,6 +212,18 @@ function App() {
             <ChatBox
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+        />
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="dark"
         />
         </PageLayout>
       
