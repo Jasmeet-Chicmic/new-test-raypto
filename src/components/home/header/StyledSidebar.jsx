@@ -293,6 +293,7 @@ export const StyledClosedSidebar = styled.div`
         inset 0px 2px 4px #C9FFB1,
         inset 0px -2px 0px #48AE25;
       border-radius: 6px;
+      filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
     }
 
     img,
@@ -304,7 +305,7 @@ export const StyledClosedSidebar = styled.div`
 
     &.active img,
     &.active svg {
-      filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
+      // filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
       color: rgb(255, 255, 193);
     }
   }
@@ -336,6 +337,7 @@ export const StyledClosedSidebar = styled.div`
     filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
     color: rgb(255, 255, 193);
     text-shadow: rgb(255, 93, 0) 0px 0px 8px;
+    // filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
   }
 
   svg {

@@ -198,14 +198,20 @@ html::-webkit-scrollbar-thumb {
   );
 }
 .send-button {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
-  box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25),
-    inset 0px 1.62069px 3.24138px #c9ffb1, inset 0px -1.62069px 0px #48ae25;
-  border-radius: 4.86207px;
   font-size: 12px;
   font-weight: 600;
   filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
   border: 1px solid #355421;
+  cursor: pointer;
+  background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+}
+
+.send-button:hover{
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25),
+    inset 0px 1.62069px 3.24138px #c9ffb1, inset 0px -1.62069px 0px #48ae25;
+  border-radius: 4.86207px;
+  cursor: pointer;
 }
 
 .footer-container {
@@ -246,7 +252,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .icon-img.activated {
-  filter: invert(1) sepia(1) saturate(0) brightness(200);
+  filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
 }
 .top-navbar {
   padding: 10px;
@@ -305,6 +311,19 @@ html::-webkit-scrollbar-thumb {
     background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
     border-radius: 6px;
     margin: 1.5px;
+    cursor: pointer;
+}
+.casino-btn:hover{
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+  color: #fff;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
+}
+.casino-btn:hover img, .casino-btn:hover svg{
+  filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
+}
+.casino-btn:hover::after{
+  display: none;
 }
 .casino-button::after {
     position: absolute;
@@ -416,8 +435,11 @@ html::-webkit-scrollbar-thumb {
     width: 72px;
     background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
     border: 1px solid #355421;
+    transition: all 0.3s ease-in-out;
 }
-
+.sidebar-closed .menu-btn.mobile-menubtn img{
+  max-width: 18px;
+}
 .banner-bxs{
   width: 100%;
   display: grid;
@@ -543,4 +565,21 @@ html::-webkit-scrollbar-thumb {
 .casion-section-image {
   border-radius: 6px;
   overflow: hidden;
+}
+.parent-option:hover img{
+  filter: invert(0) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
+}
+.parent-option.active img{
+  filter: invert(0) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
+}
+.child-option:hover img{
+  filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
+}
+.child-option.active img{
+  filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
+}
+
+.sidebar-closed .parent-option,
+.sidebar-closed .child-option{
+  width: 42px;
 }
