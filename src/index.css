@@ -459,6 +459,9 @@ html::-webkit-scrollbar-thumb {
       "big-right";
   }
 }
+.game-slider .game{
+  position: relative;
+}
 .game-slider .game::after{
   content: "";
   position: absolute;
