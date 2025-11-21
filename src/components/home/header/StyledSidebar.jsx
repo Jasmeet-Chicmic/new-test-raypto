@@ -186,7 +186,7 @@ export const StyledOpenedSidebar = styled.div`
 
 export const StyledClosedSidebar = styled.div`
   // sidebar-menu-closed
-height: calc(100vh - 0px);
+  height: calc(100vh - 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -200,6 +200,58 @@ height: calc(100vh - 0px);
   position: fixed;
   top: 0px;
   z-index: 10;
+
+  .menu-btn {
+    padding: 0 10px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    user-select: none;
+
+    &:hover {
+      background: rgba(203, 215, 255, 0.03);
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 8px 0;
+    flex: 1;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 2px;
+      background: #7ac753;
+    }
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 8px;
+  }
 
   .link {
     position: relative;
@@ -216,6 +268,68 @@ height: calc(100vh - 0px);
     &:hover {
       background: rgba(203, 215, 255, 0.03);
     }
+  }
+
+  .parent-option,
+  .child-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 40px;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    transition: all 0.1s ease;
+
+    &:hover {
+      background: rgba(203, 215, 255, 0.03);
+    }
+
+    &.active {
+      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
+        inset 0px 2px 4px #C9FFB1,
+        inset 0px -2px 0px #48AE25;
+      border-radius: 6px;
+    }
+
+    img,
+    svg {
+      width: 24px;
+      height: 24px;
+      color: #7ac753;
+    }
+
+    &.active img,
+    &.active svg {
+      filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
+      color: rgb(255, 255, 193);
+    }
+  }
+
+  .child-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 6px 0;
+    gap: 4px;
+  }
+
+  .separator {
+    width: 70%;
+    height: 1px;
+    border-top: 1px dashed rgba(122, 199, 83, 0.3);
+    margin: 4px 0;
+  }
+
+  .section-separator {
+    width: 70%;
+    height: 1px;
+    border-top: 1px dashed rgba(122, 199, 83, 0.3);
+    margin: 10px 0;
   }
 
   .activated {
