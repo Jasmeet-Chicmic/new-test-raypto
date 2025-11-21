@@ -5,14 +5,18 @@ import { StyledHoverableImgMainHome, StyledPlayingCount } from "./styles";
 const HoverableImgMainHome = ({ src, alt, route = "", playingCount = Math.floor(Math.random() * 100) }) => {
   const content = (
     <>
-      <StyledHoverableImgMainHome>
-        <img src={src} alt={alt} className="image-card" />
-      </StyledHoverableImgMainHome>
-      <StyledPlayingCount>
-        <span className="status-indicator"></span>
-        <span className="count-number">{playingCount}</span>
-        <span className="playing-text">playing</span>
-      </StyledPlayingCount>
+      <div className="game-slider">
+        <StyledHoverableImgMainHome>
+          <div className="game grey-out">
+            <img src={src} alt={alt} className="image-card" />
+          </div>
+        </StyledHoverableImgMainHome>
+        <StyledPlayingCount>
+          <span className="status-indicator"></span>
+          <span className="count-number">{playingCount}</span>
+          <span className="playing-text">playing</span>
+        </StyledPlayingCount>
+      </div>
     </>
   );
 
