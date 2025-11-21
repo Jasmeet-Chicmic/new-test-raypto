@@ -164,7 +164,11 @@ html {
 }
 
 .chatboxmain {
-  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(87, 142, 74, 0.15) 0%,
+    rgba(123, 130, 122, 0.15) 100%
+  );
   border: 1px solid #355421;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
@@ -185,9 +189,9 @@ html {
   bottom: 0px;
   width: 100%;
   padding: 16px;
-  background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+  background: linear-gradient(90deg, #222b20 0%, #2c4928 50%, #2b4333 100%);
 }
-.chatbox-footer input{
+.chatbox-footer input {
   outline: none !important;
 }
 .chatbox-footer input:focus,
@@ -651,91 +655,253 @@ html {
   position: absolute;
   content: "";
   top: -6px;
-} 
+}
 .wallet-bg-blur {
-    background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%);
-    border: 1px solid #355421;
-    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(80px);
-    border-radius: 6px;
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 10;
-    background-color: rgba(0,0,0,0.5);
-    min-height: 390px;
-    width: calc(100% - 4px);
+  background: linear-gradient(
+    270.03deg,
+    rgba(60, 29, 68, 0.15) -154.88%,
+    rgba(60, 29, 68, 0.15) -10.36%,
+    rgba(60, 29, 68, 0.15) 155.58%
+  );
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(80px);
+  border-radius: 6px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.5);
+  min-height: 390px;
+  width: calc(100% - 4px);
 }
 .payment-methods::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    position: absolute;
-    background: linear-gradient(360deg, rgba(74, 175, 39, 0.5) 0%, rgba(31, 73, 16, 0.5) 100%);
-    border-radius: 6px;
-    top: 2px;
-    padding: 0;
-    z-index: -2;
-    left: -1px;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  position: absolute;
+  background: linear-gradient(
+    360deg,
+    rgba(74, 175, 39, 0.5) 0%,
+    rgba(31, 73, 16, 0.5) 100%
+  );
+  border-radius: 6px;
+  top: 2px;
+  padding: 0;
+  z-index: -2;
+  left: -1px;
 }
 
 .payment-methods {
-    margin: 40px 0 0;
+  margin: 40px 0 0;
 }
-.wallet-currency .currency-item{
+.wallet-currency .currency-item {
   background: #00000082;
 }
-.tabsbx .button{
+.tabsbx .button {
   font-size: 16px !important;
   font-weight: 700 !important;
   padding: 18px 40px !important;
-  color: #7AC753 !important;
+  color: #7ac753 !important;
   background: none !important;
 }
-.tabsbx .button.btn-active{
-  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%) !important;
-  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25 !important;
+.tabsbx .button.btn-active {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%) !important;
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
+    inset 0px -4px 0px #48ae25 !important;
   border-radius: 6px;
   color: #ffffff !important;
 }
-.leaderboard-lists{
-  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+.leaderboard-lists {
+  background: linear-gradient(
+    270.03deg,
+    rgba(17, 95, 0, 0.15) -154.88%,
+    rgba(129, 129, 129, 0.15) -10.36%,
+    rgba(64, 150, 45, 0.15) 155.58%
+  );
   border: 1px solid #355421;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
   border-radius: 6px;
 }
 .leaderboard-lists thead {
-    background: #243229 !important;
-    position: sticky;
-    top: 0;
-    z-index: 99;
+  background: #243229 !important;
+  position: sticky;
+  top: 0;
+  z-index: 99;
 }
-.leaderboard-lists thead .th-collection >div, .leaderboard-lists thead .th-borrow > div{
-    font-size: 15px !important;
-    color: #7AC753;
+.leaderboard-lists thead .th-collection > div,
+.leaderboard-lists thead .th-borrow > div {
+  font-size: 15px !important;
+  color: #7ac753;
 }
 .leaderboard-home {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .bet-header .leaderboard-home {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
 }
 .bet-header .game-itm {
-    background: rgba(22, 21, 23, 0.5);
+  background: rgba(22, 21, 23, 0.5);
 }
 .leaderboard-lists table .game > div > a,
 .leaderboard-lists table .player > *,
 .leaderboard-lists table .icon-name .name,
-.leaderboard-lists table .table-value > div > *{
-  color: #97B588 !important;
+.leaderboard-lists table .table-value > div > * {
+  color: #97b588 !important;
 }
 .leaderboard-in {
-    padding: 0 26px;
+  padding: 0 26px;
+}
+
+.mainbanner img.lady {
+  position: absolute;
+  bottom: 0px;
+  left: -20px;
+}
+.mainbanner.slider-wrapper {
+  padding: 20px;
+  margin: 0 -20px;
+  overflow: hidden;
+}
+.mainbanner .swiper {
+  overflow: visible;
+}
+.mainbanner .swiper-backface-hidden .swiper-slide {
+  width: calc(100% + 44px) !important;
+}
+.mainbanner .card-content {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  max-width: 260px;
+}
+
+.mainbanner .card-content h3 {
+  text-transform: uppercase;
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.mainbanner .card-content p {
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 500;
+}
+.mainbanner .card-content .card-btn {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
+    inset 0px -2px 0px #48ae25;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
+  top: 0px;
+  position: relative;
+  left: 50px;
+}
+.mainbanner .slider-1 .card-btn {
+  display: none;
+}
+.mainbanner .slider-1 .card-content {
+  font-size: 40px;
+  margin: 0px;
+  left: 20px;
+  line-height: 0px;
+  bottom: 25px !important;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.mainbanner .slider-1 .card-content h3 {
+  text-transform: uppercase;
+  font-size: 35px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.mainbanner .slider-1 .coin {
+  max-width: 120px;
+  position: absolute;
+  bottom: 80px;
+}
+.mainbanner .slider-2 .card-btn {
+  left: 0px;
+  top: 25px;
+  background: linear-gradient(180deg, #febf0c 3.17%, #ffdd06 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #ffeeb1,
+    inset 0px -2px 0px #fd9f02;
+  border-radius: 6px;
+  padding: 20px 30px;
+}
+.mainbanner .slider-2 .card-content {
+  font-size: 40px;
+  margin: 0px;
+  left: 20px;
+  line-height: 0px;
+  bottom: auto !important;
+  align-items: flex-start;
+  justify-content: flex-end;
+  top: 20px;
+}
+.mainbanner .slider-2 .card-content h3 {
+  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  max-width: 160px;
+}
+.mainbanner .slider-2 .chest {
+  max-width: 200px;
+  position: absolute;
+  bottom: -4px;
+  right: 10px;
+}
+
+.mainbanner .slider-3 .card-btn {
+  left: 0px;
+  top: 25px;
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+  border-radius: 6px;
+  border-radius: 6px;
+  padding: 20px 14px;
+}
+.mainbanner .slider-3 .card-content {
+  font-size: 40px;
+  margin: 0px;
+  left: 20px;
+  line-height: 0px;
+  bottom: auto !important;
+  align-items: flex-start;
+  justify-content: flex-end;
+  top: 20px;
+}
+.mainbanner .slider-3 .card-content h3 {
+    text-transform: uppercase;
+    font-size: 40px;
+    font-weight: 800;
+    color: #ffffff;
+    max-width: 160px;
+    line-height: 38px;
+}
+.mainbanner .slider-3 .chest {
+  max-width: 200px;
+  position: absolute;
+  bottom: -4px;
+  right: 10px;
+}
+.mainbanner .slider-3 .card-content p {
+    text-transform: none;
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 500;
+    margin-top: 10px;
 }

@@ -125,8 +125,13 @@ import currency4 from "./images/currency/currency4.svg"
 import currency5 from "./images/currency/currency5.svg"
 import currency6 from "./images/currency/currency6.svg"
 
+
+import TIMER_ICON from "./images/timer.png"
+
+
 const IMAGES = {
     User1,
+    TIMER_ICON,
     Banner1,
     WalletIcon3,
     Banner2,
