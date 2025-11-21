@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { useAppSelector } from "../../../store/hooks";
 import { useNavigate } from "react-router-dom";
+import Divider from "../../Common/Divider/Divider";
 const SideBarClosedExpanded = ({ onOptionSelect }) => {
   const selectedOption = useAppSelector((state) => state.ui.selectedOption);
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
   return (
     <div className="sidebar-content custom-scroll">
       {SECTIONS.map((section, sectionIndex) => (
+        <>
         <div className="section" key={sectionIndex}>
           {section.options.map((option, optionIndex) => {
             const isParentActive = option.sidebarUrl === selectedOption;
@@ -64,12 +66,18 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                         </div>
                       );
                     })}
+                    <Divider></Divider>
                   </div>
                 ) : null}
+                 
               </React.Fragment>
             );
           })}
+          {console.log("sectionIndex",sectionIndex)}
+          
+        {sectionIndex!==SECTIONS.length-1 && sectionIndex!==0 && <Divider></Divider>}
         </div>
+        </>
       ))}
     </div>
   );

@@ -1,6 +1,7 @@
 import React from "react";
 import CryptoFuturesCoins from "../../Common/CryptoFuturesCoins/CryptoFuturesCoins";
 import SidebarOption from "./SidebarOption";
+import Divider from "../../Common/Divider/Divider";
 
 const DropdownOptions = ({
   options,
@@ -9,6 +10,7 @@ const DropdownOptions = ({
 }) => {
   console.log("options", options);
   return (
+    <>
     <div className="dropdown-options">
       {options.map((option, optionIndex) =>
         option.text === "Crypto Futures" ? (
@@ -24,6 +26,8 @@ const DropdownOptions = ({
         )
       )}
     </div>
+    <Divider />
+    </>
   );
 };
 
