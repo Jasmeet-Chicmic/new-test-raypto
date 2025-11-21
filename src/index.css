@@ -1,4 +1,4 @@
-@import url("./assets/font/stylesheet.css");
+@import url("./assets/fonts/stylesheet.css");
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
 
@@ -24,10 +24,8 @@
 }
 
 body {
-  /* font-family: "Geogrotesque Cyr SemiBold", sans-serif; */
+  font-family: "Inter";
   background-color: #1d1e20;
-  font-weight: 500;
-  font-family: "Inter", sans-serif;
 }
 
 h1,
@@ -36,8 +34,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 600;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter";
 }
 div,
 p,
@@ -54,13 +51,13 @@ button,
 input,
 select,
 textarea {
-  font-weight: 500;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter";
 }
 
 html {
   overflow-x: hidden;
   scroll-padding-top: 9rem;
+  font-family: "Inter";
   /* scroll-behavior: smooth; */
 }
 

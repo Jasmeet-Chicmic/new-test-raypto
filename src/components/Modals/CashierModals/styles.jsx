@@ -400,7 +400,7 @@ export const StyledBitcoinContent = styled.div`
       line-height: 1.6;
       color: rgb(177, 182, 198);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 400;
       font-style: normal;
     }
 
@@ -563,7 +563,7 @@ export const StyledBitcoinContent = styled.div`
       line-height: 1.6;
       color: rgb(177, 182, 198);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 400;
       font-style: normal;
 
       font-size: 12px;
