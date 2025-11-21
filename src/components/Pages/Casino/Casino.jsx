@@ -9,7 +9,7 @@ import { StyledPageContainer } from "./styles";
 import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppKitAccount } from "@reown/appkit/react";
-
+import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
 const Casino = () => {
   const category = "Casino";
   const subcategory = "AK_ORIGINALS";
@@ -35,6 +35,7 @@ const Casino = () => {
             images={DATA_CONTENT}
           />
         </div>
+        <PaymentMethodStrip/>
       </StyledPageContainer>
     </div>
     </>

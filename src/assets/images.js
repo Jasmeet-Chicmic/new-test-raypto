@@ -94,6 +94,25 @@ import DiceCover from "./images/games/dice-cover.png"
 import KenoCover from "./images/games/keno-cover.png"
 import MinesCover from "./images/games/mines-cover.png"
 import WheelCover from "./images/games/wheel-cover.png"
+
+
+// Currency Icons
+import APE from "./currency/ape.svg"
+import BCH from "./currency/bch.svg"
+import BNB from "./currency/bnb.svg"
+import BTC from "./currency/btc.svg"
+import BUSD from "./currency/busd.svg"
+import CRO from "./currency/cro.svg"
+import DAI from "./currency/dai.svg"
+import DOGE from "./currency/doge.svg"
+import EOS from "./currency/eos.svg"
+import ETH from "./currency/eth.svg"
+import link from "./currency/link.svg"
+import LTC from "./currency/ltc.svg"
+import TRX from "./currency/trx.svg"
+import USDT from "./currency/usdt.svg"
+import XRP from "./currency/xrp.svg"
+
 const IMAGES = {
     User1,
     Banner1,
@@ -182,6 +201,21 @@ const IMAGES = {
     KenoCover,
     MinesCover,
     WheelCover,
+    APE,
+    BCH,
+    BNB,
+    BTC,
+    BUSD,
+    CRO,
+    DAI,
+    DOGE,
+    EOS,
+    ETH,
+    link,
+    LTC,
+    TRX,
+    USDT,
+    XRP,
 }
 
 export default IMAGES;
