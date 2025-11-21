@@ -1,11 +1,13 @@
 import React from "react";
 import { StyledHoverableImage } from "./styles";
 
-const HoverableImage = ({ src, alt }) => {
+const HoverableImage = ({ src, alt, isDisabled = false }) => {
   return (
-    <div>
-      <StyledHoverableImage>
+    <div className="casino-section">
+      <StyledHoverableImage className="casion-section-image">
+      <div className={`game ${isDisabled ? "grey-out" : ""}`}>
         <img src={src} alt={alt} className="image-card" />
+        </div>
       </StyledHoverableImage>
     </div>
   );
