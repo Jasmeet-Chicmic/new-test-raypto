@@ -23,8 +23,10 @@ import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
 import { useAppKitAccount } from "@reown/appkit/react";
 import IMAGES from "../../../../assets/images";
+import { useNavigate } from "react-router-dom";
 const NavBar = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
   const { isConnected } = useAppKitAccount();
   return (
@@ -96,9 +98,10 @@ const NavBar = () => {
             )}
 
             <div className="top-navbar flex justify-between items-center p-0 w-full" style={{ display: "flex", alignItems: "center" }}>
-              <div className="logo">
-                <img src={FULL_LOGO} alt="logo" />
-              </div>
+                <button className="logo" onClick={() => navigate("/")}>
+                  <img src={FULL_LOGO} alt="logo" />
+                </button>
+              
 
               <div className="centerbx">
                 <div className="wallet-currency">

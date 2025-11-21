@@ -30,12 +30,28 @@ const CasinoSection = ({
   buttonLink,
   showRecommended = true,
   showArrows = true,
+  casinoGames = [],
+  route = "",
 }) => {
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
-  const CardsComponent = casinoImages.map((image, index) => {
+  if(!casinoGames.length) {
+    casinoGames = [...casinoImages];
+  }
+ 
+  
+  const CardsComponent = casinoGames.map((game, index) => {
+    // Support both object format { src, route } and string format
+    const gameSrc = typeof game === "object" && game !== null ? game.src : game;
+    const gameRoute = typeof game === "object" && game !== null ? game.route : route;
+    
     return (
-      <HoverableImgMainHome key={index} src={image} alt={`casino-${index}`} />
+      <HoverableImgMainHome 
+        key={index} 
+        src={gameSrc} 
+        alt={`casino-${index}`}
+        route={gameRoute}
+      />
     );
   });
 
@@ -50,6 +66,7 @@ const CasinoSection = ({
         hasArrows={showArrows}
         scrollLeft={scrollLeft}
         scrollRight={scrollRight}
+        iconRoute={route}
       />
 
       <Slider CardsComponent={CardsComponent} containerRef={containerRef} />

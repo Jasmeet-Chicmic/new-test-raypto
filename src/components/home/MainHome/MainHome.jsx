@@ -13,7 +13,8 @@ import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
 import NewTableView from "./NewTableView";
 import CasinoSlider from "../../Pages/Casino/CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
-
+import MINE_COVER_IMG from "../../../assets/images/mine-cover.png";
+import { ROUTES } from "../../../constants/routes";
 const steps = [
   {
     number: "01",
@@ -57,18 +58,22 @@ const MainHome = ({ update }) => {
         <LiveWinsSection title="Live wins" hasFilters={true} />
 
         {/* casino view */}
-
-        <CasinoSection showRecommended={false} showArrows={false} />
         <CasinoSection
           title="Recently Played"
           showRecommended={false}
-          showArrows={false}
+          showArrows={true}
+          casinoGames={[
+            { src: MINE_COVER_IMG, route: ROUTES.MINES },
+           
+          ]}
         />
+        <CasinoSection showRecommended={false} showArrows={true} />
         <CasinoSection
           title="Recommended Games"
           showRecommended={false}
-          showArrows={false}
+          showArrows={true}
         />
+       
 
         {/* Crypto view */}
 
