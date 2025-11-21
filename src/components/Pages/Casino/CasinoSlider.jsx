@@ -32,7 +32,7 @@ const PromoGrid = styled.div`
   gap: 16px;
   width: 100%;
   max-width: 1221px;
-  height: 300px;
+  height: 444px;
   min-height: 200px;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
@@ -42,7 +42,7 @@ const PromoGrid = styled.div`
 
 const PromoCard = styled.article`
   position: relative;
-  overflow: hidden;
+  // overflow: hidden;
   border-radius: 22px;
   padding: 1.5rem;
   display: flex;
@@ -71,6 +71,7 @@ const CardImage = styled.img`
   height: 100%;
   object-fit: cover;
   object-position: center;
+  border-radius: 20px;
   z-index: -1;
 `;
 
@@ -158,9 +159,13 @@ const promoSlides = [
         id: "lady",
         image: CONTAINER_IMG_4,
         objectImage:IMAGES.LADY,
+        timerImage:IMAGES.TIMER_ICON,
         tag: "Featured",
         headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left 08 : 45 : 12",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
         ctaLabel: "Claim Bonus",
       },
       {
@@ -222,41 +227,23 @@ const PromoSlide = ({ cards }) => {
   return (
     <>
     
-    <PromoGrid $columns={config.columns} $rows={config.rows} $areas={config.areas}>
+    <PromoGrid className="slider-main"  $columns={config.columns} $rows={config.rows} $areas={config.areas}>
       {limitedCards.map((card, index) => (
-        <PromoCard key={card.id ?? index} $area={`card${index}`}>
+        <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
           {card.objectImage && <img src={card.objectImage} className={card.id} alt={card.headline || ""} />}
           {card.image && <CardImage src={card.image} alt={card.headline || ""} />}
-          <CardContent>
-            {card.tag ? <CardTag>{card.tag}</CardTag> : null}
+          <CardContent className="card-content">
+            {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
+
             {card.headline ? <h3>{card.headline}</h3> : null}
             {card.subline ? <p>{card.subline}</p> : null}
-            {}
-            {card.ctaLabel ? <CardCta type="button">{card.ctaLabel}</CardCta> : null}
+            {/* {card.subline2 ? <p className="timer">{card.subline2}</p> : null} */}
+            {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
+            {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
           </CardContent>
         </PromoCard>
       ))}
-    </PromoGrid>
-    
-     <div className="banner-bxs banner-item banner-card3 !hidden">
-      <div class="promo-grid">
-          <div class="promo-item big-left">
-            <img src="IMAGES.Banner1" alt="banner" />
-          </div>
-
-          <div class="promo-item help-box">
-            <img src="IMAGES.Banner2" alt="banner" />
-          </div>
-
-          <div class="promo-item bonus-box">
-            <img src="IMAGES.Banner3" alt="banner" />
-          </div>
-
-          <div class="promo-item big-right">
-            <img src="IMAGES.Banner4" alt="banner" />
-          </div>
-      </div>
-    </div>
+    </PromoGrid> 
 
     </>
   );
@@ -264,11 +251,11 @@ const PromoSlide = ({ cards }) => {
 
 const CasinoSlider = () => {
   return (
-    <SliderWrapper>
-      <Swiper slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
+    <SliderWrapper className="slider-wrapper mainbanner">
+      <Swiper className="slider-view-in" slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
         {promoSlides.map((slide) => (
-          <SwiperSlide key={slide.id}>
-            <PromoSlide cards={slide.cards} />
+          <SwiperSlide key={slide.id} className="slider-slide">
+            <PromoSlide cards={slide.cards} className="slider-slide-inner" />
           </SwiperSlide>
         ))}
       </Swiper>
@@ -277,4 +264,3 @@ const CasinoSlider = () => {
 };
 
 export default CasinoSlider;
-

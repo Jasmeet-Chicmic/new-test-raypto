@@ -116,8 +116,13 @@ import CHEST from "./images/casinoslider/chest.png"
 import COIN from "./images/casinoslider/coin.png"
 import LADY from "./images/casinoslider/laddy.png"
 import PANDA from "./images/casinoslider/panda.png"
+
+import TIMER_ICON from "./images/timer.png"
+
+
 const IMAGES = {
     User1,
+    TIMER_ICON,
     Banner1,
     WalletIcon3,
     Banner2,
