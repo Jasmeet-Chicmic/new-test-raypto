@@ -15,11 +15,11 @@ import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
 import { ROUTES } from "../../../constants/routes";
 const casinoImages = [
- {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES},
-  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE},
-  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO},
-  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL},
-  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP},
+ {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false},
+  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: true},
+  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: true},
+  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true},
+  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true},
 ];
 
 const CasinoSection = ({
@@ -35,7 +35,7 @@ const CasinoSection = ({
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
   if(!casinoGames.length) {
-    casinoGames = [...casinoImages,...casinoImages];
+    casinoGames = [...casinoImages,...casinoImages.slice(1)];
   }
  
   
@@ -43,13 +43,14 @@ const CasinoSection = ({
     // Support both object format { src, route } and string format
     const gameSrc = typeof game === "object" && game !== null ? game.src : game;
     const gameRoute = typeof game === "object" && game !== null ? game.route : route;
-    
+    const disabled = typeof game === "object" && game !== null ? game.disabled : false;
     return (
       <HoverableImgMainHome 
         key={index} 
         src={gameSrc} 
         alt={`casino-${index}`}
         route={gameRoute}
+        disabled={disabled}
       />
     );
   });
