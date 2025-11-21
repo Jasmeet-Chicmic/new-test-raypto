@@ -398,6 +398,15 @@ export const StyledIconSection = styled.div`
       }
     }
   }
+
+  .rules-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
 `;
 
 export const StyledCardMessage = styled.div`
@@ -460,5 +469,83 @@ export const StyledCardMessage = styled.div`
     // word-break: break-all;
     text-transform: none;
     margin-bottom:8px;
+  }
+`;
+
+export const StyledRulesModalOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 12, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 16px 16px;
+  z-index: 50;
+
+  .rules-modal {
+    width: min(420px, 100%);
+    background: linear-gradient(180deg, #111826 0%, #090f18 100%);
+    border: 1px solid rgba(151, 181, 136, 0.25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+    color: #d7e0d1;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+  }
+
+  .close-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rules-list li {
+    display: flex;
+    gap: 8px;
+    color: #c5cfbe;
+    line-height: 1.4;
+    font-size: 13px;
+  }
+
+  .rule-index {
+    color: #9ef837;
+    font-weight: 700;
+    min-width: 20px;
+  }
+
+  .rule-text {
+    flex: 1;
   }
 `;

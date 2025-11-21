@@ -20,10 +20,26 @@ import {
   StyledChatBoxContainer,
   StyledIconSection,
   SwitchContainer,
+  StyledRulesModalOverlay,
 } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setChatBoxCollapsed } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
+
+const CHAT_RULES = [
+  "Don't spam or use excessive capital letters when chatting.",
+  "Don't harass or be offensive to other users or staff.",
+  "Don't share personal information (including socials) of you or other players.",
+  "Don't beg or ask for loans, rains, or tips.",
+  "Don't use alternative accounts on chat. This is forbidden.",
+  "No suspicious behavior that can be seen as potential scams.",
+  "Don't engage in advertising, trading, selling, buying, or offering services.",
+  "No discussion of streamers, Twitch, or any other similar platforms.",
+  "Don't use URL shortening services. Always submit the full link.",
+  "Don't share codes, scripts, or any other bot service.",
+  "Only use the language specified in the chat channel.",
+  "No politics or religion talk in chat. This is strictly forbidden.",
+];
 
 const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const { pathname } = useLocation();
@@ -34,6 +50,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const [messages, setMessages] = useState([]); // Store chat messages
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
   const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
+  const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
 
   const emojiPickerRef = useRef(null);
   const emojiButtonRef = useRef(null);
@@ -293,7 +310,14 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                   )}
                   {/* <SETTINGS className="settings" /> */}
                   <img src={IMAGES.Settings} alt="emoji" className="settings" />
-                  <img src={IMAGES.exclamationIcon} alt="emoji" className="Rules" />
+                  <button
+                    type="button"
+                    className="rules-button"
+                    onClick={() => setIsRulesModalOpen(true)}
+                    aria-label="View chat rules"
+                  >
+                    <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
+                  </button>
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
                 </div>
 
@@ -332,6 +356,40 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
           )}
         </StyledChatBoxContainer>
       ) : null}
+
+      {isRulesModalOpen && (
+        <StyledRulesModalOverlay onClick={() => setIsRulesModalOpen(false)}>
+          <div
+            className="rules-modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="modal-header">
+              <div className="title-group">
+                <span role="img" aria-hidden="true">
+                  📜
+                </span>
+                <h2>Chat Rules</h2>
+              </div>
+              <button
+                type="button"
+                className="close-button"
+                onClick={() => setIsRulesModalOpen(false)}
+                aria-label="Close"
+              >
+                <img src={IMAGES.CloseIcon} alt="close" />
+              </button>
+            </header>
+            <ol className="rules-list">
+              {CHAT_RULES.map((rule, index) => (
+                <li key={rule}>
+                  <span className="rule-index">{index + 1}.</span>
+                  <span className="rule-text">{rule}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </StyledRulesModalOverlay>
+      )}
     </>
   );
 };
