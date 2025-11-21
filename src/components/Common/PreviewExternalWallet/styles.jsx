@@ -22,7 +22,7 @@ export const StylePreviewExternalWallet = styled.div`
     line-height: 1.6;
     text-align: center;
     color: rgb(177, 182, 198);
-    font-weight: 500;
+    font-weight: 400;
     font-style: normal;
     font-size: 14px;
   }

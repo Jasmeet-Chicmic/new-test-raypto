@@ -1,23 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { StyledHoverableImgMainHome } from "./styles";
+import { StyledHoverableImgMainHome, StyledPlayingCount } from "./styles";
 
-const HoverableImgMainHome = ({ src, alt, route = "" }) => {
-  const imageElement = (
-    <StyledHoverableImgMainHome>
-      <img src={src} alt={alt} className="image-card" />
-    </StyledHoverableImgMainHome>
+const HoverableImgMainHome = ({ src, alt, route = "", playingCount = Math.floor(Math.random() * 100) }) => {
+  const content = (
+    <>
+      <div className="game-slider">
+        <StyledHoverableImgMainHome>
+          <div className="game grey-out">
+            <img src={src} alt={alt} className="image-card" />
+          </div>
+        </StyledHoverableImgMainHome>
+        <StyledPlayingCount>
+          <span className="status-indicator"></span>
+          <span className="count-number">{playingCount}</span>
+          <span className="playing-text">playing</span>
+        </StyledPlayingCount>
+      </div>
+    </>
   );
 
   if (route && route.trim() !== "") {
     return (
       <Link to={route} style={{ textDecoration: "none", display: "block" }}>
-        {imageElement}
+        {content}
       </Link>
     );
   }
 
-  return <div>{imageElement}</div>;
+  return <div>{content}</div>;
 };
 
 export default HoverableImgMainHome;
