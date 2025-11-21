@@ -132,7 +132,7 @@ export const StyledOpenedSidebar = styled.div`
     width: 100%;
     font-size: 15px;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 16.8px;
   }
 
