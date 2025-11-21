@@ -52,7 +52,7 @@ input,
 select,
 textarea {
   font-family: "Inter";
-  font-weight: 600;
+  /* font-weight: 600; */
 }
 
 html {
@@ -404,20 +404,11 @@ html {
   padding: 4px 4px 4px 8px;
   /* filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5)); */
 }
-.page-container {
-  /* max-width: calc(100% - var(--space-left)); */
-  /* margin-left: var(--space-left); */
-}
 .space-page-left {
   width: 15%;
 }
 .main-page-container {
-  /* max-width: 75%; */
-  /* margin: 0 auto; */
-}
-.main-page-container {
   max-width: 70%;
-  /* margin: 0 auto; */
   margin-left: 15%;
 }
 
@@ -695,4 +686,56 @@ html {
 }
 .wallet-currency .currency-item{
   background: #00000082;
+}
+.tabsbx .button{
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  padding: 18px 40px !important;
+  color: #7AC753 !important;
+  background: none !important;
+}
+.tabsbx .button.btn-active{
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%) !important;
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25 !important;
+  border-radius: 6px;
+  color: #ffffff !important;
+}
+.leaderboard-lists{
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+}
+.leaderboard-lists thead {
+    background: #243229 !important;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+.leaderboard-lists thead .th-collection >div, .leaderboard-lists thead .th-borrow > div{
+    font-size: 15px !important;
+    color: #7AC753;
+}
+.leaderboard-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bet-header .leaderboard-home {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+}
+.bet-header .game-itm {
+    background: rgba(22, 21, 23, 0.5);
+}
+.leaderboard-lists table .game > div > a,
+.leaderboard-lists table .player > *,
+.leaderboard-lists table .icon-name .name,
+.leaderboard-lists table .table-value > div > *{
+  color: #97B588 !important;
+}
+.leaderboard-in {
+    padding: 0 26px;
 }

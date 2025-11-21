@@ -21,7 +21,7 @@ const gameInfoData = [
 
 const NewTableView = () => {
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
-  const filterOptions = ["All Bets", "High Rollers", "Lucky Bets", "Trades"];
+  const filterOptions = ["MY BETS", "ALL BETS", "BIG WINS", "LUCKY WINS"];
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
   const [uniqueKey, setUniqueKey] = useState(0);
@@ -46,9 +46,9 @@ const NewTableView = () => {
     return () => {
       clearInterval(intervalId);
     };
-  }, [data]);
+  }, []);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+    <div className="bet-header" style={{ display: "flex", flexDirection: "column", gap: "25px" }}>
       <SectionHeader
         iconHeader={IMG1}
         casinoText="BETS"
@@ -58,55 +58,60 @@ const NewTableView = () => {
         filterOptions={filterOptions}
       />
 
-      <StyleTableView>
-        <table>
-          <thead>
-            <tr>
-              <th class="th-collection">
-                <div>Game</div>
-              </th>
-              {!isTabletScreen && (
-                <>
+      <div className="leaderboard-lists">
+          <div className="leaderboard-in">
+            <StyleTableView>
+            <table>
+              <thead>
+                <tr>
                   <th class="th-collection">
-                    <div>Player/Clan</div>
+                    <div>Game</div>
                   </th>
-                  <th class="th-borrow">
-                    <div>Time</div>
-                  </th>
-                  <th class="th-borrow">
-                    <div>Wager</div>
-                  </th>
-                </>
-              )}
+                  {!isTabletScreen && (
+                    <>
+                      <th class="th-collection">
+                        <div>Player/Clan</div>
+                      </th>
+                      <th class="th-borrow">
+                        <div>Time</div>
+                      </th>
+                      <th class="th-borrow">
+                        <div>Wager</div>
+                      </th>
+                    </>
+                  )}
 
-              <th class="th-borrow">
-                <div>Multiplier</div>
-              </th>
-              <th class="th-borrow">
-                <div>Payout</div>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((gameInfo, index) => (
-              <GameInfoItem
-                key={index}
-                gameInfo={
-                  isTabletScreen
-                    ? {
-                        name: gameInfo.name,
-                        multiplier: gameInfo.multiplier,
-                        payout: gameInfo.payout,
-                      }
-                    : gameInfo
-                }
-                index={index}
-                uniqueKey={uniqueKey} // Pass the unique key to trigger re-render
-              />
-            ))}
-          </tbody>
-        </table>
-      </StyleTableView>
+                  <th class="th-borrow">
+                    <div>Multiplier</div>
+                  </th>
+                  <th class="th-borrow">
+                    <div>Payout</div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((gameInfo, index) => (
+                  <GameInfoItem
+                    className="game-item"
+                    key={index}
+                    gameInfo={
+                      isTabletScreen
+                        ? {
+                            name: gameInfo.name,
+                            multiplier: gameInfo.multiplier,
+                            payout: gameInfo.payout,
+                          }
+                        : gameInfo
+                    }
+                    index={index}
+                    uniqueKey={uniqueKey} // Pass the unique key to trigger re-render
+                  />
+                ))}
+              </tbody>
+            </table>
+          </StyleTableView>
+          </div>
+      </div>
 
       {/* end */}
     </div>

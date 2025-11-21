@@ -88,7 +88,7 @@ export const StyledHeaderCollection = styled.div`
   margin: 0px 0px 18px;
   text-transform: uppercase;
   gap: 12px;
-  font-family: "Geogrotesque Wide", sans-serif;
+  // font-family: "Geogrotesque Wide", sans-serif;
   font-weight: 800;
   font-style: normal;
   font-size: 14px;
@@ -124,6 +124,7 @@ export const StyleTableCard = styled.tr`
       align-items: center;
       white-space: nowrap;
       overflow: hidden;
+      color: #97B588;
       min-height: 28px;
       font-variant-numeric: tabular-nums;
     }
@@ -160,6 +161,7 @@ export const StyleTableCard = styled.tr`
       min-height: 28px;
       font-variant-numeric: tabular-nums;
       -webkit-box-pack: end;
+      color: #97B588;
       justify-content: flex-end;
     }
   }
