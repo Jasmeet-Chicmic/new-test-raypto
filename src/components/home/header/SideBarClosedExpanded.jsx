@@ -2,10 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { useAppSelector } from "../../../store/hooks";
-
+import { useNavigate } from "react-router-dom";
 const SideBarClosedExpanded = ({ onOptionSelect }) => {
   const selectedOption = useAppSelector((state) => state.ui.selectedOption);
-
+  const navigate = useNavigate();
   const renderIcon = (icon, isActive = false, size = 24) => {
     if (!icon) return null;
 
@@ -36,7 +36,11 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                 <div
                   // to={option.sidebarUrl}
                   className={`parent-option ${isParentActive ? "active" : ""}`}
-                  onClick={() => onOptionSelect(option.sidebarUrl)}
+                  onClick={() => {
+                    console.log("Clicked option:<><><><>", option.sidebarUrl);
+                    // onOptionSelect(option.sidebarUrl)}
+                 navigate(option.sidebarUrl)}
+                  }
                 >
                   {renderIcon(option.icon, isParentActive)}
                 </div>
@@ -50,7 +54,11 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                           key={`${subOption.sidebarUrl}-${subIndex}`}
                           // to={subOption.sidebarUrl}
                           className={`child-option ${isSubActive ? "active" : ""}`}
-                          onClick={() => onOptionSelect(subOption.sidebarUrl)}
+                          onClick={() => {
+                             console.log("Clicked SubOption:<><><><>", subOption.sidebarUrl);
+                            // onOptionSelect(subOption.sidebarUrl)}
+                          navigate(subOption.sidebarUrl)}
+                          }
                         >
                           {renderIcon(subOption.icon, isSubActive, 22)}
                         </div>
