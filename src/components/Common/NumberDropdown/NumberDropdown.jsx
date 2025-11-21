@@ -1,0 +1,64 @@
+import React, { useState, useRef, useEffect } from "react";
+import { StyledNumberDropdown } from "./styles";
+
+const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10 }) => {
+  const [selectedValue, setSelectedValue] = useState(defaultValue);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  const options = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
+  const handleSelect = (value) => {
+    setSelectedValue(value);
+    setIsOpen(false);
+  };
+
+  return (
+    <StyledNumberDropdown ref={dropdownRef}>
+      <button
+        type="button"
+        className="dropdown-button"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="dropdown-value">{selectedValue}</span>
+        <span className={`dropdown-caret ${isOpen ? "open" : ""}`}>▼</span>
+      </button>
+
+      {isOpen && (
+        <div className="dropdown-menu">
+          {options.map((option) => (
+            <button
+              key={option}
+              type="button"
+              className={`dropdown-option ${
+                option === selectedValue ? "active" : ""
+              }`}
+              onClick={() => handleSelect(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      )}
+    </StyledNumberDropdown>
+  );
+};
+
+export default NumberDropdown;
+
