@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styled from "styled-components";
+import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
 import {
   AmountInput,
@@ -166,7 +167,11 @@ const MinesGame = () => {
 
   const placeBet = useCallback(
     (point) => {
-      if (status !== GAME_STATUS.LIVE || loading) return;
+     
+      if (status !== GAME_STATUS.LIVE || loading) {
+        toast.error("Please place a bet first");
+        return;
+      }
       if (mineAreas.find((m) => m.point === point)) return;
       const bombs = bombsRef.current;
       if (!bombs) return;

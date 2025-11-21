@@ -7,6 +7,7 @@ const buttonBaseClass =
 
 const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) => {
   const handleClick = () => {
+    
     onClick(point);
   };
 
