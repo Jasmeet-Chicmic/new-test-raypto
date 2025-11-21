@@ -40,8 +40,8 @@ const SectionHeader = ({
     <>
     <div className="leaderboard-home">
       <StyledSectionHeader className="hoe" style={style}>
-        {/* <div className="icon-group">
-          <div className="">
+        <div className="icon-group">
+          <div className="flex gap-2 items-center">
             {renderIcon()}
             <span className="casino-text">{casinoText}</span>
           </div>
@@ -50,7 +50,7 @@ const SectionHeader = ({
               <span className="view-all-text">{sideButton}</span>
             </Link>
           ) : null}
-        </div> */}
+        </div>
 
         <div className="tabsbx" style={{ display: "flex" }}>
           {hasRecommended && (
@@ -69,7 +69,7 @@ const SectionHeader = ({
           )}
         </div>
           
-        <div className="numberofresults"></div>
+        {/* <div className="numberofresults"></div> */}
 
       </StyledSectionHeader>
     </div>

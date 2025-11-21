@@ -26,7 +26,7 @@ const DropdownOptions = ({
         )
       )}
     </div>
-    <Divider />
+    <Divider className="separator" />
     </>
   );
 };

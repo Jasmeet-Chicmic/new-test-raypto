@@ -54,7 +54,7 @@ const PaymentMethodStrip = ({
         {title} <span>{highlight}</span>
       </PaymentTitle>
 
-      <Divider />
+      <Divider  className="separator" />
 
       <PaymentIcons>
         {methods.map((method, index) => (

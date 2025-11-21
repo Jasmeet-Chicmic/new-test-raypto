@@ -66,7 +66,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                         </div>
                       );
                     })}
-                    <Divider></Divider>
+                    <Divider  className="separator" ></Divider>
                   </div>
                 ) : null}
                  
