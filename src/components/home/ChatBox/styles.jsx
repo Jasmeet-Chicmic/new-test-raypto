@@ -372,11 +372,15 @@ export const StyledIconSection = styled.div`
       font-weight: 600;
       font-style: normal;
       font-size: 12px;
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
-      box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25), inset 0px 1.62069px 3.24138px #C9FFB1, inset 0px -1.62069px 0px #48AE25;
       border-radius: 6px;
       cursor: pointer;
       filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
+
+      &:hover {
+        background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+        box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25), inset 0px 1.62069px 3.24138px #C9FFB1, inset 0px -1.62069px 0px #48AE25;
+      }
+
       img{
         filter:invert(0) brightness(100%) contrast(100%);
       }
