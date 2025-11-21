@@ -43,9 +43,9 @@ const PageLayout = ({ children }) => {
     // Call handleWindowResize when the component mounts to set isTabletScreen initially
     handleWindowResize();
 
-    if (!isTabletScreen) {
-      dispatch(setSidebarOpen(true));
-    }
+    // if (!isTabletScreen) {
+    //   dispatch(setSidebarOpen(true));
+    // }
 
     dispatch(setSelectedOption(location.pathname));
 
