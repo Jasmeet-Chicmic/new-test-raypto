@@ -16,6 +16,7 @@ import VipProgress from "../../Common/VipProgress/VipProgress";
 import MINE_COVER_IMG from "../../../assets/images/mine-cover.png";
 import { ROUTES } from "../../../constants/routes";
 import IMAGES from "../../../assets/images";
+import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
 const steps = [
   {
     number: "01",
@@ -74,6 +75,7 @@ const MainHome = ({ update }) => {
           showRecommended={false}
           showArrows={true}
         />
+                <PaymentMethodStrip/>
        
 
         {/* Crypto view */}
