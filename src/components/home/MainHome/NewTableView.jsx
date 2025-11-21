@@ -50,8 +50,8 @@ const NewTableView = () => {
   return (
     <div className="bet-header" style={{ display: "flex", flexDirection: "column", gap: "25px" }}>
       <SectionHeader
-        iconHeader={IMG1}
-        casinoText="BETS"
+        iconHeader={null}
+        casinoText=""
         hasArrows={false}
         hasFilterOptions={true}
         onOptionChange={handleOptionChange}

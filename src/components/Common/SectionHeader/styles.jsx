@@ -71,4 +71,11 @@ export const StyledSectionHeader = styled.div`
     font-weight: 400;
     line-height: 14.4px;
   }
+
+  .tabsbx {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
 `;

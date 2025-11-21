@@ -3,6 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import ArrowIcons from "../ArrowIcons/ArrowIcons";
 import FilterButtonGroup from "../Buttons/FilterButtonGroup";
+import NumberDropdown from "../NumberDropdown/NumberDropdown";
 import { StyledSectionHeader } from "./styles";
 
 const SectionHeader = ({
@@ -64,6 +65,7 @@ const SectionHeader = ({
               onOptionChange={onOptionChange} // Pass the callback for option change
             />
           )}
+          {hasFilterOptions && <NumberDropdown defaultValue={6} />}
           {hasArrows && (
             <ArrowIcons scrollLeft={scrollLeft} scrollRight={scrollRight} />
           )}
