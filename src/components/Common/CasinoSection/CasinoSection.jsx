@@ -13,14 +13,13 @@ import HoverableImgMainHome from "../HoverableImage/HoverableImgMainHome";
 import Slider from "../Slider/Slider";
 import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
+import { ROUTES } from "../../../constants/routes";
 const casinoImages = [
-  IMAGES_ALIAS.BlackJackBanner,
-  IMAGES_ALIAS.CrashBanner,
-  IMAGES_ALIAS.DailyLotteryBanner,
-  IMAGES_ALIAS.PlinkoBanner,
-  IMAGES_ALIAS.ProgressivePlayBanner,
-  IMAGES_ALIAS.SlotBanner,
-  IMAGES_ALIAS.VideoSlotBanner,
+ {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES},
+  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE},
+  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO},
+  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL},
+  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP},
 ];
 
 const CasinoSection = ({
@@ -36,7 +35,7 @@ const CasinoSection = ({
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
   if(!casinoGames.length) {
-    casinoGames = [...casinoImages];
+    casinoGames = [...casinoImages,...casinoImages];
   }
  
   

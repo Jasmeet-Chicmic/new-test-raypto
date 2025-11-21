@@ -88,6 +88,12 @@ import Banner3 from "./banners/banner3.png"
 import Banner4 from "./banners/banner4.png"
 import Banner5 from "./banners/banner-lady.png"
 
+//Games without shadow
+import CoinFlipCover from "./images/games/coin-flip-cover.png"
+import DiceCover from "./images/games/dice-cover.png"
+import KenoCover from "./images/games/keno-cover.png"
+import MinesCover from "./images/games/mines-cover.png"
+import WheelCover from "./images/games/wheel-cover.png"
 const IMAGES = {
     User1,
     Banner1,
@@ -170,7 +176,12 @@ const IMAGES = {
     SlotBanner,
     VideoSlotBanner,
     Game,
-    DICE
+    DICE,
+    CoinFlipCover,
+    DiceCover,
+    KenoCover,
+    MinesCover,
+    WheelCover,
 }
 
 export default IMAGES;

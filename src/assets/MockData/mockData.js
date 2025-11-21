@@ -248,8 +248,8 @@ export const SECTIONS = [
 const cardsArray = [
   {
     id: 1,
-    name: "Sweet Bonanza",
-    img: MINE_COVER_IMG,
+    name: "Mines",
+    img: IMAGES_ALIAS.MinesCover,
     subcategories: ["Evolution", "Original"],
     path: ROUTES.MINES,
   },
@@ -262,39 +262,33 @@ const cardsArray = [
   // },
   {
     id: 3,
-    name: "Blackjack",
-    img: IMAGES_ALIAS.BlackJackBanner,
+    name: "Dice",
+    img: IMAGES_ALIAS.DiceCover,
     subcategories: ["Original"],
     path: ROUTES.BLACKJACK,
   },
   {
     id: 4,
-    name: "Crash",
-    img: IMAGES_ALIAS.CrashBanner,
+    name: "Wheel",
+    img: IMAGES_ALIAS.WheelCover,
     subcategories: ["Original"],
     path: ROUTES.CRASH,
   },
   {
     id: 5,
-    name: "Daily Lottery",
-    img: IMAGES_ALIAS.DailyLotteryBanner,
+    name: "Keno",
+    img: IMAGES_ALIAS.KenoCover,
     subcategories: ["Original"],
     path: ROUTES.DAILY_LOTTERY,
   },
   {
     id: 6,
-    name: "Plinko",
-    img: IMAGES_ALIAS.PlinkoBanner,
+    name: "Coin Flip",
+    img: IMAGES_ALIAS.CoinFlipCover,
     subcategories: ["Original"],
     path: ROUTES.PLINKO,
   },
-  {
-    id: 7,
-    name: "Progressive Play",
-    img: IMAGES_ALIAS.ProgressivePlayBanner,
-    subcategories: ["Original"],
-    path: ROUTES.PROGRESSIVE_PLAY,
-  },
+ 
 
   // {
   //   id: 2,

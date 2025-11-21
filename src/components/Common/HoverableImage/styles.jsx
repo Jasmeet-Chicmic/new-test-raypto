@@ -94,3 +94,33 @@ export const StyledHoverableImgMainHome = styled.div`
     cursor: pointer;
   }
 `;
+
+export const StyledPlayingCount = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff85;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .count-number {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .playing-text {
+    font-weight: 400;
+    color: #fff;
+  }
+`;

@@ -15,6 +15,7 @@ import CasinoSlider from "../../Pages/Casino/CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import MINE_COVER_IMG from "../../../assets/images/mine-cover.png";
 import { ROUTES } from "../../../constants/routes";
+import IMAGES from "../../../assets/images";
 const steps = [
   {
     number: "01",
@@ -61,9 +62,9 @@ const MainHome = ({ update }) => {
         <CasinoSection
           title="Recently Played"
           showRecommended={false}
-          showArrows={true}
+          showArrows={false}
           casinoGames={[
-            { src: MINE_COVER_IMG, route: ROUTES.MINES },
+            { src: IMAGES.MinesCover, route: ROUTES.MINES },
            
           ]}
         />
