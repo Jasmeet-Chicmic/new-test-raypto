@@ -49,7 +49,7 @@ const PromoCard = styled.article`
   flex-direction: column;
   justify-content: flex-end;
   max-height: 444px;
-  background: #00ff85;
+  // background: #00ff85;
   grid-area: ${({ $area }) => $area};
   color: #fff;
   isolation: isolate;
@@ -193,27 +193,27 @@ const promoSlides = [
       },
     ],
   },
-  {
-    id: "new-arrivals",
-    cards: [
-      {
-        id: "bonus",
-        image: CONTAINER_IMG_4,
-        tag: "Featured",
-        headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left 08 : 45 : 12",
-        ctaLabel: "Claim Bonus",
-      },
-      {
-        id: "help",
-        image: CONTAINER_IMG_1,
-        headline: "Need help?",
-        subline: "Get all info you need",
-        ctaLabel: "Learn more",
-      },
+  // {
+  //   id: "new-arrivals",
+  //   cards: [
+  //     {
+  //       id: "bonus",
+  //       image: CONTAINER_IMG_4,
+  //       tag: "Featured",
+  //       headline: "Play with $5000 Bonus + Free Spins",
+  //       subline: "Time left 08 : 45 : 12",
+  //       ctaLabel: "Claim Bonus",
+  //     },
+  //     {
+  //       id: "help",
+  //       image: CONTAINER_IMG_1,
+  //       headline: "Need help?",
+  //       subline: "Get all info you need",
+  //       ctaLabel: "Learn more",
+  //     },
      
-    ],
-  },
+  //   ],
+  // },
 ];
 
 const PromoSlide = ({ cards }) => {
