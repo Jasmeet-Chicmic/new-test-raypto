@@ -18,11 +18,28 @@ const SectionHeader = ({
   scrollLeft,
   scrollRight,
   style,
+  iconRoute = "",
 }) => {
+  const renderIcon = () => {
+    if (!Icon) return null;
+    
+    const iconElement = <Icon className="icon-header" />;
+    
+    if (iconRoute && iconRoute.trim() !== "") {
+      return (
+        <Link to={iconRoute} className="icon-link">
+          {iconElement}
+        </Link>
+      );
+    }
+    
+    return iconElement;
+  };
+
   return (
     <StyledSectionHeader style={style}>
       <div className="icon-group">
-        {Icon && <Icon className="icon-header" />}
+        {renderIcon()}
         <span className="casino-text">{casinoText}</span>
         {sideButton && sideButtonLink ? (
           <Link to={sideButtonLink}>

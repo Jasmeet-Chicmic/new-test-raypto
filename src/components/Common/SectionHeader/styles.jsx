@@ -15,7 +15,22 @@ export const StyledSectionHeader = styled.div`
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .icon-link {
+    display: flex;
+    align-items: center;
     cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    .icon-header {
+      color: #fff;
+    }
   }
 
   .casino-text {
