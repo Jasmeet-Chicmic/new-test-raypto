@@ -43,7 +43,7 @@ const NavBar = () => {
           left: "auto",
           maxHeight: "64px",
           right: "auto",
-          background: "linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%)",
+          background: "linear-gradient(90deg, #273125 0%, #252D24 50.13%, #242923 100%)",
           zIndex: 11,
         }}
       >
