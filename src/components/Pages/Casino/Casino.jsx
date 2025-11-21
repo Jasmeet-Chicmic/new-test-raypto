@@ -15,6 +15,7 @@ const Casino = () => {
   const { isConnected } = useAppKitAccount();
   return (
     <>
+    <div className="space-page-left"></div>
     <div className="main-page-container">
       <StyledPageContainer>
         <LiveWinsSection title="Live wins" hasFilters={true} />

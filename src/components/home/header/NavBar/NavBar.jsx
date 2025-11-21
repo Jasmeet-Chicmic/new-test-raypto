@@ -47,6 +47,7 @@ const NavBar = () => {
           zIndex: 11,
         }}
       >
+        <div className="space-page-left"></div>
         <div className="page-container flex justify-between items-center w-full">
               <div
               className={`logo-container ${
@@ -112,7 +113,7 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {!isTabletScreen && (
                   <>
-                    <div className="top-buttons flex justify-between items-center gap-2">
+                    <div className="top-buttons flex justify-between items-center gap-8">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
@@ -129,7 +130,7 @@ const NavBar = () => {
                               </Button>
                           </div>
                     </div>
-                    <div className="connect-wallet-bx ml-5">
+                    <div className="connect-wallet-bx ml-16">
                       {!isLoggedIn && (
                         <WalletConnectionModal buttonText="Connect Wallet" />
                       )}
