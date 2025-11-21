@@ -7,6 +7,7 @@ import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png"
 import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
 import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
 import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
+import IMAGES from "../../../assets/images";
 
 const SliderWrapper = styled.section`
   width: 100%;
@@ -154,29 +155,33 @@ const promoSlides = [
     id: "bonus-pack",
     cards: [
       {
-        id: "bonus",
+        id: "lady",
         image: CONTAINER_IMG_4,
+        objectImage:IMAGES.LADY,
         tag: "Featured",
         headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left 08 : 45 : 12",
         ctaLabel: "Claim Bonus",
       },
       {
-        id: "help",
+        id: "coin",
         image: CONTAINER_IMG_1,
+        objectImage:IMAGES.COIN,
         headline: "Need help?",
         subline: "Get all info you need",
         ctaLabel: "Learn more",
       },
       {
-        id: "bonuses",
+        id: "chest",
         image: CONTAINER_IMG_2,
+        objectImage:IMAGES.CHEST,
         headline: "Check our selected bonuses",
         ctaLabel: "Claim",
       },
       {
-        id: "rank",
+        id: "panda",
         image:CONTAINER_IMG_3,
+        objectImage:IMAGES.PANDA,
         headline: "Rank board",
         subline: "Play games and get 1st",
         ctaLabel: "Play now",
@@ -220,6 +225,7 @@ const PromoSlide = ({ cards }) => {
     <PromoGrid $columns={config.columns} $rows={config.rows} $areas={config.areas}>
       {limitedCards.map((card, index) => (
         <PromoCard key={card.id ?? index} $area={`card${index}`}>
+          {card.objectImage && <img src={card.objectImage} className={card.id} alt={card.headline || ""} />}
           {card.image && <CardImage src={card.image} alt={card.headline || ""} />}
           <CardContent>
             {card.tag ? <CardTag>{card.tag}</CardTag> : null}

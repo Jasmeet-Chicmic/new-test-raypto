@@ -112,7 +112,10 @@ import LTC from "./currency/ltc.svg"
 import TRX from "./currency/trx.svg"
 import USDT from "./currency/usdt.svg"
 import XRP from "./currency/xrp.svg"
-
+import CHEST from "./images/casinoslider/chest.png"
+import COIN from "./images/casinoslider/coin.png"
+import LADY from "./images/casinoslider/laddy.png"
+import PANDA from "./images/casinoslider/panda.png"
 const IMAGES = {
     User1,
     Banner1,
@@ -216,6 +219,10 @@ const IMAGES = {
     TRX,
     USDT,
     XRP,
+    CHEST,
+    COIN,
+    LADY,
+    PANDA,
 }
 
 export default IMAGES;
