@@ -634,7 +634,7 @@ html {
   width: 42px;
 }
 .other-section .dropdown-options {
-  padding: 0px 0 30px;
+  /* padding: 0px 0 30px; */
   position: relative;
 }
 .other-section .dropdown-options::after {
@@ -647,6 +647,7 @@ html {
   right: 0px;
   margin: 0 auto;
   bottom: 12px;
+  opacity: 0;
 }
 .sidebar-closed .sidebar-content .section::before {
   background: #445d39;
@@ -738,9 +739,9 @@ html {
   color: #7ac753;
 }
 .leaderboard-home {
-  display: flex;
+  /* display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: center; */
 }
 .bet-header .leaderboard-home {
   display: flex;
@@ -933,4 +934,18 @@ html {
 }
 .hoe {
     display: none;
+}
+.slideritem-2 {
+  margin-left: -30px;
+}
+.seperator {
+  margin: 20px 0 !important;
+  max-width: 95% !important;
+  margin: 20px auto !important;
+}
+
+.sidebar-closed .seperator {
+  margin: 20px 0 !important;
+  max-width: 55% !important;
+  margin: 20px auto !important;
 }

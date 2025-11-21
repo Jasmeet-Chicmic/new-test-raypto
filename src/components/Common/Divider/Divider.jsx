@@ -11,14 +11,14 @@ const Divider = ({
   style = {},
 }) => {
   return (
-    <StyledDivider
-      color={color}
-      orientation={orientation}
-      thickness={thickness}
-      spacing={spacing}
-      className={className}
-      style={style}
-    />
+    <StyledDivider 
+    className="seperator"
+    color={color}
+    orientation={orientation}
+    thickness={thickness}
+    spacing={spacing}
+    style={style}
+  />
   );
 };
 

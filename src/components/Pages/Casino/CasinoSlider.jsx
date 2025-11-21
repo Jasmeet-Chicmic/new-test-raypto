@@ -7,6 +7,7 @@ import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png"
 import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
 import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
 import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
+import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.png";
 import IMAGES from "../../../assets/images";
 
 const SliderWrapper = styled.section`
@@ -153,7 +154,7 @@ const FALLBACK_BACKGROUNDS = ["linear-gradient(135deg, #1d2b55, #162037)", "line
 
 const promoSlides = [
   {
-    id: "bonus-pack",
+    id: "1",
     cards: [
       {
         id: "lady",
@@ -193,27 +194,20 @@ const promoSlides = [
       },
     ],
   },
-  // {
-  //   id: "new-arrivals",
-  //   cards: [
-  //     {
-  //       id: "bonus",
-  //       image: CONTAINER_IMG_4,
-  //       tag: "Featured",
-  //       headline: "Play with $5000 Bonus + Free Spins",
-  //       subline: "Time left 08 : 45 : 12",
-  //       ctaLabel: "Claim Bonus",
-  //     },
-  //     {
-  //       id: "help",
-  //       image: CONTAINER_IMG_1,
-  //       headline: "Need help?",
-  //       subline: "Get all info you need",
-  //       ctaLabel: "Learn more",
-  //     },
+  {
+    id: "2",
+    cards: [
+      {
+        id: "second-slider",
+        image: CONTAINER_IMG_5,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left 08 : 45 : 12",
+        // ctaLabel: "Claim Bonus",
+      }
      
-  //   ],
-  // },
+    ],
+  },
 ];
 
 const PromoSlide = ({ cards }) => {
@@ -254,8 +248,8 @@ const CasinoSlider = () => {
     <SliderWrapper className="slider-wrapper mainbanner">
       <Swiper className="slider-view-in" slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
         {promoSlides.map((slide) => (
-          <SwiperSlide key={slide.id} className="slider-slide">
-            <PromoSlide cards={slide.cards} className="slider-slide-inner" />
+          <SwiperSlide key={slide.id} className={`slider-slide slideritem-${slide.id}`}>
+            <PromoSlide cards={slide.cards} className={`slider-slide-inner`} />
           </SwiperSlide>
         ))}
       </Swiper>
