@@ -32,7 +32,7 @@ export const StyledNoBetsFound = styled.div`
     font-size: 18px;
     text-align: center;
     line-height: 28px;
-    letter-spacing: 0.4px;
+    // letter-spacing: 0.4px;
   }
 
   .button {

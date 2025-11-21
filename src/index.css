@@ -552,6 +552,16 @@ html {
   border-radius: 6px;
   top: 0px;
 }
+.game-slider .game:hover::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25),
+    inset 0px 0px 8px 2px rgba(114, 255, 0, 0.6);
+  border-radius: 6px;
+  top: 0px;
+}
 .game-slider .game.grey-out {
   position: relative;
 }
@@ -568,11 +578,19 @@ html {
   border-radius: 6px;
   top: 0px;
 }
+.game-slider .game.grey-out::before {
+  box-shadow: none !important;
+}
 .menu-link.logout-button {
   margin-top: 15px !important;
   position: relative;
 }
-
+.game.grey-out::after {
+    display: none;
+}
+.game.grey-out:hover::after {
+    display: block;
+}
 .menu-link.logout-button .menu-label {
   color: white;
 }
@@ -688,7 +706,7 @@ html {
     rgba(74, 175, 39, 0.5) 0%,
     rgba(31, 73, 16, 0.5) 100%
   );
-  border-radius: 6px;
+  border-radius: 10px;
   top: 2px;
   padding: 0;
   z-index: -2;
@@ -945,7 +963,53 @@ html {
 }
 
 .sidebar-closed .seperator {
-  margin: 20px 0 !important;
   max-width: 55% !important;
   margin: 20px auto !important;
+  border-bottom: 1px solid rgba(122, 199, 83, 0.29) !important;
+}
+
+.bg-backdrop {
+    backdrop-filter: blur(35px);
+}
+.other-section .dropdown-options{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.sidebar-content .section{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+span.info-text.hasdropdown {
+    padding: 0 0 0 10px;
+    color: #97B588 !important;
+    font-size: 15px;
+    font-weight: 600;
+}
+.option-sidebar .info-text{
+  font-weight: 600 !important;
+}
+.new-notification{
+  color: #3B9B00 !important;
+}
+.payment-methods .separator {
+    background: linear-gradient(to right,  rgba(121,216,43,0) 0%,rgba(112,208,40,1) 50%,rgba(121,216,43,0.02) 99%,rgba(121,216,43,0) 100%);
+    height: 1.3px;
+}
+.leaderboard-in {
+    padding: 10px 26px 15px;
+}
+.complete-profile .button-close{
+    top: -35px;
+    left: 0px;
+}
+.button-save {
+    padding: 15px 10px !important;
+    /* height: auto !important; */
+}
+.sidebar-container .seperator {
+    max-width: 95% !important;
+    margin: 20px auto !important;
+    border-bottom: 1px solid rgba(122, 199, 83, 0.29) !important;
 }

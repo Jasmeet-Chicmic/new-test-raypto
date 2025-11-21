@@ -49,8 +49,8 @@ export const StyledNavHeaderBtn = styled.div`
   -webkit-box-align: center;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  min-height: 40px;
+  height: 45px;
+  min-height: 45px;
   padding: 0px 16px;
   // border-radius: 8px;
   transition: all 0.1s ease 0s;
