@@ -210,6 +210,7 @@ function App() {
           </Routes>
           {/* {!isTabletScreen && <SupportButton />} */}
             <ChatBox
+            className="chat-box-modal"
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
         />

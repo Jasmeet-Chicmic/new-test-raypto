@@ -476,7 +476,9 @@ export const StyledCardMessage = styled.div`
 export const StyledRulesModalOverlay = styled.div`
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 12, 0.75);
+  // background: rgba(4, 7, 12, 0.75);
+  // background: linear-gradient(180deg, rgba(18, 18, 18, 0.71) 0%, rgba(39, 39, 39, 0.71) 77.74%);
+  backdrop-filter: blur(12.5px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -485,9 +487,14 @@ export const StyledRulesModalOverlay = styled.div`
 
   .rules-modal {
     width: min(420px, 100%);
-    background: linear-gradient(180deg, #111826 0%, #090f18 100%);
-    border: 1px solid rgba(151, 181, 136, 0.25);
-    border-radius: 12px;
+    // background: linear-gradient(180deg, #111826 0%, #090f18 100%);
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    /* Note: backdrop-filter has minimal browser support */
+    border-radius: 10px;
+
     padding: 20px 24px;
     box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
     color: #d7e0d1;

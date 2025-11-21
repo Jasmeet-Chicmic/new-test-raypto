@@ -351,7 +351,7 @@ export const StyledCloseButton = styled.div`
     width: 32px;
     border-radius: 99px;
     cursor: pointer;
-    background: rgb(26, 29, 41);
+    // background: rgb(26, 29, 41);
     position: absolute;
     top: -30px;
 

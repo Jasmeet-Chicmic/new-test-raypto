@@ -1008,3 +1008,8 @@ span.info-text.hasdropdown {
     padding: 15px 10px !important;
     /* height: auto !important; */
 }
+.sidebar-container .seperator {
+    max-width: 95% !important;
+    margin: 20px auto !important;
+    border-bottom: 1px solid rgba(122, 199, 83, 0.29) !important;
+}
