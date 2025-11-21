@@ -49,7 +49,7 @@ const PaymentMethodStrip = ({
   methods = dummyPaymentMethods,
 }) => {
   return (
-    <StyledPaymentMethodStrip>
+    <StyledPaymentMethodStrip className="payment-methods">
       <PaymentTitle>
         {title} <span>{highlight}</span>
       </PaymentTitle>

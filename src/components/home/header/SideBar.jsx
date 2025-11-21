@@ -105,7 +105,7 @@ const SideBar = () => {
           </div>
 
           {sections.map((section, sectionIndex) => (
-            <div className="menu-items p-4" key={sectionIndex}>
+            <div className="menu-items px-4" key={sectionIndex}>
               {sectionIndex === 0 ? (
                 <div className="w-38 flex justify-between items-center cursor-pointer">
                   {/* <span className="other-text">{section.name}</span> */}
@@ -116,7 +116,7 @@ const SideBar = () => {
                 <span className=""></span>
               )}
 
-              <div className="other-section flex border-b border-green/30">
+              <div className="other-section flex">
                 {section.options.map((option, optionIndex) => (
                   <>
                     <SidebarOption

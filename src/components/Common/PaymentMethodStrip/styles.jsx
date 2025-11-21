@@ -4,21 +4,14 @@ export const StyledPaymentMethodStrip = styled.div`
   width: 100%;
   border-radius: 18px;
   padding: clamp(16px, 2.5vw, 32px);
-  background: radial-gradient(
-      115% 115% at 0% 0%,
-      rgba(33, 64, 31, 0.9) 0%,
-      rgba(19, 38, 19, 0.95) 45%,
-      rgba(11, 18, 11, 1) 100%
-    ),
-    #0b120b;
-  border: 1px solid rgba(96, 150, 78, 0.6);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35),
-    inset 0 0 30px rgba(58, 105, 55, 0.25);
+  background: linear-gradient(90deg, rgba(34, 43, 32, 0.7) 0%, rgba(44, 73, 40, 0.7) 50%, rgba(43, 67, 51, 0.7) 100%);
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(12px, 2vw, 24px);
   text-align: center;
+  position: relative;
 `;
 
 export const PaymentTitle = styled.p`
@@ -79,12 +72,16 @@ export const IconWrapper = styled.div`
     transform: translateY(-3px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   }
-
-  img {
-    width: clamp(22px, 4vw, 32px);
-    height: clamp(22px, 4vw, 32px);
-    object-fit: contain;
+  &:hover img{
     filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
   }
+
+  img {
+    // width: clamp(22px, 4vw, 32px);
+    // height: clamp(22px, 4vw, 32px);
+    object-fit: contain;
+    cursor: pointer;
+  }
+  
 `;
 

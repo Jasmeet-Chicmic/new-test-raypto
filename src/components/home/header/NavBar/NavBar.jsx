@@ -105,9 +105,11 @@ const NavBar = () => {
               
 
               <div className="centerbx">
-                <div className="wallet-currency">
-                  {isConnected &&<WalletDropdownButton />}
-                </div>
+                {isConnected &&
+                  <div className="wallet-currency">
+                    <WalletDropdownButton />
+                  </div>
+                }
               </div>
               
               <div className="rightbx flex justify-between items-center">
@@ -117,12 +119,20 @@ const NavBar = () => {
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
-                          <div className="profile-details">
-                            {isConnected &&<AccountButton />}
-                          </div>
+
+                          {isConnected &&
+                            <div className="profile-details">
+                              <AccountButton />
+                            </div>
+                          }
+
+                          {isConnected &&
                           <div className="notifications">
-                            {isConnected &&<NotificationButton />}
+                            <NotificationButton />
                           </div>
+                          }
+
+                          
                           <div className="chatbox-btn">
                             <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                                 {/* <MESSAGE_ICON /> */}
