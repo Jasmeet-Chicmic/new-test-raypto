@@ -37,34 +37,43 @@ const SectionHeader = ({
   };
 
   return (
-    <StyledSectionHeader style={style}>
-      <div className="icon-group">
-        {renderIcon()}
-        <span className="casino-text">{casinoText}</span>
-        {sideButton && sideButtonLink ? (
-          <Link to={sideButtonLink}>
-            <span className="view-all-text">{sideButton}</span>
-          </Link>
-        ) : null}
-      </div>
-
-      <div style={{ display: "flex" }}>
-        {hasRecommended && (
-          <div className="recommended-button">
-            <button className="recommended-button-text">Recommended</button>
+    <>
+    <div className="leaderboard-home">
+      <StyledSectionHeader style={style}>
+        {/* <div className="icon-group">
+          <div className="">
+            {renderIcon()}
+            <span className="casino-text">{casinoText}</span>
           </div>
-        )}
-        {hasFilterOptions && (
-          <FilterButtonGroup
-            options={filterOptions}
-            onOptionChange={onOptionChange} // Pass the callback for option change
-          />
-        )}
-        {hasArrows && (
-          <ArrowIcons scrollLeft={scrollLeft} scrollRight={scrollRight} />
-        )}
-      </div>
-    </StyledSectionHeader>
+          {sideButton && sideButtonLink ? (
+            <Link to={sideButtonLink}>
+              <span className="view-all-text">{sideButton}</span>
+            </Link>
+          ) : null}
+        </div> */}
+
+        <div className="tabsbx" style={{ display: "flex" }}>
+          {hasRecommended && (
+            <div className="recommended-button">
+              <button className="recommended-button-text">Recommended</button>
+            </div>
+          )}
+          {hasFilterOptions && (
+            <FilterButtonGroup
+              options={filterOptions}
+              onOptionChange={onOptionChange} // Pass the callback for option change
+            />
+          )}
+          {hasArrows && (
+            <ArrowIcons scrollLeft={scrollLeft} scrollRight={scrollRight} />
+          )}
+        </div>
+          
+        <div className="numberofresults"></div>
+
+      </StyledSectionHeader>
+    </div>
+    </>
   );
 };
 

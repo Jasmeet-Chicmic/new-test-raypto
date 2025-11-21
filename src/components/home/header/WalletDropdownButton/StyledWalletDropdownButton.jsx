@@ -87,16 +87,14 @@ export const StyledWalletPanel = styled.div`
   top: 55px;
   left: -5px;
   width: 260px;
-  border-radius: 6px;
   padding: 0px;
   z-index: 25;
-  background: linear-gradient(270.03deg, rgba(60, 29, 68, 0.15) -154.88%, rgba(60, 29, 68, 0.15) -10.36%, rgba(60, 29, 68, 0.15) 155.58%);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.7));
-
+  // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  // border: 1px solid #355421;
+  // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  // backdrop-filter: blur(35px);
+  // border-radius: 6px;
+ 
   .search-bar {
     display: flex;
     align-items: center;

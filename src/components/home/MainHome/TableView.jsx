@@ -17,7 +17,7 @@ const gameInfoData = [
 ];
 
 const TableView = () => {
-  const filterOptions = ["All Bets", "High Rollers", "Lucky Bets", "Trades"];
+  const filterOptions = [" MY BETS", "ALL BETS", "BIG WINS", "LUCKY WINS"];
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
 

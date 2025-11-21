@@ -55,7 +55,7 @@ export const StyledOpenedSidebar = styled.div`
   .other-section {
     display: flex;
     flex-direction: column;
-    padding:0px 0 16px;
+    padding:0px 0 0px;
   }
 
   .option-sidebar {
@@ -276,7 +276,7 @@ export const StyledClosedSidebar = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
+    width: 40px;
     height: 40px;
     cursor: pointer;
     user-select: none;

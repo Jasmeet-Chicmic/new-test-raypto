@@ -27,11 +27,11 @@ export const StyleGameItem = styled.tr`
     font-size: 14px;
 
     &:first-of-type {
-      padding-left: 24px;
+      padding-left: 15px;
       border-radius: 4px 0px 0px 4px;
     }
     &:not(:last-of-type) {
-      padding-right: 16px;
+      padding-right: 0px;
     }
 
     > div {
@@ -74,7 +74,7 @@ export const StyleGameItem = styled.tr`
     font-size: 14px;
 
     &:last-of-type {
-      padding-right: 16px;
+      padding-right: 0px;
     }
 
     > div {
@@ -145,6 +145,7 @@ export const StyleGameItem = styled.tr`
       overflow: hidden;
       min-height: 28px;
       font-variant-numeric: tabular-nums;
+      color: #97B588;
       -webkit-box-pack: end;
       justify-content: flex-end;
     }
@@ -155,7 +156,7 @@ export const StyleTableView = styled.div`
   position: relative;
 
   &::after {
-    background: linear-gradient(rgba(26, 29, 41, 0) 0%, rgb(26, 29, 41) 75%);
+    // background: linear-gradient(rgba(26, 29, 41, 0) 0%, rgb(26, 29, 41) 75%);
     content: "";
     z-index: 2;
     position: absolute;
@@ -163,7 +164,9 @@ export const StyleTableView = styled.div`
     left: 0px;
     height: 30%;
     width: 100%;
+    opacity:0;
     pointer-events: none;
+    background: linear-gradient(180deg, rgba(34, 49, 38, 0) 0%, #1B2222 75.69%);
   }
 
   table {
@@ -177,6 +180,9 @@ export const StyleTableView = styled.div`
     height: 40px;
     position: relative;
     background: rgb(31, 35, 48);
+    // display: table;
+    width: 100%;
+    padding: 0 0px;
   }
 
   tbody {
@@ -186,6 +192,9 @@ export const StyleTableView = styled.div`
     > tr:nth-of-type(2n) {
       animation: 0.5s ease-out 0s 1 normal none running ${moveDown};
     }
+    padding: 0 20px;
+    // display: table;
+    width: 100%;
   }
 
   .th-collection {
@@ -198,12 +207,12 @@ export const StyleTableView = styled.div`
     font-style: normal;
 
     &:first-of-type {
-      padding-left: 24px;
+      padding-left: 15px;
       border-radius: 4px 0px 0px 4px;
     }
 
     &:not(:last-of-type) {
-      padding-right: 16px;
+      padding-right: 0px;
     }
 
     > div {

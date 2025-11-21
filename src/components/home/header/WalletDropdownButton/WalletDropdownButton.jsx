@@ -40,33 +40,36 @@ const WalletDropdownButton = () => {
       {openDropdown === "wallet" ? (
         <>
           <div
+            className="ggsdgdfg"
             onClick={() => dispatch(setOpenDropdown(""))}
             style={{ position: "fixed", inset: 0, background: "transparent", cursor: "pointer" }}
           />
-          <StyledWalletPanel>
-            <div className="search-bar">
-              <input placeholder="Search Currencies" />
-              <button type="button">
-                <img src={IMAGES.SearchIcon} alt="search" />
+          <StyledWalletPanel className="wallet-bg">
+            <div className="wallet-bg-blur">
+                <div className="search-bar">
+                <input placeholder="Search Currencies" />
+                <button type="button">
+                  <img src={IMAGES.SearchIcon} alt="search" />
+                </button>
+              </div>
+
+              <div className="currency-list">
+                {CURRENCIES.map((currency) => (
+                  <StyledCurrencyRow key={currency.code} className="currency-item">
+                    <span className="amount">{currency.amount}</span>
+                    <span className="token">
+                      <i style={{ background: currency.color }} />
+                      {currency.code}
+                    </span>
+                  </StyledCurrencyRow>
+                ))}
+              </div>
+
+              <button type="button" className="wallet-settings">
+                <img src={IMAGES.Settings} alt="settings" />
+                Wallet Settings
               </button>
             </div>
-
-            <div className="currency-list">
-              {CURRENCIES.map((currency) => (
-                <StyledCurrencyRow key={currency.code}>
-                  <span className="amount">{currency.amount}</span>
-                  <span className="token">
-                    <i style={{ background: currency.color }} />
-                    {currency.code}
-                  </span>
-                </StyledCurrencyRow>
-              ))}
-            </div>
-
-            <button type="button" className="wallet-settings">
-              <img src={IMAGES.Settings} alt="settings" />
-              Wallet Settings
-            </button>
           </StyledWalletPanel>
         </>
       ) : null}
