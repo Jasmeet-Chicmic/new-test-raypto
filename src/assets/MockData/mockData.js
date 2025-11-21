@@ -252,6 +252,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.MinesCover,
     subcategories: ["Evolution", "Original"],
     path: ROUTES.MINES,
+    isDisabled: false,
   },
   // {
   //   id: 2,
@@ -266,6 +267,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.DiceCover,
     subcategories: ["Original"],
     path: ROUTES.BLACKJACK,
+    isDisabled: true,
   },
   {
     id: 4,
@@ -273,6 +275,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.WheelCover,
     subcategories: ["Original"],
     path: ROUTES.CRASH,
+    isDisabled: true,
   },
   {
     id: 5,
@@ -280,6 +283,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.KenoCover,
     subcategories: ["Original"],
     path: ROUTES.DAILY_LOTTERY,
+    isDisabled: true,
   },
   {
     id: 6,
@@ -287,6 +291,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.CoinFlipCover,
     subcategories: ["Original"],
     path: ROUTES.PLINKO,
+    isDisabled: true,
   },
  
 
