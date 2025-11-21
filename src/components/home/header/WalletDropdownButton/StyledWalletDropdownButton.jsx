@@ -146,6 +146,7 @@ export const StyledWalletPanel = styled.div`
     cursor: pointer;
     padding: 13px;
     color: white;
+    text-shadow:0px 0px 8px rgba(0,0,0,0.8);
 
     img {
       width: 18px;

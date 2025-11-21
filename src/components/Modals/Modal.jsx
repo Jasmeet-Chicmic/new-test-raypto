@@ -4,7 +4,7 @@ import { StyleModal } from "./styles";
 
 const Modal = ({ children, isOpen = false, onClose, ...props }) => {
   return (
-    <Transition show={isOpen} as={Fragment}>
+    <Transition className="modal-wrapper" show={isOpen} as={Fragment}>
       <Dialog
         open={isOpen}
         onClose={onClose ? onClose : () => {}}
@@ -21,7 +21,7 @@ const Modal = ({ children, isOpen = false, onClose, ...props }) => {
           leaveTo="opacity-0"
         >
           <div
-            className="fixed inset-0"
+            className="fixed inset-0 bg-backdrop"
             style={{ backgroundColor: "rgb(0 0 0 / 0.4)" }}
             aria-hidden="true"
           />
@@ -38,7 +38,7 @@ const Modal = ({ children, isOpen = false, onClose, ...props }) => {
         >
           {/* Full-screen container to center the panel */}
           <StyleModal
-            className="fixed inset-0 flex w-screen items-center justify-center p-4 overflow-hidden"
+            className="fixed inset-0 flex w-screen items-center justify-center p-4 overflow-hidden complete-profile"
             maxWidth={`${props.maxWidth}px`}
             maxHeight={props.maxHeight}
           >

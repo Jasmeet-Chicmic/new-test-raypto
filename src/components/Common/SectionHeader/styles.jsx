@@ -35,10 +35,10 @@ export const StyledSectionHeader = styled.div`
 
   .casino-text {
     color: #fff;
-    font-size: 14px;
+    font-size: 18px;
     font-style: normal;
-    font-weight: 400;
-    line-height: 16.8px;
+    font-weight: 800;
+    // line-height: 16.8px;
   }
 
   .view-all-text {

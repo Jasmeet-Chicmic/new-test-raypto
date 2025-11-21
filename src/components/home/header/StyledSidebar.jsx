@@ -250,7 +250,7 @@ export const StyledClosedSidebar = styled.div`
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding-bottom: 8px;
+    // padding-bottom: 8px;
   }
 
   .link {
@@ -315,23 +315,9 @@ export const StyledClosedSidebar = styled.div`
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: 6px 0;
+    padding: 0px 0;
     gap: 4px;
-  }
-
-  .separator {
-    width: 70%;
-    height: 1px;
-    border-top: 1px dashed rgba(122, 199, 83, 0.3);
-    margin: 4px 0;
-  }
-
-  .section-separator {
-    width: 70%;
-    height: 1px;
-    border-top: 1px dashed rgba(122, 199, 83, 0.3);
-    margin: 10px 0;
-  }
+  }  
 
   .activated {
     filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
