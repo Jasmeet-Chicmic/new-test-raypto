@@ -39,7 +39,7 @@ const SectionHeader = ({
   return (
     <>
     <div className="leaderboard-home">
-      <StyledSectionHeader style={style}>
+      <StyledSectionHeader className="hoe" style={style}>
         {/* <div className="icon-group">
           <div className="">
             {renderIcon()}
