@@ -48,7 +48,7 @@ const NavBar = () => {
           zIndex: 11,
         }}
       >
-        <div className="space-page-left"></div>
+        {/* <div className="space-page-left"></div> */}
         <div className="page-container flex justify-between items-center w-full">
               <div
               className={`logo-container ${

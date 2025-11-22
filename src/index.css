@@ -843,7 +843,8 @@ html {
 
 .mainbanner img.lady {
   position: absolute;
-  bottom: 0px;
+  /* bottom: 0px; */
+  top: 0px;
   left: -20px;
   max-height: 100%;
   /* max-width: var(--ladyimg); */
@@ -1277,24 +1278,157 @@ body:has(.chatboxmain) #tidio-chat {
   padding: 0px;
 }
 
+.mainbanner .swiper {
+  height: 440px;
+}
+
+.mainbanner .swiper .swiper-wrapper {
+  height: inherit !important;
+}
+
+.mainbanner .swiper .swiper-wrapper .swiper-slide {
+  height: inherit !important;
+}
+
+.mainbanner .slider-slide .slider-main {
+  height: inherit;
+}
+
+/* Mobile slider autoHeight overrides */
+.mainbanner.mobile-slider .swiper {
+  height: auto !important;
+}
+
+.mainbanner.mobile-slider .swiper .swiper-wrapper {
+  height: auto !important;
+}
+
+.mainbanner.mobile-slider .swiper .swiper-wrapper .swiper-slide {
+  height: auto !important;
+}
+
+.mainbanner.mobile-slider .slider-slide .slider-main {
+  height: auto;
+}
+
+.mainbanner.desktop-slider img.lady{
+  bottom: 0px;
+  top: auto;
+}
+
 /* Responsive  */
 @media screen and (max-width:1280.98px) {
   .slider-item img {
-      width: 100%;
-      height: 100%;
+      /* width: 100%; */
+      /* height: 100%; */
   }
 }
 @media screen and (max-width: 1024.98px) {
+  .sidebar-closed-small .logo-container-mobile, .sidebar-closed-small .centerbx, .sidebar-closed-small .rightbx {
+      display: none !important;
+  }
+
+  .sidebar-closed-small .sidebar-closed-small-full {
+      width: 100%;
+  } 
+  .sidebar-closed-small .sidebar-closed-small-full button.logo {
+      margin: auto;
+  }
+  .slider-slide.slideritem-2 {
+      background: #00211b;
+      border-radius: 20px;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .slider-slide.slideritem-2{
+      overflow: hidden;
+      border-radius: 20px;
+  }
+
+  .slider-slide.slideritem-2 .slider-main .slider-0 img {
+      margin: 0 auto;
+      position: relative;
+  }
+
   #tidio-chat {
-    bottom: 20px !important;
+    bottom: 60px !important;
     right: 0px !important;
   }
-  .mainbanner .card-content{
+  /* .mainbanner .card-content{
     width: 12rem;
+  }  */
+  .mainbanner .card-content {
+    width: 100%;
+    max-width: 40%;
+    transform: scale(1.4);
+    transform-origin: top right;
   }
-  .slideritem-1 .slider-main {
-      grid-template-columns: 50% 50%;
-      grid-template-rows: 100%;
+  .mainbanner .slider-slide .slider-main.mobile-layout{
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+  }
+  .slider-item.slider-1, .slider-item.slider-2, .slider-item.slider-3 {
+      display: none;
+  }
+  .slider-item.slider-0 {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+  }
+  footer.footer-main {
+      margin-bottom: 5rem;
+  }
+  .slider-wrapper.mainbanner.mobile-slider .swiper {
+      /* height: 440px !important; */
+  }
+  .slider-wrapper.mainbanner.mobile-slider .swiper .swiper-wrapper .swiper-slide {
+      height: 100% !important;
+  }
+  .slider-wrapper.mainbanner.mobile-slider {
+      /* height: 440px; */
+  }
+
+  .slider-wrapper.mainbanner.mobile-slider .swiper {
+      height: inherit !important;
+  }
+
+  .slider-wrapper.mainbanner.mobile-slider .swiper-wrapper {
+      height: inherit !important;
+  }
+  .mainbanner .card-content {
+      width: 100%;
+      max-width: 40%;
+  }
+  .mainbanner .slider-0 .card-content p{
+    left: auto;
+    margin-left:0px;
+  }
+  .mainbanner .slider-0 .card-content img{
+    left: auto;
+    max-width: max-content;
+    margin-left:0px;
+  }
+  .mainbanner .slider-0 .card-content .card-btn {
+      left: auto;
+      margin-left: 0px;
+      padding: 10px;
+  }
+  .mainbanner img.lady{
+    left: 8%;
+  }
+  .mainbanner.mobile-slider img.lady {
+      bottom: 0px;
+      top: auto;
+      left: 12%;
+  }
+  .slider-slide.slideritem-2 img {
+      max-width: 100%;
+      height: auto !important;
   }
 }
 
@@ -1306,6 +1440,19 @@ body:has(.chatboxmain) #tidio-chat {
   }
   .footer-terms p{
     font-size: 0.938rem;
+  }
+  .mainbanner .swiper {
+      height: 400px;
+  }
+  .mainbanner.desktop-slider img.lady {
+      bottom: 0px;
+      top: auto;
+      left: 6%;
+  }
+  .mainbanner .slider-0 .card-content img {
+      left: auto;
+      max-width: 100px;
+      margin-left: 0px;
   }
 }
 
@@ -1350,10 +1497,25 @@ body:has(.chatboxmain) #tidio-chat {
   .table-leader thead{
     position: sticky;
     top: 0;
+  } 
+  .mainbanner .swiper {
+      height: 320px;
   }
-  .slideritem-1 .slider-main {
-      grid-template-columns: 100%;
-      grid-template-rows: 100%;
+  .slider-wrapper.mainbanner.mobile-slider .swiper {
+      height: 300px !important;
+  }
+  .mainbanner .slider-0 .card-content img{
+    max-width: 100px;
+    /* max-width: fit-content; */
+  }
+  .mainbanner .card-content {
+      transform: scale(1.0);
+      transform-origin: top right;
+  }
+  .mainbanner.mobile-slider img.lady {
+    bottom: 0px;
+    top: auto;
+    left: 8%;
   }
 }
 
@@ -1381,6 +1543,30 @@ body:has(.chatboxmain) #tidio-chat {
     gap: 18px;
     grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
   }
+  .slider-wrapper.mainbanner.mobile-slider .swiper {
+      height: 250px !important;
+  }
+  .mainbanner .slider-0 .card-content .card-btn {
+      padding: 10px;
+      font-size: 90%;
+  }
+  .mainbanner img.lady {
+      top: 20px;
+      left: 10%;
+  }
+  .mainbanner .swiper {
+    height: 280px;
+  }
+  .mainbanner .card-content {
+      width: 100%;
+      max-width: 40%;
+      transform: scale(1);
+  }
+  .mainbanner.mobile-slider img.lady {
+    bottom: 0px;
+    top: auto;
+    left: 8%;
+  }
 }
 
 @media screen and (max-width: 480.98px) {
@@ -1397,5 +1583,35 @@ body:has(.chatboxmain) #tidio-chat {
   .image-cards {
     gap: 18px;
     grid-template-columns: repeat(auto-fill, minmax(110px, 2fr));
+  }
+  .mainbanner .swiper {
+      height: 280px;
+  }
+  .mainbanner .card-content {
+      width: 100%;
+      max-width: 40%;
+      transform: scale(1);
+  }
+  .mainbanner.mobile-slider img.lady {
+    bottom: 0px;
+    top: auto;
+    left: 4%;
+  }
+}
+
+
+.slider-main.desktop-layout{
+  display: grid;
+  column-gap: 1%;
+  row-gap: 3%;
+  width: 100%;
+  grid-template-columns: 45% 25% 28%;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .slider-main.desktop-layout{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
   }
 }

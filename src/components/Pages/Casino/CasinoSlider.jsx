@@ -1,8 +1,10 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import styled from "styled-components";
+import { useState, useEffect, useRef } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
+import useIsMobile from "../../../hooks/useIsMobile";
 import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png";
 import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
 import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
@@ -34,6 +36,43 @@ const SliderWrapper = styled.section`
   .swiper-pagination-bullet-active {
     background: #f7f24a;
   }
+
+  /* Mobile-specific styles */
+  &.mobile-slider {
+    margin: 1rem 0 1.5rem;
+
+    .swiper {
+      padding-bottom: 2.5rem;
+      height: auto !important;
+    }
+
+    .swiper-wrapper {
+      height: auto !important;
+    }
+
+    .swiper-slide {
+      height: auto !important;
+    }
+
+    .swiper-pagination {
+      bottom: 0.5rem;
+    }
+
+    .swiper-pagination-bullet {
+      width: 8px;
+      height: 8px;
+      margin: 0 4px;
+    }
+  }
+
+  /* Desktop-specific styles */
+  &.desktop-slider {
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0 6px;
+    }
+  }
 `;
 
 const PromoGrid = styled.div`
@@ -42,14 +81,21 @@ const PromoGrid = styled.div`
   row-gap: 3%;
   width: 100%;
   // max-width: 1080px;
-  height: 444px;
-  min-height: 200px;
-  max-height: 100%;
+  // height: 444px;
+  // min-height: 200px;
+  // max-height: 100%;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
   transition: opacity 0.2s ease;
   // margin-left: 20px;
+
+  /* Mobile-specific grid adjustments */
+  &.mobile-layout {
+    column-gap: 0;
+    row-gap: 1rem;
+    min-height: auto;
+  }
 `;
 
 const PromoCard = styled.article`
@@ -60,7 +106,7 @@ const PromoCard = styled.article`
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  max-height: calc(100% - 24px);
+  // max-height: calc(100% - 24px);
   // max-height: calc(444px - 24px);
   // background: #00ff85;
   grid-area: ${({ $area }) => $area};
@@ -68,6 +114,7 @@ const PromoCard = styled.article`
   isolation: isolate;
   // width: calc(100% - 24px);
   // margin: 0 auto;
+  // min-height: 200px;
 
   &::after {
     // content: "";
@@ -75,6 +122,18 @@ const PromoCard = styled.article`
     inset: 0;
     background: linear-gradient(180deg, rgba(7, 12, 19, 0.2) 0%, rgba(4, 7, 12, 0.85) 100%);
     z-index: 0;
+  }
+
+  /* Mobile-specific card adjustments */
+  @media (max-width: 768px) {
+    padding: 1rem;
+    border-radius: 16px;
+    // min-height: 320px;
+  }
+  @media (max-width: 500.98px) {
+    padding: 1rem;
+    border-radius: 16px;
+    // min-height: 220px;
   }
 `;
 
@@ -84,7 +143,7 @@ const CardImage = styled.img`
   left: 0;
   width: 100%;
   height: 100%;
-  // object-fit: contain;
+  object-fit: cover;
   object-position: center;
   border-radius: 20px;
   z-index: -1;
@@ -164,6 +223,35 @@ const layoutConfigs = {
   },
 };
 
+// Mobile-specific layout configurations (simpler, single column)
+const mobileLayoutConfigs = {
+  0: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(1, minmax(0, 1fr))",
+    areas: ["card0"],
+  },
+  1: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(1, minmax(0, 1fr))",
+    areas: ["card0"],
+  },
+  2: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(2, minmax(0, 1fr))",
+    areas: ["card0", "card1"],
+  },
+  3: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(3, minmax(0, 1fr))",
+    areas: ["card0", "card1", "card2"],
+  },
+  4: {
+    columns: "repeat(1, minmax(0, 1fr))",
+    rows: "repeat(4, minmax(0, 1fr))",
+    areas: ["card0", "card1", "card2", "card3"],
+  },
+};
+
 const FALLBACK_BACKGROUNDS = ["linear-gradient(135deg, #1d2b55, #162037)", "linear-gradient(135deg, #1f5135, #122721)", "linear-gradient(135deg, #1b1f4b, #0e111c)", "linear-gradient(135deg, #4c1e30, #1a0b11)"];
 
 const promoSlides = [
@@ -172,10 +260,10 @@ const promoSlides = [
     cards: [
       {
         id: "lady",
-        // image: CONTAINER_IMG_4,
-        image: BANNER_IMG_1,
+        image: CONTAINER_IMG_4,
+        // image: BANNER_IMG_1,
         objectImage:BANNER_IMG_5,
-        // timerImage:IMAGES.TIMER_ICON,
+        timerImage:IMAGES.TIMER_ICON,
         tag: "Featured",
         headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
@@ -186,26 +274,26 @@ const promoSlides = [
       },
       {
         id: "coin",
-        image: BANNER_IMG_2,
-        // image: CONTAINER_IMG_1,
-        // objectImage:IMAGES.COIN,
+        // image: BANNER_IMG_2,
+        image: CONTAINER_IMG_1,
+        objectImage:IMAGES.COIN,
         headline: "Need help?",
         subline: "Get all info you need",
         ctaLabel: "Learn more",
       },
       {
         id: "chest",
-        image: BANNER_IMG_3,
-        // image: CONTAINER_IMG_2,
-        // objectImage:IMAGES.CHEST,
+        // image: BANNER_IMG_3,
+        image: CONTAINER_IMG_2,
+        objectImage:IMAGES.CHEST,
         headline: "Check our selected bonuses",
         ctaLabel: "Claim",
       },
       {
         id: "panda",
-        image: BANNER_IMG_4,
-        // image:CONTAINER_IMG_3,
-        // objectImage:IMAGES.PANDA,
+        // image: BANNER_IMG_4,
+        image:CONTAINER_IMG_3,
+        objectImage:IMAGES.PANDA,
         headline: "Rank board",
         subline: "Play games and get 1st",
         ctaLabel: "Play now",
@@ -228,18 +316,86 @@ const promoSlides = [
   },
 ];
 
-const PromoSlide = ({ cards }) => {
+const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    if (!isMobile || !gridRef.current) return;
+
+    const updateSwiperHeight = () => {
+      // Trigger Swiper to recalculate height
+      if (swiperRef?.current?.swiper) {
+        swiperRef.current.swiper.updateAutoHeight();
+      }
+    };
+
+    // Check if images are loaded
+    const images = gridRef.current.querySelectorAll('img');
+    let loadedCount = 0;
+    const totalImages = images.length;
+
+    if (totalImages === 0) {
+      // No images, update immediately
+      updateSwiperHeight();
+    } else {
+      // Wait for all images to load
+      images.forEach((img) => {
+        if (img.complete) {
+          loadedCount++;
+        } else {
+          img.onload = () => {
+            loadedCount++;
+            if (loadedCount === totalImages) {
+              setTimeout(updateSwiperHeight, 100);
+            }
+          };
+          img.onerror = () => {
+            loadedCount++;
+            if (loadedCount === totalImages) {
+              setTimeout(updateSwiperHeight, 100);
+            }
+          };
+        }
+      });
+
+      // If all images were already loaded
+      if (loadedCount === totalImages) {
+        setTimeout(updateSwiperHeight, 100);
+      }
+    }
+
+    // Re-measure on resize
+    const resizeObserver = new ResizeObserver(() => {
+      updateSwiperHeight();
+    });
+
+    if (gridRef.current) {
+      resizeObserver.observe(gridRef.current);
+    }
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, [cards, isMobile, swiperRef]);
+
   if (!cards?.length) {
     return null;
   }
 
   const limitedCards = cards.slice(0, 4);
-  const config = layoutConfigs[limitedCards.length] ?? layoutConfigs[1];
+  const configs = isMobile ? mobileLayoutConfigs : layoutConfigs;
+  const config = configs[limitedCards.length] ?? configs[1];
 
   return (
     <>
     
-    <PromoGrid className="slider-main"  $columns={config.columns} $rows={config.rows} $areas={config.areas}>
+    <PromoGrid 
+      ref={gridRef}
+      className={`slider-main ${isMobile ? 'mobile-layout' : 'desktop-layout'}`}  
+      $columns={config.columns} 
+      $rows={config.rows} 
+      $areas={config.areas}
+    >
       {limitedCards.map((card, index) => (
         <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
           {card.objectImage && <img src={card.objectImage} className={card.id} alt={card.headline || ""} />}
@@ -247,11 +403,11 @@ const PromoSlide = ({ cards }) => {
           <CardContent className="card-content">
             {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 
-            {/* {card.headline ? <h3>{card.headline}</h3> : null} */}
-            {/* {card.subline ? <p>{card.subline}</p> : null} */}
+            {card.headline ? <h3>{card.headline}</h3> : null}
+            {card.subline ? <p>{card.subline}</p> : null}
             {/* {card.subline2 ? <p className="timer">{card.subline2}</p> : null} */}
-            {/* {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />} */}
-            {/* {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null} */}
+            {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
+            {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
           </CardContent>
         </PromoCard>
       ))}
@@ -262,12 +418,79 @@ const PromoSlide = ({ cards }) => {
 };
 
 const CasinoSlider = () => {
+  const isMobile = useIsMobile();
+  const swiperRef = useRef(null);
+
+  // Mobile-specific slider configuration
+  const mobileSwiperProps = {
+    slidesPerView: 1,
+    spaceBetween: 16,
+    autoHeight: true,
+    watchSlidesProgress: true,
+    updateOnWindowResize: true,
+    pagination: {
+      clickable: true,
+      dynamicBullets: true,
+    },
+    modules: [Pagination],
+    onInit: (swiper) => {
+      // Update height when swiper initializes
+      if (swiper && swiper.updateAutoHeight) {
+        setTimeout(() => {
+          swiper.updateAutoHeight();
+        }, 300);
+      }
+    },
+    onSlideChange: (swiper) => {
+      // Update height when slide changes
+      if (swiper && swiper.updateAutoHeight) {
+        setTimeout(() => {
+          swiper.updateAutoHeight();
+        }, 100);
+      }
+    },
+    onUpdate: (swiper) => {
+      // Update height when swiper updates
+      if (swiper && swiper.updateAutoHeight) {
+        setTimeout(() => {
+          swiper.updateAutoHeight();
+        }, 100);
+      }
+    },
+  };
+
+  // Desktop slider configuration
+  const desktopSwiperProps = {
+    slidesPerView: 1,
+    spaceBetween: 24,
+    pagination: {
+      clickable: true,
+    },
+    modules: [Pagination],
+  };
+
+  const swiperProps = isMobile ? mobileSwiperProps : desktopSwiperProps;
+
   return (
-    <SliderWrapper className="slider-wrapper mainbanner">
-      <Swiper className="slider-view-in" slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
+    <SliderWrapper 
+      className={`slider-wrapper mainbanner ${isMobile ? 'mobile-slider' : 'desktop-slider'}`}
+    >
+      <Swiper 
+        ref={swiperRef}
+        className="slider-view-in" 
+        {...swiperProps}
+      >
         {promoSlides.map((slide) => (
-          <SwiperSlide key={slide.id} className={`slider-slide slideritem-${slide.id}`}>
-            <PromoSlide cards={slide.cards} className={`slider-slide-inner`} />
+          <SwiperSlide 
+            key={slide.id} 
+            className={`slider-slide slideritem-${slide.id}`}
+          >
+            <PromoSlide 
+              cards={slide.cards} 
+              isMobile={isMobile} 
+              className={`slider-slide-inner`}
+              swiperRef={swiperRef}
+            />
           </SwiperSlide>
         ))}
       </Swiper>

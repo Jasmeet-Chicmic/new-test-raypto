@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StyledArrowIcons = styled.div`
   display: flex;
   gap: 6px;
-  margin-left: 17px;
+  // margin-left: 17px;
   color: #fff;
 
   button {
