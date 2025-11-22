@@ -48,19 +48,21 @@ const NewTableView = () => {
     };
   }, []);
   return (
-    <div className="bet-header" style={{ display: "flex", flexDirection: "column", gap: "25px" }}>
-      <SectionHeader
-        iconHeader={null}
-        casinoText=""
-        hasArrows={false}
-        hasFilterOptions={true}
-        onOptionChange={handleOptionChange}
-        filterOptions={filterOptions}
-      />
+    <div className="bet-header">
+      <div className="bet-header-main">
+        <SectionHeader
+          iconHeader={null}
+          casinoText=""
+          hasArrows={false}
+          hasFilterOptions={true}
+          onOptionChange={handleOptionChange}
+          filterOptions={filterOptions}
+        />
+      </div>
 
       <div className="leaderboard-lists">
           <div className="leaderboard-in">
-            <StyleTableView>
+            <StyleTableView className="table-leader">
             <table>
               <thead>
                 <tr>

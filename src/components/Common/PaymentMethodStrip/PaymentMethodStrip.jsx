@@ -56,11 +56,11 @@ const PaymentMethodStrip = ({
 
       <Divider  className="separator" />
 
-      <PaymentIcons>
+      <PaymentIcons className="payment-icons">
         {methods.map((method, index) => (
           <IconWrapper
             key={`${method.img}-${index}`}
-            className={method.isActive ? "active" : ""}
+            className={method.isActive ? "payment-icon active" : "payment-icon"}
           >
             <img src={method.img} alt="payment method" loading="lazy" />
           </IconWrapper>

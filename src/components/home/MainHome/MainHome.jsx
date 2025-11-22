@@ -36,11 +36,11 @@ const MainHome = ({ update }) => {
   const { isConnected } = useAppKitAccount();
   return (
     <>
-      <div className="space-page-left"></div>  
+      {/* <div className="space-page-left"></div>   */}
       <div className="main-page-container">
-        <div className="w-full">
+        <div className="container">
           {isConnected && (
-          <div className="mt-4">
+          <div className="vip-progress">
             <VipProgress />
           </div>
         )}

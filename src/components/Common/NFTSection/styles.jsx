@@ -16,12 +16,7 @@ export const StyledNFTSection = styled.div`
     gap: 12px;
   }
 
-  .btn-wrapper {
-    display: flex;
-    -webkit-box-pack: center;
-    justify-content: center;
-    padding: 48px 0px;
-  }
+  
 `;
 
 export const StyledTopSection = styled.div`

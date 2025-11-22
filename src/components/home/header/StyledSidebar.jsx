@@ -25,6 +25,8 @@ export const StyledOpenedSidebar = styled.div`
     backdrop-filter: blur(35px);
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     margin-top: 62px;
     height: calc(100vh - 62px);
 
@@ -203,7 +205,7 @@ export const StyledClosedSidebar = styled.div`
 
   .menu-btn {
     padding: 0 10px;
-    height: 62px;
+    height: 58px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -252,6 +254,9 @@ export const StyledClosedSidebar = styled.div`
     width: 100%;
     // padding-bottom: 8px;
   }
+  .section:not(:first-child){
+    gap: 5px;
+  }
 
   .link {
     position: relative;
@@ -268,6 +273,10 @@ export const StyledClosedSidebar = styled.div`
     &:hover {
       background: rgba(203, 215, 255, 0.03);
     }
+  }
+
+  .parent-option{
+    gap: 5px;
   }
 
   .parent-option,
@@ -316,7 +325,7 @@ export const StyledClosedSidebar = styled.div`
     align-items: center;
     width: 100%;
     padding: 0px 0;
-    gap: 4px;
+    gap: 5px;
   }  
 
   .activated {

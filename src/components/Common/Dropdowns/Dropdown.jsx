@@ -31,7 +31,7 @@ const Dropdown = ({
       }`}
     >
       <Menu as="div" className="relative inline-block text-left">
-        <div>
+        <div className="dropdown-button-container">
           <Menu.Button className="dropdown-button" onClick={toggleDropdown}>
             {label}: <span className="provider-text">{selectedOption}</span>
             <span style={{ marginLeft: "6px" }}>
