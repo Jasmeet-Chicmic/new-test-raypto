@@ -20,6 +20,7 @@
   --chatbox-width: 253px;
   --sidebar-closed: 72px;
   --space-left: 11%;
+  --ladyimg: 304px;
 }
 
 body {
@@ -844,29 +845,19 @@ html {
   position: absolute;
   bottom: 0px;
   left: -20px;
-}
-
-.mainbanner.slider-wrapper {
-  padding: 15px;
-  /* margin: 0 -20px; */
-  overflow: hidden;
-  /* transform: scale(1.05); */
-  margin-left: 12px !important;
-}
-
-.mainbanner .swiper {
-  overflow: visible;
-}
-
-.mainbanner .swiper-backface-hidden .swiper-slide {
-  width: calc(100% + 44px) !important;
+  max-height: 100%;
+  max-width: var(--ladyimg);
 }
 
 .mainbanner .card-content {
   position: absolute;
   right: 20px;
   top: 20px;
-  max-width: 260px;
+  max-width:clamp(6rem, 21.667vw, 16rem);
+}
+.slideritem-1 {
+  margin-left: -24px;
+  transform: scale(0.95);
 }
 
 .mainbanner .card-content .slide-0 img.timer-icon {
@@ -882,13 +873,13 @@ html {
 }
 
 .mainbanner .slider-0 .card-content .card-btn {
-  margin-left: 10px;
-  margin-top: 30px;
+  margin-left: 5px;
+  margin-top: 10px;
 }
 
 .mainbanner .card-content h3 {
   text-transform: uppercase;
-  font-size: 36px;
+  font-size: clamp(1rem, 2.833vw, 2.25rem);
   font-weight: 800;
   color: #ffffff;
 }
@@ -920,7 +911,7 @@ html {
 }
 
 .mainbanner .slider-1 .card-content {
-  font-size: 40px;
+  font-size: clamp(1rem, 2.833vw, 2.25rem);
   margin: 0px;
   left: 20px;
   line-height: 0px;
@@ -931,20 +922,27 @@ html {
 
 .mainbanner .slider-1 .card-content h3 {
   text-transform: uppercase;
-  font-size: 35px;
+  font-size: 2.188rem;
   font-weight: 800;
   color: #ffffff;
 }
 
-.mainbanner .slider-1 .coin {
+/* .mainbanner .slider-1 .coin {
   max-width: 120px;
   position: absolute;
   bottom: 80px;
+} */
+.mainbanner .slider-1 .coin {
+  max-width: 100px;
+  position: absolute;
+  bottom: 70px;
+  left: 10px;
 }
 
 .mainbanner .slider-2 .card-btn {
   left: 0px;
-  top: 25px;
+  /* top: 25px; */
+  top: 0px;
   background: linear-gradient(180deg, #febf0c 3.17%, #ffdd06 100%);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #ffeeb1,
     inset 0px -2px 0px #fd9f02;
@@ -972,7 +970,8 @@ html {
 }
 
 .mainbanner .slider-2 .chest {
-  max-width: 200px;
+  /* max-width: 200px; */
+  max-width: 150px;
   position: absolute;
   bottom: -4px;
   right: 10px;
@@ -990,7 +989,7 @@ html {
 }
 
 .mainbanner .slider-3 .card-content {
-  font-size: 40px;
+  font-size: 2.5rem;
   margin: 0px;
   left: 20px;
   line-height: 0px;
@@ -1002,7 +1001,7 @@ html {
 
 .mainbanner .slider-3 .card-content h3 {
   text-transform: uppercase;
-  font-size: 40px;
+  font-size: 2.5rem;
   font-weight: 800;
   color: #ffffff;
   max-width: 160px;
@@ -1018,7 +1017,7 @@ html {
 
 .mainbanner .slider-3 .card-content p {
   text-transform: none;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #ffffff;
   font-weight: 500;
   margin-top: 10px;
@@ -1042,7 +1041,11 @@ html {
 }
 
 .slideritem-2 {
-  margin-left: -30px;
+  /* margin-left: -30px; */
+}
+.slideritem-2 .slider-main .slider-0{
+  overflow: hidden;
+  position: relative;
 }
 
 .seperator {
@@ -1270,11 +1273,18 @@ body:has(.chatboxmain) #tidio-chat {
   border-radius: 0px 0px 6px 6px;
 }
 
+.main-banner-slider {
+  padding: 0px;
+}
+
 /* Responsive  */
 @media screen and (max-width: 1024.98px) {
   #tidio-chat {
     bottom: 20px !important;
     right: 0px !important;
+  }
+  .mainbanner .card-content{
+    width: 12rem;
   }
 }
 

@@ -32,13 +32,15 @@ const PromoGrid = styled.div`
   display: grid;
   gap: 16px;
   width: 100%;
-  max-width: 1200px;
+  // max-width: 1080px;
   height: 444px;
   min-height: 200px;
+  max-height: 100%;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
   transition: opacity 0.2s ease;
+  margin-left: 20px;
 `;
 
 const PromoCard = styled.article`
@@ -49,11 +51,14 @@ const PromoCard = styled.article`
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  max-height: 444px;
+  max-height: calc(100% - 24px);
+  // max-height: calc(444px - 24px);
   // background: #00ff85;
   grid-area: ${({ $area }) => $area};
   color: #fff;
   isolation: isolate;
+  width: calc(100% - 24px);
+  margin: 0 auto;
 
   &::after {
     // content: "";
@@ -70,7 +75,7 @@ const CardImage = styled.img`
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  // object-fit: contain;
   object-position: center;
   border-radius: 20px;
   z-index: -1;
@@ -245,7 +250,7 @@ const PromoSlide = ({ cards }) => {
 
 const CasinoSlider = () => {
   return (
-    <SliderWrapper className="slider-wrapper mainbanner hidden">
+    <SliderWrapper className="slider-wrapper mainbanner">
       <Swiper className="slider-view-in" slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
         {promoSlides.map((slide) => (
           <SwiperSlide key={slide.id} className={`slider-slide slideritem-${slide.id}`}>

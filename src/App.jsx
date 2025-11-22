@@ -209,11 +209,11 @@ function App() {
             ))}
           </Routes>
           {/* {!isTabletScreen && <SupportButton />} */}
-            <ChatBox
+            {/* <ChatBox
             className="chat-box-modal"
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
-        />
+        /> */}
         <ToastContainer
           position="top-right"
           autoClose={3000}

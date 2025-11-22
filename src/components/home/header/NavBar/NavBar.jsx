@@ -24,6 +24,7 @@ import { setChatBoxOpen } from "../../../../store/slices/uiSlice";
 import { useAppKitAccount } from "@reown/appkit/react";
 import IMAGES from "../../../../assets/images";
 import { useNavigate } from "react-router-dom";
+import ChatBox from "../../ChatBox/ChatBox";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -150,6 +151,12 @@ const NavBar = () => {
               </div>
 
             </div>
+
+            <ChatBox
+            className="chat-box-modal"
+          isChatBox={isChatBoxOpen}
+          setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+        />
         </div>
       </div>
     </StyledNavBar>
