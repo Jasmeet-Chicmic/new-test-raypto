@@ -50,18 +50,18 @@ const VipProgress = ({
   return (
     <section className="w-full rounded-[6px] border border-[#1f3c24] p-4 bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] shadow-[0px_10px_40px_rgba(0,0,0,0.35)]">
       <div className="flex flex-col gap-4 text-sm text-[#d2f0d2] lg:flex-row lg:items-center lg:gap-6">
-        <div className="flex flex-1 items-center justify-between gap-4">
-          <div className="flex gap-3">
-            <div className="flex justify-start items-center gap-3">
+        <div className="flex flex-1 items-center justify-between gap-4 flex-col sm:flex-row">
+          <div className="flex gap-3 w-full sm:w-auto justify-between sm:justify-normal">
+            <div className="flex justify-start items-center gap-2 sm:gap-3">
               <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
               <span className="text-[15px] font-semibold text-[#97B588]">{displayName}</span>
             </div>
-            <div className="rounded-[6px] border border-[#365836] bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] px-4 py-2 font-semibold text-white text-[13px] flex items-center gap-2">
+            <div className="rounded-[6px] border border-[#365836] bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] px-2 py-2 font-semibold text-white text-[13px] flex items-center gap-2 md:px-4 md:py-2">
               Your VIP Progress
             </div>
           </div>
 
-          <div className="flex-1 flex-col gap-2">
+          <div className="flex-1 flex-col gap-2 w-full">
             <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#9fb89f]">
               <span className="flex items-center gap-2 ">
                 <img src={IMAGES.starIcon} alt="current tier" className="w-4 h-4" />
@@ -80,7 +80,7 @@ const VipProgress = ({
             </div>
           </div>
 
-          <div className="flex gap-2 items-center justfy-end mt-5">
+          <div className="flex gap-2 items-center justfy-end sm:mt-5">
             <span className="text-base font-semibold text-[#97B588] normal-case">{progressPercent.toFixed(2)}%</span>
             <img src={IMAGES.exclamationIcon} alt="exclamation" className="w-5 h-5" />
             {/* <StarIcon className="text-[#53c321]" /> */}

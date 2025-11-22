@@ -4,7 +4,7 @@ export const StyledPaymentMethodStrip = styled.div`
   width: 100%;
   border-radius: 18px;
   padding: clamp(16px, 2.5vw, 32px);
-  background: linear-gradient(90deg, rgba(34, 43, 32, 0.7) 0%, rgba(44, 73, 40, 0.7) 50%, rgba(43, 67, 51, 0.7) 100%);
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -40,26 +40,26 @@ export const Divider = styled.div`
 `;
 
 export const PaymentIcons = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(8px, 2vw, 20px);
+  // width: 100%;
+  // display: flex;
+  // flex-wrap: wrap;
+  // justify-content: center;
+  // align-items: center;
+  // gap: clamp(8px, 2vw, 20px);
 `;
 
 export const IconWrapper = styled.div`
-  width: clamp(48px, 7vw, 64px);
-  height: clamp(48px, 7vw, 64px);
-  border-radius: 50%;
-  background: rgba(124, 201, 111, 0.14);
-  border: 1px solid rgba(124, 201, 111, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
-  position: relative;
+  // width: clamp(48px, 7vw, 64px);
+  // height: clamp(48px, 7vw, 64px);
+  // border-radius: 50%;
+  // background: rgba(124, 201, 111, 0.14);
+  // border: 1px solid rgba(124, 201, 111, 0.35);
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+  // transition: transform 0.2s ease, box-shadow 0.2s ease,
+  //   background-color 0.2s ease;
+  // position: relative;
 
   &.active {
     // background: rgba(124, 201, 111, 0.22);
@@ -69,11 +69,11 @@ export const IconWrapper = styled.div`
   }
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    //transform: translateY(-3px);
+    //box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   }
   &:hover img{
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    // filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
   }
 
   img {

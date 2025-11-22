@@ -40,7 +40,7 @@ const SectionHeader = ({
   return (
     <>
     <div className="leaderboard-home">
-      <StyledSectionHeader className="hoe" style={style}>
+      <StyledSectionHeader className="hoe bet-header-main" style={style}>
         <div className="icon-group">
           <div className="flex gap-2 items-center">
             {renderIcon()}
@@ -61,13 +61,14 @@ const SectionHeader = ({
           )}
           {hasFilterOptions && (
             <FilterButtonGroup
+              className="filter-button-group"
               options={filterOptions}
               onOptionChange={onOptionChange} // Pass the callback for option change
             />
           )}
-          {hasFilterOptions && <NumberDropdown defaultValue={6} />}
+          {hasFilterOptions && <NumberDropdown className="number-dropdown" defaultValue={6} />}
           {hasArrows && (
-            <ArrowIcons scrollLeft={scrollLeft} scrollRight={scrollRight} />
+            <ArrowIcons className="number-arrows-icons" scrollLeft={scrollLeft} scrollRight={scrollRight} />
           )}
         </div>
           

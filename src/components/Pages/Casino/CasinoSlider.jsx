@@ -245,7 +245,7 @@ const PromoSlide = ({ cards }) => {
 
 const CasinoSlider = () => {
   return (
-    <SliderWrapper className="slider-wrapper mainbanner">
+    <SliderWrapper className="slider-wrapper mainbanner hidden">
       <Swiper className="slider-view-in" slidesPerView={1} spaceBetween={24} pagination={{ clickable: true }} modules={[Pagination]}>
         {promoSlides.map((slide) => (
           <SwiperSlide key={slide.id} className={`slider-slide slideritem-${slide.id}`}>

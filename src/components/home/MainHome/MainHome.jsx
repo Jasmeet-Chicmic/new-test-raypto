@@ -40,7 +40,7 @@ const MainHome = ({ update }) => {
       <div className="main-page-container">
         <div className="w-full">
           {isConnected && (
-          <div className="mt-4">
+          <div className="vip-progress">
             <VipProgress />
           </div>
         )}

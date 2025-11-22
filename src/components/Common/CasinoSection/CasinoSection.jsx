@@ -56,7 +56,7 @@ const CasinoSection = ({
   });
 
   return (
-    <StyledCasinoSection>
+    <StyledCasinoSection className="slider-section">
       <SectionHeader
         iconHeader={Icon}
         casinoText={title}
@@ -69,7 +69,7 @@ const CasinoSection = ({
         iconRoute={route}
       />
 
-      <Slider CardsComponent={CardsComponent} containerRef={containerRef} />
+      <Slider className="game-slider-component" CardsComponent={CardsComponent} containerRef={containerRef} />
     </StyledCasinoSection>
   );
 };

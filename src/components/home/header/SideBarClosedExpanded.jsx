@@ -24,7 +24,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
   };
 
   return (
-    <div className="sidebar-content custom-scroll">
+    <div className="sidebar-content custom-scroll scrollbar-hide">
       {SECTIONS.map((section, sectionIndex) => (
         <>
         <div className="section" key={sectionIndex}>
