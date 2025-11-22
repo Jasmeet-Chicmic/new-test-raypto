@@ -8,6 +8,14 @@ import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png"
 import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
 import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
 import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.png";
+
+import BANNER_IMG_1 from "../../../assets/banners/banner1.png";
+import BANNER_IMG_2 from "../../../assets/banners/banner2.png";
+import BANNER_IMG_3 from "../../../assets/banners/banner3.png";
+import BANNER_IMG_4 from "../../../assets/banners/banner4.png";
+import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
+
+
 import IMAGES from "../../../assets/images";
 
 const SliderWrapper = styled.section`
@@ -30,7 +38,8 @@ const SliderWrapper = styled.section`
 
 const PromoGrid = styled.div`
   display: grid;
-  gap: 16px;
+  column-gap: 1%;
+  row-gap: 3%;
   width: 100%;
   // max-width: 1080px;
   height: 444px;
@@ -40,7 +49,7 @@ const PromoGrid = styled.div`
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
   transition: opacity 0.2s ease;
-  margin-left: 20px;
+  // margin-left: 20px;
 `;
 
 const PromoCard = styled.article`
@@ -57,8 +66,8 @@ const PromoCard = styled.article`
   grid-area: ${({ $area }) => $area};
   color: #fff;
   isolation: isolate;
-  width: calc(100% - 24px);
-  margin: 0 auto;
+  // width: calc(100% - 24px);
+  // margin: 0 auto;
 
   &::after {
     // content: "";
@@ -149,7 +158,7 @@ const layoutConfigs = {
     areas: ["card0 card1", "card0 card2"],
   },
   4: {
-    columns: "45% 25% 30%",
+    columns: "45% 25% 28%",
     rows: "repeat(2, minmax(0, 1fr))",
     areas: ["card0 card1 card3", "card0 card2 card3"],
   },
@@ -163,9 +172,10 @@ const promoSlides = [
     cards: [
       {
         id: "lady",
-        image: CONTAINER_IMG_4,
-        objectImage:IMAGES.LADY,
-        timerImage:IMAGES.TIMER_ICON,
+        // image: CONTAINER_IMG_4,
+        image: BANNER_IMG_1,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
         tag: "Featured",
         headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
@@ -176,23 +186,26 @@ const promoSlides = [
       },
       {
         id: "coin",
-        image: CONTAINER_IMG_1,
-        objectImage:IMAGES.COIN,
+        image: BANNER_IMG_2,
+        // image: CONTAINER_IMG_1,
+        // objectImage:IMAGES.COIN,
         headline: "Need help?",
         subline: "Get all info you need",
         ctaLabel: "Learn more",
       },
       {
         id: "chest",
-        image: CONTAINER_IMG_2,
-        objectImage:IMAGES.CHEST,
+        image: BANNER_IMG_3,
+        // image: CONTAINER_IMG_2,
+        // objectImage:IMAGES.CHEST,
         headline: "Check our selected bonuses",
         ctaLabel: "Claim",
       },
       {
         id: "panda",
-        image:CONTAINER_IMG_3,
-        objectImage:IMAGES.PANDA,
+        image: BANNER_IMG_4,
+        // image:CONTAINER_IMG_3,
+        // objectImage:IMAGES.PANDA,
         headline: "Rank board",
         subline: "Play games and get 1st",
         ctaLabel: "Play now",
@@ -234,11 +247,11 @@ const PromoSlide = ({ cards }) => {
           <CardContent className="card-content">
             {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 
-            {card.headline ? <h3>{card.headline}</h3> : null}
-            {card.subline ? <p>{card.subline}</p> : null}
+            {/* {card.headline ? <h3>{card.headline}</h3> : null} */}
+            {/* {card.subline ? <p>{card.subline}</p> : null} */}
             {/* {card.subline2 ? <p className="timer">{card.subline2}</p> : null} */}
-            {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
-            {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
+            {/* {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />} */}
+            {/* {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null} */}
           </CardContent>
         </PromoCard>
       ))}
