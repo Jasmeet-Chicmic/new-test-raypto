@@ -50,7 +50,8 @@ export const StyledNumberDropdown = styled.div`
     position: absolute;
     top: calc(100% + 4px);
     right: 0;
-    background: #1F2330;
+    // background: #1F2330;
+    background: linear-gradient(80deg, rgba(32, 19, 82, 0.65) -286.88%, rgba(47, 82, 43, 0.65) -160.81%, rgba(32, 36, 31, 0.65) 121.8%, rgba(75, 15, 117, 0.65) 233.75%);
     border-radius: 6px;
     box-shadow: 0px 5px 8px 0px rgba(0, 0, 0, 0.25);
     min-width: 60px;

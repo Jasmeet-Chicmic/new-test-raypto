@@ -155,21 +155,6 @@ export const StyleGameItem = styled.tr`
 export const StyleTableView = styled.div`
   position: relative;
 
-  &::after {
-      content: "";
-      z-index: 2;
-      position: absolute;
-      bottom: -15px;
-      left: -26px;
-      height: 30%;
-      width: calc(100% + 52px);
-      opacity: 1;
-      pointer-events: none;
-      // background: linear-gradient(180deg, rgba(34, 49, 38, 0) 0%, #1B2222 75.69%);
-      background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #1d1e20 75.69%);
-      border-radius: 0px 0px 6px 6px;
-  }
-
   table {
     width: 100%;
     border-collapse: separate;

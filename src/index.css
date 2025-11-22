@@ -442,12 +442,12 @@ html {
 }
 
 .space-page-left {
-  width: 15%;
+  /* width: 15%; */
 }
 
 .main-page-container {
-  max-width: 70%;
-  margin-left: 15%;
+  /* max-width: 70%; */
+  /* margin-left: 15%; */
 }
 
 .search-bar::placeholder {
@@ -776,7 +776,7 @@ html {
 .tabsbx .button {
   font-size: 16px;
   font-weight: 700;
-  padding: 18px 40px;
+  padding: 18px;
   color: #7ac753;
   background: none;
   height: 36px;
@@ -1256,6 +1256,20 @@ body:has(.chatboxmain) #tidio-chat {
   background: rgba(203, 215, 255, 0.03);
 }
 
+.leaderboard-in::after {
+  content: "";
+  z-index: 2;
+  position: absolute;
+  bottom: -15px;
+  left: -26px;
+  height: 30%;
+  width: calc(100% + 52px);
+  opacity: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #1d1e20 75.69%);
+  border-radius: 0px 0px 6px 6px;
+}
+
 /* Responsive  */
 @media screen and (max-width: 1024.98px) {
   #tidio-chat {
@@ -1347,7 +1361,8 @@ body:has(.chatboxmain) #tidio-chat {
 
 @media screen and (max-width: 480.98px) {
   .payment-icons {
-    grid-template-columns: repeat(auto-fill, minmax(62px, 3fr));
+    grid-template-columns: repeat(auto-fill, minmax(62px, 4fr));
+    max-width: unset;
   }
 
   .footer-menu {
