@@ -22,10 +22,16 @@ import IMAGES from "../../../assets/images";
 
 const SliderWrapper = styled.section`
   width: 100%;
-  margin: 1.5rem 0 2rem;
-
+  margin: 1.5rem auto 2rem;
+  max-width: 1221px;
+  aspect-ratio: 1221 / 444;
   .swiper {
     width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    height: 100%;
   }
 
   .swiper-pagination-bullet {
@@ -40,6 +46,7 @@ const SliderWrapper = styled.section`
   /* Mobile-specific styles */
   &.mobile-slider {
     margin: 1rem 0 1.5rem;
+    aspect-ratio: auto;
 
     .swiper {
       padding-bottom: 2.5rem;
@@ -80,10 +87,7 @@ const PromoGrid = styled.div`
   column-gap: 1%;
   row-gap: 3%;
   width: 100%;
-  // max-width: 1080px;
-  // height: 444px;
-  // min-height: 200px;
-  // max-height: 100%;
+  height: 100%;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
@@ -106,6 +110,7 @@ const PromoCard = styled.article`
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  height: 100%;
   // max-height: calc(100% - 24px);
   // max-height: calc(444px - 24px);
   // background: #00ff85;
@@ -477,6 +482,7 @@ const CasinoSlider = () => {
     pagination: {
       clickable: true,
     },
+    autoHeight: true,
     modules: [Pagination],
   };
 
