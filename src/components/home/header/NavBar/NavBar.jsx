@@ -120,18 +120,16 @@ const NavBar = () => {
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
-
-                          {isConnected &&
-                            <div className="profile-details">
-                              <AccountButton />
-                            </div>
-                          }
-
                           {isConnected &&
                           <div className="notifications">
                             <NotificationButton />
                           </div>
                           } 
+                          {isConnected &&
+                            <div className="profile-details">
+                              <AccountButton />
+                            </div>
+                          }
                     </div>
                   </>
                 )}
