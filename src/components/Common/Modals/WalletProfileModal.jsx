@@ -3,6 +3,8 @@ import { useFormik } from "formik";
 import Modal from "../../Modals/Modal";
 import CloseButtonModal from "../../Modals/CloseButtonModal";
 import { StyledRegisterModal } from "./StyledRegisterModal";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
   const formik = useFormik({
@@ -66,15 +68,21 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[14px] text-[#97B588]">Phone Number</label>
-              <input
-                name="phoneNumber"
-                type="text"
-                className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70  p-3"
-                placeholder="Enter phone number"
-                value={formik.values.phoneNumber}
-                onChange={formik.handleChange}
-              />
+              <label className="text-[14px] text-[#97B588]">Phone (Optional)</label>
+              <div className="bg-black/20 border border-white/20 rounded-md focus-within:border-white/70 px-2 py-1">
+                <PhoneInput
+                  international
+                  defaultCountry="ID"
+                  name="phoneNumber"
+                  value={formik.values.phoneNumber}
+                  onChange={(value) => formik.setFieldValue("phoneNumber", value || "")}
+                  className="phone-input-field text-white/90"
+                  numberInputProps={{
+                    className:
+                      "bg-transparent border-none text-white/90 focus:outline-none text-sm w-full py-2",
+                  }}
+                />
+              </div>
             </div>
 
             <div className="flex flex-col gap-3 pt-2 items-end justify-center">

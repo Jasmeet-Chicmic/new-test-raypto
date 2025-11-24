@@ -13,11 +13,12 @@ import { clearWalletProfile, setWalletProfile } from "../../../store/slices/wall
 const PROFILE_SKIPPED_KEY = "wallet_profile_skipped";
 
 const WalletConnectionModal = ({ buttonText }) => {
-  const { address, isConnected } = useAppKitAccount();
+  const { address, isConnected } = useAppKitAccount({});
   const dispatch = useAppDispatch();
   // const [login, { isLoading }] = useLoginMutation();
   // const token = useAppSelector((state) => state.auth.token);
   const lastWalletRef = useRef(null);
+  const connectionInitiatedRef = useRef(false);
   const [walletVerified, setWalletVerified] = useState(false);
   const [isProfileModalOpen, setProfileModalOpen] = useState(false);
   const [profileCompleted, setProfileCompleted] = useState(false);
@@ -92,12 +93,17 @@ const WalletConnectionModal = ({ buttonText }) => {
       // 1. Wallet address changed
       // 2. Profile not completed
       // 3. Profile was not previously skipped
-      if (lastWalletRef.current !== address && !profileCompleted && !wasSkipped) {
-        lastWalletRef.current = address;
+      if (
+        connectionInitiatedRef.current &&
+        !profileCompleted &&
+        !wasSkipped &&
+        !walletProfile
+      ) {
         setProfileModalOpen(true);
-      } else if (lastWalletRef.current !== address) {
-        lastWalletRef.current = address;
+        connectionInitiatedRef.current = false;
       }
+
+      lastWalletRef.current = address;
     } else {
       const previousAddress = lastWalletRef.current;
       // Reset when wallet is disconnected
@@ -106,6 +112,7 @@ const WalletConnectionModal = ({ buttonText }) => {
       setProfileModalOpen(false);
       setProfileCompleted(false);
       setProfileSkipped(false);
+      connectionInitiatedRef.current = false;
       if (previousAddress) {
         dispatch(clearWalletProfile({ address: previousAddress }));
       }
@@ -142,10 +149,6 @@ const WalletConnectionModal = ({ buttonText }) => {
   const handleSkipProfile = () => {
     setProfileModalOpen(false);
     setProfileCompleted(true);
-    // Mark profile as skipped for this wallet address
-    if (address) {
-      markProfileAsSkipped(address);
-    }
   };
 
   const handleProfileSubmit = async (values) => {
@@ -181,11 +184,17 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <>
       <StyledRegisterModal className="register-modal">
-        <button type="button" className={`${address?"address-connected-button":"register-button uppercase"}`} onClick={() =>{ 
-          if(isConnected){
-            return;
-          }
-          openAppKitModal()}}>
+        <button
+          type="button"
+          className={`${address ? "address-connected-button" : "register-button uppercase"}`}
+          onClick={() => {
+            if (isConnected) {
+              return;
+            }
+            connectionInitiatedRef.current = true;
+            openAppKitModal();
+          }}
+        >
         {/* <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" /> */}
         <span>{label}</span>
         </button>
