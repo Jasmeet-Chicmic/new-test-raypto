@@ -5,7 +5,7 @@ import CloseButtonModal from "../../Modals/CloseButtonModal";
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-
+import IMAGES from "../../../assets/images";
 const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
   const formik = useFormik({
     initialValues: {
@@ -33,12 +33,8 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
       <StyledRegisterModal className="wallet-profilie-modal">
         <div className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-semibold text-white">Complete Your Profile</h2>
-              <p className="text-sm text-[#ffffff] mt-1">
-                Share your basic details to unlock bonus rewards. You can skip if you prefer.
-              </p>
-            </div>
+              <img src={IMAGES.fullLogo} alt="logo" />
+         
             <CloseButtonModal onClick={onClose} />
           </div>
 
