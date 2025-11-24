@@ -4,7 +4,7 @@ import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
 import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
-import { useDisconnect } from "@reown/appkit/react";
+import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 
 const PROFILE_MENU_OPTIONS = [
   { label: "Wallet", icon: IMAGES.Wallet, route: "/wallet" },
@@ -20,6 +20,7 @@ const PROFILE_MENU_OPTIONS = [
 const AccountDropdown = () => {
   const { disconnect } = useDisconnect();
   const dispatch = useAppDispatch();
+  const { address, isConnected } = useAppKitAccount({});
 
   const handleClose = () => {
     dispatch(setOpenDropdown(""));
@@ -44,6 +45,12 @@ const AccountDropdown = () => {
   return (
     <StyledAccountDropdown>
       <div className="menu-wrapper">
+        {isConnected && address ? (
+          <div className="wallet-address">
+            <img src={IMAGES.Logout} alt="Wallet icon" />
+            <span>{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
+          </div>
+        ) : null}
         {PROFILE_MENU_OPTIONS.map((option) => (
           <button
             type="button"
