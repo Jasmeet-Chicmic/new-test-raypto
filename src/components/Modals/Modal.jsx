@@ -2,12 +2,19 @@ import { Dialog, Transition } from "@headlessui/react";
 import React, { Fragment } from "react";
 import { StyleModal } from "./styles";
 
-const Modal = ({ children, isOpen = false, onClose, ...props }) => {
+const Modal = ({ children, isOpen = false, onClose, canDismiss = true, ...props }) => {
+  const handleDialogClose =
+    canDismiss && onClose
+      ? onClose
+      : canDismiss
+      ? () => {}
+      : () => {};
+
   return (
     <Transition className="modal-wrapper" show={isOpen} as={Fragment}>
       <Dialog
         open={isOpen}
-        onClose={onClose ? onClose : () => {}}
+        onClose={canDismiss ? handleDialogClose : () => {}}
         className="relative z-50"
       >
         {/* The backdrop, rendered as a fixed sibling to the panel container */}
