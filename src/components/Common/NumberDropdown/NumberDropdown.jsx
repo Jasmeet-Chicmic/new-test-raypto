@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { StyledNumberDropdown } from "./styles";
 
-const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10 }) => {
+const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10, onChange }) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -27,6 +27,9 @@ const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10 }) => {
   const handleSelect = (value) => {
     setSelectedValue(value);
     setIsOpen(false);
+    if (onChange) {
+      onChange(value);
+    }
   };
 
   return (

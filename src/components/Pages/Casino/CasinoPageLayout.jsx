@@ -2,7 +2,7 @@ import React from "react";
 import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppKitAccount } from "@reown/appkit/react";
-
+import NewTableView from "../../home/MainHome/NewTableView";
 const CasinoPageLayout = ({
   children,
   showVipProgress = true,
@@ -19,6 +19,7 @@ const CasinoPageLayout = ({
       )}
       {showCasinoSlider && <CasinoSlider />}
       {children}
+      <NewTableView />
     </div>
   );
 };
