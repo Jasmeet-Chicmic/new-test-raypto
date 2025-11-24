@@ -8,20 +8,18 @@ import PageTitle from "../../Common/PageTitle/PageTitle";
 import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppKitAccount } from "@reown/appkit/react";
+import CasinoPageLayout from "./CasinoPageLayout";
 
 const Clans = () => {
   const { isConnected } = useAppKitAccount();
   return (
     <StyledPageContainer>
+       <CasinoPageLayout
+      >
       <PageTitle icon={CLANS_IMG} title="Clans" />
-      {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      <CasinoSlider />
-
+     
       <PageIsInDevelopmentStage />
+      </CasinoPageLayout>
     </StyledPageContainer>
   );
 };

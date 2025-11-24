@@ -17,6 +17,7 @@ import MINE_COVER_IMG from "../../../assets/images/mine-cover.png";
 import { ROUTES } from "../../../constants/routes";
 import IMAGES from "../../../assets/images";
 import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
+import CasinoPageLayout from "../../Pages/Casino/CasinoPageLayout";
 const steps = [
   {
     number: "01",
@@ -38,16 +39,12 @@ const MainHome = ({ update }) => {
     <>
       {/* <div className="space-page-left"></div>   */}
       <div className="main-page-container">
-        <div className="container">
-          {isConnected && (
-          <div className="vip-progress">
-            <VipProgress />
-          </div>
-        )}
-        {/* <Banner /> */}
-        <CasinoSlider />
-      
-
+      <CasinoPageLayout
+      >
+        <div>
+   
+        
+     
         {/* Homepage main image area */}
 
         {/* <StepsSection
@@ -102,6 +99,8 @@ const MainHome = ({ update }) => {
         {/* table view */}
         <NewTableView />
         </div>
+        </CasinoPageLayout>
+
       </div>
     </>
   );

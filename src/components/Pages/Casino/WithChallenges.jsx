@@ -17,13 +17,9 @@ const WithChallenges = () => {
 
   return (
     <StyledPageContainer>
+      <CasinoSlider>
       <LiveWinsSection title="Live wins" hasFilters={true} />
-      {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      <CasinoSlider />
+     
 
       <NavigationHeader isNftPage={false} />
       <div className="content-container">
@@ -35,6 +31,7 @@ const WithChallenges = () => {
           images={DATA_CONTENT}
         />
       </div>
+      </CasinoSlider>
     </StyledPageContainer>
   );
 };
