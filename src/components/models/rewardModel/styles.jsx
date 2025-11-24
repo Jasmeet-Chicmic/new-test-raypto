@@ -17,6 +17,23 @@ export const StyledAccountDropdown = styled.div`
     display: flex;
     flex-direction: column;
     gap: 6px;
+
+    .wallet-address {
+      padding: 8px 10px;
+      color: #d9f5dc;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(217, 245, 220, 0.15);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
+    }
   }
 
   .menu-link {
