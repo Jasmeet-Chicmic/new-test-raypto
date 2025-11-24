@@ -9,6 +9,7 @@ import { StyleTableView } from "../../Common/TableView/styles";
 import { useAppSelector } from "../../../store/hooks";
 import IMAGES from "../../../assets/images";
 import NumberDropdown from "../../Common/NumberDropdown/NumberDropdown";
+import useIsMobile from "../../../hooks/useIsMobile";
 
 const baseGameInfoData = [
   {
@@ -81,6 +82,7 @@ const gameInfoData = baseGameInfoData.map((item, index) => ({
 
 const NewTableView = () => {
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
+  const isMobile = useIsMobile();
   const filterOptions = ["MY BETS", "ALL BETS", "BIG WINS", "LUCKY WINS"];
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
@@ -157,7 +159,7 @@ useEffect(() => {
                   <th class="th-collection">
                     <div>Game</div>
                   </th>
-                  {
+                  {!isMobile ? (
                     <>
                       <th class="th-collection">
                         <div>User</div>
@@ -165,37 +167,36 @@ useEffect(() => {
                       <th class="th-borrow">
                         <div>Bet Amount</div>
                       </th>
-                     
+                      <th class="th-borrow">
+                        <div>Multiplier</div>
+                      </th>
                     </>
-                  }
+                  ) : null}
 
-                  <th class="th-borrow">
-                    <div>Multiplier</div>
-                  </th>
                   <th class="th-borrow">
                     <div>Payout</div>
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {data.map((gameInfo, index) => (
-                  <GameInfoItem
-                    className="game-item"
-                    key={index}
-                    gameInfo={
-                      // isTabletScreen
-                      //   ? {
-                      //       name: gameInfo.name,
-                      //       multiplier: gameInfo.multiplier,
-                      //       payout: gameInfo.payout,
-                      //     }
-                      //   : 
-                        gameInfo
-                    }
-                    index={index}
-                    uniqueKey={uniqueKey} // Pass the unique key to trigger re-render
-                  />
-                ))}
+                {data.map((gameInfo, index) => {
+                  const displayGameInfo = isMobile
+                    ? {
+                        name: gameInfo.name,
+                        payout: gameInfo.payout,
+                        payoutIcon: gameInfo.payoutIcon,
+                      }
+                    : gameInfo;
+                  return (
+                    <GameInfoItem
+                      className="game-item"
+                      key={`${uniqueKey}-${index}`}
+                      gameInfo={displayGameInfo}
+                      index={index}
+                      uniqueKey={uniqueKey} // Pass the unique key to trigger re-render
+                    />
+                  );
+                })}
               </tbody>
             </table>
           </StyleTableView>
