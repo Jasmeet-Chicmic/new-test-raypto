@@ -61,7 +61,7 @@ const ImagesSection = ({ category, subcategory, images }) => {
             type="button"
             key={`${image.name}-${index}`}
             className="image-card-button"
-            onClick={() => image.path && navigate(image.path)}
+            onClick={() => !image.isDisabled && image.path && navigate(image.path)}
           >
             <HoverableImage src={image.img} alt="casino" isDisabled={image.isDisabled} />
           </button>

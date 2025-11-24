@@ -49,7 +49,7 @@ const CasinoSection = ({
         key={index} 
         src={gameSrc} 
         alt={`casino-${index}`}
-        route={gameRoute}
+        route={disabled ? "" : gameRoute}
         disabled={disabled}
       />
     );
