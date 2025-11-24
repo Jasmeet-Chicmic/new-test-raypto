@@ -7,8 +7,9 @@ import SectionHeader from "../../Common/SectionHeader/SectionHeader";
 import GameInfoItem from "../../Common/TableView/GameInfoItem";
 import { StyleTableView } from "../../Common/TableView/styles";
 import { useAppSelector } from "../../../store/hooks";
+import IMAGES from "../../../assets/images";
 
-const gameInfoData = [
+const baseGameInfoData = [
   {
     name: "Raypto Slots",
     player: "Mira",
@@ -59,6 +60,21 @@ const gameInfoData = [
     payout: "0.15",
   },
 ];
+
+const currencyIcons = [
+  IMAGES.solcurrency,
+  IMAGES.bitcoincurrency,
+  IMAGES.ethcurrency,
+  IMAGES.dogecurrency,
+  IMAGES.trxcurrency,
+  IMAGES.bnbcurrency,
+];
+
+const gameInfoData = baseGameInfoData.map((item, index) => ({
+  ...item,
+  betIcon: currencyIcons[index % currencyIcons.length],
+  payoutIcon: currencyIcons[(index + 2) % currencyIcons.length],
+}));
 
 
 

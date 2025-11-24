@@ -5,7 +5,7 @@ import { StyleGameItem } from "./styles";
 import IMAGES from "../../../assets/images";
 
 const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
-  const { name, player, time, bet, multiplier, payout } = gameInfo;
+  const { name, player, time, bet, multiplier, payout, betIcon, payoutIcon } = gameInfo;
 
   return (
     <>
@@ -48,7 +48,12 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           )}
           {bet && (
             <td class="table-value">
-              <div>${bet}</div>
+              <div className="flex items-center gap-1">
+                {betIcon ? (
+                  <img src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
+                ) : null}
+                <span>${bet}</span>
+              </div>
             </td>
           )}
           {multiplier && (
@@ -60,7 +65,10 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           )}
           {payout && (
             <td class="table-value">
-              <div>
+              <div className="flex items-center gap-1">
+                {payoutIcon ? (
+                  <img src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
+                ) : null}
                 <span>${payout}</span>
               </div>
             </td>
