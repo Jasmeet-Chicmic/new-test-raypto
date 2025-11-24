@@ -105,14 +105,14 @@ const NavBar = () => {
                   <img src={FULL_LOGO} alt="logo" />
                 </button> */}
 
-              <div className="logo-container md:!hidden ">
+              <div className="logo-container lg:!hidden ">
                 <button className="logo" onClick={() => navigate("/")}>
                   <img src={SMALL_LOGO_NO_BG} alt="logo" />
                 </button>
               </div>
               
 
-              <div className="centerbx">
+              <div className="centerbx mx-4 lg:mx-0">
                 {isConnected &&
                   <div className="wallet-currency">
                     <WalletDropdownButton />
@@ -121,16 +121,16 @@ const NavBar = () => {
               </div>
               
               <div className="rightbx flex justify-between items-center">
-                {!isTabletScreen && (
+                {/* {!isTabletScreen && ( */}
                   <>
                     <div className="top-buttons flex justify-between items-center gap-4">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
                           {isConnected &&
-                          <div className="notifications">
-                            <NotificationButton />
-                          </div>
+                            <div className="notifications hidden lg:block">
+                              <NotificationButton />
+                            </div>
                           } 
                           {isConnected &&
                             <div className="profile-details">
@@ -139,7 +139,7 @@ const NavBar = () => {
                           }
                     </div>
                   </>
-                )}
+                {/* )} */}
                 <div className="flex items-center justify-center ms-4 hidden lg:flex">
                   <div className="chatbox-btn">
                     {isConnected &&
