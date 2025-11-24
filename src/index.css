@@ -276,10 +276,15 @@ html {
 }
 
 .top-navbar {
-    padding: 10px;
+    padding: 10px 0;
     max-height: 60px;
     /* max-width: 1170px; */
     /* margin: 0 auto; */
+}
+
+.custom-container {
+    max-width: 90%;
+    margin: 0 auto;
 }
 
 .sidebar-open .sidebar-open-full {
