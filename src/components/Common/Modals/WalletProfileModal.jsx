@@ -29,18 +29,20 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
   }
 
   return (
-    <Modal maxWidth={500} isOpen={visible} onClose={onClose} canDismiss={false}>
+    <Modal maxWidth={890} isOpen={visible} onClose={onClose} canDismiss={false}>
       <StyledRegisterModal className="wallet-profilie-modal">
-        <div className="p-6 space-y-4">
-          <div className="flex items-start justify-between gap-4">
-              <img src={IMAGES.fullLogo} alt="logo" />
-         
-            <CloseButtonModal onClick={onClose} />
+        <div className="p-6 space-y-4 relative">
+          {/* <CloseButtonModal className="close-button"/> */}
+          <button className="close-button" onClick={onClose}>
+            <img src={IMAGES.CloseIcon} alt="close"  />
+          </button>
+          <div className="flex items-center gap-2 justify-center text-center pop-logo">
+            <img src={IMAGES.fullLogo} alt="logo" className="logo" />
           </div>
 
           <form onSubmit={formik.handleSubmit} className="space-y-4">
             <div className="flex flex-col gap-1">
-              <label className="text-[14px] text-[#97B588]">Name</label>
+              <label className="text-[14px] text-[#97B588]">Full Name</label>
               <input
                 name="name"
                 type="text"
@@ -52,7 +54,7 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[14px] text-[#97B588]">Email</label>
+              <label className="text-[14px] text-[#97B588]">E-mail ID</label>
               <input
                 name="email"
                 type="email"
@@ -84,19 +86,21 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
             <div className="flex flex-col gap-3 pt-2 items-end justify-center">
               <div className="flex items-center justify-end gap-3">
                 <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="register-button uppercase disabled:opacity-60 disabled:cursor-not-allowed button-save"
-                >
-                  {isSubmitting ? "Saving..." : "Save & Continue"}
-                </button>
-                <button
                   type="button"
                   onClick={onClose}
-                  className="text-sm text-[#ffffff] hover:text-white transition-colors whitespace-nowrap px-5"
+                  className="text-[1rem] text-[#C4C4C4] hover:text-white transition-colors whitespace-nowrap px-5"
                 >
-                  Skip for now
+                  Skip
                 </button>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6"
+                >
+                  {isSubmitting ? "Saving..." : "Continue"}
+                </button>
+
               </div>
             </div>
           </form>

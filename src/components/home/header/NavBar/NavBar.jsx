@@ -31,6 +31,7 @@ const NavBar = () => {
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
   const { isConnected } = useAppKitAccount();
   return (
+    <>
     <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
       <div
         // className="h-16 flex justify-between items-center p-0"
@@ -49,7 +50,7 @@ const NavBar = () => {
         }}
       >
         {/* <div className="space-page-left"></div> */}
-        <div className="container flex justify-between items-center w-full">
+        <div className="main-page-container flex justify-between items-center w-full">
               <div
               className={`logo-container ${
                 isTabletScreen ? "logo-container-mobile" : ""
@@ -154,16 +155,18 @@ const NavBar = () => {
                   )}
                 </div>
               </div>
-              <ChatBox
-                className="chat-box-modal"
-              isChatBox={isChatBoxOpen}
-              setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
-            />
             </div>
             
         </div>
       </div>
+    
+      <ChatBox
+        className="chat-box-modal"
+        isChatBox={isChatBoxOpen}
+        setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+      />
     </StyledNavBar>
+    </>
   );
 };
 
