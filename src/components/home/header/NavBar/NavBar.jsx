@@ -106,7 +106,7 @@ const NavBar = () => {
                 </button> */}
 
               <div className="logo-container lg:!hidden ">
-                <button className="logo" onClick={() => navigate("/")}>
+                <button className="logo mobile-logo" onClick={() => navigate("/")}>
                   <img src={SMALL_LOGO_NO_BG} alt="logo" />
                 </button>
               </div>

@@ -1388,6 +1388,10 @@ body:has(.chatboxmain) #tidio-chat {
   right: 0px;
 }
 
+button.logo.mobile-logo {
+  min-width: 50px;
+}
+
 /* Responsive  */
 @media screen and (max-width:1280.98px) {
   .slider-item img {
@@ -1496,7 +1500,20 @@ body:has(.chatboxmain) #tidio-chat {
       height: auto !important;
   }
   .payment-icon img{
-    max-width: 45px;
+    max-width: 33px;
+  }
+  .number-dropdown .dropdown-button .dropdown-value {
+    font-size: 12px;
+  }
+  .leaderboard-in{
+    padding: 0 0px;
+  }
+  .leaderboard-in table{
+    padding: 0px;
+  }
+  .leaderboard-in table{
+    padding: 0 26px;
+    border-spacing: 0px 10px;
   }
 }
 
@@ -1562,8 +1579,8 @@ body:has(.chatboxmain) #tidio-chat {
   }
   .tabsbx button.button {
       font-weight: 600;
-      padding: 8px 30px;
-      font-size: 16px;
+      padding: 8px 16px;
+      font-size: 12px;
       height: 30px;
       white-space: nowrap;
   }
@@ -1596,6 +1613,10 @@ body:has(.chatboxmain) #tidio-chat {
     bottom: 0px;
     top: auto;
     left: 8%;
+  }
+  .leaderboard-home{
+    padding: 0px;
+    margin: 20px 0px;
   }
 }
 
@@ -1651,7 +1672,7 @@ body:has(.chatboxmain) #tidio-chat {
 
 @media screen and (max-width: 480.98px) {
   .payment-icons {
-    grid-template-columns: repeat(auto-fill, minmax(62px, 4fr));
+    grid-template-columns: repeat(auto-fill, minmax(33px, 4fr));
     max-width: unset;
   }
 
@@ -1697,3 +1718,12 @@ body:has(.chatboxmain) #tidio-chat {
   grid-template-rows: repeat(2, minmax(0, 1fr));
 } */
 
+.tabsbx .arrow-style svg{
+  color: #97B588 !important;
+}
+.tabsbx .arrow-style{
+  background: none !important;
+}
+.tabsbx .arrow-style:hover svg{
+  color: #7AC753 !important;
+}
