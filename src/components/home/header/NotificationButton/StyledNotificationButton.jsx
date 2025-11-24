@@ -46,13 +46,13 @@ export const StyledNotificationPanel = styled.div`
   position: absolute;
   top: 54px;
   right: 0;
-  width: 290px;
+  width: 320px;
   max-height: 80vh;
   // background: linear-gradient(180deg, rgba(15, 39, 25, 0.96) 0%, rgba(5, 12, 10, 0.96) 100%);
   // border-radius: 26px;
   // border: 1px solid rgba(94, 255, 152, 0.18);
   // box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-  padding: 16px;
+  padding: 0 16px 16px;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -77,7 +77,7 @@ export const StyledNotificationPanel = styled.div`
       gap: 8px;
       font-weight: 600;
       color: #f3ffe6;
-      padding: 10px 20px 20px 0;
+      padding: 15px 20px 15px 0;
       width:100%;
       font-size: 16px;
     }

@@ -65,6 +65,9 @@ const NavBar = () => {
               <button className="menu-btn">
                 <img src={hamburgerIcon} alt="treasure" />
               </button> */}
+              <button className="logo" onClick={() => navigate("/")}>
+                <img src={SMALL_LOGO_NO_BG} alt="logo" />
+              </button>
               {/* Rewards Button */}
               {isLoggedIn && (
                 <div className="money-container">

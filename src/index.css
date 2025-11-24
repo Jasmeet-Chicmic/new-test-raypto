@@ -461,8 +461,8 @@ html {
 }
 
 .main-page-container {
-  max-width: 70%;
-  margin:0 auto;
+  /* max-width: 70%; */
+  /* margin:0 auto; */
   /* margin-left: 15%; */
 }
 
@@ -1352,6 +1352,16 @@ body:has(.chatboxmain) #tidio-chat {
     z-index: 1;
 }
 
+.wallet-address {
+    display: flex;
+    gap: 15px;
+    background: rgba(0,0,0,0.4);
+    padding: 10px;
+    border-radius: 6px;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
 /* Responsive  */
 @media screen and (max-width:1280.98px) {
   .slider-item img {
@@ -1364,13 +1374,13 @@ body:has(.chatboxmain) #tidio-chat {
       height: 380px !important;
   }
   .sidebar-closed-small .logo-container-mobile, .sidebar-closed-small .centerbx, .sidebar-closed-small .rightbx {
-      display: none !important;
+      /* display: none !important; */
   }
   .sidebar-closed-small .sidebar-closed-small-full {
       width: 100%;
   } 
   .sidebar-closed-small .sidebar-closed-small-full button.logo {
-      margin: auto;
+      /* margin: auto; */
   }
   .slider-slide.slideritem-2 {
       background: #00211b;
@@ -1517,8 +1527,8 @@ body:has(.chatboxmain) #tidio-chat {
   }
 
   .main-page-container {
-    max-width: 90%;
-    margin: 0 auto;
+    /* max-width: 90%; */
+    /* margin: 0 auto; */
   } 
 }
 
