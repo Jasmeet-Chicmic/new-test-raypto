@@ -48,6 +48,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
 
   const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
+  const MAX_CHARACTERS = 200;
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
   const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
@@ -164,7 +165,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const handleEmojiSelect = (emojiData) => {
     const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
     if (emojiValue) {
-      setMessage((prev) => `${prev}${emojiValue}`);
+      setMessage((prev) => {
+        const nextValue = `${prev}${emojiValue}`;
+        return nextValue.slice(0, MAX_CHARACTERS);
+      });
     }
   };
 
@@ -277,12 +281,14 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
 
               <div className="chatbox-footer">
                 <MessageInput
-                type="text"
-                placeholder="Type a message..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                onKeyPress={handleInputKeyPress}
-              />
+                  type="text"
+                  placeholder="Type a message..."
+                  value={message}
+                  maxLength={MAX_CHARACTERS}
+                  onChange={(e) => setMessage(e.target.value.slice(0, MAX_CHARACTERS))}
+                  onKeyPress={handleInputKeyPress}
+                />
+                <p className="info-value">{MAX_CHARACTERS - message.length}</p>
 
               <StyledIconSection>
                 <div className="icons">
@@ -310,19 +316,51 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                   )}
                   {/* <SETTINGS className="settings" /> */}
                   <img src={IMAGES.Settings} alt="emoji" className="settings" />
-                  <button
-                    type="button"
-                    className="rules-button"
-                    onClick={() => setIsRulesModalOpen(true)}
-                    aria-label="View chat rules"
-                  >
-                    <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
-                  </button>
+                  <div className="rules-button-wrapper" style={{ position: "relative" }}>
+                    <button
+                      type="button"
+                      className="rules-button"
+                      onClick={() => setIsRulesModalOpen((prev) => !prev)}
+                      aria-label="View chat rules"
+                    >
+                      <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
+                    </button>
+                    {isRulesModalOpen && (
+                      <StyledRulesModalOverlay onClick={(event) => event.stopPropagation()}>
+                        <div className="rules-modal">
+                          <header className="modal-header">
+                            <div className="title-group">
+                              <span role="img" aria-hidden="true">
+                                📜
+                              </span>
+                              <h2>Chat Rules</h2>
+                            </div>
+                            <button
+                              type="button"
+                              className="close-button"
+                              onClick={() => setIsRulesModalOpen(false)}
+                              aria-label="Close"
+                            >
+                              <img src={IMAGES.CloseIcon} alt="close" />
+                            </button>
+                          </header>
+                          <ol className="rules-list">
+                            {CHAT_RULES.map((rule, index) => (
+                              <li key={rule}>
+                                <span className="rule-index">{index + 1}.</span>
+                                <span className="rule-text">{rule}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      </StyledRulesModalOverlay>
+                    )}
+                  </div>
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
                 </div>
 
                 <div className="info">
-                  <p className="info-value">200</p>
+                  
                   <button
                     onClick={handleSend}
                     className="send-button"
@@ -356,40 +394,6 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
           )}
         </StyledChatBoxContainer>
       ) : null}
-
-      {isRulesModalOpen && (
-        <StyledRulesModalOverlay onClick={() => setIsRulesModalOpen(false)}>
-          <div
-            className="rules-modal"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <header className="modal-header">
-              <div className="title-group">
-                <span role="img" aria-hidden="true">
-                  📜
-                </span>
-                <h2>Chat Rules</h2>
-              </div>
-              <button
-                type="button"
-                className="close-button"
-                onClick={() => setIsRulesModalOpen(false)}
-                aria-label="Close"
-              >
-                <img src={IMAGES.CloseIcon} alt="close" />
-              </button>
-            </header>
-            <ol className="rules-list">
-              {CHAT_RULES.map((rule, index) => (
-                <li key={rule}>
-                  <span className="rule-index">{index + 1}.</span>
-                  <span className="rule-text">{rule}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </StyledRulesModalOverlay>
-      )}
     </>
   );
 };
