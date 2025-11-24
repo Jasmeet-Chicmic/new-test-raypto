@@ -7,6 +7,7 @@ import AccountButton from "../AccountButton/AccountButton";
 import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen } from "../../../../store/slices/uiSlice";
+import IMAGES from "../../../../assets/images";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
@@ -14,12 +15,25 @@ const MobileNavBar = () => {
 
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
-      <div class="buttons-container">
-        <div className="flex justify-center items-center">
-          <div className="flex items-center mobile-bottom-nav-btn">
-            
-          </div>
+      <div className="flex justify-center items-center">
+        <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
+          <img src={IMAGES.Nft} alt="icon" />
         </div>
+        <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
+          <img src={IMAGES.Slots} alt="icon" />
+        </div>
+        <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
+          <img src={IMAGES.MyBets} alt="icon" />
+        </div>
+        <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
+          <img src={IMAGES.Logout} alt="icon" />
+        </div>
+        <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
+          <img src={IMAGES.SidebarEarphone} alt="icon"/>
+        </div>
+      </div>
+      {/* <div class="buttons-container"> */}
+        
         {/* <button
           class="button"
           onClick={() => dispatch(setSidebarOpen(!isSidebarOpen))}
@@ -52,7 +66,7 @@ const MobileNavBar = () => {
         ) : null} */}
 
 
-      </div>
+      {/* </div> */}
     </StyledMobileNavBar>
   );
 };
