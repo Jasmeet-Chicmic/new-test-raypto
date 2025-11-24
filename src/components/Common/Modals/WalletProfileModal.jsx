@@ -29,7 +29,7 @@ const WalletProfileModal = ({ visible, onClose, onSubmit, isSubmitting }) => {
   }
 
   return (
-    <Modal maxWidth={500} isOpen={visible} onClose={onClose}>
+    <Modal maxWidth={500} isOpen={visible} onClose={onClose} canDismiss={false}>
       <StyledRegisterModal className="wallet-profilie-modal">
         <div className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-4">

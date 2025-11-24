@@ -184,7 +184,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   return (
     <>
       <StyledRegisterModal className="register-modal">
-        <button
+      {!isConnected&&  <button
           type="button"
           className={`${address ? "address-connected-button" : "register-button uppercase"}`}
           onClick={() => {
@@ -197,7 +197,7 @@ const WalletConnectionModal = ({ buttonText }) => {
         >
         {/* <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" /> */}
         <span>{label}</span>
-        </button>
+        </button>}
       </StyledRegisterModal>
 
       <WalletProfileModal
