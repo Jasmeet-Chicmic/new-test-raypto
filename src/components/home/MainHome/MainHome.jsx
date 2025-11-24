@@ -1,19 +1,9 @@
 import React from "react";
-import { useAppKitAccount } from "@reown/appkit/react";
 
 //components
-import Banner from "../../Common/Banner/Banner";
-import BonusCardSection from "../../Common/BonusCard/BonusCardSection";
-import BoxesSection from "../../Common/BoxCard/BoxesSection";
+
 import CasinoSection from "../../Common/CasinoSection/CasinoSection";
-import CryptoSection from "../../Common/CryptoCard/CryptoSection";
-import NTFSection from "../../Common/NFTCard/NTFSectionWithHeader";
-import StepsSection from "../../Common/StepSection/StepsSection";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
-import NewTableView from "./NewTableView";
-import CasinoSlider from "../../Pages/Casino/CasinoSlider";
-import VipProgress from "../../Common/VipProgress/VipProgress";
-import MINE_COVER_IMG from "../../../assets/images/mine-cover.png";
 import { ROUTES } from "../../../constants/routes";
 import IMAGES from "../../../assets/images";
 import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
@@ -34,7 +24,6 @@ const steps = [
 ];
 
 const MainHome = ({ update }) => {
-  const { isConnected } = useAppKitAccount();
   return (
     <>
       {/* <div className="space-page-left"></div>   */}
@@ -97,7 +86,7 @@ const MainHome = ({ update }) => {
         /> */}
 
         {/* table view */}
-        <NewTableView />
+
         </div>
         </CasinoPageLayout>
 

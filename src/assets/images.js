@@ -124,7 +124,7 @@ import ethcurrency from "./images/currency/ethcurrency.svg"
 import solcurrency from "./images/currency/solcurrency.svg"
 import trxcurrency from "./images/currency/trxcurrency.svg"
 // import currency6 from "./images/currency/currency6.svg"
-
+import slotIcon from "./images/leaderboard/sloticon.png"
 
 import TIMER_ICON from "./images/timer.png"
 
@@ -243,6 +243,7 @@ const IMAGES = {
     ethcurrency,
     solcurrency,
     trxcurrency,
+    slotIcon
 }
 
 export default IMAGES;

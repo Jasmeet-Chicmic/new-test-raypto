@@ -7,17 +7,77 @@ import SectionHeader from "../../Common/SectionHeader/SectionHeader";
 import GameInfoItem from "../../Common/TableView/GameInfoItem";
 import { StyleTableView } from "../../Common/TableView/styles";
 import { useAppSelector } from "../../../store/hooks";
+import IMAGES from "../../../assets/images";
+import NumberDropdown from "../../Common/NumberDropdown/NumberDropdown";
 
-const gameInfoData = [
+const baseGameInfoData = [
   {
-    name: "Temple Tumble",
-    player: "Yaddle77",
-    time: "10",
-    bet: "2.00",
-    multiplier: "0.00",
-    payout: "0.00",
+    name: "Raypto Slots",
+    player: "Mira",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Slots",
+    player: "Ryan",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Roulette",
+    player: "Corey",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Crash",
+    player: "Lydia",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Video Slots",
+    player: "Skylar",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Poker",
+    player: "Mira",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Slots",
+    player: "Roger",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
   },
 ];
+
+const currencyIcons = [
+  IMAGES.solcurrency,
+  IMAGES.bitcoincurrency,
+  IMAGES.ethcurrency,
+  IMAGES.dogecurrency,
+  IMAGES.trxcurrency,
+  IMAGES.bnbcurrency,
+];
+
+const gameInfoData = baseGameInfoData.map((item, index) => ({
+  ...item,
+  betIcon: currencyIcons[index % currencyIcons.length],
+  payoutIcon: currencyIcons[(index + 2) % currencyIcons.length],
+}));
+
+
 
 const NewTableView = () => {
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
@@ -30,16 +90,18 @@ const NewTableView = () => {
     setActiveOption(option);
   };
 
-  const [data, setData] = useState(new Array(12).fill(gameInfoData[0]));
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [data, setData] = useState(gameInfoData.slice(0, visibleCount));
 
-  useEffect(() => {
+useEffect(() => {
     const intervalId = setInterval(() => {
-      const updatedData = [...data];
-      updatedData.pop();
-
-      updatedData.unshift(gameInfoData[0]);
-
-      setData(updatedData);
+      setData((prevData) => {
+        if (!prevData.length) return prevData;
+        const updatedData = [...prevData];
+        const lastItem = updatedData.pop();
+        updatedData.unshift(lastItem);
+        return updatedData;
+      });
       setUniqueKey((prevKey) => prevKey + 1); // Increment the key to force re-render
     }, 1000);
 
@@ -47,6 +109,27 @@ const NewTableView = () => {
       clearInterval(intervalId);
     };
   }, []);
+
+  useEffect(() => {
+    setData((prevData) => {
+      const expandedData = [...prevData];
+      while (expandedData.length < visibleCount) {
+        expandedData.push(gameInfoData[expandedData.length % gameInfoData.length]);
+      }
+      return expandedData.slice(0, visibleCount);
+    });
+  }, [visibleCount]);
+
+  const handleVisibleCountChange = (value) => {
+    setVisibleCount(value);
+    setData((prevData) => {
+      const expandedData = [...prevData];
+      while (expandedData.length < value) {
+        expandedData.push(gameInfoData[expandedData.length % gameInfoData.length]);
+      }
+      return expandedData.slice(0, value);
+    });
+  };
   return (
     <div className="bet-header">
       <div className="bet-header-main">
@@ -58,8 +141,13 @@ const NewTableView = () => {
           onOptionChange={handleOptionChange}
           filterOptions={filterOptions}
         />
+        
+       <NumberDropdown
+          className="number-dropdown"
+          defaultValue={visibleCount}
+          onChange={handleVisibleCountChange}
+        />
       </div>
-
       <div className="leaderboard-lists">
           <div className="leaderboard-in">
             <StyleTableView className="table-leader">
@@ -69,19 +157,17 @@ const NewTableView = () => {
                   <th class="th-collection">
                     <div>Game</div>
                   </th>
-                  {!isTabletScreen && (
+                  {
                     <>
                       <th class="th-collection">
-                        <div>Player/Clan</div>
+                        <div>User</div>
                       </th>
                       <th class="th-borrow">
-                        <div>Time</div>
+                        <div>Bet Amount</div>
                       </th>
-                      <th class="th-borrow">
-                        <div>Wager</div>
-                      </th>
+                     
                     </>
-                  )}
+                  }
 
                   <th class="th-borrow">
                     <div>Multiplier</div>
@@ -97,13 +183,14 @@ const NewTableView = () => {
                     className="game-item"
                     key={index}
                     gameInfo={
-                      isTabletScreen
-                        ? {
-                            name: gameInfo.name,
-                            multiplier: gameInfo.multiplier,
-                            payout: gameInfo.payout,
-                          }
-                        : gameInfo
+                      // isTabletScreen
+                      //   ? {
+                      //       name: gameInfo.name,
+                      //       multiplier: gameInfo.multiplier,
+                      //       payout: gameInfo.payout,
+                      //     }
+                      //   : 
+                        gameInfo
                     }
                     index={index}
                     uniqueKey={uniqueKey} // Pass the unique key to trigger re-render
