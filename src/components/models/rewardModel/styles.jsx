@@ -19,10 +19,13 @@ export const StyledAccountDropdown = styled.div`
     gap: 6px;
 
     .wallet-address {
-      padding: 8px 10px;
+      padding: 15px;
       color: #d9f5dc;
       font-size: 13px;
       font-weight: 600;
+      margin: -10px -10px 10px;
+      background: rgba(64, 124, 56, 0.52);
+      border-radius: 6px;
       border-bottom: 1px solid rgba(217, 245, 220, 0.15);
       margin-bottom: 4px;
       display: flex;
@@ -67,7 +70,7 @@ export const StyledAccountDropdown = styled.div`
   }
 
   .menu-option--highlight {
-    background: rgba(64, 124, 56, 0.52);
+    // background: rgba(64, 124, 56, 0.52);
     border-radius: 6px;
   }
 

@@ -48,11 +48,12 @@ const WalletDropdownButton = () => {
         <span className="token-icon">
           <img src={selectedCurrency?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
         </span>
-        <span className="balance">
-          {selectedCurrency?.code} {selectedCurrency?.amount}
+        <span className="balance flex gap-4">
+          <span className="currency hidden lg:inline-flex">{selectedCurrency?.code}</span>
+          <span className="amount">{selectedCurrency?.amount}</span>
         </span>
         <span className={`caret ${openDropdown === "wallet" ? "open" : ""}`} />
-        <span className="wallet-icon">
+        <span className="wallet-icon !hidden md:inline-flex">
           <img src={IMAGES.WalletIcon2} alt="Wallet" />
         </span>
       </button>

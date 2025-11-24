@@ -23,11 +23,11 @@ const AccountButton = () => {
 
   return (
     <StyleAccountButton>
-      {isTabletScreen ? (
-        <button class="button" onClick={handleBtnClick}>
+      {/* {isTabletScreen ? ( */}
+        {/* <button class="button" onClick={handleBtnClick}>
           <USER />
-        </button>
-      ) : (
+        </button> */}
+      {/* ) : ( */}
         <Button className="account-button" onClick={handleBtnClick}>
          
           <div className="profile-icon">
@@ -35,7 +35,7 @@ const AccountButton = () => {
           </div>
        
         </Button>
-      )}
+      {/* )} */}
       {openDropdown === "account" ? (
         <>
           <div

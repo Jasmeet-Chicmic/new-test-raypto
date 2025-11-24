@@ -3,13 +3,15 @@ import styled from "styled-components";
 export const StyledChatBoxContainer = styled.div`
 //chatbox
   width: 253px;
-  height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px)" : "calc(100vh - 60px)"};
+  // height: ${(props) => props.isTabletScreen ? "calc(100vh - 64px)" : "calc(100vh - 60px)"};
+  height: ${(props) => props.isTabletScreen ? "calc(100vh - 0px)" : "calc(100vh - 0px)"};
   // padding: 0px 16px 16px;
   display: flex;
   flex-direction: column;
   position: fixed;
   right: 0;
-  top: 60px;
+  // top: 60px;
+  top: 0px;
   // background: #1f2330;
   z-index: 8;
 

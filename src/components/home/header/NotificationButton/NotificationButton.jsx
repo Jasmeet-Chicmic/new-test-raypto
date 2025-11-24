@@ -65,16 +65,18 @@ const NotificationButton = () => {
 
   return (
     <StyleNotificationButton>
-      {isTabletScreen ? (
-        <button className="icon-button" onClick={handleToggle} type="button">
+      {/* {isTabletScreen ? ( */}
+        {/* <button className="icon-button" onClick={handleToggle} type="button"> */}
           {/* <BellIcon /> */}
+           {/* <img src={IMAGES.NotificationIcon} alt=""/> */}
+         {/* </button> */}
+       {/* ) : ( */}
+        
+       {/* )} */}
+
+      <Button className="notification-button" onClick={handleToggle}>
           <img src={IMAGES.NotificationIcon} alt=""/>
-        </button>
-      ) : (
-        <Button className="notification-button" onClick={handleToggle}>
-          <img src={IMAGES.NotificationIcon} alt=""/>
-        </Button>
-      )}
+      </Button>
 
       {openDropdown === "notifications" ? (
         <>
