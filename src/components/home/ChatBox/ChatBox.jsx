@@ -280,7 +280,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
               )}
 
               <div className="chatbox-footer">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center gap-2">
                   <div className="emoji-bx">
                     <button
                       type="button"
@@ -328,58 +328,57 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 </div>
                 <div className="flex justify-end items-center mt-1">
                   <p className="info-value mr-2">{MAX_CHARACTERS - message.length}</p>
-                </div>
-                
-
-              <StyledIconSection>
-                <div className="icons">
-                  {/* <SETTINGS className="settings" /> */}
-                  <img src={IMAGES.Settings} alt="emoji" className="settings" />
-                  <div className="rules-button-wrapper" style={{ position: "relative" }}>
-                    <button
-                      type="button"
-                      className="rules-button"
-                      onClick={() => setIsRulesModalOpen((prev) => !prev)}
-                      aria-label="View chat rules"
-                    >
-                      <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
-                    </button>
-                    {isRulesModalOpen && (
-                      <StyledRulesModalOverlay onClick={(event) => event.stopPropagation()}>
-                        <div className="rules-modal">
-                          <header className="modal-header">
-                            <div className="title-group">
-                              <span role="img" aria-hidden="true">
-                                📜
-                              </span>
-                              <h2>Chat Rules</h2>
-                            </div>
-                            <button
-                              type="button"
-                              className="close-button"
-                              onClick={() => setIsRulesModalOpen(false)}
-                              aria-label="Close"
-                            >
-                              <img src={IMAGES.CloseIcon} alt="close" />
-                            </button>
-                          </header>
-                          <ol className="rules-list">
-                            {CHAT_RULES.map((rule, index) => (
-                              <li key={rule}>
-                                <span className="rule-index">{index + 1}.</span>
-                                <span className="rule-text">{rule}</span>
-                              </li>
-                            ))}
-                          </ol>
+                </div>               
+                <div className="chat-bottom-icons">
+                    <StyledIconSection className="icons-section flex justify-between items-center">
+                      <div className="icons w-full flex justify-between items-center">
+                        {/* <SETTINGS className="settings" /> */}
+                        <div className="rules-button-wrapper" style={{ position: "relative" }}>
+                          <button
+                            type="button"
+                            className="rules-button"
+                            onClick={() => setIsRulesModalOpen((prev) => !prev)}
+                            aria-label="View chat rules"
+                          >
+                            <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
+                          </button>
+                          {isRulesModalOpen && (
+                            <StyledRulesModalOverlay onClick={(event) => event.stopPropagation()}>
+                              <div className="rules-modal">
+                                <header className="modal-header">
+                                  <div className="title-group">
+                                    <span role="img" aria-hidden="true">
+                                      📜
+                                    </span>
+                                    <h2>Chat Rules</h2>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="close-button"
+                                    onClick={() => setIsRulesModalOpen(false)}
+                                    aria-label="Close"
+                                  >
+                                    <img src={IMAGES.CloseIcon} alt="close" />
+                                  </button>
+                                </header>
+                                <ol className="rules-list">
+                                  {CHAT_RULES.map((rule, index) => (
+                                    <li key={rule}>
+                                      <span className="rule-index">{index + 1}.</span>
+                                      <span className="rule-text">{rule}</span>
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            </StyledRulesModalOverlay>
+                          )}
                         </div>
-                      </StyledRulesModalOverlay>
-                    )}
-                  </div>
-                  {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
+                        {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
+                        <img src={IMAGES.Settings} alt="emoji" className="settings" />
+                      </div>
+                      
+                    </StyledIconSection>
                 </div>
-
-                
-              </StyledIconSection>
               </div>
             </>
           ) : (
