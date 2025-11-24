@@ -8,6 +8,7 @@ import GameInfoItem from "../../Common/TableView/GameInfoItem";
 import { StyleTableView } from "../../Common/TableView/styles";
 import { useAppSelector } from "../../../store/hooks";
 import IMAGES from "../../../assets/images";
+import NumberDropdown from "../../Common/NumberDropdown/NumberDropdown";
 
 const baseGameInfoData = [
   {
@@ -89,7 +90,8 @@ const NewTableView = () => {
     setActiveOption(option);
   };
 
-  const [data, setData] = useState(gameInfoData);
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [data, setData] = useState(gameInfoData.slice(0, visibleCount));
 
 useEffect(() => {
     const intervalId = setInterval(() => {
@@ -107,6 +109,27 @@ useEffect(() => {
       clearInterval(intervalId);
     };
   }, []);
+
+  useEffect(() => {
+    setData((prevData) => {
+      const expandedData = [...prevData];
+      while (expandedData.length < visibleCount) {
+        expandedData.push(gameInfoData[expandedData.length % gameInfoData.length]);
+      }
+      return expandedData.slice(0, visibleCount);
+    });
+  }, [visibleCount]);
+
+  const handleVisibleCountChange = (value) => {
+    setVisibleCount(value);
+    setData((prevData) => {
+      const expandedData = [...prevData];
+      while (expandedData.length < value) {
+        expandedData.push(gameInfoData[expandedData.length % gameInfoData.length]);
+      }
+      return expandedData.slice(0, value);
+    });
+  };
   return (
     <div className="bet-header">
       <div className="bet-header-main">
@@ -118,8 +141,13 @@ useEffect(() => {
           onOptionChange={handleOptionChange}
           filterOptions={filterOptions}
         />
+        
+       <NumberDropdown
+          className="number-dropdown"
+          defaultValue={visibleCount}
+          onChange={handleVisibleCountChange}
+        />
       </div>
-
       <div className="leaderboard-lists">
           <div className="leaderboard-in">
             <StyleTableView className="table-leader">

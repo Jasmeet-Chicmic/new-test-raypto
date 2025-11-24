@@ -66,7 +66,7 @@ const SectionHeader = ({
               onOptionChange={onOptionChange} // Pass the callback for option change
             />
           )}
-          {hasFilterOptions && <NumberDropdown className="number-dropdown" defaultValue={6} />}
+         
           {hasArrows && (
             <ArrowIcons className="number-arrows-icons" scrollLeft={scrollLeft} scrollRight={scrollRight} />
           )}
