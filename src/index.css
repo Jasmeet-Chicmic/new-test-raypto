@@ -1331,8 +1331,8 @@ body:has(.chatboxmain) #tidio-chat {
 }
 
 .right-side-navbar {
-    position: fixed;
-    right: 10px;
+    /* position: fixed; */
+    /* right: 10px; */
 }
 
 /* Responsive  */

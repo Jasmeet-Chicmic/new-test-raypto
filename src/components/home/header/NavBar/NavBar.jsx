@@ -49,7 +49,7 @@ const NavBar = () => {
         }}
       >
         {/* <div className="space-page-left"></div> */}
-        <div className="page-container flex justify-between items-center w-full">
+        <div className="container flex justify-between items-center w-full">
               <div
               className={`logo-container ${
                 isTabletScreen ? "logo-container-mobile" : ""
@@ -116,7 +116,7 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {!isTabletScreen && (
                   <>
-                    <div className="top-buttons flex justify-between items-center gap-8 mr-0">
+                    <div className="top-buttons flex justify-between items-center gap-4 mr-0">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
@@ -140,11 +140,14 @@ const NavBar = () => {
             <div className="flex gap-3 items-center justify-center flex-col right-side-navbar">
               <div className="flex gap-3 items-center justify-center">
                 <div className="chatbox-btn">
+                  {isConnected &&
                   <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                       {/* <MESSAGE_ICON /> */}
                       <img src={IMAGES.ChatIcon} alt="" />
-                    </Button>
+                  </Button> 
+                  }
                 </div>
+
                 <div className="connect-wallet-bx">
                   {!isLoggedIn && (
                     <WalletConnectionModal buttonText="Connect Wallet" />
