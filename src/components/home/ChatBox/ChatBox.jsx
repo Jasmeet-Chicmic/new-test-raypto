@@ -305,7 +305,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                       </div>
                     )}
                   </div>
-                  <div className="chat-input">
+                  <div className="chat-input w-full">
                     <MessageInput
                       type="text"
                       placeholder="Type a message..."
@@ -315,7 +315,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                       onKeyPress={handleInputKeyPress}
                     />
                   </div>
-                  <div className="info">
+                  {/* <div className="info">
                     <button
                         onClick={handleSend}
                         className="send-button"
@@ -324,16 +324,13 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                         Send
                         <img src={IMAGES.SendWhite} alt="send" />
                     </button>
-                  </div> 
+                  </div>  */}
                 </div>
-                <div className="flex justify-end items-center mt-1">
-                  <p className="info-value mr-2">{MAX_CHARACTERS - message.length}</p>
-                </div>               
-                <div className="chat-bottom-icons">
-                    <StyledIconSection className="icons-section flex justify-between items-center">
-                      <div className="icons w-full flex justify-between items-center">
+                <div className="chat-bottom-icons mt-4">
+                    <StyledIconSection className="icons-section flex items-center justify-center gap-2">
+                      <div className="icons">
                         {/* <SETTINGS className="settings" /> */}
-                        <div className="rules-button-wrapper" style={{ position: "relative" }}>
+                        <div className="rules-button-wrapper flex items-center justify-center" style={{ position: "relative" }}>
                           <button
                             type="button"
                             className="rules-button"
@@ -376,7 +373,9 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                         {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
                         <img src={IMAGES.Settings} alt="emoji" className="settings" />
                       </div>
-                      
+                      <div className="flex justify-end items-center mt-0">
+                        <p className="info-value mr-0 text-right">{MAX_CHARACTERS - message.length}</p>
+                      </div> 
                     </StyledIconSection>
                 </div>
               </div>
