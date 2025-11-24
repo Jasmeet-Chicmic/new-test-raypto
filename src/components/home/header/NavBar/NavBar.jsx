@@ -116,35 +116,20 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {!isTabletScreen && (
                   <>
-                    <div className="top-buttons flex justify-between items-center gap-8">
+                    <div className="top-buttons flex justify-between items-center gap-8 mr-0">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
-
+                          {isConnected &&
+                          <div className="notifications">
+                            <NotificationButton />
+                          </div>
+                          } 
                           {isConnected &&
                             <div className="profile-details">
                               <AccountButton />
                             </div>
                           }
-
-                          {isConnected &&
-                          <div className="notifications">
-                            <NotificationButton />
-                          </div>
-                          }
-
-                          
-                          <div className="chatbox-btn">
-                            <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                                {/* <MESSAGE_ICON /> */}
-                                <img src={IMAGES.ChatIcon} alt="" />
-                              </Button>
-                          </div>
-                    </div>
-                    <div className="connect-wallet-bx ml-16">
-                      {!isLoggedIn && (
-                        <WalletConnectionModal buttonText="Connect Wallet" />
-                      )}
                     </div>
                   </>
                 )}
@@ -152,11 +137,27 @@ const NavBar = () => {
 
             </div>
 
-            <ChatBox
-            className="chat-box-modal"
-          isChatBox={isChatBoxOpen}
-          setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
-        />
+            <div className="flex gap-3 items-center justify-center flex-col right-side-navbar">
+              <div className="flex gap-3 items-center justify-center">
+                <div className="chatbox-btn">
+                  <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                      {/* <MESSAGE_ICON /> */}
+                      <img src={IMAGES.ChatIcon} alt="" />
+                    </Button>
+                </div>
+                <div className="connect-wallet-bx">
+                  {!isLoggedIn && (
+                    <WalletConnectionModal buttonText="Connect Wallet" />
+                  )}
+                </div>
+              </div>
+              <ChatBox
+                className="chat-box-modal"
+              isChatBox={isChatBoxOpen}
+              setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+            />
+            </div>
+            
         </div>
       </div>
     </StyledNavBar>

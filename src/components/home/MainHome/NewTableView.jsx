@@ -135,7 +135,8 @@ useEffect(() => {
   return (
     <div className="bet-header">
       <div className="bet-header-main">
-        <SectionHeader
+        <div className="flex items-center justify-between">
+          <SectionHeader
           iconHeader={null}
           casinoText=""
           hasArrows={false}
@@ -144,11 +145,12 @@ useEffect(() => {
           filterOptions={filterOptions}
         />
         
-       <NumberDropdown
-          className="number-dropdown"
-          defaultValue={visibleCount}
-          onChange={handleVisibleCountChange}
-        />
+        <NumberDropdown
+            className="number-dropdown"
+            defaultValue={visibleCount}
+            onChange={handleVisibleCountChange}
+          />
+        </div>
       </div>
       <div className="leaderboard-lists">
           <div className="leaderboard-in">

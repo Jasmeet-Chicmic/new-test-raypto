@@ -52,10 +52,10 @@ const VipProgress = ({
       <div className="flex flex-col gap-4 text-sm text-[#d2f0d2] lg:flex-row lg:items-center lg:gap-6">
         <div className="flex flex-1 items-center justify-between gap-4 flex-col sm:flex-row">
           <div className="flex gap-3 w-full sm:w-auto justify-between sm:justify-normal">
-            <div className="flex justify-start items-center gap-2 sm:gap-3">
+            {/* <div className="flex justify-start items-center gap-2 sm:gap-3">
               <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
               <span className="text-[15px] font-semibold text-[#97B588]">{displayName}</span>
-            </div>
+            </div> */}
             <div className="rounded-[6px] border border-[#365836] bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] px-2 py-2 font-semibold text-white text-[13px] flex items-center gap-2 md:px-4 md:py-2">
               Your VIP Progress
             </div>
