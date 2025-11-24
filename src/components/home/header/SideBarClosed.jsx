@@ -14,10 +14,14 @@ const SideBarClosed = ({ toggleSideBar }) => {
 
   return (
     <StyledClosedSidebar className="sidebar-closed">
+      <div className="site-logo w-full flex justify-center items-center p-4">
+        <button className="logo" onClick={() => navigate("/")}>
+            <img src={IMAGES.smallLogo} alt="treasure" />
+          </button>
+      </div>
       <button className="menu-btn mobile-menubtn" onClick={() => toggleSideBar(true)}>
         <img src={IMAGES.hamburgerIcon} alt="open menu" />
       </button>
-
       <SideBarClosedExpanded onOptionSelect={handleOptionClick} />
     </StyledClosedSidebar>
   );
