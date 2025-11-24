@@ -331,11 +331,12 @@ export const StyledIconSection = styled.div`
     align-items: center;
   }
 
+
   .emoji-popover {
     position: absolute;
-    bottom: 60px;
+    right: -8px;
     left: auto;
-    right: 10px;
+    bottom: 40px;
     z-index: 20;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     border-radius: 12px;
