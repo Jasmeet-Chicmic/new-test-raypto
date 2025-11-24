@@ -10,14 +10,57 @@ import { useAppSelector } from "../../../store/hooks";
 
 const gameInfoData = [
   {
-    name: "Temple Tumble",
-    player: "Yaddle77",
-    time: "10",
-    bet: "2.00",
-    multiplier: "0.00",
-    payout: "0.00",
+    name: "Raypto Slots",
+    player: "Mira",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Slots",
+    player: "Ryan",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Roulette",
+    player: "Corey",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Crash",
+    player: "Lydia",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Video Slots",
+    player: "Skylar",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Poker",
+    player: "Mira",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
+  },
+  {
+    name: "Raypto Slots",
+    player: "Roger",
+    bet: "123",
+    multiplier: "2.00",
+    payout: "0.15",
   },
 ];
+
+
 
 const NewTableView = () => {
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
@@ -30,16 +73,17 @@ const NewTableView = () => {
     setActiveOption(option);
   };
 
-  const [data, setData] = useState(new Array(12).fill(gameInfoData[0]));
+  const [data, setData] = useState(gameInfoData);
 
-  useEffect(() => {
+useEffect(() => {
     const intervalId = setInterval(() => {
-      const updatedData = [...data];
-      updatedData.pop();
-
-      updatedData.unshift(gameInfoData[0]);
-
-      setData(updatedData);
+      setData((prevData) => {
+        if (!prevData.length) return prevData;
+        const updatedData = [...prevData];
+        const lastItem = updatedData.pop();
+        updatedData.unshift(lastItem);
+        return updatedData;
+      });
       setUniqueKey((prevKey) => prevKey + 1); // Increment the key to force re-render
     }, 1000);
 
@@ -69,19 +113,17 @@ const NewTableView = () => {
                   <th class="th-collection">
                     <div>Game</div>
                   </th>
-                  {!isTabletScreen && (
+                  {
                     <>
                       <th class="th-collection">
-                        <div>Player/Clan</div>
+                        <div>User</div>
                       </th>
                       <th class="th-borrow">
-                        <div>Time</div>
+                        <div>Bet Amount</div>
                       </th>
-                      <th class="th-borrow">
-                        <div>Wager</div>
-                      </th>
+                     
                     </>
-                  )}
+                  }
 
                   <th class="th-borrow">
                     <div>Multiplier</div>
@@ -97,13 +139,14 @@ const NewTableView = () => {
                     className="game-item"
                     key={index}
                     gameInfo={
-                      isTabletScreen
-                        ? {
-                            name: gameInfo.name,
-                            multiplier: gameInfo.multiplier,
-                            payout: gameInfo.payout,
-                          }
-                        : gameInfo
+                      // isTabletScreen
+                      //   ? {
+                      //       name: gameInfo.name,
+                      //       multiplier: gameInfo.multiplier,
+                      //       payout: gameInfo.payout,
+                      //     }
+                      //   : 
+                        gameInfo
                     }
                     index={index}
                     uniqueKey={uniqueKey} // Pass the unique key to trigger re-render

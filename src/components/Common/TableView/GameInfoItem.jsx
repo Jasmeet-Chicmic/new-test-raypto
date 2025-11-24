@@ -2,6 +2,7 @@ import React from "react";
 import IMG3 from "../../../assets/images/IMAGE (12).png";
 import IMG2 from "../../../assets/images/IMAGE (32).png";
 import { StyleGameItem } from "./styles";
+import IMAGES from "../../../assets/images";
 
 const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
   const { name, player, time, bet, multiplier, payout } = gameInfo;
@@ -14,7 +15,7 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
               <div>
                 <a href="/game/pragmaticexternal:FruitParty1">
                   <div class="game-icon">
-                    <img src={IMG2} alt="Fruit Party" />
+                    <img src={IMAGES.slotIcon} alt="Fruit Party" />
                   </div>
                 </a>
                 <a
