@@ -50,7 +50,7 @@ const NavBar = () => {
         }}
       >
         {/* <div className="space-page-left"></div> */}
-        <div className="main-page-container flex justify-between items-center w-full">
+        <div className="custom-container flex justify-between items-center w-full">
               <div
               className={`logo-container ${
                 isTabletScreen ? "logo-container-mobile" : ""
@@ -100,10 +100,10 @@ const NavBar = () => {
               </>
             )}
 
-            <div className="top-navbar flex justify-between items-center p-0 w-full" style={{ display: "flex", alignItems: "center" }}>
-                <button className="logo" onClick={() => navigate("/")}>
+            <div className="top-navbar flex justify-between items-center py-0 w-full" style={{ display: "flex", alignItems: "center" }}>
+                {/* <button className="logo" onClick={() => navigate("/")}>
                   <img src={FULL_LOGO} alt="logo" />
-                </button>
+                </button> */}
               
 
               <div className="centerbx">
@@ -117,7 +117,7 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {!isTabletScreen && (
                   <>
-                    <div className="top-buttons flex justify-between items-center gap-4 mr-0">
+                    <div className="top-buttons flex justify-between items-center gap-4">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
@@ -134,27 +134,24 @@ const NavBar = () => {
                     </div>
                   </>
                 )}
-              </div>
+                <div className="flex items-center justify-center ms-4">
+                  <div className="chatbox-btn">
+                    {isConnected &&
+                    <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                        {/* <MESSAGE_ICON /> */}
+                        <img src={IMAGES.ChatIcon} alt="" />
+                    </Button> 
+                    }
+                  </div>
 
-            </div>
-
-            <div className="flex gap-3 items-center justify-center flex-col right-side-navbar">
-              <div className="flex gap-3 items-center justify-center">
-                <div className="chatbox-btn">
-                  {isConnected &&
-                  <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                      {/* <MESSAGE_ICON /> */}
-                      <img src={IMAGES.ChatIcon} alt="" />
-                  </Button> 
-                  }
-                </div>
-
-                <div className="connect-wallet-bx">
-                  {!isLoggedIn && (
-                    <WalletConnectionModal buttonText="Connect Wallet" />
-                  )}
+                  <div className="connect-wallet-bx">
+                    {!isLoggedIn && (
+                      <WalletConnectionModal buttonText="Connect Wallet" />
+                    )}
+                  </div>
                 </div>
               </div>
+
             </div>
             
         </div>
