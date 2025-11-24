@@ -6,12 +6,12 @@ import { setOpenDropdown } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 
 const CURRENCIES = [
-  { code: "BTC", amount: "0.000000000011", color: "#f7931a" ,icon:IMAGES.currency0},
-  { code: "SOL", amount: "0.000000000011", color: "#00d3b4" ,icon:IMAGES.currency1},
-  { code: "DOGE", amount: "0.000000000011", color: "#c3a634" ,icon:IMAGES.currency2},
-  { code: "TRX", amount: "0.000000000011", color: "#ff002d" ,icon:IMAGES.currency3},
-  { code: "BNB", amount: "0.000000000011", color: "#f3ba2f" ,icon:IMAGES.currency4},
-  { code: "ETH", amount: "0.000000000011", color: "#6374ff" ,icon:IMAGES.currency5},
+  { code: "BTC", amount: "0.000000000011", color: "#f7931a" ,icon:IMAGES.bitcoincurrency},
+  { code: "SOL", amount: "0.000000000011", color: "#00d3b4" ,icon:IMAGES.solcurrency},
+  { code: "DOGE", amount: "0.000000000011", color: "#c3a634" ,icon:IMAGES.dogecurrency},
+  { code: "TRX", amount: "0.000000000011", color: "#ff002d" ,icon:IMAGES.trxcurrency},
+  { code: "BNB", amount: "0.000000000011", color: "#f3ba2f" ,icon:IMAGES.bnbcurrency},
+  { code: "ETH", amount: "0.000000000011", color: "#6374ff" ,icon:IMAGES.ethcurrency},
 ];
 
 const WalletDropdownButton = () => {
