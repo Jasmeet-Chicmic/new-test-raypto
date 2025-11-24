@@ -289,7 +289,7 @@ export const MessageInput = styled.input`
 export const StyledIconSection = styled.div`
   display: flex;
   justify-content: space-between;
-  margin: 16px auto 0;
+  margin: 6px auto 0;
   width: 100%;
   gap:10px;
   position: relative;

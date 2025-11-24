@@ -280,40 +280,59 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
               )}
 
               <div className="chatbox-footer">
-                <MessageInput
-                  type="text"
-                  placeholder="Type a message..."
-                  value={message}
-                  maxLength={MAX_CHARACTERS}
-                  onChange={(e) => setMessage(e.target.value.slice(0, MAX_CHARACTERS))}
-                  onKeyPress={handleInputKeyPress}
-                />
-                <p className="info-value">{MAX_CHARACTERS - message.length}</p>
+                <div className="flex justify-between items-center">
+                  <div className="emoji-bx">
+                    <button
+                      type="button"
+                      aria-label="Choose emoji"
+                      className="emoji-button"
+                      onClick={toggleEmojiPicker}
+                      ref={emojiButtonRef}
+                    >
+                      <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
+                    </button>
+                    {isEmojiPickerVisible && (
+                      <div className="emoji-popover" ref={emojiPickerRef}>
+                        <EmojiPicker
+                          lazyLoadEmojis
+                          theme="dark"
+                          width={280}
+                          height={360}
+                          emojiVersion="5.0"
+                          onEmojiClick={handleEmojiSelect}
+                          autoFocusSearch={false}
+                        />
+                      </div>
+                    )}
+                  </div>
+                  <div className="chat-input">
+                    <MessageInput
+                      type="text"
+                      placeholder="Type a message..."
+                      value={message}
+                      maxLength={MAX_CHARACTERS}
+                      onChange={(e) => setMessage(e.target.value.slice(0, MAX_CHARACTERS))}
+                      onKeyPress={handleInputKeyPress}
+                    />
+                  </div>
+                  <div className="info">
+                    <button
+                        onClick={handleSend}
+                        className="send-button"
+                        disabled={!message}
+                      >
+                        Send
+                        <img src={IMAGES.SendWhite} alt="send" />
+                    </button>
+                  </div> 
+                </div>
+                <div className="flex justify-end items-center mt-1">
+                  <p className="info-value mr-2">{MAX_CHARACTERS - message.length}</p>
+                </div>
+                
 
               <StyledIconSection>
                 <div className="icons">
-                  <button
-                    type="button"
-                    aria-label="Choose emoji"
-                    className="emoji-button"
-                    onClick={toggleEmojiPicker}
-                    ref={emojiButtonRef}
-                  >
-                    <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
-                  </button>
-                  {isEmojiPickerVisible && (
-                    <div className="emoji-popover" ref={emojiPickerRef}>
-                      <EmojiPicker
-                        lazyLoadEmojis
-                        theme="dark"
-                        width={280}
-                        height={360}
-                        emojiVersion="5.0"
-                        onEmojiClick={handleEmojiSelect}
-                        autoFocusSearch={false}
-                      />
-                    </div>
-                  )}
                   {/* <SETTINGS className="settings" /> */}
                   <img src={IMAGES.Settings} alt="emoji" className="settings" />
                   <div className="rules-button-wrapper" style={{ position: "relative" }}>
@@ -359,17 +378,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
                 </div>
 
-                <div className="info">
-                  
-                  <button
-                    onClick={handleSend}
-                    className="send-button"
-                    disabled={!message}
-                  >
-                    Send
-                    <img src={IMAGES.SendWhite} alt="send" />
-                  </button>
-                </div>
+                
               </StyledIconSection>
               </div>
             </>
