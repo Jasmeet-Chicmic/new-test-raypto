@@ -9,6 +9,7 @@ import { StyledPageContainer } from "./styles";
 import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppKitAccount } from "@reown/appkit/react";
+import CasinoPageLayout from "./CasinoPageLayout";
 
 const Slots = () => {
   const category = "Casino"; // Set the desired category
@@ -17,13 +18,9 @@ const Slots = () => {
 
   return (
     <StyledPageContainer>
+      <CasinoPageLayout>
       <LiveWinsSection title="Live wins" hasFilters={true} />
-      {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      <CasinoSlider />
+     
 
       <NavigationHeader isNftPage={false} />
       <div className="content-container">
@@ -40,6 +37,7 @@ const Slots = () => {
           images={DATA_CONTENT}
         />
       </div>
+      </CasinoPageLayout>
     </StyledPageContainer>
   );
 };

@@ -10,6 +10,7 @@ import { StyledPageContainer } from "./styles";
 import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppKitAccount } from "@reown/appkit/react";
+import CasinoPageLayout from "./CasinoPageLayout";
 
 const WithSidebets = () => {
   const [isModalOpen, setIsModalOpen] = useState(true);
@@ -23,13 +24,9 @@ const WithSidebets = () => {
 
   return (
     <StyledPageContainer>
+      <CasinoPageLayout>
       <LiveWinsSection title="Live wins" hasFilters={true} />
-      {isConnected && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      <CasinoSlider />
+     
 
       <NavigationHeader isNftPage={false} />
       <div className="content-container">
@@ -42,6 +39,7 @@ const WithSidebets = () => {
         />
         <SidebetsWelcome isOpen={isModalOpen} onClose={closeModal} />
       </div>
+      </CasinoPageLayout>
     </StyledPageContainer>
   );
 };
