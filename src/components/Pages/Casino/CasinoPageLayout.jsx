@@ -11,7 +11,7 @@ const CasinoPageLayout = ({
   const { isConnected } = useAppKitAccount();
 
   return (
-    < div className="container">
+    < div className="main-page-container">
       {showVipProgress && isConnected && (
         <div className="mt-4">
           <VipProgress />
