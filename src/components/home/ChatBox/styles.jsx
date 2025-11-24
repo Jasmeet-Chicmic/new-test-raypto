@@ -483,8 +483,9 @@ export const StyledRulesModalOverlay = styled.div`
 
   .rules-modal {
     width: 500px;
+    background: #1f2330;
     // background: linear-gradient(180deg, #111826 0%, #090f18 100%);
-    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
     border: 1px solid #355421;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
@@ -494,6 +495,9 @@ export const StyledRulesModalOverlay = styled.div`
     padding: 20px 24px;
     box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
     color: #d7e0d1;
+    max-width: 360px;
+    max-height: 360px;
+    overflow: auto;
   }
 
   .modal-header {
@@ -551,5 +555,6 @@ export const StyledRulesModalOverlay = styled.div`
 
   .rule-text {
     flex: 1;
+    text-transform: none; 
   }
 `;
