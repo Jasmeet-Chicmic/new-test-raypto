@@ -379,6 +379,8 @@ html {
 .searchbar-top {
   position: relative;
   padding: 0px 0 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .seachbox-icon {
@@ -1499,9 +1501,6 @@ button.logo.mobile-logo {
       max-width: 100%;
       height: auto !important;
   }
-  .payment-icon img{
-    max-width: 33px;
-  }
   .number-dropdown .dropdown-button .dropdown-value {
     font-size: 12px;
   }
@@ -1546,6 +1545,13 @@ button.logo.mobile-logo {
       bottom: 0px;
       top: auto;
       left: 5%;
+  }
+  .payment-icons {
+    /* grid-template-columns: repeat(4, 1fr); */
+    max-width: 50%;
+  }
+  .payment-icon img {
+      max-width: 45px;
   }
 }
 
@@ -1618,11 +1624,15 @@ button.logo.mobile-logo {
     padding: 0px;
     margin: 20px 0px;
   }
+  .payment-icon img{
+    max-width: 33px;
+  }
 }
 
 @media screen and (max-width: 640.98px) {
-  .payment-icons {
-    grid-template-columns: repeat(4, 1fr);
+  .payment-icons img{
+    /* grid-template-columns: repeat(4, 1fr); */
+    max-width: 33px; 
   }
 
   .footer-menu {
@@ -1739,4 +1749,14 @@ button.logo.mobile-logo {
 }
 #root {
   overflow: hidden;
+}
+.header-search{
+  position: relative;
+}
+.header-search .searchbar-top .expanded{
+  width: 220px;
+  padding: 0px 0 0 15px;
+  position: absolute;
+  top: -20px;
+  right: 0;
 }
