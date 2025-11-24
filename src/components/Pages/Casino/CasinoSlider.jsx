@@ -314,6 +314,7 @@ const promoSlides = [
      
     ],
   },
+  
 ];
 
 const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
@@ -418,8 +419,18 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
 };
 
 const CasinoSlider = () => {
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
   const swiperRef = useRef(null);
+
+  // Transform data for mobile: each card becomes its own slide
+  const transformedSlides = isMobile
+    ? promoSlides.flatMap((slide) =>
+        slide.cards.map((card, cardIndex) => ({
+          id: `${slide.id}-${cardIndex}`,
+          cards: [card],
+        }))
+      )
+    : promoSlides;
 
   // Mobile-specific slider configuration
   const mobileSwiperProps = {
@@ -480,7 +491,7 @@ const CasinoSlider = () => {
         className="slider-view-in" 
         {...swiperProps}
       >
-        {promoSlides.map((slide) => (
+        {transformedSlides.map((slide) => (
           <SwiperSlide 
             key={slide.id} 
             className={`slider-slide slideritem-${slide.id}`}
