@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Button from "../../../Common/Buttons/Button";
 import { StyleWalletDropdownButton, StyledWalletPanel, StyledCurrencyRow } from "./StyledWalletDropdownButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
@@ -18,19 +18,39 @@ const WalletDropdownButton = () => {
   const dispatch = useAppDispatch();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
-  const previewValue = useMemo(() => "0000.000000000…", []);
+  const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredCurrencies = useMemo(() => {
+    if (!searchTerm.trim()) {
+      return CURRENCIES;
+    }
+    const term = searchTerm.trim().toLowerCase();
+    return CURRENCIES.filter(
+      (currency) =>
+        currency.code.toLowerCase().includes(term) ||
+        currency.amount.toLowerCase().includes(term)
+    );
+  }, [searchTerm]);
 
   const toggleDropdown = () => {
     dispatch(setOpenDropdown(openDropdown === "wallet" ? "" : "wallet"));
+  };
+
+  const handleCurrencySelect = (currency) => {
+    setSelectedCurrency(currency);
+    dispatch(setOpenDropdown(""));
   };
 
   return (
     <StyleWalletDropdownButton>
       <button type="button" className="wallet-pill wallet-currency" onClick={toggleDropdown}>
         <span className="token-icon">
-          <img src={IMAGES.CurrencySol} alt="Wallet" />
+          <img src={selectedCurrency?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
         </span>
-        <span className="balance">{previewValue}</span>
+        <span className="balance">
+          {selectedCurrency?.code} {selectedCurrency?.amount}
+        </span>
         <span className={`caret ${openDropdown === "wallet" ? "open" : ""}`} />
         <span className="wallet-icon">
           <img src={IMAGES.WalletIcon2} alt="Wallet" />
@@ -47,15 +67,23 @@ const WalletDropdownButton = () => {
           <StyledWalletPanel className="wallet-bg">
             <div className="wallet-bg-blur">
                 <div className="search-bar">
-                <input placeholder="Search Currencies" />
+                <input
+                  placeholder="Search Currencies"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                />
                 <button type="button">
                   <img src={IMAGES.SearchIcon} alt="search" />
                 </button>
               </div>
 
               <div className="currency-list">
-                {CURRENCIES.map((currency) => (
-                  <StyledCurrencyRow key={currency.code} className="currency-item">
+                {filteredCurrencies.map((currency) => (
+                  <StyledCurrencyRow
+                    key={currency.code}
+                    className="currency-item"
+                    onClick={() => handleCurrencySelect(currency)}
+                  >
                     <span className="amount">{currency.amount}</span>
                     <span className="token">
                       {/* <i style={{ background: currency.color }} /> */}
