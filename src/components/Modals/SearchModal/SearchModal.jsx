@@ -13,6 +13,7 @@ import IMAGES from "../../../assets/images";
 const SearchModal = () => {
   const dispatch = useAppDispatch();
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
+  const isSearchModalOpen = useAppSelector((state) => state.ui.isSearchModalOpen);
   const isOpen = useAppSelector((state) => state.ui.isSearchModalOpen);
   const [selectedCategory, setSelectedCategory] = useState("Casino");
   const [selectedSubcategory, setSelectedSubcategory] =
@@ -50,7 +51,7 @@ const SearchModal = () => {
             />
             <button
               type="button"
-              className="search-icon"
+              className={`search-icon ${isSearchModalOpen? "active" : ""}`}
               onClick={() => {
                 if(!isTabletScreen){
                 setIsExpanded((prev) => !prev || Boolean(query))

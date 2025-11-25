@@ -1477,7 +1477,7 @@ body:has(.notifications-panel)::after{
 .notifications-panel {
     position: absolute !important;
     left: 0px;
-    right: 0px;
+    right: auto;
     margin: auto;
     transform: translateX(-30%);
 }
@@ -1907,11 +1907,12 @@ body:has(.notifications-panel)::after{
   width: 40px;
   height: 40px;
   border-radius: 100%;
-  background:linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
-  border:1px solid rgba(74, 175, 39, 0.5);
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1px solid rgba(74, 175, 39, 0.5);
+  border-radius: 40px;
 }
 .mobile-bottom-navbar .mobile-menubtn img{
-  max-width: 16px;
+  max-width: 17px;
 }
 .with-search .dropdown-container.options-container {
     right: -70px;
@@ -1938,4 +1939,18 @@ body:has(.notifications-panel)::after{
     box-shadow: 0px 0px 24.9px rgba(74, 175, 39, 0.5);
     border-radius: 16px;
     overflow: hidden;
+}
+.mobile-bottom-navbar button:hover,
+.mobile-bottom-navbar .mobile-menubtn.active,
+.mobile-bottom-navbar .chatbox-btn.active button,
+.mobile-bottom-navbar .search-icon.active{
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%) !important;
+  box-shadow: 0px 0px 4.59023px rgba(132, 23, 201, 0.25), inset 0px 1.53008px 3.06015px #C9FFB1, inset 0px -3.06015px 0px #48AE25 !important;
+  border-radius: 60px !important;
+}
+.mobile-bottom-navbar button:hover img,
+.mobile-bottom-navbar .mobile-menubtn.active img,
+.mobile-bottom-navbar .chatbox-btn.active img,
+.mobile-bottom-navbar .search-icon.active img{
+  filter: saturate(0) brightness(100) !important;
 }

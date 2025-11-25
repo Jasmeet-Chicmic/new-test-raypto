@@ -55,29 +55,25 @@ const MobileNavBar = () => {
         </div>
       </div> */}
       <div className="buttons-container">
-        <button className="menu-btn mobile-menubtn" onClick={handleSidebarToggle}>
+        <button className={`menu-btn mobile-menubtn ${isSidebarOpen? "active" : ""}`} onClick={handleSidebarToggle}>
           <img src={IMAGES.hamburgerIcon} alt="treasure" />
         </button> 
+        <SearchModal />
+        <div className={`chatbox-btn ${isChatBoxOpen? "active" : ""}`}>
+          <Button className="" onClick={handleChatBoxOpen}>
+            {/* <MESSAGE_ICON /> */}
+            <img src={IMAGES.ChatIcon} alt="" />
+          </Button>
+        </div>
         {isLoggedIn && (
           <>
             {/* <AccountButton dropdownPlacement="bottom" /> */}
             {/* <CashierModal button={"Cashier"} /> */}
-                              <NotificationButton dropdownPlacement="bottom" outsideClick={false} />
-                          
-                          
+            <div className={`notify-btn ${isSidebarOpen? "active" : ""}`} >
+              <NotificationButton dropdownPlacement="bottom" outsideClick={false} />
+            </div>
           </>
         )} 
-
-        <SearchModal />
-
-          <div className="chatbox-btn">
-            <Button className="" onClick={handleChatBoxOpen}>
-              {/* <MESSAGE_ICON /> */}
-              <img src={IMAGES.ChatIcon} alt="" />
-            </Button>
-          </div>
-
-
       </div>
     </StyledMobileNavBar>
   );

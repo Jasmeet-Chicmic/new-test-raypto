@@ -57,7 +57,7 @@ const BellIcon = ({ hasUnread = true }) => (
 
 const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => {
   const dispatch = useAppDispatch();
-  const { openDropdown } = useAppSelector((state) => state.ui);
+  const { openDropdown,isSidebarOpen } = useAppSelector((state) => state.ui);
 
   const handleToggle = () => {
     if (openDropdown === "notifications") {
@@ -67,9 +67,10 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
       dispatch(openModalExclusively("notification"));
     }
   };
+console.log("isSidebarOpen",isSidebarOpen);
 
   return (
-    <StyleNotificationButton>
+    <StyleNotificationButton className="notification-btnmain">
       {/* {isTabletScreen ? ( */}
         {/* <button className="icon-button" onClick={handleToggle} type="button"> */}
           {/* <BellIcon /> */}
@@ -79,7 +80,7 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
         
        {/* )} */}
 
-      <Button className="notification-button" onClick={handleToggle}>
+      <Button className={`notification-button ${isSidebarOpen ? "active" : ""}`} onClick={handleToggle}>
           <img src={IMAGES.NotificationIcon} alt=""/>
       </Button>
 
