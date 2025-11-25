@@ -16,6 +16,7 @@ import BANNER_IMG_2 from "../../../assets/banners/banner2.jpg";
 import BANNER_IMG_3 from "../../../assets/banners/banner3.jpg";
 import BANNER_IMG_4 from "../../../assets/banners/banner4.jpg";
 import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
+import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.png";
 
 
 import IMAGES from "../../../assets/images";
@@ -308,6 +309,168 @@ const promoSlides = [
   },
   
 ];
+const promoSlidesForMobile = [
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+  {
+    id: "1",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
+        objectImage:BANNER_IMG_5,
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "Claim Bonus",
+      }]
+
+  },
+]
 
 const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
   const gridRef = useRef(null);
@@ -420,12 +583,7 @@ const CasinoSlider = () => {
 
   // Transform data for mobile: each card becomes its own slide
   const transformedSlides = isMobile
-    ? promoSlides.flatMap((slide) =>
-        slide.cards.map((card, cardIndex) => ({
-          id: `${slide.id}-${cardIndex}`,
-          cards: [card],
-        }))
-      )
+    ?promoSlidesForMobile
     : promoSlides;
 
   // Mobile-specific slider configuration

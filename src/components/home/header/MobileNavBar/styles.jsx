@@ -21,7 +21,8 @@ export const StyledMobileNavBar = styled.div`
     -webkit-box-align: center;
     align-items: center;
     -webkit-box-pack: justify;
-    justify-content: space-between;
+    justify-content: space-around;
+    // justify-content: space-between;
     height: 100%;
     // color: rgb(255, 255, 255);
     // background: rgb(26, 29, 41);

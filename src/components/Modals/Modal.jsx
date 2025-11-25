@@ -28,7 +28,7 @@ const Modal = ({ children, isOpen = false, onClose, canDismiss = true, ...props 
           leaveTo="opacity-0"
         >
           <div
-            className="fixed inset-0 bg-backdrop"
+            className="fixed inset-0 bg-backdrop modal-height"
             style={{ backgroundColor: "rgb(0 0 0 / 0.4)" }}
             aria-hidden="true"
           />
