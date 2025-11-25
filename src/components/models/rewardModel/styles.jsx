@@ -31,8 +31,8 @@ export const StyledAccountDropdown = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: 8px 16px;
+    border-radius: 6px;
     background: rgba(64, 124, 56, 0.52);
     color: #ffffff;
     font-size: 14px;
@@ -43,8 +43,10 @@ export const StyledAccountDropdown = styled.div`
       flex-grow: 1;
       text-align: right;
       overflow: hidden;
+      padding:5px 10px;
       text-overflow: ellipsis;
       white-space: nowrap;
+      background: transparent;
     }
   }
 
