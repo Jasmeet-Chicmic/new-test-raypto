@@ -1808,6 +1808,11 @@ body:has(.notifications-panel)::after{
     top: auto;
     left: 8%;
   }
+  .dropdown-button-container .options-container {
+      padding: 10px;
+      left: auto;
+      right: -40px;
+  }
 }
 @media screen and (max-width: 480.98px) {
   .custom-container{
