@@ -33,7 +33,7 @@ const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10, onChange }) => {
   };
 
   return (
-    <StyledNumberDropdown className="number-dropdown" ref={dropdownRef}>
+    <StyledNumberDropdown className="number-dropdown !hidden lg:block" ref={dropdownRef}>
       <button
         type="button"
         className="dropdown-button"

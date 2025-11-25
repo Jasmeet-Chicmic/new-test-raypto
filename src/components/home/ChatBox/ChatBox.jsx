@@ -280,7 +280,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
               )}
 
               <div className="chatbox-footer">
-                <div className="flex justify-between items-center gap-2">
+                <div className="flex justify-between items-center gap-2 relative">
                   <div className="emoji-bx">
                     <button
                       type="button"

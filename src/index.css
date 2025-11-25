@@ -1338,7 +1338,7 @@ body:has(.chatboxmain) #tidio-chat {
 }
 .emoji-bx {
     position: absolute;
-    right: 24px;
+    right: 8px;
     z-index: 1;
 }
 
@@ -1706,7 +1706,7 @@ button.logo.mobile-logo {
   .mainbanner.mobile-slider img.lady {
     bottom: 0px;
     top: auto;
-    left: 4%;
+    left: 2%;
   }
 }
 @media (max-width: 1024px) {
@@ -1759,4 +1759,24 @@ button.logo.mobile-logo {
   position: absolute;
   top: -20px;
   right: 0;
+}
+body:has(.rules-button-wrapper > div) #tidio-chat{
+  display: none;
+}
+.emoji-popover {
+    right: -7px;
+    bottom: 40px;
+    position: absolute;
+}
+
+@media screen and (max-width:1240px) {
+  .mainbanner .card-content h3{
+    font-size: clamp(1rem, 2.903vw, 2.25rem);
+  }
+  .mainbanner .card-content p{
+    font-size: clamp(1rem, 0.968vw, 1rem);
+  }
+  .mainbanner .card-content .card-btn{
+    font-size: clamp(0.25rem, 1.29vw, 1rem);
+  }
 }

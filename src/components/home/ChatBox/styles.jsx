@@ -276,7 +276,7 @@ export const MessageInput = styled.input`
   align-items: center;
   min-height: 40px;
   width: 100%;
-  padding: 6px 5px 6px 15px;
+  padding: 6px 45px 6px 15px;
   border-radius: 6px;
   border: 1px solid #4AAF2780;
   background: rgba(15, 17, 26, 0.55);
@@ -429,7 +429,7 @@ export const StyledCardMessage = styled.div`
     cursor: pointer;
     font-size: 13px;
     overflow: hidden;
-    white-space: nowrap;
+    // white-space: nowrap;
     text-overflow: ellipsis;
     display: inline-flex;
     vertical-align: middle;
@@ -473,13 +473,14 @@ export const StyledCardMessage = styled.div`
     // word-break: break-all;
     text-transform: none;
     margin-bottom:8px;
+    word-break: break-all;
   }
 `;
 
 export const StyledRulesModalOverlay = styled.div`
   position: absolute;
-  right: 0;
-  bottom: 60px;
+  right: 34px;
+  bottom: -16px;
   backdrop-filter: blur(12.5px);
   padding: 0;
   z-index: 50;
