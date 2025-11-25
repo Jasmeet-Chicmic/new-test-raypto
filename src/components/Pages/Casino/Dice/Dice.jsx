@@ -1,0 +1,195 @@
+import React, { useCallback, useMemo, useState } from "react";
+import { toast } from "react-toastify";
+import DiceGame from "./DiceGame";
+import styles from "./Dice.module.css";
+import { GamePhase, calculateMultiplier, clamp, rollDiceValue, DICE_LIMITS } from "./utils";
+import classNames from "../../../../utils/classNames";
+
+const STARTING_BALANCE = 1000;
+
+const Dice = () => {
+  const [balance, setBalance] = useState(STARTING_BALANCE);
+  const [betAmount, setBetAmount] = useState(10);
+  const [rangeValue, setRangeValue] = useState(50);
+  const [direction, setDirection] = useState("over");
+  const [gamePhase, setGamePhase] = useState(GamePhase.BET);
+  const [result, setResult] = useState(null);
+
+  const multiplier = useMemo(() => {
+    const predictedRange = direction === "over" ? "greater" : "less";
+    return calculateMultiplier(rangeValue, predictedRange);
+  }, [direction, rangeValue]);
+
+  const handleRangeChange = useCallback((value) => {
+    const nextValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
+    setRangeValue(nextValue);
+    setGamePhase((prev) => (prev === GamePhase.RESULT ? GamePhase.BET : prev));
+  }, []);
+
+  const switchDirection = useCallback(() => {
+    setDirection((prev) => (prev === "over" ? "under" : "over"));
+    setGamePhase(GamePhase.BET);
+  }, []);
+
+  const resetGame = useCallback(() => {
+    setGamePhase(GamePhase.BET);
+    setResult(null);
+  }, []);
+
+  const handleBetChange = useCallback((event) => {
+    const value = Number(event.target.value);
+    setBetAmount(value > 0 ? value : 0);
+  }, []);
+
+  const handleRoll = useCallback(() => {
+    if (!betAmount || betAmount <= 0) {
+      toast.error("Enter a valid wager.");
+      return;
+    }
+    if (betAmount > balance) {
+      toast.error("Insufficient balance.");
+      return;
+    }
+
+    setGamePhase(GamePhase.RUNNING);
+    setBalance((prev) => prev - betAmount);
+
+    const rolled = rollDiceValue();
+    const didWin = direction === "over" ? rolled > rangeValue : rolled < rangeValue;
+    const payout = didWin ? parseFloat((betAmount * multiplier).toFixed(2)) : 0;
+
+    setTimeout(() => {
+      setBalance((prev) => prev + payout);
+      setResult({
+        value: rolled,
+        payout,
+        didWin,
+      });
+      setGamePhase(GamePhase.RESULT);
+    }, 900);
+  }, [balance, betAmount, direction, multiplier, rangeValue]);
+
+  const statusDescription = useMemo(() => {
+    if (gamePhase === GamePhase.RUNNING) return "Rolling in progress";
+    if (gamePhase === GamePhase.RESULT) return result?.didWin ? "Winning roll" : "Better luck next time";
+    return "Place a bet to start a new round";
+  }, [gamePhase, result]);
+
+  const primaryButtonLabel = useMemo(() => {
+    if (gamePhase === GamePhase.RESULT) return "Play Again";
+    return "Place Bet";
+  }, [gamePhase]);
+
+  return (
+    <section className={styles.page}>
+      <div className={styles.layout}>
+        <div className={styles.panel}>
+          <div className={styles.panelHeader}>
+            <span>Bankroll</span>
+            <span
+              className={classNames(
+                styles.statusPill,
+                gamePhase === GamePhase.RUNNING
+                  ? styles.statusRunning
+                  : gamePhase === GamePhase.RESULT
+                    ? styles.statusResult
+                    : styles.statusReady
+              )}
+            >
+              {gamePhase.toUpperCase()}
+            </span>
+          </div>
+          <div className={styles.summaryCard}>
+            <span className={styles.helperText}>Available Credits</span>
+            <strong className={styles.summaryValue}>{balance.toFixed(2)}</strong>
+          </div>
+          <div className={styles.inputGroup}>
+            <label className={styles.label} htmlFor="betAmount">
+              Bet amount
+            </label>
+            <input
+              id="betAmount"
+              type="number"
+              min="0"
+              step="1"
+              value={betAmount}
+              onChange={handleBetChange}
+              className={styles.betInput}
+              disabled={gamePhase === GamePhase.RUNNING}
+            />
+            <span className={styles.helperText}>Adjust your stake before rolling the dice.</span>
+          </div>
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
+            disabled={gamePhase === GamePhase.RUNNING}
+          >
+            {primaryButtonLabel}
+          </button>
+        </div>
+        <DiceGame
+          multiplier={multiplier}
+          rangeValue={rangeValue}
+          onRangeChange={handleRangeChange}
+          roll={direction}
+          switchDirection={switchDirection}
+          resultValue={result?.value ?? null}
+          gamePhase={gamePhase}
+        />
+      </div>
+
+      <div className={styles.resultBanner}>
+        <div className={styles.resultMeta}>
+          <span>Status</span>
+          <strong
+            className={classNames(
+              gamePhase === GamePhase.RUNNING
+                ? styles.statusRunning
+                : gamePhase === GamePhase.RESULT
+                  ? styles.statusResult
+                  : styles.statusReady
+            )}
+          >
+            {gamePhase.toUpperCase()}
+          </strong>
+        </div>
+        <div className={styles.resultMeta}>
+          <span>Outcome</span>
+          <strong className={result?.didWin ? styles.resultPositive : styles.resultNegative}>
+            {result ? `${result.value} (${result.didWin ? "Win +" + result.payout.toFixed(2) : "Loss"})` : "—"}
+          </strong>
+        </div>
+        <div className={styles.resultMeta}>
+          <span>Multiplier</span>
+          <strong>{multiplier.toFixed(2)}x</strong>
+        </div>
+        <p className={styles.fairNotice}>{statusDescription}</p>
+      </div>
+
+      <div className={styles.infoGrid}>
+        <div className={styles.infoCard}>
+          <span className={styles.infoCardTitle}>House edge</span>
+          <strong className={styles.summaryValue}>1%</strong>
+          <p className={styles.infoDescription}>Provably fair dice with transparent odds and adjustable risk.</p>
+        </div>
+        <div className={styles.infoCard}>
+          <span className={styles.infoCardTitle}>How to play</span>
+          <p className={styles.infoDescription}>
+            Choose a target roll, pick over or under, set your stake, then roll. Adjust your risk to chase higher multipliers.
+          </p>
+        </div>
+        <div className={styles.infoCard}>
+          <span className={styles.infoCardTitle}>Responsible play</span>
+          <p className={styles.infoDescription}>
+            Stick to a budget and reset the round any time you want to re-evaluate your bet strategy.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Dice;
+
+

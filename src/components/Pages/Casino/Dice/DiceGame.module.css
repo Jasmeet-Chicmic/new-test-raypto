@@ -1,0 +1,199 @@
+.board {
+  width: 100%;
+  min-height: 420px;
+  background: #15171c;
+  border: 1px solid rgba(74, 175, 39, 0.25);
+  border-radius: 20px;
+  padding: 32px 28px 90px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  gap: 32px;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(40px, 1fr));
+  font-size: 0.85rem;
+  color: #b6c2c2;
+  width: 100%;
+}
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2c4928 0%, #355421 60%, #4caf39 100%);
+  outline: none;
+  margin: 0;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e3f8d6;
+  border: 2px solid #3c641e;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.slider:disabled::-webkit-slider-thumb {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e3f8d6;
+  cursor: pointer;
+}
+
+.resultMarker {
+  position: absolute;
+  top: -60px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.resultValue {
+  background: #1f242b;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.divider {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.inputsRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inputCard {
+  flex: 1;
+  min-width: 220px;
+  background: #1a1c22;
+  border-radius: 14px;
+  border: 1px solid rgba(74, 175, 39, 0.18);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputLabel {
+  font-size: 0.85rem;
+  color: #b6c2c2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.readonlyField {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.numberField {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 0 14px;
+}
+
+.numberField:focus {
+  outline: none;
+  border-color: #6be63c;
+}
+
+.switchButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switchButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.resultCaption {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.win {
+  color: #6be63c;
+}
+
+.lose {
+  color: #f97070;
+}
+
+.disabledOverlay {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 768px) {
+  .board {
+    padding: 24px 18px 120px;
+  }
+
+  .inputsRow {
+    flex-direction: column;
+  }
+}
+
+

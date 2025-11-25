@@ -1,0 +1,46 @@
+export const GamePhase = {
+  BET: "bet",
+  RUNNING: "running",
+  RESULT: "result",
+};
+
+export const DICE_LIMITS = {
+  MIN_THRESHOLD: 0.1,
+  MAX_THRESHOLD: 99.9,
+};
+
+export const clamp = (value, min, max) => {
+  if (Number.isNaN(value)) return min;
+  return Math.min(Math.max(value, min), max);
+};
+
+const MAX_MULTIPLIER = {
+  greater: 49,
+  less: 960,
+};
+
+export const calculateMultiplier = (value, predictedRange) => {
+  const maxValue = DICE_LIMITS.MAX_THRESHOLD;
+  const minValue = 0;
+  const totalPossibleOutcomes = maxValue - minValue + 1;
+  const clampedValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
+
+  const probability =
+    predictedRange === "greater"
+      ? (maxValue - clampedValue) / totalPossibleOutcomes
+      : (clampedValue - minValue) / totalPossibleOutcomes;
+
+  const baseMultiplier = 1.01;
+  let multiplier = baseMultiplier / Math.max(probability, 0.0001);
+  const maxMultiplier = MAX_MULTIPLIER[predictedRange] ?? MAX_MULTIPLIER.less;
+  multiplier = clamp(multiplier, 1.01, maxMultiplier);
+
+  return multiplier;
+};
+
+export const rollDiceValue = () => {
+  const value = Math.random() * DICE_LIMITS.MAX_THRESHOLD;
+  return parseFloat(value.toFixed(1));
+};
+
+
