@@ -129,6 +129,7 @@ import slotIcon from "./images/leaderboard/sloticon.png"
 import TIMER_ICON from "./images/timer.png"
 
 
+
 const IMAGES = {
     User1,
     TIMER_ICON,

@@ -16,16 +16,23 @@ import BANNER_IMG_2 from "../../../assets/banners/banner2.png";
 import BANNER_IMG_3 from "../../../assets/banners/banner3.png";
 import BANNER_IMG_4 from "../../../assets/banners/banner4.png";
 import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
+import BANNER_IMG_6 from "../../../assets/banners/banner6.png";
 
 
 import IMAGES from "../../../assets/images";
 
 const SliderWrapper = styled.section`
   width: 100%;
-  margin: 1.5rem 0 2rem;
-
+  margin: 1.5rem auto 2rem;
+  max-width: 1221px;
+  aspect-ratio: 1221 / 444;
   .swiper {
     width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    height: 100%;
   }
 
   .swiper-pagination-bullet {
@@ -39,20 +46,7 @@ const SliderWrapper = styled.section`
 
   /* Mobile-specific styles */
   &.mobile-slider {
-    margin: 1rem 0 1.5rem;
-
-    .swiper {
-      padding-bottom: 2.5rem;
-      height: auto !important;
-    }
-
-    .swiper-wrapper {
-      height: auto !important;
-    }
-
-    .swiper-slide {
-      height: auto !important;
-    }
+    margin: 1rem auto 1.5rem;
 
     .swiper-pagination {
       bottom: 0.5rem;
@@ -80,10 +74,7 @@ const PromoGrid = styled.div`
   column-gap: 1%;
   row-gap: 3%;
   width: 100%;
-  // max-width: 1080px;
-  // height: 444px;
-  // min-height: 200px;
-  // max-height: 100%;
+  height: 100%;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: ${({ $rows }) => $rows};
   grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
@@ -106,6 +97,7 @@ const PromoCard = styled.article`
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  height: 100%;
   // max-height: calc(100% - 24px);
   // max-height: calc(444px - 24px);
   // background: #00ff85;
@@ -260,43 +252,43 @@ const promoSlides = [
     cards: [
       {
         id: "lady",
-        image: CONTAINER_IMG_4,
+        image: IMAGES.Banner1,
         // image: BANNER_IMG_1,
         objectImage:BANNER_IMG_5,
-        timerImage:IMAGES.TIMER_ICON,
-        tag: "Featured",
-        headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left",
-        subline2:" 08", 
-        subline3:" 45", 
-        subline4:" 12",
-        ctaLabel: "Claim Bonus",
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left",
+        // subline2:" 08", 
+        // subline3:" 45", 
+        // subline4:" 12",
+        // ctaLabel: "Claim Bonus",
       },
       {
         id: "coin",
         // image: BANNER_IMG_2,
-        image: CONTAINER_IMG_1,
-        objectImage:IMAGES.COIN,
-        headline: "Need help?",
-        subline: "Get all info you need",
-        ctaLabel: "Learn more",
+        image: IMAGES.Banner2,
+        // objectImage:IMAGES.COIN,
+        // headline: "Need help?",
+        // subline: "Get all info you need",
+        // ctaLabel: "Learn more",
       },
       {
         id: "chest",
         // image: BANNER_IMG_3,
-        image: CONTAINER_IMG_2,
-        objectImage:IMAGES.CHEST,
-        headline: "Check our selected bonuses",
-        ctaLabel: "Claim",
+        image:  IMAGES.Banner3,
+        // objectImage:IMAGES.CHEST,
+        // headline: "Check our selected bonuses",
+        // ctaLabel: "Claim",
       },
       {
         id: "panda",
         // image: BANNER_IMG_4,
-        image:CONTAINER_IMG_3,
-        objectImage:IMAGES.PANDA,
-        headline: "Rank board",
-        subline: "Play games and get 1st",
-        ctaLabel: "Play now",
+        image: IMAGES.Banner4,
+        // objectImage:IMAGES.PANDA,
+        // headline: "Rank board",
+        // subline: "Play games and get 1st",
+        // ctaLabel: "Play now",
       },
     ],
   },
@@ -436,7 +428,6 @@ const CasinoSlider = () => {
   const mobileSwiperProps = {
     slidesPerView: 1,
     spaceBetween: 16,
-    autoHeight: true,
     watchSlidesProgress: true,
     updateOnWindowResize: true,
     pagination: {
@@ -444,30 +435,6 @@ const CasinoSlider = () => {
       dynamicBullets: true,
     },
     modules: [Pagination],
-    onInit: (swiper) => {
-      // Update height when swiper initializes
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 300);
-      }
-    },
-    onSlideChange: (swiper) => {
-      // Update height when slide changes
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 100);
-      }
-    },
-    onUpdate: (swiper) => {
-      // Update height when swiper updates
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 100);
-      }
-    },
   };
 
   // Desktop slider configuration

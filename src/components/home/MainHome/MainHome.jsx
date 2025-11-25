@@ -27,7 +27,7 @@ const MainHome = ({ update }) => {
   return (
     <>
       {/* <div className="space-page-left"></div>   */}
-      <div className="main-page-container">
+      <div >
       <CasinoPageLayout
       >
         <div>
