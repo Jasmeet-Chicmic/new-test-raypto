@@ -16,6 +16,7 @@ import BANNER_IMG_2 from "../../../assets/banners/banner2.png";
 import BANNER_IMG_3 from "../../../assets/banners/banner3.png";
 import BANNER_IMG_4 from "../../../assets/banners/banner4.png";
 import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
+import BANNER_IMG_6 from "../../../assets/banners/banner6.png";
 
 
 import IMAGES from "../../../assets/images";
@@ -45,21 +46,7 @@ const SliderWrapper = styled.section`
 
   /* Mobile-specific styles */
   &.mobile-slider {
-    margin: 1rem 0 1.5rem;
-    aspect-ratio: auto;
-
-    .swiper {
-      padding-bottom: 2.5rem;
-      height: auto !important;
-    }
-
-    .swiper-wrapper {
-      height: auto !important;
-    }
-
-    .swiper-slide {
-      height: auto !important;
-    }
+    margin: 1rem auto 1.5rem;
 
     .swiper-pagination {
       bottom: 0.5rem;
@@ -441,7 +428,6 @@ const CasinoSlider = () => {
   const mobileSwiperProps = {
     slidesPerView: 1,
     spaceBetween: 16,
-    autoHeight: true,
     watchSlidesProgress: true,
     updateOnWindowResize: true,
     pagination: {
@@ -449,30 +435,6 @@ const CasinoSlider = () => {
       dynamicBullets: true,
     },
     modules: [Pagination],
-    onInit: (swiper) => {
-      // Update height when swiper initializes
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 300);
-      }
-    },
-    onSlideChange: (swiper) => {
-      // Update height when slide changes
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 100);
-      }
-    },
-    onUpdate: (swiper) => {
-      // Update height when swiper updates
-      if (swiper && swiper.updateAutoHeight) {
-        setTimeout(() => {
-          swiper.updateAutoHeight();
-        }, 100);
-      }
-    },
   };
 
   // Desktop slider configuration
@@ -482,7 +444,6 @@ const CasinoSlider = () => {
     pagination: {
       clickable: true,
     },
-    autoHeight: true,
     modules: [Pagination],
   };
 
