@@ -10,28 +10,33 @@ import {
 import IMAGES from "../../../assets/images.js";
 const dummyPaymentMethods = [
   {
-    img: IMAGES.APE,
-    img2: IMAGES.APE_ACTIVE,
+    img: IMAGES.TRX,
+    img2: IMAGES.TRX_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BCH,
-    img2: IMAGES.BCH_ACTIVE,
+    img: IMAGES.XRP,
+    img2: IMAGES.XRP_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BNB,
-    img2: IMAGES.BNB_ACTIVE,
+    img: IMAGES.SOL,
+    img2: IMAGES.SOL_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BTC,
-    img2: IMAGES.BTC_ACTIVE,
+    img: IMAGES.DOGE,
+    img2: IMAGES.DOGE_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BUSD,
-    img2: IMAGES.BUSD_ACTIVE,
+    img: IMAGES.USDT,
+    img2: IMAGES.USDT_ACTIVE,
+    isActive: false,
+  }, 
+  {
+    img: IMAGES.LTC,
+    img2: IMAGES.LTC_ACTIVE,
     isActive: false,
   },
   {
@@ -40,13 +45,8 @@ const dummyPaymentMethods = [
     isActive: false,
   },
   {
-    img: IMAGES.DAI,
-    img2: IMAGES.DAI_ACTIVE,
-    isActive: false,
-  },
-  {
-    img: IMAGES.LTC,
-    img2: IMAGES.LTC_ACTIVE,
+    img: IMAGES.BCH,
+    img2: IMAGES.BCH_ACTIVE,
     isActive: false,
   },
 ];

@@ -1149,7 +1149,7 @@ body:has(.chatboxmain) #tidio-chat {
   text-align: center;
   gap: 10px;
   width: 100%;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8,62px);
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -1673,8 +1673,15 @@ body:has(.notifications-panel)::after{
       left: 5%;
   }
   .payment-icons {
-    /* grid-template-columns: repeat(4, 1fr); */
-    max-width: 50%;
+      max-width: unset;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+  }
+  .payment-icon{
+    max-width: 45px;
   }
   .payment-icon img {
       max-width: 45px;
@@ -1818,10 +1825,19 @@ body:has(.notifications-panel)::after{
     max-width: 90%;
   }
   .payment-icons {
-    grid-template-columns: repeat(auto-fill, minmax(28px, 4fr));
-    max-width: unset;
+      max-width: unset;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
   }
-
+  .payment-icon{
+    max-width: 26px;
+  }
+  .payment-icon img {
+      /* max-width: 45px; */
+  }
   .footer-menu {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
@@ -1851,6 +1867,14 @@ body:has(.notifications-panel)::after{
       gap: 0px;
   }
 }
+
+@media screen and (max-width: 360.98px) {
+  .payment-icon{
+    max-width: 26px;
+  }
+}
+
+
 .timerbx {
     display: flex;
     align-items: center;
@@ -1895,13 +1919,23 @@ body:has(.notifications-panel)::after{
 }
 .coin-icon {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; 
 }
 .coin-icon img.active-img {
     position: absolute;
     opacity: 0;
-    transition: all 0.3s ease-in-out;
 }
-.payment-icon.active .coin-icon img.active-img {
+.payment-icon:hover .coin-icon img{
+    opacity:0;
+    transition: all 0.5s ease-in-out;
+}
+.payment-icon:hover .coin-icon img.active-img{
     opacity: 1;
+    transition: all 0.5s ease-in-out;
+}
+.slider-wrapper.mainbanner.desktop-slider .swiper {
+    padding: 0px 0;
+    box-shadow: 0px 0px 24.9px rgba(74, 175, 39, 0.5);
+    border-radius: 16px;
+    overflow: hidden;
 }

@@ -98,6 +98,7 @@ import WheelCover from "./images/games/wheel-cover.png"
 
 // Currency Icons
 import APE from "./currency/ape.svg"
+import SOL from "./currency/sol.svg"
 import BCH from "./currency/bch.svg"
 import BNB from "./currency/bnb.svg"
 import BTC from "./currency/btc.svg"
@@ -156,6 +157,7 @@ const IMAGES = {
     UNI_ACTIVE,
     USDT_ACTIVE,
     XRP_ACTIVE, 
+    SOL,
     User1,
     TIMER_ICON,
     Banner1,
