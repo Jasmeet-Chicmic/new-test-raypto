@@ -72,7 +72,7 @@ const VipProgress = ({
                 {nextTier}
               </span>
             </div>
-            <div className="h-3 rounded-full bg-[#263F23]">
+            <div className="h-3 rounded-full bg-[#233526]">
               <div
                 className="h-full rounded-full bg-[linear-gradient(180deg,#3B9B00_3.17%,#9EF837_100%)] shadow-[0_0_6px_rgba(132,23,201,0.25),inset_0_2px_4px_#C9FFB1,inset_0_-2px_0px_#48AE25]  transition-[width] duration-300 ease-out"
                 style={{ width: `${progressPercent}%` }}

@@ -140,7 +140,7 @@ const NavBar = () => {
                     </div>}
                   </>
                 {/* )} */}
-                <div className="flex items-center justify-center ms-4 hidden lg:flex">
+                <div className="flex items-center justify-center ms-4  lg:flex">
                   <div className="chatbox-btn">
                     {isConnected &&
                     <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
@@ -152,7 +152,7 @@ const NavBar = () => {
 
                   <div className="connect-wallet-bx">
                     {!isLoggedIn && (
-                      <WalletConnectionModal buttonText="Connect Wallet" />
+                      <WalletConnectionModal buttonText="Wallet Connect" />
                     )}
                   </div>
                 </div>

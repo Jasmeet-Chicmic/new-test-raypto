@@ -6,7 +6,7 @@ import SearchModal from "../../../Modals/SearchModal/SearchModal";
 
 import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
-import { setChatBoxOpen, setSidebarOpen } from "../../../../store/slices/uiSlice";
+import { setChatBoxOpen, setSidebarOpen, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 import { useAppKitAccount } from "@reown/appkit/react";
 import NotificationButton from "../NotificationButton/NotificationButton";
@@ -15,6 +15,26 @@ const MobileNavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, isSidebarOpen } = useAppSelector((state) => state.ui);
   const {isConnected} = useAppKitAccount();
+
+  const handleSidebarToggle = () => {
+    if (isSidebarOpen) {
+      // If already open, just close it
+      dispatch(setSidebarOpen(false));
+    } else {
+      // Close all others and open sidebar atomically
+      dispatch(openModalExclusively("sidebar"));
+    }
+  };
+
+  const handleChatBoxOpen = () => {
+    if (isChatBoxOpen) {
+      // If already open, just close it
+      dispatch(setChatBoxOpen(false));
+    } else {
+      // Close all others and open chatbox atomically
+      dispatch(openModalExclusively("chatbox"));
+    }
+  };
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
       {/* <div className="flex justify-center items-center">
@@ -34,15 +54,15 @@ const MobileNavBar = () => {
           <img src={IMAGES.SidebarEarphone} alt="icon"/>
         </div>
       </div> */}
-      <div class="buttons-container">
-        <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(!isSidebarOpen))}>
+      <div className="buttons-container">
+        <button className="menu-btn mobile-menubtn" onClick={handleSidebarToggle}>
           <img src={IMAGES.hamburgerIcon} alt="treasure" />
         </button> 
         {isLoggedIn && (
           <>
             {/* <AccountButton dropdownPlacement="bottom" /> */}
             {/* <CashierModal button={"Cashier"} /> */}
-                              <NotificationButton dropdownPlacement="bottom" />
+                              <NotificationButton dropdownPlacement="bottom" outsideClick={false} />
                           
                           
           </>
@@ -51,7 +71,7 @@ const MobileNavBar = () => {
         <SearchModal />
 
           <div className="chatbox-btn">
-            <Button className="" onClick={() => dispatch(setChatBoxOpen(true))}>
+            <Button className="" onClick={handleChatBoxOpen}>
               {/* <MESSAGE_ICON /> */}
               <img src={IMAGES.ChatIcon} alt="" />
             </Button>

@@ -2,7 +2,7 @@ import React from "react";
 import Button from "../../../Common/Buttons/Button";
 import { StyleNotificationButton, StyledNotificationPanel, StyledNotificationCard } from "./StyledNotificationButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
-import { setOpenDropdown } from "../../../../store/slices/uiSlice";
+import { setOpenDropdown, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 
 const notifications = [
@@ -55,12 +55,17 @@ const BellIcon = ({ hasUnread = true }) => (
   </div>
 );
 
-const NotificationButton = ({ dropdownPlacement = "top" }) => {
+const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => {
   const dispatch = useAppDispatch();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
   const handleToggle = () => {
-    dispatch(setOpenDropdown(openDropdown === "notifications" ? "" : "notifications"));
+    if (openDropdown === "notifications") {
+      dispatch(setOpenDropdown(""));
+    } else {
+      // Close all others and open notification dropdown atomically
+      dispatch(openModalExclusively("notification"));
+    }
   };
 
   return (
@@ -82,12 +87,15 @@ const NotificationButton = ({ dropdownPlacement = "top" }) => {
         <>
           <div
             className="notifications-panel-out"
-            onClick={() => dispatch(setOpenDropdown(""))}
-            style={{
+            onClick={() => outsideClick && dispatch(setOpenDropdown(""))}
+            style={
+              outsideClick ? {
               position: "fixed",
               inset: 0,
               background: "transparent",
               cursor: "pointer",
+            } : {
+              display: "none",
             }}
           />
           <StyledNotificationPanel className="notifications-panel" $placement={dropdownPlacement}>
