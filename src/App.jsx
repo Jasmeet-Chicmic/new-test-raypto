@@ -67,6 +67,7 @@ import { setChatBoxOpen } from "./store/slices/uiSlice";
 import { AppKitProvider } from "./providers/AppKitProvider";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { SocketProvider } from "./context/SocketContext";
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
   { path: "/nft/marketplace", component: Marketplace },
@@ -148,6 +149,7 @@ function App() {
   return (
     <BrowserRouter>
       <AppKitProvider>
+         <SocketProvider>
         <ScrollToTop />
         <SideBar className="main-sidebar"/>
         <PageLayout className="main-page-layout">
@@ -227,7 +229,7 @@ function App() {
           theme="dark"
         />
         </PageLayout>
-      
+      </SocketProvider>
       </AppKitProvider>
     </BrowserRouter>
   );
