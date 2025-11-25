@@ -80,7 +80,7 @@ const NavBar = () => {
             {isLoggedIn && (
               <>
                 {/* Coins / Cashier / Buy Crypto Section */}
-                <div
+                {/* <div
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -96,7 +96,7 @@ const NavBar = () => {
                       <CashierModal button={"Buy Crypto"} />
                     </>
                   )}
-                </div>
+                </div> */}
               </>
             )}
 
@@ -123,18 +123,18 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {/* {!isTabletScreen && ( */}
                   <>
-                    {!isTabletScreen && <div className="top-buttons flex justify-between items-center gap-4">
-                          <div className="header-search">
+                    { <div className="top-buttons flex justify-between items-center gap-4">
+                          {!isTabletScreen && <div className="header-search">
                             <SearchModal className="search-btn" />
-                          </div>
-                          {isConnected &&
+                          </div>}
+                          {!isTabletScreen && isConnected &&
                             <div className="notifications hidden lg:block">
                               <NotificationButton />
                             </div>
                           } 
                           {isConnected &&
                             <div className="profile-details">
-                              <AccountButton />
+                              <AccountButton dropdownPlacement="top" />
                             </div>
                           }
                     </div>}

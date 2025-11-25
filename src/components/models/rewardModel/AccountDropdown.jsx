@@ -1,73 +1,79 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
 import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
+import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
-import { Divider } from "@mui/material";
-
-const PROFILE_MENU_OPTIONS = [
-  { label: "Wallet", icon: IMAGES.Wallet, route: "/wallet" },
-  { label: "VIP", icon: IMAGES.Vip, route: "/vip", variant: "highlight" },
-  { label: "Affiliate", icon: IMAGES.Affilate, route: "/affiliate" },
-  { label: "Transactions", icon: IMAGES.Transactions, route: "/transactions" },
-  { label: "Casino Bets", icon: IMAGES.Table, route: "/casino-bets" },
-  { label: "Statistics", icon: IMAGES.Statistics, route: "/statistics" },
-  { label: "Settings", icon: IMAGES.Settings, route: "/settings" },
-  { label: "Live Support", icon: IMAGES.LiveSupport, route: "/support" },
-];
+import { useNavigate } from "react-router-dom";
 
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
-  const dispatch = useAppDispatch();
   const { address, isConnected } = useAppKitAccount({});
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const handleClose = () => {
     dispatch(setOpenDropdown(""));
   };
 
   const handleLogout = () => {
-    disconnect().then(() => {
-      dispatch(setLoggedIn(false));
-      handleClose();
-    });
+    disconnect()
+      .catch(() => null)
+      .finally(() => {
+        dispatch(setLoggedIn(false));
+        handleClose();
+      });
   };
 
-  const renderOptionContent = (label, icon, variant) => (
-    <div className={`menu-option ${variant === "highlight" ? "menu-option--highlight" : ""}`}>
-      <span className="menu-icon">
-        <img src={icon} alt={label} />
-      </span>
-      <span className="menu-label">{label}</span>
-    </div>
-  );
+  const handleOptionClick = (route) => {
+    handleClose();
+    if (route) {
+      navigate(route);
+    }
+  };
+
+  const renderOptionContent = (option) => {
+    const Icon = option?.icon;
+    const iconContent =
+      typeof Icon === "string"
+        ? <img src={Icon} alt={option.label} />
+        : Icon
+        ? <Icon />
+        : null;
+
+    return (
+      <div className={`menu-option ${option?.variant === "highlight" ? "menu-option--highlight" : ""}`}>
+        <span className="menu-icon">{iconContent}</span>
+        <span className="menu-label">{option.label}</span>
+      </div>
+    );
+  };
 
   return (
     <StyledAccountDropdown $placement={placement}>
       {isConnected && address ? (
-          <div className="wallet-address">
+        <div className="wallet-address-row">
+          <span className="menu-icon">
             <img src={IMAGES.WalletIcon} alt="Wallet icon" />
-            <span>{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
-          </div>
+          </span>
+          <span className="wallet-address">{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
+        </div>
       ) : null}
 
-      {/* <Divider className="seperator bg-white/20 !m-0"/> */}
-
       <div className="menu-wrapper">
-        
-        {PROFILE_MENU_OPTIONS.map((option) => (
+        {ACCOUNT_DROPDOWN_OPTIONS.map((option) => (
           <button
             type="button"
             key={option.label}
             className="menu-link"
-            onClick={handleClose}
+            onClick={() => handleOptionClick(option.route)}
           >
-            {renderOptionContent(option.label, option.icon, option.variant)}
+            {renderOptionContent(option)}
           </button>
         ))}
         <button type="button" className="menu-link logout-button" onClick={handleLogout}>
-          {renderOptionContent("Log out", IMAGES.Logout)}
+          {renderOptionContent({ label: "Log out", icon: IMAGES.Logout })}
         </button>
       </div>
     </StyledAccountDropdown>

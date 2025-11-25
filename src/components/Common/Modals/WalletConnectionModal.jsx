@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import WalletProfileModal from "./WalletProfileModal";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { clearWalletProfile, setWalletProfile } from "../../../store/slices/walletSlice";
-
+import { setLoggedIn } from "../../../store/slices/uiSlice";
 const PROFILE_SKIPPED_KEY = "wallet_profile_skipped";
 
 const WalletConnectionModal = ({ buttonText }) => {
@@ -79,6 +79,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   useEffect(() => {
     if (isConnected && address) {
+      dispatch(setLoggedIn(true))
       // Set wallet as verified when connected
       setWalletVerified(true);
       if (walletProfile) {
@@ -107,6 +108,7 @@ const WalletConnectionModal = ({ buttonText }) => {
     } else {
       const previousAddress = lastWalletRef.current;
       // Reset when wallet is disconnected
+      dispatch(setLoggedIn(false))
       setWalletVerified(false);
       lastWalletRef.current = null;
       setProfileModalOpen(false);

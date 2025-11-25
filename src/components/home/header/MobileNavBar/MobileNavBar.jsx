@@ -3,12 +3,13 @@ import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/messag
 import Button from "../../../Common/Buttons/Button";
 import CashierModal from "../../../Modals/CashierModals/CashierModal";
 import SearchModal from "../../../Modals/SearchModal/SearchModal";
-import AccountButton from "../AccountButton/AccountButton";
+
 import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 import { useAppKitAccount } from "@reown/appkit/react";
+import NotificationButton from "../NotificationButton/NotificationButton";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
@@ -51,10 +52,13 @@ const MobileNavBar = () => {
             <path d="m464.883 353.467h-417.766c-25.98 0-47.117 21.137-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.012-21.137-47.149-47.117-47.149z"></path>
           </svg>
         </button>
-        {isConnected && (
+        {isLoggedIn && (
           <>
-            <AccountButton dropdownPlacement="bottom" />
-            <CashierModal button={"Cashier"} />
+            {/* <AccountButton dropdownPlacement="bottom" /> */}
+            {/* <CashierModal button={"Cashier"} /> */}
+                              <NotificationButton />
+                          
+                          
           </>
         )} 
 

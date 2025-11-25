@@ -93,7 +93,7 @@ const routesContentLayout = [
   { path: "/games/casino/keno", component: KenoGame },
   { path: "/raypto-originals", component: AKOriginals },
   { path: "/blackjack", component: AKOriginals /*component: Blackjack*/ },
-  { path: "/bonus-battles", component: AKOriginals/*component: BonusBattles*/ },
+  { path: "/bonus-battles", component: BonusBattles/*component: BonusBattles*/ },
   { path: "/challenges", component: AKOriginals /*component: Challenges*/ },
   { path: "/game-shows", component: GameShows },
   { path: "/live-casino", component: LiveCasino },
