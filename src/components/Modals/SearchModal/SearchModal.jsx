@@ -50,7 +50,10 @@ const SearchModal = () => {
             <button
               type="button"
               className="search-icon"
-              onClick={() => {setIsExpanded((prev) => !prev || Boolean(query))
+              onClick={() => {
+                if(!isTabletScreen){
+                setIsExpanded((prev) => !prev || Boolean(query))
+                }
                 setIsOpen(true);
               }}
             >

@@ -3,16 +3,18 @@ import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/messag
 import Button from "../../../Common/Buttons/Button";
 import CashierModal from "../../../Modals/CashierModals/CashierModal";
 import SearchModal from "../../../Modals/SearchModal/SearchModal";
-import AccountButton from "../AccountButton/AccountButton";
+
 import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
+import { useAppKitAccount } from "@reown/appkit/react";
+import NotificationButton from "../NotificationButton/NotificationButton";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, isSidebarOpen } = useAppSelector((state) => state.ui);
-
+  const {isConnected} = useAppKitAccount();
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
       {/* <div className="flex justify-center items-center">
@@ -52,18 +54,21 @@ const MobileNavBar = () => {
         </button>
         {isLoggedIn && (
           <>
-            <AccountButton />
-            <CashierModal button={"Cashier"} />
+            {/* <AccountButton dropdownPlacement="bottom" /> */}
+            {/* <CashierModal button={"Cashier"} /> */}
+                              <NotificationButton dropdownPlacement="bottom" />
+                          
+                          
           </>
         )} 
 
         <SearchModal />
 
-         { isChatBoxOpen === false ? ( 
+          
           <Button className="button mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
             <MESSAGE_ICON />
           </Button>
-        ) : null} 
+      
 
 
       </div>

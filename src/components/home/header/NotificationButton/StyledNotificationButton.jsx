@@ -44,8 +44,17 @@ export const StyleNotificationButton = styled.div`
 
 export const StyledNotificationPanel = styled.div`
   position: absolute;
-  top: 54px;
   right: 0;
+  ${({ $placement }) =>
+    $placement === "bottom"
+      ? `
+        bottom: 54px;
+        top: auto;
+      `
+      : `
+        top: 54px;
+        bottom: auto;
+      `}
   width: 320px;
   max-height: 80vh;
   // background: linear-gradient(180deg, rgba(15, 39, 25, 0.96) 0%, rgba(5, 12, 10, 0.96) 100%);
