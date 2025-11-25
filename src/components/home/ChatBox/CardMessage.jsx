@@ -11,7 +11,10 @@ const CardMessage = ({ rankIcon, playerName, messageText }) => {
         </div>
         <div className="message-text flex flex-col justify-center items-start gap-1">
           <div class="name">{playerName}:</div>
-          <span class="message">{messageText}</span>
+          <span
+            class="message"
+            dangerouslySetInnerHTML={{ __html: messageText ?? "" }}
+          />
         </div>
       </div>
     </StyledCardMessage>

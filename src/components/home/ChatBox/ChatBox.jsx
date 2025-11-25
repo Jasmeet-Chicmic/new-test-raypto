@@ -1,6 +1,7 @@
 //assets
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import DOMPurify from "dompurify";
 import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
 import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
 import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Frame (33).svg?react";
@@ -46,7 +47,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const dispatch = useAppDispatch();
   const { isTabletScreen, isChatBoxCollapsed } = useAppSelector((state) => state.ui);
 
+  const editorRef = useRef(null);
   const [message, setMessage] = useState(""); // Track the input message
+  const lastValidMessageRef = useRef("");
+  const [messageHtml, setMessageHtml] = useState(""); // Track the rich-text message
   const [messages, setMessages] = useState([]); // Store chat messages
   const MAX_CHARACTERS = 200;
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
@@ -118,18 +122,123 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     []
   );
 
+  const sanitizeMessageHtml = (html) =>
+    DOMPurify.sanitize(html, {
+      ALLOWED_TAGS: ["b", "i", "em", "strong", "span", "div", "br", "img"],
+      ALLOWED_ATTR: ["style", "class", "data-emoji-id", "alt", "src"],
+    });
+
+  const getSelectionSafe = () =>
+    typeof window === "undefined" || typeof window.getSelection !== "function"
+      ? null
+      : window.getSelection();
+
+  const getPlainTextFromHtml = (html) => {
+    if (typeof window === "undefined") {
+      return html.replace(/<[^>]*>/g, "");
+    }
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    return container.textContent ?? "";
+  };
+
+  const getClipboardFallbackText = () => {
+    if (typeof window === "undefined") {
+      return "";
+    }
+
+    return window.clipboardData?.getData("text") ?? "";
+  };
+
+  const placeCaretAtEnd = (element) => {
+    if (!element) {
+      return;
+    }
+    if (typeof document === "undefined") {
+      return;
+    }
+    const selection = getSelectionSafe();
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    range.collapse(false);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  };
+
+  const ensureSelectionWithinEditor = () => {
+    const editor = editorRef.current;
+    const selection = getSelectionSafe();
+    if (!editor || !selection) {
+      return;
+    }
+
+    if (!selection.anchorNode || !editor.contains(selection.anchorNode)) {
+      placeCaretAtEnd(editor);
+    }
+  };
+
+  const insertNodeAtCursor = (node) => {
+    const selection = getSelectionSafe();
+    const editor = editorRef.current;
+    if (!selection || selection.rangeCount === 0 || !editor) {
+      editor?.appendChild(node);
+      placeCaretAtEnd(editor);
+      return;
+    }
+
+    const range = selection.getRangeAt(0);
+    range.deleteContents();
+    range.insertNode(node);
+    range.setStartAfter(node);
+    range.setEndAfter(node);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+
+  const syncEditorContent = () => {
+    const editor = editorRef.current;
+    if (!editor) {
+      return;
+    }
+    const sanitized = sanitizeMessageHtml(editor.innerHTML);
+    const plainTextLength = getPlainTextFromHtml(sanitized).length;
+    if (plainTextLength > MAX_CHARACTERS) {
+      editor.innerHTML = lastValidMessageRef.current;
+      placeCaretAtEnd(editor);
+      return;
+    }
+    if (sanitized !== editor.innerHTML) {
+      editor.innerHTML = sanitized;
+      placeCaretAtEnd(editor);
+    }
+    lastValidMessageRef.current = sanitized;
+    setMessageHtml(sanitized);
+  };
+
+  const resetEditor = () => {
+    if (editorRef.current) {
+      editorRef.current.innerHTML = "";
+    }
+    lastValidMessageRef.current = "";
+    setMessageHtml("");
+  };
+
   const handleButtonClick = (button) => {
     setActiveButton(button);
     // Add any additional logic based on the clicked button if needed
   };
 
   const handleSend = () => {
-    if (message) {
-      // Add the new message to the messages list
-      setMessages([...messages, message]);
-      // Clear the message input field
-      setMessage("");
+    const sanitizedMessage = sanitizeMessageHtml(messageHtml);
+    const plainText = getPlainTextFromHtml(sanitizedMessage).trim();
+    const hasCustomEmoji = sanitizedMessage.includes("<img");
+
+    if (!plainText && !hasCustomEmoji) {
+      return;
     }
+
+    setMessages((prev) => [...prev, sanitizedMessage]);
+    resetEditor();
   };
 
   const handleCollapse = () => {
@@ -152,10 +261,25 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     </div>
   );
 
-  const handleInputKeyPress = (e) => {
-    if (e.key === "Enter") {
+  const handleEditorInput = () => {
+    syncEditorContent();
+  };
+
+  const handleEditorKeyDown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
       handleSend();
     }
+  };
+
+  const handleEditorPaste = (event) => {
+    event.preventDefault();
+    const pastedText =
+      event.clipboardData?.getData("text/plain") ??
+      getClipboardFallbackText();
+    ensureSelectionWithinEditor();
+    insertNodeAtCursor(document.createTextNode(pastedText));
+    syncEditorContent();
   };
 
   const toggleEmojiPicker = () => {
@@ -163,13 +287,30 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   };
 
   const handleEmojiSelect = (emojiData) => {
-    const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
-    if (emojiValue) {
-      setMessage((prev) => {
-        const nextValue = `${prev}${emojiValue}`;
-        return nextValue.slice(0, MAX_CHARACTERS);
-      });
+    const editor = editorRef.current;
+    if (!editor) {
+      return;
     }
+
+    editor.focus();
+    ensureSelectionWithinEditor();
+
+    if (emojiData?.isCustom && emojiData?.imageUrl) {
+      const emojiImage = document.createElement("img");
+      emojiImage.src = emojiData.imageUrl;
+      emojiImage.alt = emojiData.names?.[0] ?? "emoji";
+      emojiImage.setAttribute("data-emoji-id", emojiData.id ?? "custom-emoji");
+      emojiImage.classList.add("custom-emoji");
+      insertNodeAtCursor(emojiImage);
+    } else {
+      const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
+      if (!emojiValue) {
+        return;
+      }
+      insertNodeAtCursor(document.createTextNode(emojiValue));
+    }
+
+    syncEditorContent();
   };
 
   useEffect(() => {
@@ -301,18 +442,49 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                           emojiVersion="5.0"
                           onEmojiClick={handleEmojiSelect}
                           autoFocusSearch={false}
+                          customEmojis={[
+                            {
+                              names: ['Alice', 'alice in wonderland'],
+                              imgUrl:
+                                'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnRodm5oeWhwczAyenc0MmgycmJxM2gzem43bDVuMG95bm9zejlpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/144Q1gg0FkTEVG/giphy.gif',
+                              id: 'alice'
+                            },
+                            {
+                              names: ['Dog'],
+                              imgUrl:
+                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.png',
+                              id: 'dog'
+                            },
+                            {
+                              names: ['Hat'],
+                              imgUrl:
+                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.png',
+                              id: 'hat'
+                            },
+                            {
+                              names: ['Vest'],
+                              imgUrl:
+                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png',
+                              id: 'vest'
+                            }
+                          ]}
                         />
                       </div>
                     )}
                   </div>
                   <div className="chat-input w-full">
                     <MessageInput
-                      type="text"
-                      placeholder="Type a message..."
-                      value={message}
-                      maxLength={MAX_CHARACTERS}
-                      onChange={(e) => setMessage(e.target.value.slice(0, MAX_CHARACTERS))}
-                      onKeyPress={handleInputKeyPress}
+                      ref={editorRef}
+                      contentEditable
+                      role="textbox"
+                      aria-multiline="true"
+                      aria-label="Chat message input"
+                      data-placeholder="Type a message..."
+                      suppressContentEditableWarning
+                      spellCheck={false}
+                      onInput={handleEditorInput}
+                      onKeyDown={handleEditorKeyDown}
+                      onPaste={handleEditorPaste}
                     />
                   </div>
                   {/* <div className="info">
@@ -374,7 +546,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                         <img src={IMAGES.Settings} alt="emoji" className="settings" />
                       </div>
                       <div className="flex justify-end items-center mt-0">
-                        <p className="info-value mr-0 text-right">{MAX_CHARACTERS - message.length}</p>
+                        <p className="info-value mr-0 text-right">{MAX_CHARACTERS - message?.length}</p>
                       </div> 
                     </StyledIconSection>
                 </div>
