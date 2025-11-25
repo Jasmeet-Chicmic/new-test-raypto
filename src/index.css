@@ -1893,3 +1893,15 @@ body:has(.notifications-panel)::after{
     right: -70px;
     left: auto;
 }
+.coin-icon {
+    display: flex;
+    flex-direction: column;
+}
+.coin-icon img.active-img {
+    position: absolute;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+}
+.payment-icon.active .coin-icon img.active-img {
+    opacity: 1;
+}

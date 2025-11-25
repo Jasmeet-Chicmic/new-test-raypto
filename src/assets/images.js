@@ -130,7 +130,32 @@ import TIMER_ICON from "./images/timer.png"
 
 import bronzeIcon from "./images/IMAGE (11).png"
 
+import BCH_ACTIVE from "./currency/bch-active.svg"
+import DAI_ACTIVE from "./currency/dai-active.svg"
+import DOGE_ACTIVE from "./currency/doge-active.svg"
+import EOS_ACTIVE from "./currency/eos-active.svg"
+import ETH_ACTIVE from "./currency/eth-active.svg"
+import LTC_ACTIVE from "./currency/ltc-active.svg"
+import POL_ACTIVE from "./currency/pol-active.svg"
+import SOL_ACTIVE from "./currency/sol-active.svg"
+import TRX_ACTIVE from "./currency/trx-active.svg"
+import UNI_ACTIVE from "./currency/uni-active.svg"
+import USDT_ACTIVE from "./currency/usdt-active.svg"
+import XRP_ACTIVE from "./currency/xrp-active.svg"
+
 const IMAGES = {
+    BCH_ACTIVE,
+    DAI_ACTIVE,
+    DOGE_ACTIVE,
+    EOS_ACTIVE,
+    ETH_ACTIVE,
+    LTC_ACTIVE,
+    POL_ACTIVE,
+    SOL_ACTIVE,
+    TRX_ACTIVE,
+    UNI_ACTIVE,
+    USDT_ACTIVE,
+    XRP_ACTIVE, 
     User1,
     TIMER_ICON,
     Banner1,

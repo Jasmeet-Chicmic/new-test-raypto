@@ -11,34 +11,42 @@ import IMAGES from "../../../assets/images.js";
 const dummyPaymentMethods = [
   {
     img: IMAGES.APE,
+    img2: IMAGES.APE_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.BCH,
-    isActive: true,
+    img2: IMAGES.BCH_ACTIVE,
+    isActive: false,
   },
   {
     img: IMAGES.BNB,
+    img2: IMAGES.BNB_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.BTC,
+    img2: IMAGES.BTC_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.BUSD,
+    img2: IMAGES.BUSD_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.ETH,
-    isActive: true,
+    img2: IMAGES.ETH_ACTIVE,
+    isActive: false,
   },
   {
     img: IMAGES.DAI,
+    img2: IMAGES.DAI_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.LTC,
+    img2: IMAGES.LTC_ACTIVE,
     isActive: false,
   },
 ];
@@ -62,7 +70,10 @@ const PaymentMethodStrip = ({
             key={`${method.img}-${index}`}
             className={method.isActive ? "payment-icon active" : "payment-icon"}
           >
-            <img src={method.img} alt="payment method" loading="lazy" />
+            <div className="coin-icon">
+              <img src={method.img} alt="payment method" loading="lazy" />
+              {method.img2 &&<img src={method.img2} alt="payment method" className="active-img" loading="lazy" />}
+            </div>
           </IconWrapper>
         ))}
       </PaymentIcons>
