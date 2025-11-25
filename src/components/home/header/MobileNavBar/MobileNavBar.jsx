@@ -56,7 +56,7 @@ const MobileNavBar = () => {
           <>
             {/* <AccountButton dropdownPlacement="bottom" /> */}
             {/* <CashierModal button={"Cashier"} /> */}
-                              <NotificationButton />
+                              <NotificationButton dropdownPlacement="bottom" />
                           
                           
           </>
