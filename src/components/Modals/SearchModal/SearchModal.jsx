@@ -68,14 +68,20 @@ const SearchModal = () => {
           maxHeight={"90vh"}
           isOpen={isOpen}
           onClose={handleClose}
+          className="search-modal"
         >
           <StyledSearchContent
+            className={isExpanded ? "expanded" : ""}
             url={
               "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
             }
           >
-            <CloseButtonModal onClick={handleClose} />
+            
             <div class="content-container">
+              {/* <CloseButtonModal  /> */}
+              <button className="close-btn">
+                <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
+              </button>
               <div className="div-container">
                 {!isTabletScreen && (
                   <ModalSidebar
@@ -86,16 +92,22 @@ const SearchModal = () => {
                 <div className="game-container">
                   <h1 class="title">Select Game</h1>
 
-                  <SearchAndFilters
+                  <div className="serach-bar">
+                    <SearchAndFilters
+                    className="search-filters"
                     hasSortByOptions={true}
                     hasProviderOptions={true}
                   />
+                  </div>
 
-                  <ImagesSection
-                    category={selectedCategory}
-                    subcategory={selectedSubcategory}
-                    images={DATA_CONTENT}
-                  />
+                  <div className="game-list">
+                    <ImagesSection
+                      className="images-section"
+                      category={selectedCategory}
+                      subcategory={selectedSubcategory}
+                      images={DATA_CONTENT}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

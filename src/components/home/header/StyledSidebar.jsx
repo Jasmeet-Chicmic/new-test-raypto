@@ -27,8 +27,8 @@ export const StyledOpenedSidebar = styled.div`
     overflow: hidden auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    margin-top: 62px;
-    height: calc(100vh - 62px);
+    // margin-top: 60px;
+    // height: calc(100vh - 60px);
 
     &::-webkit-scrollbar {
       width: 6px;

@@ -15,7 +15,7 @@ export const StyledSearchFilters = styled.div`
     align-items: center;
     margin: 0px 0px 0px 4px;
     min-width: 0px;
-    color: rgb(255, 176, 24);
+    color: #7ac753;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
