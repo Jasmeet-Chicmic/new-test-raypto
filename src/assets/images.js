@@ -128,7 +128,7 @@ import slotIcon from "./images/leaderboard/sloticon.png"
 
 import TIMER_ICON from "./images/timer.png"
 
-
+import bronzeIcon from "./images/IMAGE (11).png"
 
 const IMAGES = {
     User1,
@@ -244,7 +244,8 @@ const IMAGES = {
     ethcurrency,
     solcurrency,
     trxcurrency,
-    slotIcon
+    slotIcon,
+    bronzeIcon
 }
 
 export default IMAGES;
