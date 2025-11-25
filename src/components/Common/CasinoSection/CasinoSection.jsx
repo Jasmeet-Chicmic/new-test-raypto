@@ -15,11 +15,11 @@ import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
 import { ROUTES } from "../../../constants/routes";
 const casinoImages = [
- {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false},
-  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: true},
-  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: true},
-  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true},
-  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true},
+ {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100},
+  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: true, playingCount: 0},
+  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: true, playingCount: 0},
+  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true, playingCount: 0},
+  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true, playingCount: 0},
 ];
 
 const CasinoSection = ({
@@ -51,6 +51,7 @@ const CasinoSection = ({
         alt={`casino-${index}`}
         route={disabled ? "" : gameRoute}
         disabled={disabled}
+        playingCount={game.playingCount}
       />
     );
   });

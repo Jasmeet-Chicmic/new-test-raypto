@@ -104,6 +104,7 @@ const SearchAndFilters = ({
         // placeholder={`Search ${
         //   selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"
         // }`}
+        placeholder="Search"
         value={searchState.searchQuery}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
       />
