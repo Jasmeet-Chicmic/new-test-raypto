@@ -6,13 +6,14 @@ import CloseButtonModal from "../CloseButtonModal";
 import Modal from "../Modal";
 import ModalSidebar from "./ModalSidebar";
 import { StyledSearchContent, StyledSearchTrigger } from "./styles";
-import { useAppSelector } from "../../../store/hooks";
+import { useAppSelector, useAppDispatch } from "../../../store/hooks";
+import { setSearchModalOpen, openModalExclusively } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
 
 const SearchModal = () => {
+  const dispatch = useAppDispatch();
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
-
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = useAppSelector((state) => state.ui.isSearchModalOpen);
   const [selectedCategory, setSelectedCategory] = useState("Casino");
   const [selectedSubcategory, setSelectedSubcategory] =
     useState("AK_ORIGINALS");
@@ -20,7 +21,7 @@ const SearchModal = () => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleClose = () => {
-    setIsOpen(false);
+    dispatch(setSearchModalOpen(false));
   };
 
   const handleCategoryChange = (newCategory) => {
@@ -54,7 +55,13 @@ const SearchModal = () => {
                 if(!isTabletScreen){
                 setIsExpanded((prev) => !prev || Boolean(query))
                 }
-                setIsOpen(true);
+                if (isOpen) {
+                  // If already open, just close it
+                  dispatch(setSearchModalOpen(false));
+                } else {
+                  // Close all others and open search modal atomically
+                  dispatch(openModalExclusively("search"));
+                }
               }}
             >
               <img src={IMAGES.SearchIcon} alt="Search" />
@@ -69,6 +76,7 @@ const SearchModal = () => {
           isOpen={isOpen}
           onClose={handleClose}
           className="search-modal"
+          canDismiss={false}
         >
           <StyledSearchContent
             className={isExpanded ? "expanded" : ""}
@@ -77,7 +85,7 @@ const SearchModal = () => {
             }
           >
             
-            <div class="content-container">
+            <div className="content-container">
               {/* <CloseButtonModal  /> */}
               <button className="close-btn">
                 <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
@@ -90,7 +98,7 @@ const SearchModal = () => {
                   />
                 )}
                 <div className="game-container">
-                  <h1 class="title">Select Game</h1>
+                  <h1 className="title">Select Game</h1>
 
                   <div className="serach-bar">
                     <SearchAndFilters

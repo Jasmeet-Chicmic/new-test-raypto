@@ -7,6 +7,7 @@ const initialState = {
   isChatBoxOpen: false,
   prevChatBoxOpen: false,
   isChatBoxCollapsed: false,
+  isSearchModalOpen: false,
   isLoggedIn: false,
   isMobileScreen: false,
   isTabletScreen: false,
@@ -38,6 +39,9 @@ const uiSlice = createSlice({
     setChatBoxCollapsed(state, action) {
       state.isChatBoxCollapsed = action.payload;
     },
+    setSearchModalOpen(state, action) {
+      state.isSearchModalOpen = action.payload;
+    },
     setLoggedIn(state, action) {
       state.isLoggedIn = action.payload;
     },
@@ -59,6 +63,26 @@ const uiSlice = createSlice({
     setSelectedSport(state, action) {
       state.selectedSport = action.payload;
     },
+    openModalExclusively(state, action) {
+      // Close all modals first
+      state.isSidebarOpen = false;
+      state.isChatBoxOpen = false;
+      state.isSearchModalOpen = false;
+      state.openDropdown = "";
+      
+      // Open the specified modal
+      const modalType = action.payload;
+      if (modalType === "sidebar") {
+        state.isSidebarOpen = true;
+      } else if (modalType === "chatbox") {
+        state.isChatBoxOpen = true;
+      } else if (modalType === "search") {
+        state.isSearchModalOpen = true;
+      } else if (modalType === "notification") {
+        state.openDropdown = "notifications";
+      }
+      // If modalType is null/undefined, just close all (toggle off behavior)
+    },
   },
 });
 
@@ -69,6 +93,7 @@ export const {
   setChatBoxOpen,
   setPrevChatBoxOpen,
   setChatBoxCollapsed,
+  setSearchModalOpen,
   setLoggedIn,
   setMobileScreen,
   setTabletScreen,
@@ -76,6 +101,7 @@ export const {
   setSportsSelectedOption,
   setSelectedOptionCashier,
   setSelectedSport,
+  openModalExclusively,
 } = uiSlice.actions;
 
 export default uiSlice.reducer;
