@@ -256,17 +256,17 @@ export const ImagePart = styled.div`
   gap: 10px;
   border-radius: 8px;
   // background: rgba(60, 29, 68, 0.26);
-  background: #242422;
+  background: #2424227d;
   margin: 0 16px;
   width: calc(100% - 32px);
 
   p {
-    color: #b1b6c6;
-    font-size: 15px;
+    color: #97B588;
+    font-size: 13px;
     font-style: normal;
     font-weight: 400;
-    line-height: 21.6px;
-    text-transform: uppercase;
+    line-height: 21px;
+    text-transform: none;
   }
 `;
 

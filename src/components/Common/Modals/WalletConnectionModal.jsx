@@ -181,7 +181,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   const label =
     walletVerified && address
       ? walletProfile?.name?.trim() || `${address.slice(0, 6)}...${address.slice(-4)}`
-      : buttonText ?? "Connect Wallet";
+      : buttonText ?? "Wallet Connect";
 
   return (
     <>
@@ -197,7 +197,7 @@ const WalletConnectionModal = ({ buttonText }) => {
             openAppKitModal();
           }}
         >
-        {/* <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" /> */}
+        <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
         <span>{label}</span>
         </button>}
       </StyledRegisterModal>
