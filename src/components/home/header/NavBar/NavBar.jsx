@@ -152,7 +152,7 @@ const NavBar = () => {
 
                   <div className="connect-wallet-bx">
                     {!isLoggedIn && (
-                      <WalletConnectionModal buttonText="Connect Wallet" />
+                      <WalletConnectionModal buttonText="Wallet Connect" />
                     )}
                   </div>
                 </div>

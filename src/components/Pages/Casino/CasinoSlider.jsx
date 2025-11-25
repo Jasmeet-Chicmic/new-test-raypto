@@ -398,9 +398,11 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
 
             {card.headline ? <h3>{card.headline}</h3> : null}
             {card.subline ? <p>{card.subline}</p> : null}
-            {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
-            {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
-            {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
+            <div className="timerbx">
+              {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
+              {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
+              {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
+            </div>
             {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
             {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
           </CardContent>
