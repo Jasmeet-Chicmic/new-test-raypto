@@ -1446,7 +1446,7 @@ body:has(.rules-button-wrapper > div) #tidio-chat{
   margin-top: 60px;
   height: calc(100vh - 60px);
 }
-body:has(.sidebar-container)::after,
+/* body:has(.sidebar-container)::after,
 body:has(.notifications-panel)::after{
     content: "";
     position: fixed;
@@ -1456,8 +1456,8 @@ body:has(.notifications-panel)::after{
     background: rgba(0,0,0,0.7);
     top: 0px;
     z-index: 1;
-}
-.notifications-panel::after{
+} */
+/* .notifications-panel::after{
     position: absolute;
     width: 100%;
     right: 0px;
@@ -1467,9 +1467,8 @@ body:has(.notifications-panel)::after{
     backdrop-filter: blur(20px);
     left: 0%;
     margin: auto;
-    /* transform: translateX(-40%); */
     z-index: -1;
-}
+} */
 .search-filters-input {
     background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
