@@ -9,8 +9,17 @@ export const StyledAccountDropdown = styled.div`
   backdrop-filter: blur(30px);
   border-radius: 6px;
   position: absolute;
-  top: 50px;
   right: 0;
+  ${({ $placement }) =>
+    $placement === "bottom"
+      ? `
+        bottom: 50px;
+        top: auto;
+      `
+      : `
+        top: 50px;
+        bottom: auto;
+      `}
   z-index: 10;
 
   .menu-wrapper {

@@ -18,7 +18,7 @@ const PROFILE_MENU_OPTIONS = [
   { label: "Live Support", icon: IMAGES.LiveSupport, route: "/support" },
 ];
 
-const AccountDropdown = () => {
+const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
   const dispatch = useAppDispatch();
   const { address, isConnected } = useAppKitAccount({});
@@ -44,7 +44,7 @@ const AccountDropdown = () => {
   );
 
   return (
-    <StyledAccountDropdown>
+    <StyledAccountDropdown $placement={placement}>
       {isConnected && address ? (
           <div className="wallet-address">
             <img src={IMAGES.WalletIcon} alt="Wallet icon" />

@@ -8,11 +8,12 @@ import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
+import { useAppKitAccount } from "@reown/appkit/react";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, isSidebarOpen } = useAppSelector((state) => state.ui);
-
+  const {isConnected} = useAppKitAccount();
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
       {/* <div className="flex justify-center items-center">
@@ -50,20 +51,20 @@ const MobileNavBar = () => {
             <path d="m464.883 353.467h-417.766c-25.98 0-47.117 21.137-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.012-21.137-47.149-47.117-47.149z"></path>
           </svg>
         </button>
-        {isLoggedIn && (
+        {isConnected && (
           <>
-            <AccountButton />
+            <AccountButton dropdownPlacement="bottom" />
             <CashierModal button={"Cashier"} />
           </>
         )} 
 
         <SearchModal />
 
-         { isChatBoxOpen === false ? ( 
+          
           <Button className="button mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
             <MESSAGE_ICON />
           </Button>
-        ) : null} 
+      
 
 
       </div>

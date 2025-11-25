@@ -123,7 +123,7 @@ const NavBar = () => {
               <div className="rightbx flex justify-between items-center">
                 {/* {!isTabletScreen && ( */}
                   <>
-                    <div className="top-buttons flex justify-between items-center gap-4">
+                    {!isTabletScreen && <div className="top-buttons flex justify-between items-center gap-4">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
@@ -137,7 +137,7 @@ const NavBar = () => {
                               <AccountButton />
                             </div>
                           }
-                    </div>
+                    </div>}
                   </>
                 {/* )} */}
                 <div className="flex items-center justify-center ms-4 hidden lg:flex">

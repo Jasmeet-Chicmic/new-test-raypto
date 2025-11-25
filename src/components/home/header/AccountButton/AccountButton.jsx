@@ -13,7 +13,7 @@ import IMAGES from "../../../../assets/images";
 
 //models
 
-const AccountButton = () => {
+const AccountButton = ({ dropdownPlacement = "top" }) => {
   const dispatch = useAppDispatch();
   const { openDropdown, isTabletScreen } = useAppSelector((state) => state.ui);
 
@@ -53,7 +53,7 @@ const AccountButton = () => {
               height: "100%",
             }}
           ></div>
-          <AccountDropdown />
+          <AccountDropdown placement={dropdownPlacement} />
         </>
       ) : null}
     </StyleAccountButton>
