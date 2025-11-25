@@ -88,7 +88,7 @@ const SearchModal = () => {
             
             <div className="content-container">
               {/* <CloseButtonModal  /> */}
-              <button className="close-btn">
+              <button className="close-btn lg:right-10 lg:absolute">
                 <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
               </button>
               <div className="div-container">
