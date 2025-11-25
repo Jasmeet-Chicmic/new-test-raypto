@@ -1549,6 +1549,13 @@ body:has(.notifications-panel)::after{
   }
 }
 @media screen and (max-width: 1023.98px) {
+  .notifications-panel {
+    position: absolute !important;
+    right: 0px !important;
+    left: auto !important;
+    margin: auto;
+    background: rgba(0, 0, 0, 0.9) !important;
+  }
   .custom-container {
     max-width: 95%;
   }
@@ -2022,11 +2029,4 @@ body:has(.notifications-panel)::after{
 .mobile-bottom-navbar .search-icon.active img,
 .mobile-bottom-navbar .notify-btn.active img {
   filter: saturate(0) brightness(100) !important;
-}
-.notifications-panel {
-  position: absolute !important;
-  right: 0px !important;
-  left: auto !important;
-  margin: auto;
-  background: rgba(0, 0, 0, 0.9) !important;
 }
