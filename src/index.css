@@ -1394,14 +1394,71 @@ button.logo.mobile-logo {
   min-width: 50px;
 }
 
+.tabsbx .arrow-style svg{
+  color: #97B588 !important;
+}
+.tabsbx .arrow-style{
+  background: none !important;
+}
+.tabsbx .arrow-style:hover svg{
+  color: #7AC753 !important;
+}
+.mobile-bottom-nav-btn {
+  background: linear-gradient(270.03deg, rgba(0, 0, 0, 0.05) -154.88%, rgba(0, 0, 0, 0.05) -10.36%, rgba(20, 53, 12, 0.05) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(25px);
+  height: 46px;
+}
+.swiper-pagination{
+  display: none !important;
+}
+#root {
+  overflow: hidden;
+}
+.header-search{
+  position: relative;
+}
+.header-search .searchbar-top .expanded{
+  width: 220px;
+  padding: 0px 0 0 15px;
+  position: absolute;
+  top: -20px;
+  right: 0;
+}
+body:has(.rules-button-wrapper > div) #tidio-chat{
+  display: none;
+}
+.emoji-popover {
+    right: -7px;
+    bottom: 40px;
+    position: absolute;
+}
+
 /* Responsive  */
 @media screen and (max-width:1280.98px) {
   .slider-item img {
       /* width: 100%; */
       /* height: 100%; */
   }
+  .mainbanner .card-content h3{
+    font-size: clamp(1rem, 2.903vw, 2.25rem);
+  }
+  .mainbanner .card-content p{
+    font-size: clamp(1rem, 0.968vw, 1rem);
+  }
+  .mainbanner .card-content .card-btn{
+    font-size: clamp(0.25rem, 1.29vw, 1rem);
+  }
 }
 @media screen and (max-width: 1024.98px) {
+  .slider-main.desktop-layout{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .navbar.sidebar-closed-small-full{
+    width: 100%;
+  }
   .slider-wrapper.mainbanner.mobile-slider .swiper {
       height: 380px !important;
   }
@@ -1515,7 +1572,6 @@ button.logo.mobile-logo {
     border-spacing: 0px 10px;
   }
 }
-
 @media screen and (max-width: 991.98px) {
   .footer-menu a {
     gap: 10px;
@@ -1554,7 +1610,6 @@ button.logo.mobile-logo {
       max-width: 45px;
   }
 }
-
 @media screen and (max-width: 800.98px) {
   .footer-menu {
     display: grid;
@@ -1571,7 +1626,6 @@ button.logo.mobile-logo {
     /* margin: 0 auto; */
   } 
 }
-
 @media screen and (max-width: 768.98px) {
   .bet-header-main .leaderboard-home{
     overflow-x: auto;
@@ -1628,7 +1682,6 @@ button.logo.mobile-logo {
     max-width: 33px;
   }
 }
-
 @media screen and (max-width: 640.98px) {
   .payment-icons img{
     /* grid-template-columns: repeat(4, 1fr); */
@@ -1679,7 +1732,6 @@ button.logo.mobile-logo {
     left: 8%;
   }
 }
-
 @media screen and (max-width: 480.98px) {
   .payment-icons {
     grid-template-columns: repeat(auto-fill, minmax(33px, 4fr));
@@ -1709,74 +1761,25 @@ button.logo.mobile-logo {
     left: 2%;
   }
 }
-@media (max-width: 1024px) {
-  .slider-main.desktop-layout{
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
+
+@media screen and (min-width:1280px) {
+  .slider-wrapper.mainbanner.desktop-slider {
+      max-height: 440px;
   }
-  .navbar.sidebar-closed-small-full{
-    width: 100%;
+  .mainbanner .card-content {
+      max-width: clamp(6rem, 21.667vw, 26rem);
   }
-}
-
-/* .slider-main.desktop-layout{
-  display: grid;
-  column-gap: 1%;
-  row-gap: 3%;
-  width: 100%;
-  grid-template-columns: 45% 25% 28%;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-} */
-
-.tabsbx .arrow-style svg{
-  color: #97B588 !important;
-}
-.tabsbx .arrow-style{
-  background: none !important;
-}
-.tabsbx .arrow-style:hover svg{
-  color: #7AC753 !important;
-}
-.mobile-bottom-nav-btn {
-  background: linear-gradient(270.03deg, rgba(0, 0, 0, 0.05) -154.88%, rgba(0, 0, 0, 0.05) -10.36%, rgba(20, 53, 12, 0.05) 155.58%);
-  border: 1px solid #355421;
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(25px);
-  height: 46px;
-}
-.swiper-pagination{
-  display: none !important;
-}
-#root {
-  overflow: hidden;
-}
-.header-search{
-  position: relative;
-}
-.header-search .searchbar-top .expanded{
-  width: 220px;
-  padding: 0px 0 0 15px;
-  position: absolute;
-  top: -20px;
-  right: 0;
-}
-body:has(.rules-button-wrapper > div) #tidio-chat{
-  display: none;
-}
-.emoji-popover {
-    right: -7px;
-    bottom: 40px;
-    position: absolute;
-}
-
-@media screen and (max-width:1240px) {
   .mainbanner .card-content h3{
-    font-size: clamp(1rem, 2.903vw, 2.25rem);
+    font-size: clamp(1rem, 2.903vw, 2.8rem);
   }
   .mainbanner .card-content p{
-    font-size: clamp(1rem, 0.968vw, 1rem);
+    font-size: clamp(1rem, 0.968vw, 2rem);
   }
   .mainbanner .card-content .card-btn{
-    font-size: clamp(0.25rem, 1.29vw, 1rem);
+    font-size: clamp(1rem,1.786vw, 1.5rem);
+  }
+  .mainbanner .slider-0 .card-content img {
+      margin-left: 50px;
+      max-width: fit-content;
   }
 }
