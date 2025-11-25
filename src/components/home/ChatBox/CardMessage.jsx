@@ -9,7 +9,7 @@ const CardMessage = ({ rankIcon, playerName, messageText }) => {
         <div class="icon w-[45px] h-[45px] rounded-full overflow-hidden">
           <img src={IMAGES.User1} alt="" scale="1" />
         </div>
-        <div className="message-text flex flex-col justify-center items-start gap-2">
+        <div className="message-text flex flex-col justify-center items-start gap-1">
           <div class="name">{playerName}:</div>
           <span class="message">{messageText}</span>
         </div>
