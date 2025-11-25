@@ -10,35 +10,43 @@ import {
 import IMAGES from "../../../assets/images.js";
 const dummyPaymentMethods = [
   {
-    img: IMAGES.APE,
+    img: IMAGES.TRX,
+    img2: IMAGES.TRX_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BCH,
-    isActive: true,
-  },
-  {
-    img: IMAGES.BNB,
+    img: IMAGES.XRP,
+    img2: IMAGES.XRP_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BTC,
+    img: IMAGES.SOL,
+    img2: IMAGES.SOL_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.BUSD,
+    img: IMAGES.DOGE,
+    img2: IMAGES.DOGE_ACTIVE,
+    isActive: false,
+  },
+  {
+    img: IMAGES.USDT,
+    img2: IMAGES.USDT_ACTIVE,
+    isActive: false,
+  }, 
+  {
+    img: IMAGES.LTC,
+    img2: IMAGES.LTC_ACTIVE,
     isActive: false,
   },
   {
     img: IMAGES.ETH,
-    isActive: true,
-  },
-  {
-    img: IMAGES.DAI,
+    img2: IMAGES.ETH_ACTIVE,
     isActive: false,
   },
   {
-    img: IMAGES.LTC,
+    img: IMAGES.BCH,
+    img2: IMAGES.BCH_ACTIVE,
     isActive: false,
   },
 ];
@@ -62,7 +70,10 @@ const PaymentMethodStrip = ({
             key={`${method.img}-${index}`}
             className={method.isActive ? "payment-icon active" : "payment-icon"}
           >
-            <img src={method.img} alt="payment method" loading="lazy" />
+            <div className="coin-icon">
+              <img src={method.img} alt="payment method" loading="lazy" />
+              {method.img2 &&<img src={method.img2} alt="payment method" className="active-img" loading="lazy" />}
+            </div>
           </IconWrapper>
         ))}
       </PaymentIcons>

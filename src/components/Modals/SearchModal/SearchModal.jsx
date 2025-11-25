@@ -13,6 +13,7 @@ import IMAGES from "../../../assets/images";
 const SearchModal = () => {
   const dispatch = useAppDispatch();
   const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
+  const isSearchModalOpen = useAppSelector((state) => state.ui.isSearchModalOpen);
   const isOpen = useAppSelector((state) => state.ui.isSearchModalOpen);
   const [selectedCategory, setSelectedCategory] = useState("Casino");
   const [selectedSubcategory, setSelectedSubcategory] =
@@ -50,7 +51,7 @@ const SearchModal = () => {
             />
             <button
               type="button"
-              className="search-icon"
+              className={`search-icon ${isSearchModalOpen? "active" : ""}`}
               onClick={() => {
                 if(!isTabletScreen){
                 setIsExpanded((prev) => !prev || Boolean(query))
@@ -79,7 +80,7 @@ const SearchModal = () => {
           canDismiss={false}
         >
           <StyledSearchContent
-            className={isExpanded ? "expanded" : ""}
+            className="search-modal"
             url={
               "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
             }
@@ -87,7 +88,7 @@ const SearchModal = () => {
             
             <div className="content-container">
               {/* <CloseButtonModal  /> */}
-              <button className="close-btn">
+              <button className="close-btn lg:right-10 lg:absolute">
                 <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
               </button>
               <div className="div-container">
