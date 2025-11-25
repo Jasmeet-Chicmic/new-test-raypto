@@ -55,9 +55,9 @@ const BellIcon = ({ hasUnread = true }) => (
   </div>
 );
 
-const NotificationButton = () => {
+const NotificationButton = ({ dropdownPlacement = "top" }) => {
   const dispatch = useAppDispatch();
-  const { isTabletScreen, openDropdown } = useAppSelector((state) => state.ui);
+  const { openDropdown } = useAppSelector((state) => state.ui);
 
   const handleToggle = () => {
     dispatch(setOpenDropdown(openDropdown === "notifications" ? "" : "notifications"));
@@ -89,7 +89,7 @@ const NotificationButton = () => {
               cursor: "pointer",
             }}
           />
-          <StyledNotificationPanel>
+          <StyledNotificationPanel $placement={dropdownPlacement}>
             <header className="panel-header">
               <div className="title">
                 {/* <BellIcon hasUnread /> */}
