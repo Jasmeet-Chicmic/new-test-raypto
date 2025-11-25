@@ -11,12 +11,11 @@ import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png"
 import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
 import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.png";
 
-import BANNER_IMG_1 from "../../../assets/banners/banner1.png";
-import BANNER_IMG_2 from "../../../assets/banners/banner2.png";
-import BANNER_IMG_3 from "../../../assets/banners/banner3.png";
-import BANNER_IMG_4 from "../../../assets/banners/banner4.png";
+import BANNER_IMG_1 from "../../../assets/banners/banner1.jpg";
+import BANNER_IMG_2 from "../../../assets/banners/banner2.jpg";
+import BANNER_IMG_3 from "../../../assets/banners/banner3.jpg";
+import BANNER_IMG_4 from "../../../assets/banners/banner4.jpg";
 import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
-import BANNER_IMG_6 from "../../../assets/banners/banner6.png";
 
 
 import IMAGES from "../../../assets/images";
@@ -252,12 +251,13 @@ const promoSlides = [
     cards: [
       {
         id: "lady",
-        // image: IMAGES.LADY,
-        image: CONTAINER_IMG_4,
+        image: BANNER_IMG_1,
+        // image: IMAGES.BANNER_IMG_5,
+        // image: CONTAINER_IMG_4,
         objectImage:BANNER_IMG_5,
-        timerImage:IMAGES.TIMER_ICON,
-        tag: "Featured",
-        headline: "Play with $5000 Bonus + Free Spins",
+        // timerImage:IMAGES.TIMER_ICON,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
         subline2:" 08", 
         subline3:" 45", 
@@ -266,28 +266,28 @@ const promoSlides = [
       },
       {
         id: "coin",
-        image: CONTAINER_IMG_1,
+        image: BANNER_IMG_2,
         // image: IMAGES.Banner2,
-        objectImage:IMAGES.COIN,
-        headline: "Need help?",
-        subline: "Get all info you need",
-        ctaLabel: "Learn more",
+        // objectImage:IMAGES.COIN,
+        // headline: "Need help?",
+        // subline: "Get all info you need",
+        // ctaLabel: "Learn more",
       },
       {
         id: "chest",
-        image: CONTAINER_IMG_2,
+        image: BANNER_IMG_3,
         // image:  IMAGES.Banner3,
-        objectImage:IMAGES.CHEST,
-        headline: "Check our selected bonuses",
+        // objectImage:IMAGES.CHEST,
+        // headline: "Check our selected bonuses",
         ctaLabel: "Claim",
       },
       {
         id: "panda",
-        image: CONTAINER_IMG_3,
+        image: BANNER_IMG_4,
         // image: IMAGES.Banner4,
-        objectImage:IMAGES.PANDA,
-        headline: "Rank board",
-        subline: "Play games and get 1st",
+        // objectImage:IMAGES.PANDA,
+        // headline: "Rank board",
+        // subline: "Play games and get 1st",
         ctaLabel: "Play now",
       },
     ],
@@ -398,7 +398,9 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
 
             {card.headline ? <h3>{card.headline}</h3> : null}
             {card.subline ? <p>{card.subline}</p> : null}
-            {/* {card.subline2 ? <p className="timer">{card.subline2}</p> : null} */}
+            {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
+            {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
+            {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
             {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
             {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
           </CardContent>

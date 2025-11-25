@@ -21,6 +21,7 @@
   --sidebar-closed: 72px;
   --space-left: 11%;
   --ladyimg: 304px;
+  --slideheight: inherit;
 }
 
 body {
@@ -283,7 +284,8 @@ html {
 }
 
 .custom-container {
-    max-width: 90%;
+    max-width: 1170px;
+    /* max-width: 90%; */
     margin: 0 auto;
 }
 
@@ -949,7 +951,7 @@ html {
 .mainbanner .slider-2 .card-btn {
   left: 0px;
   /* top: 25px; */
-  top: 0px;
+  /* top: 0px; */
   background: linear-gradient(180deg, #febf0c 3.17%, #ffdd06 100%);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #ffeeb1,
     inset 0px -2px 0px #fd9f02;
@@ -965,7 +967,8 @@ html {
   bottom: auto !important;
   align-items: flex-start;
   justify-content: flex-end;
-  top: 20px;
+  /* top: 20px; */
+  top:calc(100% - 50% );
 }
 
 .mainbanner .slider-2 .card-content h3 {
@@ -980,13 +983,12 @@ html {
   /* max-width: 200px; */
   max-width: 150px;
   position: absolute;
-  bottom: -4px;
   right: 10px;
 }
 
 .mainbanner .slider-3 .card-btn {
   left: 0px;
-  top: 25px;
+  top: 0px;
   background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
@@ -999,11 +1001,10 @@ html {
   font-size: 2.5rem;
   margin: 0px;
   left: 20px;
-  line-height: 0px;
-  bottom: auto !important;
+  line-height: 0px;  
   align-items: flex-start;
   justify-content: flex-end;
-  top: 20px;
+  top:calc(100% - 67%);
 }
 
 .mainbanner .slider-3 .card-content h3 {
@@ -1762,7 +1763,7 @@ body:has(.rules-button-wrapper > div) #tidio-chat{
   }
 }
 
-@media screen and (min-width:1280px) {
+/* @media screen and (min-width:1280px) {
   .slider-wrapper.mainbanner.desktop-slider {
       max-height: 440px;
   }
@@ -1782,4 +1783,4 @@ body:has(.rules-button-wrapper > div) #tidio-chat{
       margin-left: 50px;
       max-width: fit-content;
   }
-}
+} */

@@ -426,7 +426,7 @@ export const StyledCardMessage = styled.div`
   margin-bottom: 8px;
 
   .container-name {
-    cursor: pointer;
+    // cursor: pointer;
     font-size: 13px;
     overflow: hidden;
     // white-space: nowrap;
