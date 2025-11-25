@@ -15,7 +15,7 @@ const MobileNavBar = () => {
 
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
-      <div className="flex justify-center items-center">
+      {/* <div className="flex justify-center items-center">
         <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
           <img src={IMAGES.Nft} alt="icon" />
         </div>
@@ -31,10 +31,10 @@ const MobileNavBar = () => {
         <div className="flex flex-1 items-center justify-center mobile-bottom-nav-btn">
           <img src={IMAGES.SidebarEarphone} alt="icon"/>
         </div>
-      </div>
-      {/* <div class="buttons-container"> */}
+      </div> */}
+      <div class="buttons-container">
         
-        {/* <button
+        <button
           class="button"
           onClick={() => dispatch(setSidebarOpen(!isSidebarOpen))}
         >
@@ -49,24 +49,24 @@ const MobileNavBar = () => {
             <path d="m464.883 208.867h-417.766c-25.98 0-47.117 21.136-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.013-21.137-47.149-47.117-47.149z"></path>
             <path d="m464.883 353.467h-417.766c-25.98 0-47.117 21.137-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.012-21.137-47.149-47.117-47.149z"></path>
           </svg>
-        </button> */}
-        {/* {isLoggedIn && ( */}
+        </button>
+        {isLoggedIn && (
           <>
-            {/* <AccountButton /> */}
-            {/* <CashierModal button={"Cashier"} /> */}
+            <AccountButton />
+            <CashierModal button={"Cashier"} />
           </>
-        {/* )} */}
+        )} 
 
-        {/* <SearchModal /> */}
+        <SearchModal />
 
-        {/* {isChatBoxOpen === false ? (
+         { isChatBoxOpen === false ? ( 
           <Button className="button mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
             <MESSAGE_ICON />
           </Button>
-        ) : null} */}
+        ) : null} 
 
 
-      {/* </div> */}
+      </div>
     </StyledMobileNavBar>
   );
 };

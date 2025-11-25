@@ -50,14 +50,16 @@ const SearchModal = () => {
             <button
               type="button"
               className="search-icon"
-              onClick={() => setIsExpanded((prev) => !prev || Boolean(query))}
+              onClick={() => {setIsExpanded((prev) => !prev || Boolean(query))
+                setIsOpen(true);
+              }}
             >
               <img src={IMAGES.SearchIcon} alt="Search" />
             </button>
           </StyledSearchTrigger>
       </div>
 
-        {/* 
+        
         <Modal
           maxWidth={1408}
           maxHeight={"90vh"}
@@ -96,7 +98,7 @@ const SearchModal = () => {
             </div>
           </StyledSearchContent>
         </Modal> 
-        */}
+       
     </>
   );
 };

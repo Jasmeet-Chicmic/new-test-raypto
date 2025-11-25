@@ -76,12 +76,12 @@ const PageLayout = ({ children }) => {
       }
     }
   }, [
-    dispatch,
+    // dispatch,
     isTabletScreen,
-    isSidebarOpen,
-    isChatBoxOpen,
-    prevChatBoxOpen,
-    prevSidebarOpen,
+    // isSidebarOpen,
+    // isChatBoxOpen,
+    // prevChatBoxOpen,
+    // prevSidebarOpen,
   ]);
 
   return (

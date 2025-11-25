@@ -52,7 +52,7 @@ const MainHome = ({ update }) => {
           showRecommended={false}
           showArrows={false}
           casinoGames={[
-            { src: IMAGES.MinesCover, route: ROUTES.MINES },
+            { src: IMAGES.MinesCover, route: ROUTES.MINES, playingCount: 100 },
            
           ]}
         />

@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { StyledHoverableImgMainHome, StyledPlayingCount } from "./styles";
 
-const HoverableImgMainHome = ({ src, alt, route = "", playingCount = Math.floor(Math.random() * 100),disabled = false }) => {
+const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0,disabled = false }) => {
   const content = (
     <>
       <div className="game-slider">
