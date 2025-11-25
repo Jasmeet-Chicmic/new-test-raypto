@@ -5,6 +5,7 @@ import { useAppDispatch } from "../../../store/hooks";
 import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
+import { Divider } from "@mui/material";
 
 const PROFILE_MENU_OPTIONS = [
   { label: "Wallet", icon: IMAGES.Wallet, route: "/wallet" },
@@ -44,13 +45,17 @@ const AccountDropdown = () => {
 
   return (
     <StyledAccountDropdown>
-      <div className="menu-wrapper">
-        {isConnected && address ? (
+      {isConnected && address ? (
           <div className="wallet-address">
-            <img src={IMAGES.Logout} alt="Wallet icon" />
+            <img src={IMAGES.WalletIcon} alt="Wallet icon" />
             <span>{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
           </div>
-        ) : null}
+      ) : null}
+
+      {/* <Divider className="seperator bg-white/20 !m-0"/> */}
+
+      <div className="menu-wrapper">
+        
         {PROFILE_MENU_OPTIONS.map((option) => (
           <button
             type="button"

@@ -287,29 +287,7 @@ html {
     margin: 0 auto;
 }
 
-.sidebar-open .sidebar-open-full {
-  width: calc(100% - var(--sidebar-width));
-}
 
-.sidebar-closed-small .sidebar-closed-small-full {
-  width: calc(100% - var(--sidebar-width));
-}
-
-.sidebar-closed-small .chat-box-open-full.sidebar-closed-small-full {
-  width: calc(100% - var(--sidebar-closed));
-}
-
-.sidebar-open .chat-box-open-full.sidebar-open-full {
-  width: calc(100% - var(--sidebar-closed));
-}
-
-.sidebar-closed-small .sidebar-closed-small-full {
-  width: calc(100% - var(--sidebar-closed));
-}
-
-.chat-box-open.sidebar-open .sidebar-open-full {
-  width: calc(100% - var(--sidebar-width));
-}
 
 .info-text.hasdropdown {
   color: white !important;
@@ -336,7 +314,8 @@ html {
 }
 
 .profile-icon img {
-  width: 100%;
+  width: 40px !important;
+  height: 40px !important;
 }
 
 .casino-button {
@@ -400,6 +379,8 @@ html {
 .searchbar-top {
   position: relative;
   padding: 0px 0 0;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .seachbox-icon {
@@ -452,7 +433,7 @@ html {
   border-radius: 6px;
   border-radius: 6px;
   max-height: 54px;
-  padding: 4px 4px 4px 8px;
+  padding: 3px;
   /* filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5)); */
 }
 
@@ -461,8 +442,8 @@ html {
 }
 
 .main-page-container {
-  max-width: 70%;
-  margin:0 auto;
+  /* max-width: 70%; */
+  /* margin:0 auto; */
   /* margin-left: 15%; */
 }
 
@@ -559,6 +540,15 @@ html {
 
 .big-right {
   grid-area: big-right;
+}
+
+.right-navbar {
+  position: fixed;
+  left: auto;
+  right: 0px;
+  margin-left: auto;
+  margin-right: 0px;
+  max-width: 253px;
 }
 
 /* COMMON STYLES */
@@ -1352,6 +1342,58 @@ body:has(.chatboxmain) #tidio-chat {
     z-index: 1;
 }
 
+.wallet-address {
+    display: flex;
+    gap: 15px;
+    background: rgba(0,0,0,0.4);
+    padding: 10px;
+    border-radius: 6px;
+    color: #fff;
+    margin-bottom: 1rem;
+    position: relative;
+}
+.wallet-address::after{
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 95%;
+    margin: auto;
+    bottom: -13px;
+    background: rgba(0,0,0,0.5);
+    left: 0px;
+    right: 0px;
+}
+
+.navbar.sidebar-closed-small-full {
+  width: calc(100% - var(--sidebar-closed));
+}
+.navbar.sidebar-open-full {
+  width: calc(100% - var(--sidebar-width));
+}
+.chat-box-open .navbar.chat-box-open-full.sidebar-open-full{
+  width: calc(100% - var(--chatbox-width) - var(--sidebar-width));
+}
+.chat-box-open .navbar.chat-box-open-full.sidebar-closed-small-full{
+  width: calc(100% - var(--chatbox-width) - var(--sidebar-closed));
+}
+
+.navbar.chat-box-open.sidebar-closed-small::after,
+.navbar.chat-box-open.sidebar-open::after {
+  /* box-shadow: rgba(0, 0, 0, 0.3) 2px 2px 2px; */
+  /* width: var(--sidebar-width); */
+  background: linear-gradient(90deg, rgb(39, 49, 37) 0%, rgb(37, 45, 36) 50.13%, rgb(36, 41, 35) 100%);
+  width: 100%;
+  content: "";
+  position: absolute;
+  top: 0px;
+  height: 60px;
+  right: 0px;
+}
+
+button.logo.mobile-logo {
+  min-width: 50px;
+}
+
 /* Responsive  */
 @media screen and (max-width:1280.98px) {
   .slider-item img {
@@ -1362,15 +1404,6 @@ body:has(.chatboxmain) #tidio-chat {
 @media screen and (max-width: 1024.98px) {
   .slider-wrapper.mainbanner.mobile-slider .swiper {
       height: 380px !important;
-  }
-  .sidebar-closed-small .logo-container-mobile, .sidebar-closed-small .centerbx, .sidebar-closed-small .rightbx {
-      display: none !important;
-  }
-  .sidebar-closed-small .sidebar-closed-small-full {
-      width: 100%;
-  } 
-  .sidebar-closed-small .sidebar-closed-small-full button.logo {
-      margin: auto;
   }
   .slider-slide.slideritem-2 {
       background: #00211b;
@@ -1468,8 +1501,18 @@ body:has(.chatboxmain) #tidio-chat {
       max-width: 100%;
       height: auto !important;
   }
-  .payment-icon img{
-    max-width: 45px;
+  .number-dropdown .dropdown-button .dropdown-value {
+    font-size: 12px;
+  }
+  .leaderboard-in{
+    padding: 0 0px;
+  }
+  .leaderboard-in table{
+    padding: 0px;
+  }
+  .leaderboard-in table{
+    padding: 0 26px;
+    border-spacing: 0px 10px;
   }
 }
 
@@ -1503,6 +1546,13 @@ body:has(.chatboxmain) #tidio-chat {
       top: auto;
       left: 5%;
   }
+  .payment-icons {
+    /* grid-template-columns: repeat(4, 1fr); */
+    max-width: 50%;
+  }
+  .payment-icon img {
+      max-width: 45px;
+  }
 }
 
 @media screen and (max-width: 800.98px) {
@@ -1517,8 +1567,8 @@ body:has(.chatboxmain) #tidio-chat {
   }
 
   .main-page-container {
-    max-width: 90%;
-    margin: 0 auto;
+    /* max-width: 90%; */
+    /* margin: 0 auto; */
   } 
 }
 
@@ -1535,8 +1585,8 @@ body:has(.chatboxmain) #tidio-chat {
   }
   .tabsbx button.button {
       font-weight: 600;
-      padding: 8px 30px;
-      font-size: 16px;
+      padding: 8px 16px;
+      font-size: 12px;
       height: 30px;
       white-space: nowrap;
   }
@@ -1570,11 +1620,19 @@ body:has(.chatboxmain) #tidio-chat {
     top: auto;
     left: 8%;
   }
+  .leaderboard-home{
+    padding: 0px;
+    margin: 20px 0px;
+  }
+  .payment-icon img{
+    max-width: 33px;
+  }
 }
 
 @media screen and (max-width: 640.98px) {
-  .payment-icons {
-    grid-template-columns: repeat(4, 1fr);
+  .payment-icons img{
+    /* grid-template-columns: repeat(4, 1fr); */
+    max-width: 33px; 
   }
 
   .footer-menu {
@@ -1624,7 +1682,7 @@ body:has(.chatboxmain) #tidio-chat {
 
 @media screen and (max-width: 480.98px) {
   .payment-icons {
-    grid-template-columns: repeat(auto-fill, minmax(62px, 4fr));
+    grid-template-columns: repeat(auto-fill, minmax(33px, 4fr));
     max-width: unset;
   }
 
@@ -1656,6 +1714,9 @@ body:has(.chatboxmain) #tidio-chat {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
   }
+  .navbar.sidebar-closed-small-full{
+    width: 100%;
+  }
 }
 
 /* .slider-main.desktop-layout{
@@ -1666,3 +1727,36 @@ body:has(.chatboxmain) #tidio-chat {
   grid-template-columns: 45% 25% 28%;
   grid-template-rows: repeat(2, minmax(0, 1fr));
 } */
+
+.tabsbx .arrow-style svg{
+  color: #97B588 !important;
+}
+.tabsbx .arrow-style{
+  background: none !important;
+}
+.tabsbx .arrow-style:hover svg{
+  color: #7AC753 !important;
+}
+.mobile-bottom-nav-btn {
+  background: linear-gradient(270.03deg, rgba(0, 0, 0, 0.05) -154.88%, rgba(0, 0, 0, 0.05) -10.36%, rgba(20, 53, 12, 0.05) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(25px);
+  height: 46px;
+}
+.swiper-pagination{
+  display: none !important;
+}
+#root {
+  overflow: hidden;
+}
+.header-search{
+  position: relative;
+}
+.header-search .searchbar-top .expanded{
+  width: 220px;
+  padding: 0px 0 0 15px;
+  position: absolute;
+  top: -20px;
+  right: 0;
+}

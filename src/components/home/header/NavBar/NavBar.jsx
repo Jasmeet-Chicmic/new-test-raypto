@@ -37,7 +37,7 @@ const NavBar = () => {
         // className="h-16 flex justify-between items-center p-0"
         className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
         style={{
-          boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
+          // boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
           // width: "100%",
           // marginleft: "0px",
           position: "fixed",
@@ -51,30 +51,30 @@ const NavBar = () => {
       >
         {/* <div className="space-page-left"></div> */}
         <div className="custom-container flex justify-between items-center w-full">
-              <div
-              className={`logo-container ${
-                isTabletScreen ? "logo-container-mobile" : ""
-              }`}
-            >
+              {/* <div className={`logo-container ${ isTabletScreen ? "logo-container-mobile" : ""}`}> */}
+
               {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
                 <img
                   src={isMobileScreen ? SMALL_LOGO_NO_BG : FULL_LOGO}
                   alt="logo"
                 />
-              </Link>
-              <button className="menu-btn">
+              </Link> */}
+              {/* <button className="menu-btn">
                 <img src={hamburgerIcon} alt="treasure" />
               </button> */}
+
+
+              
               {/* Rewards Button */}
-              {isLoggedIn && (
+              {/* {isLoggedIn && (
                 <div className="money-container">
                   {isTabletScreen && !isMobileScreen ? (
                     <TotalMoneyContainer money="$0.00" />
                   ) : null}
                   <RewardsButton />
                 </div>
-              )}
-            </div>
+              )} */}
+            {/* </div> */}
             
 
             {isLoggedIn && (
@@ -104,9 +104,15 @@ const NavBar = () => {
                 {/* <button className="logo" onClick={() => navigate("/")}>
                   <img src={FULL_LOGO} alt="logo" />
                 </button> */}
+
+              <div className="logo-container lg:!hidden ">
+                <button className="logo mobile-logo" onClick={() => navigate("/")}>
+                  <img src={SMALL_LOGO_NO_BG} alt="logo" />
+                </button>
+              </div>
               
 
-              <div className="centerbx">
+              <div className="centerbx mx-4 lg:mx-0">
                 {isConnected &&
                   <div className="wallet-currency">
                     <WalletDropdownButton />
@@ -115,16 +121,16 @@ const NavBar = () => {
               </div>
               
               <div className="rightbx flex justify-between items-center">
-                {!isTabletScreen && (
+                {/* {!isTabletScreen && ( */}
                   <>
                     <div className="top-buttons flex justify-between items-center gap-4">
                           <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>
                           {isConnected &&
-                          <div className="notifications">
-                            <NotificationButton />
-                          </div>
+                            <div className="notifications hidden lg:block">
+                              <NotificationButton />
+                            </div>
                           } 
                           {isConnected &&
                             <div className="profile-details">
@@ -133,8 +139,8 @@ const NavBar = () => {
                           }
                     </div>
                   </>
-                )}
-                <div className="flex items-center justify-center ms-4">
+                {/* )} */}
+                <div className="flex items-center justify-center ms-4 hidden lg:flex">
                   <div className="chatbox-btn">
                     {isConnected &&
                     <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
@@ -153,16 +159,15 @@ const NavBar = () => {
               </div>
 
             </div>
-            
+ 
         </div>
       </div>
-    
-      <ChatBox
+    </StyledNavBar>
+    <ChatBox
         className="chat-box-modal"
         isChatBox={isChatBoxOpen}
         setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
       />
-    </StyledNavBar>
     </>
   );
 };

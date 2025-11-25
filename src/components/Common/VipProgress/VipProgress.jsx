@@ -50,7 +50,7 @@ const VipProgress = ({
   return (
     <section className="w-full rounded-[6px] border border-[#1f3c24] p-4 bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] shadow-[0px_10px_40px_rgba(0,0,0,0.35)]">
       <div className="flex flex-col gap-4 text-sm text-[#d2f0d2] lg:flex-row lg:items-center lg:gap-6">
-        <div className="flex flex-1 items-center justify-between gap-4 flex-col sm:flex-row">
+        <div className="flex flex-1 items-center justify-between gap-4 flex-col sm:flex-row relative">
           <div className="flex gap-3 w-full sm:w-auto justify-between sm:justify-normal">
             {/* <div className="flex justify-start items-center gap-2 sm:gap-3">
               <img src={IMAGES.starIcon} alt="star" className="w-5 h-5" />
@@ -80,7 +80,7 @@ const VipProgress = ({
             </div>
           </div>
 
-          <div className="flex gap-2 items-center justfy-end sm:mt-5">
+          <div className="flex gap-2 items-center justfy-end sm:mt-5 total-percentage absolute right-0 top-[10px] sm:static">
             <span className="text-base font-semibold text-[#97B588] normal-case">{progressPercent.toFixed(2)}%</span>
             <img src={IMAGES.exclamationIcon} alt="exclamation" className="w-5 h-5" />
             {/* <StarIcon className="text-[#53c321]" /> */}
