@@ -119,7 +119,7 @@ const Profile = () => {
         </div>
       </div>
 
-      <div className="section-container">
+      {/* <div className="section-container">
         <h3 className="section-title">Link Account</h3>
         <div className="social-media">
           <STEAM className="svg" style={{ marginRight: "12px" }} />
@@ -144,7 +144,7 @@ const Profile = () => {
           <SocialMediaButton socialIcon={TWITCH} socialName={"Twitch"} />
           <SocialMediaButton socialIcon={METAMASK} socialName={"Metamask"} />
         </div>
-      </div>
+      </div> */}
       {toastMessage && <div className="toast">{toastMessage}</div>}
     </StyleProfile>
   );

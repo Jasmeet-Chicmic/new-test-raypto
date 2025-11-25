@@ -1,18 +1,20 @@
 import React from "react";
 import { StyledUserContainer } from "./styles";
-
+import { useAppKitAccount } from "@reown/appkit/react";
+import IMAGES from "../../../../assets/images";
 const UserContainer = () => {
+  const { address } = useAppKitAccount();
+  const fallbackAddress =
+    address && address.length > 10 ? `${address.slice(0, 6)}...${address.slice(-4)}` : address;
   return (
     <StyledUserContainer>
       <div size="70" class="rank-logo">
-        <img
-          src="https://rollbit.com/static/media/norank.8003392e3283ce4fb509.png"
-          alt=""
-          scale="0.96"
-        />
+      {/* <div className="profile-icon"> */}
+            <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
+          {/* </div> */}
       </div>
       <div class="user-info-container">
-        <div class="user-name">TirlaP</div>
+        <div class="user-name">{fallbackAddress}</div>
         <div color="#E5A480" class="progress-bar"></div>
         <div class="level-container">
           <div class="level-section">
@@ -22,7 +24,7 @@ const UserContainer = () => {
             <span class="rank-info">Next:</span>
             <div size="24" class="rank-small-logo">
               <img
-                src="https://rollbit.com/static/media/Icon%201%20(bronze).bf32a24f82022f74e1b1.png"
+                src={IMAGES.bronzeIcon}
                 alt="Bronze 1"
                 scale="0.72"
               />
