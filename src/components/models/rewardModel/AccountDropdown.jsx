@@ -57,7 +57,7 @@ const AccountDropdown = ({ placement = "top" }) => {
           <span className="menu-icon">
             <img src={IMAGES.WalletIcon} alt="Wallet icon" />
           </span>
-          <span className="wallet-address">{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
+          <span className="wallet-address !mb-0">{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
         </div>
       ) : null}
 

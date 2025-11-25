@@ -124,7 +124,9 @@ export const StyleDropdownMyBets = styled.div`
     padding: 16px 8px 8px;
     z-index: 11;
     position: absolute;
-    background: rgb(33, 37, 50);
+    // background: rgb(31, 35, 48);
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 5px 16px;
     box-sizing: border-box;
     border-radius: 4px;

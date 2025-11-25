@@ -81,6 +81,7 @@ const NotificationButton = ({ dropdownPlacement = "top" }) => {
       {openDropdown === "notifications" ? (
         <>
           <div
+            className="notifications-panel-out"
             onClick={() => dispatch(setOpenDropdown(""))}
             style={{
               position: "fixed",
@@ -89,7 +90,7 @@ const NotificationButton = ({ dropdownPlacement = "top" }) => {
               cursor: "pointer",
             }}
           />
-          <StyledNotificationPanel $placement={dropdownPlacement}>
+          <StyledNotificationPanel className="notifications-panel" $placement={dropdownPlacement}>
             <header className="panel-header">
               <div className="title">
                 {/* <BellIcon hasUnread /> */}

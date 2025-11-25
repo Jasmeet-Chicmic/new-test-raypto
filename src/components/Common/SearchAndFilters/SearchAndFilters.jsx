@@ -98,8 +98,9 @@ const SearchAndFilters = ({
   }, [dispatch, providerOptions, sortByOptions, collectionOptions, traitsOptions]);
 
   return (
-    <StyledSearchFilters>
+    <StyledSearchFilters className="search-filters">
       <SearchInput
+        className="search-filters-input"
         type="text"
         // placeholder={`Search ${
         //   selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"

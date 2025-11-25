@@ -16,16 +16,16 @@ export const StyledMobileNavBar = styled.div`
   }
 
   .buttons-container {
-    padding: 0px 16px 4px;
+    // padding: 0px 16px 4px;
     display: flex;
     -webkit-box-align: center;
     align-items: center;
     -webkit-box-pack: justify;
     justify-content: space-between;
     height: 100%;
-    color: rgb(255, 255, 255);
-    background: rgb(26, 29, 41);
-    border-top: 1px solid rgba(0, 0, 0, 0.35);
+    // color: rgb(255, 255, 255);
+    // background: rgb(26, 29, 41);
+    // border-top: 1px solid rgba(0, 0, 0, 0.35);
   }
 
   button {
