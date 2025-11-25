@@ -107,8 +107,8 @@ console.log("isSidebarOpen",isSidebarOpen);
                 <span>Notifications</span>
               </div>
               <div className="panel-actions">
-                <button type="button new-notification !text-[#7AC753]">New</button>
-                <button type="button text-[#97B588]">Mark all as read</button>
+                <button type="button new-notification !text-[#7AC753] btn-text">New</button>
+                <button type="button text-[#97B588] btn-text">Mark all as read</button>
               </div>
             </header>
             <div className="notification-list">

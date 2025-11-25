@@ -80,7 +80,7 @@ const SearchModal = () => {
           canDismiss={false}
         >
           <StyledSearchContent
-            className={isExpanded ? "expanded" : ""}
+            className="search-modal"
             url={
               "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
             }
