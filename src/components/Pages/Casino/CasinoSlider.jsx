@@ -136,8 +136,8 @@ const CardImage = styled.img`
   position: absolute;
   top: 0;
   left: 0;
-  // width: 100%;
-  // height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   border-radius: 20px;
