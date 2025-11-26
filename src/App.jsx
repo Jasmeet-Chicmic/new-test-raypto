@@ -61,6 +61,7 @@ import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
 import MinesGame from "./components/Pages/Casino/MinesGame";
 import KenoGame from "./components/Pages/Casino/Keno/KenoGame";
+import Dice from "./components/Pages/Casino/Dice";
 import ChatBox from "./components/home/ChatBox/ChatBox";
 import { setChatBoxOpen } from "./store/slices/uiSlice";
 
@@ -92,6 +93,7 @@ const routesContentLayout = [
   { path: "/casino", component: Casino },
   { path: "/games/casino/mines", component: MinesGame },
   { path: "/games/casino/keno", component: KenoGame },
+  { path: "/games/casino/dice", component: Dice },
   { path: "/raypto-originals", component: AKOriginals },
   { path: "/blackjack", component: AKOriginals /*component: Blackjack*/ },
   { path: "/bonus-battles", component: AKOriginals/*component: BonusBattles*/ },
