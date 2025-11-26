@@ -98,7 +98,7 @@ const ProfileDetailsForm = ({
         <p className="text-sm text-red-400 font-medium">{submissionError}</p>
       )}
 
-      <div className="flex flex-col gap-3 pt-2 items-end justify-center">
+      <div className="flex flex-col gap-3 flex-wrap pt-2 items-end justify-center">
         <div className="flex items-center justify-end gap-3 flex-wrap">
           {showSkip && (
             <button

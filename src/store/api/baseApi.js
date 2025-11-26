@@ -8,7 +8,7 @@ export const baseApi = createApi({
     baseUrl,
     prepareHeaders: (headers, { getState, endpoint }) => {
       const token = getState?.().auth?.token;
-      console.log("token",token);
+      
       if (token) {
         headers.set("Authorization", `${token}`);
       }

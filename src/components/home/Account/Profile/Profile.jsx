@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as Yup from "yup";
 
 // assest
@@ -20,6 +20,13 @@ import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setWalletProfile } from "../../../../store/slices/walletSlice";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { markWalletProfileAsSkipped } from "../../../../utils/walletProfileStorage";
+import { useGetProfileQuery } from "../../../../store/api/userApi";
+
+const normalizeProfileDetails = (profile) => ({
+  name: profile?.name ?? "",
+  email: profile?.email ?? "",
+  phoneNumber: profile?.phoneNumber ?? "",
+});
 
 const Profile = () => {
   const dispatch = useAppDispatch();
@@ -30,6 +37,11 @@ const Profile = () => {
     email: "",
     phoneNumber: "",
   });
+  const token = useAppSelector((state) => state.auth.token);
+  const { data: profileResponse } = useGetProfileQuery(undefined, {
+    skip: !token,
+  });
+  const serverProfile = profileResponse?.data;
 
   const displayToast = (message) => {
     setToastMessage(message);
@@ -48,29 +60,41 @@ const Profile = () => {
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
 
+  useEffect(() => {
+    if (serverProfile) {
+      const normalized = normalizeProfileDetails(serverProfile);
+      setLocalProfileDetails(normalized);
+      if (address) {
+        dispatch(
+          setWalletProfile({
+            address,
+            profile: normalized,
+          })
+        );
+      }
+    }
+  }, [serverProfile, address, dispatch]);
+
   const profileDetailsValues = useMemo(() => {
     if (walletProfile) {
-      return {
-        name: walletProfile.name ?? "",
-        email: walletProfile.email ?? "",
-        phoneNumber: walletProfile.phoneNumber ?? "",
-      };
+      return normalizeProfileDetails(walletProfile);
     }
 
     return localProfileDetails;
   }, [walletProfile, localProfileDetails]);
 
   const handleProfileDetailsSubmit = async (values) => {
+    const normalizedValues = normalizeProfileDetails(values);
     if (address) {
       dispatch(
         setWalletProfile({
           address,
-          profile: values,
+          profile: normalizedValues,
         })
       );
       markWalletProfileAsSkipped(address);
     }
-    setLocalProfileDetails(values);
+    setLocalProfileDetails(normalizedValues);
     displayToast("Profile details saved.");
   };
 
