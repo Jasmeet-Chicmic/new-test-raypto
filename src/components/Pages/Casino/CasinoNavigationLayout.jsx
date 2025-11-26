@@ -1,17 +1,29 @@
-import React, { memo } from "react";
-import { Outlet } from "react-router-dom";
+import React, { memo, useMemo } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavigationHeader from "../../Common/NavigationHeader/NavigationHeader";
 import CasinoPageLayout from "./CasinoPageLayout";
 import { StyledPageContainer } from "./styles";
+import { GAME_ROUTES } from "../../../constants/routes";
 
-const CasinoNavigationLayout = () => (
-  <StyledPageContainer>
-    <CasinoPageLayout>
-      <NavigationHeader isNftPage={false} />
-      <Outlet />
-    </CasinoPageLayout>
-  </StyledPageContainer>
-);
+const CasinoNavigationLayout = () => {
+  const location = useLocation();
+  const isGameRoute = useMemo(
+    () => GAME_ROUTES.includes(location.pathname),
+    [location.pathname]
+  );
+
+  return (
+    <StyledPageContainer>
+      <CasinoPageLayout
+        showVipProgress={!isGameRoute}
+        showCasinoSlider={!isGameRoute}
+      >
+        {!isGameRoute && <NavigationHeader isNftPage={false} />}
+        <Outlet />
+      </CasinoPageLayout>
+    </StyledPageContainer>
+  );
+};
 
 export default memo(CasinoNavigationLayout);
 

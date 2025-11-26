@@ -32,7 +32,7 @@ const SidebarOption = ({
         } ${isActive && !hasDropdown ? "option-active" : ""}`}
         onClick={() =>{
           onClick();
-          onClickDropdown();
+          onClickDropdown && onClickDropdown();
         }}
       >
         {(Icon && !hasDropdown) && (

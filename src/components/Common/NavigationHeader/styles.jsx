@@ -14,10 +14,15 @@ export const StyledNavigationHeader = styled.div`
     background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
     border-radius: 6px;
+    gap: 4px;
   }
 
   .active-icon {
     filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
+  }
+
+  .active.with-icon img {
+      filter: invert(1);
   }
 
   .content-wrapper {
@@ -51,6 +56,7 @@ export const StyledNavHeaderBtn = styled.div`
   justify-content: center;
   height: 45px;
   min-height: 45px;
+  gap: 5px;
   padding: 0px 16px;
   // border-radius: 8px;
   transition: all 0.1s ease 0s;
@@ -63,7 +69,7 @@ export const StyledNavHeaderBtn = styled.div`
   font-weight: 500;
   font-style: normal;
   flex:1;
-
+  
   .btn-icon {
     margin: 0px 8px 0px -1px;
   }
