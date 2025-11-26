@@ -25,7 +25,7 @@ const NavigationHeader = ({ isNftPage }) => {
         {buttons.map((button) => (
           <Link key={button.url} to={button.url} onClick={() => handleSelect(button.url)}>
             <StyledNavHeaderBtn
-              className={button.url === selectedOption ? "active" : ""}
+              className={`${button.url === selectedOption ? "active" : ""} ${button.icon ? "with-icon" : ""}`}
             >
               {/* {button.icon && (
                 <div
@@ -36,6 +36,7 @@ const NavigationHeader = ({ isNftPage }) => {
                   {button.icon}
                 </div>
               )} */}
+              {button.icon && (<img src={button.icon} alt={button.label} />)}
               {button.label}
             </StyledNavHeaderBtn>
           </Link>
