@@ -73,7 +73,6 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
               </React.Fragment>
             );
           })}
-          {console.log("sectionIndex",sectionIndex)}
           
         {sectionIndex!==SECTIONS.length-1 && sectionIndex!==0 && <Divider></Divider>}
         </div>

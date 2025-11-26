@@ -1681,7 +1681,7 @@ body:has(.notifications-panel)::after{
 
 .mainbanner.desktop-slider {
   margin: 0 -25px;
-  aspect-ratio: 981 / 395;
+  aspect-ratio: 991/395 !important;
 }
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
@@ -1725,7 +1725,10 @@ body:has(.notifications-panel)::after{
 
 /* Responsive  */
 @media screen and (max-width:1800.98px) {
-
+  .mainbanner.desktop-slider {
+      margin: 0 -25px;
+      aspect-ratio: 991/395 !important;
+  }
   .chat-box-open.sidebar-open .custom-container,
   body:has(.chat-box-open.sidebar-open .custom-container) .custom-container {
     max-width: 95%;
@@ -1735,7 +1738,11 @@ body:has(.notifications-panel)::after{
     max-width: 95%;
   }
 }
-
+@media screen and (max-width:1600.98px) {
+  .mainbanner.desktop-slider {
+    aspect-ratio: 991/395 !important;
+  }
+}
 @media screen and (max-width:1440.98px) {
   .mainbanner.desktop-slider {
     aspect-ratio: 931/395 !important;

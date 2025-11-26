@@ -141,9 +141,7 @@ const routesContentLayout = [
 
 ];
 
-const casinoNavigationRoutes = routesContentLayout.filter((route) =>
-  CASINO_NAVIGATION_PATHS.has(route.path)
-);
+const casinoNavigationRoutes = routesContentLayout
 const standardContentRoutes = routesContentLayout.filter(
   (route) => !CASINO_NAVIGATION_PATHS.has(route.path)
 );

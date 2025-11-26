@@ -23,6 +23,7 @@ import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.png";
 
 
 import IMAGES from "../../../assets/images";
+import { useAppSelector } from "../../../store/hooks";
 
 const SliderWrapper = styled.section`
   width: 100%;
@@ -471,8 +472,25 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
 };
 
 const CasinoSlider = () => {
-  const isMobile = useIsMobile(1024);
+  const isChatBoxOpen = useAppSelector((state) => state.ui.isChatBoxOpen);
+  const isSidebarOpen = useAppSelector((state) => state.ui.isSidebarOpen);
   const swiperRef = useRef(null);
+
+  // Calculate breakpoint based on sidebar and chat box states
+  const breakpoint = useMemo(() => {
+    if (isChatBoxOpen && isSidebarOpen) {
+      // Both open: highest breakpoint
+      return 1024;
+    } else if (isChatBoxOpen || isSidebarOpen) {
+      // One open: medium breakpoint
+      return 1024;
+    } else {
+      // Neither open: default breakpoint
+      return 1024;
+    }
+  }, [isChatBoxOpen, isSidebarOpen]);
+
+  const isMobile = useIsMobile(breakpoint);
 
   const transformedSlides = useMemo(() => {
     return isMobile ? promoSlidesForMobile : promoSlides;
