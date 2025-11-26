@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 //assets
 import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
 import SectionHeader from "../../Common/SectionHeader/SectionHeader";
 import GameInfoItem from "../../Common/TableView/GameInfoItem";
+import { useAppSelector } from "../../../store/hooks";
 
 const gameInfoData = [
   {
@@ -16,10 +17,21 @@ const gameInfoData = [
   },
 ];
 
+const BASE_FILTER_OPTIONS = ["ALL BETS", "BIG WINS", "LUCKY WINS"];
+const LOGGED_IN_FILTER_OPTIONS = ["MY BETS", ...BASE_FILTER_OPTIONS];
+
 const TableView = () => {
-  const filterOptions = [" MY BETS", "ALL BETS", "BIG WINS", "LUCKY WINS"];
+  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const filterOptions = useMemo(
+    () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
+    [isLoggedIn]
+  );
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
+
+  useEffect(() => {
+    setActiveOption(filterOptions[0]);
+  }, [filterOptions]);
 
   const handleOptionChange = (option) => {
     setActiveOption(option);

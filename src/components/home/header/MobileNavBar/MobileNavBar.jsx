@@ -8,13 +8,11 @@ import { StyledMobileNavBar } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
-import { useAppKitAccount } from "@reown/appkit/react";
 import NotificationButton from "../NotificationButton/NotificationButton";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
   const { isChatBoxOpen, isLoggedIn, openDropdown,isSidebarOpen } = useAppSelector((state) => state.ui);
-  const {isConnected} = useAppKitAccount();
 
   const handleSidebarToggle = () => {
     if (isSidebarOpen) {

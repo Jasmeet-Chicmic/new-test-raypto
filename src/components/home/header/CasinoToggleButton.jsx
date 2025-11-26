@@ -8,7 +8,7 @@ const CasinoToggleButton = ({ isOpen, onClick }) => {
     <button
       type="button"
       className={`casino-btn w-full flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753] ${
-        isOpen ? "casino-btn-open" : ""
+        isOpen ? "active" : ""
       }`}
       onClick={onClick}
       aria-expanded={isOpen}

@@ -31,9 +31,9 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
             <td class="player">
               <div>
                 <div class="icon-name" size="14">
-                  <div size="21" class="icon">
+                  {/* <div size="21" class="icon">
                     <img src={IMG3} alt="Platinum 1" scale="0.72" />
-                  </div>
+                  </div> */}
                   <div class="name" style={{ color: "white", fontWeight: "500" }}>
                     {player}
                   </div>
