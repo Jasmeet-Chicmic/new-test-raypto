@@ -8,7 +8,6 @@ const WalletProfileModal = ({
   visible,
   onClose,
   onSubmit,
-  isSubmitting,
   initialValues,
 }) => {
 
@@ -31,7 +30,6 @@ const WalletProfileModal = ({
           <ProfileDetailsForm
             initialValues={initialValues}
             onSubmit={onSubmit}
-            isSubmitting={isSubmitting}
             submitLabel="Continue"
             showSkip
             onSkip={onClose}
