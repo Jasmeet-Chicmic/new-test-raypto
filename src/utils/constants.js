@@ -1,0 +1,1 @@
+export const NUMBER_OF_CASINO_GAMES_ENABLED = 3;
