@@ -7,25 +7,33 @@ import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 import { useNavigate } from "react-router-dom";
 import { clearAuthToken } from "../../../store/slices/authSlice";
+import { useLogoutMutation } from "../../../store/api/authApi";
     
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
   const { address, isConnected } = useAppKitAccount({});
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const [logout, { isLoading: isLogoutLoading }] = useLogoutMutation();
 
   const handleClose = () => {
     dispatch(setOpenDropdown(""));
   };
 
-  const handleLogout = () => {
-    disconnect()
-      .catch(() => null)
-      .finally(() => {
-        dispatch(setLoggedIn(false));
-        dispatch(clearAuthToken());
-        handleClose();
-      });
+  const handleLogout = async () => {
+    try {
+      await logout().unwrap();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      disconnect()
+        .catch(() => null)
+        .finally(() => {
+          dispatch(setLoggedIn(false));
+          dispatch(clearAuthToken());
+          handleClose();
+        });
+    }
   };
 
   const handleOptionClick = (route) => {
@@ -74,7 +82,12 @@ const AccountDropdown = ({ placement = "top" }) => {
             {renderOptionContent(option)}
           </button>
         ))}
-        <button type="button" className="menu-link logout-button" onClick={handleLogout}>
+        <button
+          type="button"
+          className="menu-link logout-button"
+          onClick={handleLogout}
+          disabled={isLogoutLoading}
+        >
           {renderOptionContent({ label: "Log out", icon: IMAGES.Logout })}
         </button>
       </div>
