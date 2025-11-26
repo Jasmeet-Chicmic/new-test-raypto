@@ -25,7 +25,10 @@ const SideBar = () => {
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
   const location = useLocation();
   const isCasinoRoute = useMemo(
-    () => location.pathname.startsWith(ROUTES.CASINO),
+    () => {
+      console.log("location.pathname", location.pathname=='/');
+      return !(location.pathname == '/');
+    },
     [location.pathname]
   );
 
@@ -154,7 +157,9 @@ const SideBar = () => {
 
                   const handleCasinoButtonClick = () => {
                     handleOptionSelection();
-                    handleToggle();
+                    if (!option.isOpenedDropdown) {
+                      handleToggle();
+                    }
                     if (location.pathname !== option.sidebarUrl) {
                       navigate(option.sidebarUrl);
                     }
