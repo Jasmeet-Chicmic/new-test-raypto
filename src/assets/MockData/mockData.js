@@ -74,6 +74,7 @@ export const SECTIONS = [
         selectedSubOption: null,
         isOpenedDropdown: true,
         sidebarUrl: "/casino",
+        useCasinoToggleButton: true,
         dropdownOptions: [
           {
             icon: IMAGES_ALIAS.Favourites,
@@ -267,7 +268,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.DiceCover,
     subcategories: ["Original"],
     path: ROUTES.BLACKJACK,
-    isDisabled: true,
+    isDisabled: false,
   },
   {
     id: 4,
@@ -283,7 +284,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.KenoCover,
     subcategories: ["Original"],
     path: ROUTES.DAILY_LOTTERY,
-    isDisabled: true,
+    isDisabled: false,
   },
   {
     id: 6,
