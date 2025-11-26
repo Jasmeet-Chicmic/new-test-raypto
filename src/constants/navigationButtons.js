@@ -1,9 +1,9 @@
-import { ReactComponent as AK_ORIGINALS } from "../assets/images/AK Originals.svg?react";
-import { ReactComponent as BONUS_BATTLES } from "../assets/images/Bonus_Battle.svg?react";
-import { ReactComponent as CASINO_IMG } from "../assets/images/Frame (9).svg?react";
-import { ReactComponent as GAME_SHOWS } from "../assets/images/Hat.svg?react";
-import { ReactComponent as LIVE_CASINO } from "../assets/images/Live Casino.svg?react";
-import { ReactComponent as WITH_SIDEBETS } from "../assets/images/WithSidebets.svg?react";
+import   AK_ORIGINALS  from "../assets/images/AK Originals.svg";
+import   BONUS_BATTLES  from "../assets/images/Bonus_Battle.svg";
+import   CASINO_IMG  from "../assets/images/Frame (9).svg";
+import  GAME_SHOWS  from "../assets/images/Hat.svg";
+import  LIVE_CASINO  from "../assets/images/Live Casino.svg";
+import  WITH_SIDEBETS  from "../assets/images/WithSidebets.svg";
 
 export const BUTTONS_CASINO = [
   { icon: CASINO_IMG, label: "Lobby", url: "/casino" },
