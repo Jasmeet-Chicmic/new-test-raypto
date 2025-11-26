@@ -25,6 +25,16 @@ export const API_ENDPOINTS = {
     UPDATE_PROFILE: {
       url: `${API_VERSION}/user/update-profile`,
     },
+    GET_USERS: {
+      url: `${API_VERSION}/user`,
+    },
   },
+  CHAT: {
+    CHAT_ROOMS: {
+      url: `${API_VERSION}/chat/rooms`,
+    },
+    MESSAGES: {
+      url: `${API_VERSION}/chat`,
+    },
+  }
 };
-
