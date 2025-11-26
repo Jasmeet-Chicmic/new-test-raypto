@@ -67,7 +67,6 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
       dispatch(openModalExclusively("notification"));
     }
   };
-console.log("isSidebarOpen",isSidebarOpen);
 
   return (
     <StyleNotificationButton className="notification-btnmain">

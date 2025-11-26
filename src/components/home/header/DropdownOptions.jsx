@@ -8,7 +8,6 @@ const DropdownOptions = ({
   onSubOptionClick,
   activeSubOptionIndex,
 }) => {
-  console.log("options", options);
   return (
     <>
     <div className="dropdown-options">
