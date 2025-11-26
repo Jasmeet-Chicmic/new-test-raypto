@@ -120,7 +120,7 @@ const NavBar = () => {
                 }
               </div>
               
-              <div className="rightbx flex justify-between items-center">
+              <div className="rightbx lg:flex lg:justify-between items-center justify-end">
                 {/* {!isTabletScreen && ( */}
                   <>
                     { <div className="top-buttons flex justify-between items-center gap-4">
@@ -140,21 +140,21 @@ const NavBar = () => {
                     </div>}
                   </>
                 {/* )} */}
-                <div className="flex items-center justify-center ms-4  lg:flex">
-                  <div className="chatbox-btn">
+                <div className="flex lg:items-center lg:justify-center ms-4  lg:flex">
                     {isConnected &&
-                    <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                        {/* <MESSAGE_ICON /> */}
-                        <img src={IMAGES.ChatIcon} alt="" />
-                    </Button> 
+                      <div className="chatbox-btn">
+                        <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                            {/* <MESSAGE_ICON /> */}
+                            <img src={IMAGES.ChatIcon} alt="" />
+                        </Button> 
+                      </div>
                     }
-                  </div>
 
-                  <div className="connect-wallet-bx">
                     {!isLoggedIn && (
-                      <WalletConnectionModal buttonText="Wallet Connect" />
+                      <div className="connect-wallet-bx">
+                          <WalletConnectionModal buttonText="Wallet Connect" />
+                      </div>
                     )}
-                  </div>
                 </div>
               </div>
 

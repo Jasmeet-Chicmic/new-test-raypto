@@ -512,7 +512,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                             <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
                           </button>
                           {isRulesModalOpen && (
-                            <StyledRulesModalOverlay onClick={(event) => event.stopPropagation()}>
+                            <StyledRulesModalOverlay className="rules_overlay" onClick={(event) => event.stopPropagation()}>
                               <div className="rules-modal">
                                 <header className="modal-header">
                                   <div className="title-group">
