@@ -1843,7 +1843,16 @@ body:has(.notifications-panel)::after{
     right: 0px !important;
     left: auto !important;
     margin: auto;
-    background: rgba(0, 0, 0, 0.9) !important;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
+  }
+  .notifications-panel::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    filter: blur(20px);
+    background: linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important;
+    z-index: -1;
   }
 
   .custom-container {
@@ -2497,3 +2506,21 @@ body:has(.notifications-panel)::after{
   top: 0px;
   left: 0px;
 }
+
+/* BLUR Effect */
+
+/* button.emoji-button {
+  position: absolute;
+  right: -36px;
+  bottom: 39px;
+}
+
+.emoji-bx {
+  position: absolute;
+  right: 45px;
+  z-index: 1;
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  backdrop-filter: blur(10px);
+  top: -290px;
+  bottom: auto;
+} */
