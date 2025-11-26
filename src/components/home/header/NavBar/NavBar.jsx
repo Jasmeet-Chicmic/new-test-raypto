@@ -25,10 +25,12 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import IMAGES from "../../../../assets/images";
 import { useNavigate } from "react-router-dom";
 import ChatBox from "../../ChatBox/ChatBox";
+import { useGetChatRoomsQuery } from "../../../../store/api/chatApi";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
+  const {data} = useGetChatRoomsQuery({limit:100},{refetchOnMountOrArgChange:true,skip:!isLoggedIn});
   return (
     <>
     <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
@@ -166,6 +168,7 @@ const NavBar = () => {
         className="chat-box-modal"
         isChatBox={isChatBoxOpen}
         setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
+        chatRooms={data?.data?.data || []}
       />
      
     </>

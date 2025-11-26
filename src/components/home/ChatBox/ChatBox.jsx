@@ -1,31 +1,31 @@
 //assets
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
-import DOMPurify from "dompurify";
 import { ReactComponent as MSG } from "../../../assets/images/Frame (31).svg?react";
 import { ReactComponent as CANDLE_ICON } from "../../../assets/images/Frame (32).svg?react";
-import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Frame (33).svg?react";
-import { ReactComponent as COLLAPSE } from "../../../assets/images/Frame (34).svg?react";
-import { ReactComponent as CROSS } from "../../../assets/images/Frame (35).svg?react";
-import { ReactComponent as SETTINGS } from "../../../assets/images/Frame (36).svg?react";
-import EMOJI from "../../../assets/images/IMAGE (43).png";
-import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
 import EmojiPicker from "emoji-picker-react";
 import Select from "react-select";
-import countryList from "react-select-country-list";
 import CryptoFuturesCoins from "../../Common/CryptoFuturesCoins/CryptoFuturesCoins";
 import CardMessage from "./CardMessage";
 import {
   ImagePart,
-  MessageInput,
   StyledChatBoxContainer,
   StyledIconSection,
   SwitchContainer,
   StyledRulesModalOverlay,
 } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
-import { setChatBoxCollapsed } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
+import useSocket from "../../../context/SocketContext";
+import {
+  useGetChatMessagesQuery,
+  useLazyGetUsersQuery,
+} from "../../../store/api/chatApi";
+import { toast } from "react-toastify";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { Mention, MentionsInput } from "react-mentions";
+import { format } from "date-fns";
 
 const CHAT_RULES = [
   "Don't spam or use excessive capital letters when chatting.",
@@ -42,29 +42,81 @@ const CHAT_RULES = [
   "No politics or religion talk in chat. This is strictly forbidden.",
 ];
 
-const ChatBox = ({ isChatBox, setIsChatBox }) => {
-  const { pathname } = useLocation();
+export const CUSTOM_EMOJIS = [
+  {
+    names: ["Alice", "alice in wonderland"],
+    imgUrl:
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnRodm5oeWhwczAyenc0MmgycmJxM2gzem43bDVuMG95bm9zejlpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/144Q1gg0FkTEVG/giphy.gif",
+    id: "alice",
+  },
+  {
+    names: ["Dog"],
+    imgUrl:
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.png",
+    id: "dog",
+  },
+  {
+    names: ["Hat"],
+    imgUrl:
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.png",
+    id: "hat",
+  },
+  {
+    names: ["Vest"],
+    imgUrl:
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png",
+    id: "vest",
+  },
+];
+const DEFAULT_COUNTRY = "India";
+const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const dispatch = useAppDispatch();
-  const { isTabletScreen, isChatBoxCollapsed } = useAppSelector((state) => state.ui);
-
+  const { isTabletScreen, isChatBoxCollapsed } = useAppSelector(
+    (state) => state.ui
+  );
+  const scrollableDivRef = useRef(null);
+  const { socket } = useSocket();
   const editorRef = useRef(null);
-  const lastValidMessageRef = useRef("");
-  const [messageHtml, setMessageHtml] = useState(""); // Track the rich-text message
+  const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
   const MAX_CHARACTERS = 200;
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
   const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
-
   const emojiPickerRef = useRef(null);
   const emojiButtonRef = useRef(null);
-  const countryOptions = useMemo(() => countryList().getData(), []);
+  const countryOptions = useMemo(
+    () =>
+      chatRooms?.map((item) => ({
+        ...item,
+        label: item.name,
+        value: item._id,
+      })),
+    [chatRooms]
+  );
   const [selectedCountry, setSelectedCountry] = useState(() => {
     const defaultCountry =
-      countryOptions.find((option) => option.value === "ID") ??
+      countryOptions.find((option) => option.label === DEFAULT_COUNTRY) ??
       countryOptions[0];
     return defaultCountry;
   });
+  const [limit, setLimit] = useState(20);
+  const {
+    data: chatMessages,
+    refetch,
+    isFetching,
+    fulfilledTimeStamp,
+  } = useGetChatMessagesQuery(
+    {
+      chatroomId: selectedCountry?._id,
+      limit,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+      skip: !selectedCountry?._id && isChatBox,
+    }
+  );
+
   const menuPortalTarget =
     typeof document !== "undefined" ? document.body : undefined;
   const selectStyles = useMemo(
@@ -121,25 +173,10 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     []
   );
 
-  const sanitizeMessageHtml = (html) =>
-    DOMPurify.sanitize(html, {
-      ALLOWED_TAGS: ["b", "i", "em", "strong", "span", "div", "br", "img"],
-      ALLOWED_ATTR: ["style", "class", "data-emoji-id", "alt", "src"],
-    });
-
   const getSelectionSafe = () =>
     typeof window === "undefined" || typeof window.getSelection !== "function"
       ? null
       : window.getSelection();
-
-  const getPlainTextFromHtml = (html) => {
-    if (typeof window === "undefined") {
-      return html.replace(/<[^>]*>/g, "");
-    }
-    const container = document.createElement("div");
-    container.innerHTML = html;
-    return container.textContent ?? "";
-  };
 
   const getClipboardFallbackText = () => {
     if (typeof window === "undefined") {
@@ -176,99 +213,49 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     }
   };
 
-  const insertNodeAtCursor = (node) => {
-    const selection = getSelectionSafe();
-    const editor = editorRef.current;
-    if (!selection || selection.rangeCount === 0 || !editor) {
-      editor?.appendChild(node);
-      placeCaretAtEnd(editor);
-      return;
-    }
-
-    const range = selection.getRangeAt(0);
-    range.deleteContents();
-    range.insertNode(node);
-    range.setStartAfter(node);
-    range.setEndAfter(node);
-    selection.removeAllRanges();
-    selection.addRange(range);
-  };
-
-  const syncEditorContent = () => {
-    const editor = editorRef.current;
-    if (!editor) {
-      return;
-    }
-    const sanitized = sanitizeMessageHtml(editor.innerHTML);
-    const plainTextLength = getPlainTextFromHtml(sanitized).length;
-    if (plainTextLength > MAX_CHARACTERS) {
-      editor.innerHTML = lastValidMessageRef.current;
-      placeCaretAtEnd(editor);
-      return;
-    }
-    if (sanitized !== editor.innerHTML) {
-      editor.innerHTML = sanitized;
-      placeCaretAtEnd(editor);
-    }
-    lastValidMessageRef.current = sanitized;
-    setMessageHtml(sanitized);
-  };
-
-  const resetEditor = () => {
-    if (editorRef.current) {
-      editorRef.current.innerHTML = "";
-    }
-    lastValidMessageRef.current = "";
-    setMessageHtml("");
-  };
-
   const handleButtonClick = (button) => {
     setActiveButton(button);
     // Add any additional logic based on the clicked button if needed
   };
 
-  const currentPlainTextLength = useMemo(
-    () => getPlainTextFromHtml(messageHtml).length,
-    [messageHtml]
-  );
-  const remainingCharacters = Math.max(0, MAX_CHARACTERS - currentPlainTextLength);
+  const remainingCharacters = Math.max(0, MAX_CHARACTERS - message?.length);
 
   const handleSend = () => {
-    const sanitizedMessage = sanitizeMessageHtml(messageHtml);
-    const plainText = getPlainTextFromHtml(sanitizedMessage).trim();
-    const hasCustomEmoji = sanitizedMessage.includes("<img");
-
-    if (!plainText && !hasCustomEmoji) {
-      return;
-    }
-
-    setMessages((prev) => [...prev, sanitizedMessage]);
-    resetEditor();
-  };
-
-  const handleCollapse = () => {
-    dispatch(setChatBoxCollapsed(!isChatBoxCollapsed));
+    socket?.emit(
+      "chatSendMessage",
+      {
+        chatroomId: selectedCountry?._id,
+        message: message,
+      },
+      (res) => {
+        if (res?.status) {
+          setMessage("");
+          scrollableDivRef.current?.scrollTo({
+            top: scrollableDivRef.current.scrollHeight,
+            behavior: "smooth",
+          });
+        } else {
+          toast.error(res?.message || "Failed to send message.");
+        }
+      }
+    );
   };
 
   const handleCountryChange = (option) => {
     if (option) {
+      socket?.emit("leaveRoom", { room: selectedCountry?._id });
+      socket?.emit("joinRoom", { room: option?._id });
       setSelectedCountry(option);
+      setMessages([]);
     }
   };
 
-  const formatCountryOption = ({ label, value }) => (
-    <div className="country-option">
-      <img
-        src={`https://flagcdn.com/w20/${value.toLowerCase()}.png`}
-        alt={`${label} flag`}
-      />
+  const formatCountryOption = ({ label, value, logoURL }) => (
+    <div className="country-option" key={value}>
+      <img src={logoURL?.replace("48x36", "w20")} alt={`${label} flag`} />
       <span>{label}</span>
     </div>
   );
-
-  const handleEditorInput = () => {
-    syncEditorContent();
-  };
 
   const handleEditorKeyDown = (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -280,11 +267,9 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const handleEditorPaste = (event) => {
     event.preventDefault();
     const pastedText =
-      event.clipboardData?.getData("text/plain") ??
-      getClipboardFallbackText();
+      event.clipboardData?.getData("text/plain") ?? getClipboardFallbackText();
     ensureSelectionWithinEditor();
-    insertNodeAtCursor(document.createTextNode(pastedText));
-    syncEditorContent();
+    setMessage((prev) => prev + pastedText);
   };
 
   const toggleEmojiPicker = () => {
@@ -308,32 +293,48 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   };
 
   const handleEmojiSelect = (emojiData) => {
-    const editor = editorRef.current;
-    if (!editor) {
-      return;
-    }
-
-    editor.focus();
-    ensureSelectionWithinEditor();
-
     if (emojiData?.isCustom && emojiData?.imageUrl) {
-      const emojiImage = document.createElement("img");
-      emojiImage.src = emojiData.imageUrl;
-      emojiImage.alt = emojiData.names?.[0] ?? "emoji";
-      emojiImage.setAttribute("data-emoji-id", emojiData.id ?? "custom-emoji");
-      emojiImage.classList.add("custom-emoji");
-      insertNodeAtCursor(emojiImage);
+      setMessage((prev) => prev + ` :${emojiData?.emoji}:`);
     } else {
       const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
       if (!emojiValue) {
         return;
       }
-      insertNodeAtCursor(document.createTextNode(emojiValue));
+      setMessage((prev) => prev + emojiValue);
     }
-
-    syncEditorContent();
   };
-
+  const [trigger] = useLazyGetUsersQuery();
+  const SuggestionMenu = (item, _, __, ___, focused) => (
+    <div
+      className="suggestion-menu"
+      key={item.id}
+      style={{
+        backgroundColor: focused ? "#7AC753" : "#1F1F1F",
+        color: focused ? "#000000" : "#FFFFFF",
+        width: "253px",
+        padding: "8px 10px",
+        wordBreak: "break-all",
+      }}
+    >
+      {item.display}
+    </div>
+  );
+  const fetchSuggestions = (searchString, callback) => {
+    // if (!searchString) return;
+    const payload = { skip: 0, limit: 5 };
+    if (searchString) {
+      payload.searchString = searchString;
+    }
+    trigger(payload).then((res) => {
+      callback(
+        res?.data?.data?.data?.map((item) => ({
+          display: item.name || item.wallet,
+          id: item._id,
+        })) || []
+      );
+      console.log(res?.data?.data?.data, "suggestions");
+    });
+  };
   useEffect(() => {
     if (!isEmojiPickerVisible) return;
 
@@ -351,31 +352,65 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [isEmojiPickerVisible]);
 
-  return (
-    <>
-      {isChatBox ? (
-        <StyledChatBoxContainer
-        className="chatboxmain"
-          isTabletScreen={isTabletScreen}
-          style={{
-            // padding: pathname.includes("/sports")
-            //   ? "0px 16px 64px"
-            //   : "0px 16px 16px",
-            width: isChatBoxCollapsed ? "248px" : "253px",
-          }}
-        >
-          <div className="top-actions-container border-b border-green/30">
-            <div className="chat-trades !hidden">
-              <div
-                className={`btn-chatbox ${
-                  activeButton === "chat" ? "active-btn" : ""
-                }`}
-                onClick={() => handleButtonClick("chat")}
-              >
-                <MSG />
-                Chat
-              </div>
-              {/* <div
+  useEffect(() => {
+    if (countryOptions?.length) {
+      const defaultCountry =
+        countryOptions.find((option) => option.label === DEFAULT_COUNTRY) ??
+        countryOptions[0];
+      setSelectedCountry(defaultCountry);
+      socket?.emit("joinRoom", { room: defaultCountry?._id }); //join default room
+
+      return () => {
+        socket?.emit("leaveRoom", { room: defaultCountry?._id }); //leave room on unmount
+      };
+    }
+  }, [countryOptions, socket]);
+
+  useEffect(() => {
+    if (chatMessages?.data?.data?.length) {
+      setMessages(chatMessages.data.data || []);
+    }
+  }, [chatMessages]);
+
+  useEffect(() => {
+    if (!socket) return;
+    socket.on("chatMessageSent", (data) => {
+      setMessages((prev) => [data, ...prev]);
+    });
+    return () => {
+      socket.off("chatMessageSent");
+    };
+  }, [socket]);
+
+  useEffect(() => {
+    if (isChatBox) {
+      refetch();
+    }
+  }, [isChatBox]);
+
+  return isChatBox ? (
+    <StyledChatBoxContainer
+      className="chatboxmain"
+      isTabletScreen={isTabletScreen}
+      style={{
+        // padding: pathname.includes("/sports")
+        //   ? "0px 16px 64px"
+        //   : "0px 16px 16px",
+        width: isChatBoxCollapsed ? "248px" : "253px",
+      }}
+    >
+      <div className="top-actions-container border-b border-green/30">
+        <div className="chat-trades !hidden">
+          <div
+            className={`btn-chatbox ${
+              activeButton === "chat" ? "active-btn" : ""
+            }`}
+            onClick={() => handleButtonClick("chat")}
+          >
+            <MSG />
+            Chat
+          </div>
+          {/* <div
                 className={`btn-chatbox ${
                   activeButton === "trades" ? "active-btn" : ""
                 }`}
@@ -386,129 +421,161 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                 Trades
                 <ARROW_DOWN className="arrow-icon" />
               </div> */}
-            </div>
+        </div>
 
-            <div className="language-select">
-              <Select
-                classNamePrefix="country-select"
-                value={selectedCountry}
-                options={countryOptions}
-                onChange={handleCountryChange}
-                styles={selectStyles}
-                formatOptionLabel={formatCountryOption}
-                isSearchable
-                menuPortalTarget={menuPortalTarget}
-                placeholder="Select country"
-                // menuIsOpen={true}
-              />
-            </div>
+        <div className="language-select">
+          <Select
+            classNamePrefix="country-select"
+            value={selectedCountry}
+            options={countryOptions}
+            onChange={handleCountryChange}
+            styles={selectStyles}
+            formatOptionLabel={formatCountryOption}
+            isSearchable
+            menuPortalTarget={menuPortalTarget}
+            placeholder="Select country"
+            getOptionValue={(data) => data?._id}
+            // menuIsOpen={true}
+          />
+        </div>
 
-            <SwitchContainer>
-              <div className="container-buttons">
-                {/* <COLLAPSE
+        <SwitchContainer>
+          <div className="container-buttons">
+            {/* <COLLAPSE
                   className={`collapse-icon ${
                     isChatBoxCollapsed ? "collapsed" : ""
                   }`}
                   onClick={handleCollapse}
                 /> */}
-                <button>
-                  <img src={IMAGES.CloseIcon} alt="close" onClick={() => setIsChatBox(false)} />
-                </button>
-                {/* <CROSS
+            <button>
+              <img
+                src={IMAGES.CloseIcon}
+                alt="close"
+                onClick={() => setIsChatBox(false)}
+              />
+            </button>
+            {/* <CROSS
                   className="cross-icon"
                   onClick={() => setIsChatBox(false)}
                 /> */}
-              </div>
-            </SwitchContainer>
           </div>
+        </SwitchContainer>
+      </div>
 
-          {activeButton === "chat" ? (
-            <>
-              {messages.length === 0 ? (
-                <ImagePart>
-                  <p>No Messages Yet</p>
-                </ImagePart>
-              ) : (
-                <div className="chat-messages">
-                  {messages.map((msg, index) => (
-                    <CardMessage
-                      key={index}
-                      rankIcon={RANK_ICON}
-                      playerName={"Alfred"}
-                      messageText={msg}
+      {activeButton === "chat" ? (
+        <>
+          {isFetching ? (
+            <div style={{ height: "100%", width: "100%" }} className="p-2">
+              {Array.from({ length: 10 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="flex-1"
+                  style={{
+                    backgroundColor: "#222324",
+                    padding: "8px",
+                    borderRadius: "8px",
+                    marginBottom: "8px",
+                  }}
+                >
+                  {Array.from({
+                    length: Math.floor(Math.random() * 3) + 1,
+                  }).map(() => (
+                    <Skeleton
+                      height={30}
+                      width={"100%"}
+                      baseColor="#222324"
+                      highlightColor="#355421"
+                      className="mb-1"
+                      duration={0.8}
                     />
                   ))}
                 </div>
-              )}
+              ))}
+            </div>
+          ) : messages.length === 0 ? (
+            <div style={{ height: "100%", width: "100%" }}>
+              <ImagePart>
+                <p>No Messages Yet</p>
+              </ImagePart>
+            </div>
+          ) : (
+            <div
+              className="chat-content"
+              id="chatScrollableDiv"
+              ref={scrollableDivRef}
+            >
+              <InfiniteScroll
+                dataLength={messages?.length || 0}
+                scrollThreshold={0.05}
+                scrollableTarget="chatScrollableDiv"
+                inverse
+                style={{
+                  display: "flex",
+                  flexDirection: "column-reverse",
+                }}
+              >
+                {messages?.map((msg) => (
+                  <CardMessage key={msg?._id} message={msg} />
+                ))}
+              </InfiniteScroll>
+              <div className="flex justify-between px-2 mb-2">
+                <span>{format(new Date(fulfilledTimeStamp), "MMMM")}</span>
+                <span>{format(new Date(fulfilledTimeStamp), "h:m a")}</span>
+              </div>
+            </div>
+          )}
 
-              <div className="chatbox-footer">
-                <div className="flex justify-between items-center gap-2 relative">
-                  <div className="emoji-bx">
-                    <button
-                      type="button"
-                      aria-label="Choose emoji"
-                      className="emoji-button"
-                      onClick={toggleEmojiPicker}
-                      ref={emojiButtonRef}
-                    >
-                      <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
-                    </button>
-                    {isEmojiPickerVisible && (
-                      <div className="emoji-popover" ref={emojiPickerRef}>
-                        <EmojiPicker
-                          lazyLoadEmojis
-                          theme="dark"
-                          width={280}
-                          height={360}
-                          emojiVersion="5.0"
-                          onEmojiClick={handleEmojiSelect}
-                          autoFocusSearch={false}
-                          customEmojis={[
-                            {
-                              names: ['Alice', 'alice in wonderland'],
-                              imgUrl:
-                                'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnRodm5oeWhwczAyenc0MmgycmJxM2gzem43bDVuMG95bm9zejlpaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/144Q1gg0FkTEVG/giphy.gif',
-                              id: 'alice'
-                            },
-                            {
-                              names: ['Dog'],
-                              imgUrl:
-                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.png',
-                              id: 'dog'
-                            },
-                            {
-                              names: ['Hat'],
-                              imgUrl:
-                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.png',
-                              id: 'hat'
-                            },
-                            {
-                              names: ['Vest'],
-                              imgUrl:
-                                'https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png',
-                              id: 'vest'
-                            }
-                          ]}
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <div className="chat-input w-full">
-                    <MessageInput
-                      ref={editorRef}
-                      contentEditable
-                      role="textbox"
-                      aria-multiline="true"
-                      aria-label="Chat message input"
-                      data-placeholder="Type a message..."
-                      suppressContentEditableWarning
-                      spellCheck={false}
-                      onInput={handleEditorInput}
-                      onKeyDown={handleEditorKeyDown}
-                      onPaste={handleEditorPaste}
+          <div className="chatbox-footer">
+            <div className="flex justify-between items-center gap-2 relative">
+              <div className="emoji-bx">
+                <button
+                  type="button"
+                  aria-label="Choose emoji"
+                  className="emoji-button"
+                  onClick={toggleEmojiPicker}
+                  ref={emojiButtonRef}
+                >
+                  <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
+                </button>
+                {isEmojiPickerVisible && (
+                  <div className="emoji-popover" ref={emojiPickerRef}>
+                    <EmojiPicker
+                      lazyLoadEmojis
+                      theme="dark"
+                      width={280}
+                      height={360}
+                      emojiVersion="5.0"
+                      onEmojiClick={handleEmojiSelect}
+                      autoFocusSearch={false}
+                      customEmojis={CUSTOM_EMOJIS}
                     />
                   </div>
-                  {/* <div className="info">
+                )}
+              </div>
+              <div className="chat-input w-full">
+                <MentionsInput
+                  singleLine={false}
+                  forceSuggestionsAboveCursor
+                  aria-multiline="true"
+                  aria-label="Chat message input"
+                  placeholder="Type a message..."
+                  allowSpaceInQuery
+                  onKeyDown={handleEditorKeyDown}
+                  onPaste={handleEditorPaste}
+                  onChange={(e) => setMessage(e.target.value)}
+                  value={message}
+                  maxLength={MAX_CHARACTERS}
+                >
+                  <Mention
+                    trigger="@"
+                    data={fetchSuggestions}
+                    appendSpaceOnAdd
+                    displayTransform={(_, display) => `@${display}`}
+                    renderSuggestion={SuggestionMenu}
+                  />
+                </MentionsInput>
+              </div>
+              {/* <div className="info">
                     <button
                         onClick={handleSend}
                         className="send-button"
@@ -518,84 +585,94 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                         <img src={IMAGES.SendWhite} alt="send" />
                     </button>
                   </div>  */}
-                </div>
-                <div className="chat-bottom-icons mt-4">
-                    <StyledIconSection className="icons-section flex items-center justify-center gap-2">
-                      <div className="icons">
-                        {/* <SETTINGS className="settings" /> */}
-                        <div className="rules-button-wrapper flex items-center justify-center" style={{ position: "relative" }}>
-                          <button
-                            type="button"
-                            className="rules-button"
-                            onClick={toggleRulesModal}
-                            aria-label="View chat rules"
-                          >
-                            <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
-                          </button>
-                          {isRulesModalOpen && (
-                            <StyledRulesModalOverlay className="rules_overlay" onClick={(event) => event.stopPropagation()}>
-                              <div className="rules-modal">
-                                <header className="modal-header">
-                                  <div className="title-group">
-                                    <span role="img" aria-hidden="true">
-                                      📜
-                                    </span>
-                                    <h2>Chat Rules</h2>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    className="close-button"
-                                    onClick={() => setIsRulesModalOpen(false)}
-                                    aria-label="Close"
-                                  >
-                                    <img src={IMAGES.CloseIcon} alt="close" />
-                                  </button>
-                                </header>
-                                <ol className="rules-list">
-                                  {CHAT_RULES.map((rule, index) => (
-                                    <li key={rule}>
-                                      <span className="rule-index">{index + 1}.</span>
-                                      <span className="rule-text">{rule}</span>
-                                    </li>
-                                  ))}
-                                </ol>
-                              </div>
-                            </StyledRulesModalOverlay>
-                          )}
-                        </div>
-                        {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
-                        <img src={IMAGES.Settings} alt="emoji" className="settings" />
-                      </div>
-                      <div className="flex justify-end items-center mt-0">
-                        <p className="info-value mr-0 text-right">{remainingCharacters}</p>
-                      </div> 
-                    </StyledIconSection>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="container-bets">
-              <div class="section-title" style={{ marginBottom: "21px" }}>
-                My Active Bets
-              </div>
-              <div class="active-bets" style={{ padding: "0px 0px 10px" }}>
-                <CANDLE_ICON />
-
-                <div class="text">No Bets Yet</div>
-              </div>
-
-              <div style={{ paddingTop: "25px" }}>
-                <div class="section-title" style={{ marginBottom: "10px" }}>
-                  Market Prices
-                </div>
-                <CryptoFuturesCoins />
-              </div>
             </div>
-          )}
-        </StyledChatBoxContainer>
-      ) : null}
-    </>
-  );
+            <div className="chat-bottom-icons mt-4">
+              <StyledIconSection className="icons-section flex items-center justify-center gap-2">
+                <div className="icons">
+                  {/* <SETTINGS className="settings" /> */}
+                  <div
+                    className="rules-button-wrapper flex items-center justify-center"
+                    style={{ position: "relative" }}
+                  >
+                    <button
+                      type="button"
+                      className="rules-button"
+                      onClick={toggleRulesModal}
+                      aria-label="View chat rules"
+                    >
+                      <img
+                        src={IMAGES.exclamationIcon}
+                        alt="rules"
+                        className="Rules"
+                      />
+                    </button>
+                    {isRulesModalOpen && (
+                      <StyledRulesModalOverlay
+                        className="rules_overlay"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        <div className="rules-modal">
+                          <header className="modal-header">
+                            <div className="title-group">
+                              <span role="img" aria-hidden="true">
+                                📜
+                              </span>
+                              <h2>Chat Rules</h2>
+                            </div>
+                            <button
+                              type="button"
+                              className="close-button"
+                              onClick={() => setIsRulesModalOpen(false)}
+                              aria-label="Close"
+                            >
+                              <img src={IMAGES.CloseIcon} alt="close" />
+                            </button>
+                          </header>
+                          <ol className="rules-list">
+                            {CHAT_RULES.map((rule, index) => (
+                              <li key={rule}>
+                                <span className="rule-index">{index + 1}.</span>
+                                <span className="rule-text">{rule}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      </StyledRulesModalOverlay>
+                    )}
+                  </div>
+                  {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
+                  <img src={IMAGES.Settings} alt="emoji" className="settings" />
+                </div>
+                <div className="flex justify-end items-center mt-0">
+                  <p className="info-value mr-0 text-right">
+                    {remainingCharacters}
+                  </p>
+                </div>
+              </StyledIconSection>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="container-bets">
+          <div class="section-title" style={{ marginBottom: "21px" }}>
+            My Active Bets
+          </div>
+          <div class="active-bets" style={{ padding: "0px 0px 10px" }}>
+            <CANDLE_ICON />
+
+            <div class="text">No Bets Yet</div>
+          </div>
+
+          <div style={{ paddingTop: "25px" }}>
+            <div class="section-title" style={{ marginBottom: "10px" }}>
+              Market Prices
+            </div>
+            <CryptoFuturesCoins />
+          </div>
+        </div>
+      )}
+    </StyledChatBoxContainer>
+  ) : null;
 };
 
 export default ChatBox;
