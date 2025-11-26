@@ -283,7 +283,23 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   };
 
   const toggleEmojiPicker = () => {
-    setIsEmojiPickerVisible((prev) => !prev);
+    setIsEmojiPickerVisible((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsRulesModalOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const toggleRulesModal = () => {
+    setIsRulesModalOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsEmojiPickerVisible(false);
+      }
+      return next;
+    });
   };
 
   const handleEmojiSelect = (emojiData) => {
@@ -506,7 +522,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                           <button
                             type="button"
                             className="rules-button"
-                            onClick={() => setIsRulesModalOpen((prev) => !prev)}
+                            onClick={toggleRulesModal}
                             aria-label="View chat rules"
                           >
                             <img src={IMAGES.exclamationIcon} alt="rules" className="Rules" />
