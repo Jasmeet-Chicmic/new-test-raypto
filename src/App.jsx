@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
 
 //components
 import HomeAppBar from "./components/home/header/AppBar";
@@ -65,6 +65,8 @@ import Dice from "./components/Pages/Casino/Dice";
 import Limbo from "./components/Pages/Casino/Limbo";
 import ChatBox from "./components/home/ChatBox/ChatBox";
 import { setChatBoxOpen } from "./store/slices/uiSlice";
+import CasinoNavigationLayout from "./components/Pages/Casino/CasinoNavigationLayout";
+import { CASINO_NAVIGATION_ROUTES } from "./constants/routes";
 
 import { AppKitProvider } from "./providers/AppKitProvider";
 import { ToastContainer } from "react-toastify";
@@ -88,6 +90,8 @@ const routesSportsLayout = [
 ];
 
 const routesBets = [{ path: "/my-bets", component: MyBets }];
+
+const CASINO_NAVIGATION_PATHS = new Set(CASINO_NAVIGATION_ROUTES);
 
 const routesContentLayout = [
   { path: "/", component: HomeAppBar },
@@ -137,6 +141,13 @@ const routesContentLayout = [
 
 ];
 
+const casinoNavigationRoutes = routesContentLayout.filter((route) =>
+  CASINO_NAVIGATION_PATHS.has(route.path)
+);
+const standardContentRoutes = routesContentLayout.filter(
+  (route) => !CASINO_NAVIGATION_PATHS.has(route.path)
+);
+
 const routesAccountLayout = [
   { path: "/account/profile", component: Profile },
   { path: "/account/balances", component: BalancesPage },
@@ -145,6 +156,12 @@ const routesAccountLayout = [
   { path: "/account/withdrawals/:tab", component: Withdrawals },
   { path: "/account/settings", component: Settings },
 ];
+
+const ContentLayoutWrapper = ({ isTabletScreen }) => (
+  <ContentLayout isTabletScreen={isTabletScreen}>
+    <Outlet />
+  </ContentLayout>
+);
 
 function App() {
   const dispatch = useAppDispatch();
@@ -173,18 +190,26 @@ function App() {
           </Routes>
 
           <Routes>
-
-            {routesContentLayout.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={
-                  <ContentLayout isTabletScreen={isTabletScreen}>
-                    <route.component />
-                  </ContentLayout>
-                }
-              />
-            ))}
+            <Route
+              element={<ContentLayoutWrapper isTabletScreen={isTabletScreen} />}
+            >
+              <Route element={<CasinoNavigationLayout />}>
+                {casinoNavigationRoutes.map((route) => (
+                  <Route
+                    key={route.path}
+                    path={route.path}
+                    element={<route.component />}
+                  />
+                ))}
+              </Route>
+              {standardContentRoutes.map((route) => (
+                <Route
+                  key={route.path}
+                  path={route.path}
+                  element={<route.component />}
+                />
+              ))}
+            </Route>
           </Routes>
 
           <Routes>
