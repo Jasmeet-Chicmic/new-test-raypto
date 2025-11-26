@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import * as Yup from "yup";
 
 // assest
@@ -15,9 +15,22 @@ import { ReactComponent as CHECKMARK } from "../../../../assets/images/checkmark
 import SwitchToggle from "../../../Common/SwitchToggle/SwitchToggle";
 import AccountPageTitle from "../Common/AccountPageTitle";
 import UserContainer from "./UserContainer";
+import ProfileDetailsForm from "./ProfileDetailsForm";
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
+import { setWalletProfile } from "../../../../store/slices/walletSlice";
+import { useAppKitAccount } from "@reown/appkit/react";
+import { markWalletProfileAsSkipped } from "../../../../utils/walletProfileStorage";
 
 const Profile = () => {
+  const dispatch = useAppDispatch();
+  const { address } = useAppKitAccount();
   const [toastMessage, setToastMessage] = useState("");
+  const [localProfileDetails, setLocalProfileDetails] = useState({
+    name: "",
+    email: "",
+    phoneNumber: "",
+  });
+  const [isSavingProfileDetails, setIsSavingProfileDetails] = useState(false);
 
   const displayToast = (message) => {
     setToastMessage(message);
@@ -30,6 +43,42 @@ const Profile = () => {
 
   const [useRollbotAsAvatar, setUseRollbotAsAvatar] = useState(false);
   const [isPrivateProfile, setIsPrivateProfile] = useState(false);
+
+  const walletProfile = useAppSelector((state) => {
+    if (!address) return null;
+    return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
+  });
+
+  const profileDetailsValues = useMemo(() => {
+    if (walletProfile) {
+      return {
+        name: walletProfile.name ?? "",
+        email: walletProfile.email ?? "",
+        phoneNumber: walletProfile.phoneNumber ?? "",
+      };
+    }
+
+    return localProfileDetails;
+  }, [walletProfile, localProfileDetails]);
+
+  const handleProfileDetailsSubmit = async (values) => {
+    setIsSavingProfileDetails(true);
+    try {
+      if (address) {
+        dispatch(
+          setWalletProfile({
+            address,
+            profile: values,
+          })
+        );
+        markWalletProfileAsSkipped(address);
+      }
+      setLocalProfileDetails(values);
+      displayToast("Profile details saved.");
+    } finally {
+      setIsSavingProfileDetails(false);
+    }
+  };
 
   // Validation schema for the username field
   const usernameValidationSchema = Yup.object().shape({
@@ -56,6 +105,15 @@ const Profile = () => {
       <AccountPageTitle icon={USER} title="Profile" />
 
       <UserContainer />
+      <div className="section-container">
+        <h3 className="section-title">Profile Details</h3>
+        <ProfileDetailsForm
+          initialValues={profileDetailsValues}
+          onSubmit={handleProfileDetailsSubmit}
+          isSubmitting={isSavingProfileDetails}
+          submitLabel="Save Details"
+        />
+      </div>
       <div className="section-container">
         <h3 className="section-title">Profile Settings</h3>
         <form onSubmit={formik.handleSubmit}>

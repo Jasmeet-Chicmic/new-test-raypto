@@ -10,7 +10,7 @@ import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { clearWalletProfile, setWalletProfile } from "../../../store/slices/walletSlice";
 import { setLoggedIn } from "../../../store/slices/uiSlice";
 import { clearAuthToken } from "../../../store/slices/authSlice";
-const PROFILE_SKIPPED_KEY = "wallet_profile_skipped";
+import { isWalletProfileSkipped, markWalletProfileAsSkipped } from "../../../utils/walletProfileStorage";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount({});
@@ -33,29 +33,14 @@ const WalletConnectionModal = ({ buttonText }) => {
   // Check if profile was skipped for current wallet address
   const checkProfileSkipped = (walletAddress) => {
     if (!walletAddress) return false;
-    try {
-      const skippedWallets = JSON.parse(localStorage.getItem(PROFILE_SKIPPED_KEY) || "[]");
-      return skippedWallets.includes(walletAddress.toLowerCase());
-    } catch (error) {
-      console.error("Error reading profile skipped state:", error);
-      return false;
-    }
+    return isWalletProfileSkipped(walletAddress);
   };
 
-  // Mark profile as skipped for current wallet address
+  // Mark profile as skipped/completed for current wallet address
   const markProfileAsSkipped = (walletAddress) => {
     if (!walletAddress) return;
-    try {
-      const skippedWallets = JSON.parse(localStorage.getItem(PROFILE_SKIPPED_KEY) || "[]");
-      const addressLower = walletAddress.toLowerCase();
-      if (!skippedWallets.includes(addressLower)) {
-        skippedWallets.push(addressLower);
-        localStorage.setItem(PROFILE_SKIPPED_KEY, JSON.stringify(skippedWallets));
-      }
-      setProfileSkipped(true);
-    } catch (error) {
-      console.error("Error saving profile skipped state:", error);
-    }
+    markWalletProfileAsSkipped(walletAddress);
+    setProfileSkipped(true);
   };
 
   const handleLogin = useCallback(
@@ -222,6 +207,7 @@ const WalletConnectionModal = ({ buttonText }) => {
         onClose={handleSkipProfile}
         onSubmit={handleProfileSubmit}
         isSubmitting={isProfileSubmitting}
+        initialValues={walletProfile}
       />
     </>
   );
