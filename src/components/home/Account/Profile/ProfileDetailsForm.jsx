@@ -99,7 +99,7 @@ const ProfileDetailsForm = ({
       )}
 
       <div className="flex flex-col gap-3 flex-wrap pt-2 items-end justify-center">
-        <div className="flex items-center justify-end gap-3 flex-wrap">
+        <div className="flex items-center justify-end gap-3 flex-nowrap">
           {showSkip && (
             <button
               type="button"

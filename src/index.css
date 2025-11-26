@@ -23,9 +23,7 @@
   --ladyimg: 304px;
   --slideheight: inherit;
   --timer-width: clamp(0.75rem, 3.889vw, 3.5rem) !important;
-  ;
-  --timer-height: clamp(0.75rem, 3.889vw, 3.5rem) !important;
-  ;
+  --timer-height: clamp(0.75rem, 3.889vw, 3.5rem) !important; 
 }
 
 body {
@@ -341,6 +339,7 @@ html {
   padding: 10px 20px;
   background: linear-gradient(90deg, #222b20 0%, #2c4928 50%, #2b4333 100%);
   border-radius: 6px;
+  justify-content: center;
   margin: 0px;
   cursor: pointer !important;
   border: none !important;
@@ -1493,9 +1492,10 @@ body:has(.rules-button-wrapper > div) #tidio-chat {
 }
 
 .emoji-popover {
-  right: -7px;
+  right: 0px;
   bottom: 40px;
   position: absolute;
+  max-width: 210px;
 }
 
 .mobile-bottom-navbar {
@@ -1668,6 +1668,7 @@ body:has(.notifications-panel)::after{
 
 .mainbanner.desktop-slider {
   margin: 0 -25px;
+  aspect-ratio: 981 / 395;
 }
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
@@ -1697,6 +1698,16 @@ body:has(.notifications-panel)::after{
   bottom: calc(100% - 80%);
   margin: 0px !important;
 }
+
+/* Emoji */
+.emoji-bx .EmojiPickerReact{
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px); 
+  border-radius: 6px;
+}
+
 
 
 /* Responsive  */
@@ -1729,7 +1740,7 @@ body:has(.notifications-panel)::after{
 
 @media screen and (max-width: 1280.98px) {
   .custom-container {
-    max-width: 90%;
+    /* max-width: 90%; */
   }
 
   .timerbx {
@@ -1792,7 +1803,7 @@ body:has(.notifications-panel)::after{
   }
 
   .custom-container {
-    max-width: 95%;
+    /* max-width: 95%; */
   }
 
   .slider-main.desktop-layout {
@@ -2051,7 +2062,7 @@ body:has(.notifications-panel)::after{
 
   /* Slider Ends */
   .custom-container {
-    max-width: 90%;
+    /* max-width: 90%; */
   }
 
   .bet-header-main .leaderboard-home {
@@ -2172,7 +2183,7 @@ body:has(.notifications-panel)::after{
 
   /* Slider Ends */
   .custom-container {
-    max-width: 90%;
+    /* max-width: 90%; */
   }
 
   .payment-icons img {
@@ -2283,7 +2294,7 @@ body:has(.notifications-panel)::after{
 
   /* Slider Ends */
   .custom-container {
-    max-width: 90%;
+    /* max-width: 90%; */
   }
 
   .payment-icons {
