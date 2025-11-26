@@ -314,7 +314,7 @@ const promoSlides = [
 ];
 const promoSlidesForMobile = [
   {
-    id: "1",
+    id: "mobile-1",
     cards: [
       {  
         id: "lady",
@@ -334,7 +334,7 @@ const promoSlidesForMobile = [
 
   },
   {
-    id: "1",
+    id: "mobile-2",
     cards: [
       {  
         id: "lady",
@@ -344,7 +344,7 @@ const promoSlidesForMobile = [
 
   },
   {
-    id: "1",
+    id: "mobile-3",
     cards: [
       {  
         id: "lady",
@@ -354,7 +354,7 @@ const promoSlidesForMobile = [
 
   },
   {
-    id: "1",
+    id: "mobile-4",
     cards: [
       {  
         id: "lady",
@@ -474,13 +474,22 @@ const CasinoSlider = () => {
   const isMobile = useIsMobile(1024);
   const swiperRef = useRef(null);
 
- const transformedSlides = useMemo(()=>{
-    return  isMobile
-    ?promoSlidesForMobile
-    : promoSlides;
-  },[isMobile])
-  // Transform data for mobile: each card becomes its own slide
-  
+  const transformedSlides = useMemo(() => {
+    return isMobile ? promoSlidesForMobile : promoSlides;
+  }, [isMobile]);
+
+  // Force Swiper to update when slides data changes
+  useEffect(() => {
+    if (swiperRef.current?.swiper) {
+      // Update swiper to reflect new slides
+      swiperRef.current.swiper.update();
+      // Reset to first slide when switching between mobile/desktop
+      swiperRef.current.swiper.slideTo(0, 0);
+      // Update pagination
+      swiperRef.current.swiper.updateSlides();
+      swiperRef.current.swiper.updateSlidesClasses();
+    }
+  }, [transformedSlides, isMobile]);
 
   // Mobile-specific slider configuration
   const mobileSwiperProps = {
@@ -512,6 +521,7 @@ const CasinoSlider = () => {
       className={`slider-wrapper mainbanner ${isMobile ? 'mobile-slider' : 'desktop-slider'}`}
     >
       <Swiper 
+        key={`swiper-${isMobile ? 'mobile' : 'desktop'}-${transformedSlides.length}`}
         ref={swiperRef}
         className="slider-view-in" 
         {...swiperProps}
