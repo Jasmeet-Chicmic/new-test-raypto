@@ -270,9 +270,8 @@ export const ImagePart = styled.div`
   }
 `;
 
-export const MessageInput = styled.input`
+export const MessageInput = styled.div`
   display: flex;
-  -webkit-box-align: center;
   align-items: center;
   min-height: 40px;
   width: 100%;
@@ -282,10 +281,28 @@ export const MessageInput = styled.input`
   background: rgba(15, 17, 26, 0.55);
   transition: background 0.1s ease 0s;
   position: relative;
-  height: auto;
   margin: 0 auto;
   color: #fff;
   margin-top: auto;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  font-size: 14px;
+
+  &[data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(177, 182, 198, 0.6);
+    pointer-events: none;
+  }
+
+  img.custom-emoji {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    display: inline-block;
+    margin: 0 1px;
+  }
 `;
 
 export const StyledIconSection = styled.div`
