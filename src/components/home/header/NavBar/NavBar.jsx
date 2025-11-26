@@ -29,7 +29,6 @@ const NavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
-  const { isConnected } = useAppKitAccount();
   return (
     <>
     <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
@@ -113,7 +112,7 @@ const NavBar = () => {
               
 
               <div className="centerbx mx-4 lg:mx-0">
-                {isConnected &&
+                {isLoggedIn &&
                   <div className="wallet-currency">
                     <WalletDropdownButton />
                   </div>
@@ -127,12 +126,12 @@ const NavBar = () => {
                           {!isTabletScreen && <div className="header-search">
                             <SearchModal className="search-btn" />
                           </div>}
-                          {!isTabletScreen && isConnected &&
+                          {!isTabletScreen && isLoggedIn &&
                             <div className="notifications hidden lg:block">
                               <NotificationButton />
                             </div>
                           } 
-                          {isConnected &&
+                          {isLoggedIn &&
                             <div className="profile-details">
                               <AccountButton dropdownPlacement="top" />
                             </div>
@@ -141,7 +140,7 @@ const NavBar = () => {
                   </>
                 {/* )} */}
                 <div className="flex lg:items-center lg:justify-center ms-4  lg:flex">
-                    {isConnected &&
+                    {isLoggedIn &&
                       <div className="chatbox-btn">
                         <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                             {/* <MESSAGE_ICON /> */}
