@@ -4,6 +4,10 @@ export const ROUTES = {
   KENO: "/games/casino/keno",
   DICE: "/games/casino/dice",
   LIMBO: "/games/casino/limbo",
+  RAYPTO_ORIGINALS: "/raypto-originals",
+  BONUS_BATTLES: "/bonus-battles",
+  LIVE_CASINO: "/live-casino",
+  WITH_SIDEBETS: "/with-sidebets",
 };
 
 const env = (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env;
