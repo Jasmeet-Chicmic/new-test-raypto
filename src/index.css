@@ -289,7 +289,7 @@ html {
   /* max-width: 1170px; */
   /* max-width: 90%; */
   max-width: 1110px;
-  padding: 0 30px;
+  padding: 0 15px;
   margin: 0 auto;
 }
 
@@ -2402,13 +2402,14 @@ body:has(.notifications-panel)::after{
 
   /* Slider Ends */
 
-  .payment-icon {
-    max-width: 26px;
-  }
+.payment-icon {
+  max-width: 26px;
+}
 }
 
 .chat-content {
   flex: 1;
+  padding: 0 15px;
   display: flex;
   align-self: center;
   justify-content: flex-start;
@@ -2416,4 +2417,31 @@ body:has(.notifications-panel)::after{
   overflow: auto;
   width: 100%;
   overscroll-behavior: contain;
+}
+.chat-input textarea:focus {
+  outline: none;
+}
+.chat-input{
+  background: rgba(0,0,0,0.4);
+  border-radius: 5px;
+  overflow: auto;
+  color: #97B588;
+  font-size: 14px;
+  padding: 12px 45px 12px 16px;
+}
+.chat-input > div{
+  max-height: 50px !important;
+}
+.chat-input > div > div{
+  max-height: 50px !important;
+}
+.chat-input > div > div > div {
+  max-height: 50px !important;
+}
+.chat-input textarea {
+  max-height: 44px !important;
+  overflow: auto !important;
+}
+.chat-input:focus{
+  outline: 2px solid rgba(112, 208, 40, 1) !important;
 }

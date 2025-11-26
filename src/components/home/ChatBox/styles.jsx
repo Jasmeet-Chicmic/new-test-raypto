@@ -491,7 +491,24 @@ export const StyledCardMessage = styled.div`
     text-transform: none;
     margin-bottom:8px;
     word-break: break-all;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    word-break: break-all;
+    white-space: nowrap;
+    img {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .user-reference{
+      color: #7AC753;
+    }
   }
+  
 `;
 
 export const StyledRulesModalOverlay = styled.div`
