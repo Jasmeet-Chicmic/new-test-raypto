@@ -124,7 +124,7 @@ export const SECTIONS = [
         isOpenedDropdown: true,
         sidebarUrl: "/casino8",
         dropdownOptions: [
-          { icon: IMAGES_ALIAS.SidebarSlots, text: "Slots", sidebarUrl: "/casino9" },
+          { icon: IMAGES_ALIAS.SidebarSlots, text: "Slots", sidebarUrl: ROUTES.SLOTS },
           { icon: IMAGES_ALIAS.Table, text: "Table", sidebarUrl: "/casino10" },
           { icon: IMAGES_ALIAS.Live, text: "Live", sidebarUrl: "/casino11" },
           { icon: IMAGES_ALIAS.Lottery, text: "Lottery", sidebarUrl: "/casino12" },

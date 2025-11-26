@@ -10,6 +10,15 @@ export const ROUTES = {
   WITH_SIDEBETS: "/with-sidebets",
   SLOTS: "/slots",
   GAME_SHOWS: "/game-shows",
+  CASINO9: "/casino9",
+  CASINO10: "/casino10",
+  CASINO11: "/casino11",
+  CASINO12: "/casino12",
+  CASINO13: "/casino13",
+  CASINO14: "/casino14",
+  CASINO15: "/casino15",
+  CASINO8:"/casino8",
+  // SLOTS: "/slots",
 };
 
 export const CASINO_NAVIGATION_ROUTES = [
