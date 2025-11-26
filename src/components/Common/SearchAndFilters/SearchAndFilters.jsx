@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   COLLECTION_OPTIONS,
@@ -20,6 +20,7 @@ import {
   setSelectedTrait,
   resetSearchState,
 } from "../../../store/slices/searchSlice";
+import { NAVIGATION_LABEL_MAP } from "../../../constants/navigationButtons";
 
 const SearchAndFilters = ({
   hasSwitchToggle = false,
@@ -35,8 +36,20 @@ const SearchAndFilters = ({
 }) => {
   const dispatch = useAppDispatch();
   const selectedOption = useAppSelector((state) => state.ui.selectedOption);
-  const searchState = useAppSelector((state) => state.search);
 
+  const placeholderLabel = useMemo(() => {
+    if (selectedOption && NAVIGATION_LABEL_MAP[selectedOption]) {
+      return NAVIGATION_LABEL_MAP[selectedOption];
+    }
+
+    if (selectedOption) {
+      return selectedOption.replace(/[^a-zA-Z]/g, " ").split("-").join(" ").trim();
+    }
+
+    return "option";
+  }, [selectedOption]);
+  const searchState = useAppSelector((state) => state.search);
+  
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -102,10 +115,8 @@ const SearchAndFilters = ({
       <SearchInput
         className="search-filters-input"
         type="text"
-        // placeholder={`Search ${
-        //   selectedOption?.replace(/[^a-zA-Z]/g, " ")?.split("-") || " option"
-        // }`}
-        placeholder="Search"
+        placeholder={`Search ${placeholderLabel}`}
+        // placeholder="Search"
         value={searchState.searchQuery}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
       />

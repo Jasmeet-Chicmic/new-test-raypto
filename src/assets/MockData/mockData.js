@@ -62,6 +62,7 @@ import KENO_COVER_IMG from "../../assets/images/keno-cover.avif";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
 import { ROUTES } from "../../constants/routes.ts";
 import IMAGES_ALIAS from "../images.js";
+import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../utils/constants.js";
 export const SECTIONS = [
   {
     name: "PLAY RAYPTO GAMES",
@@ -263,11 +264,19 @@ const cardsArray = [
   //   path: ROUTES.KENO,
   // },
   {
+    id: 5,
+    name: "Keno",
+    img: IMAGES_ALIAS.KenoCover,
+    subcategories: ["Original"],
+    path: ROUTES.KENO,
+    isDisabled: false,
+  },
+  {
     id: 3,
     name: "Dice",
     img: IMAGES_ALIAS.DiceCover,
     subcategories: ["Original"],
-    path: ROUTES.BLACKJACK,
+    path: ROUTES.DICE,
     isDisabled: false,
   },
   {
@@ -277,14 +286,6 @@ const cardsArray = [
     subcategories: ["Original"],
     path: ROUTES.CRASH,
     isDisabled: true,
-  },
-  {
-    id: 5,
-    name: "Keno",
-    img: IMAGES_ALIAS.KenoCover,
-    subcategories: ["Original"],
-    path: ROUTES.DAILY_LOTTERY,
-    isDisabled: false,
   },
   {
     id: 6,
@@ -330,8 +331,8 @@ const cardsArray = [
 
 const cardsArray1 = [...cardsArray];
 for (let i = 0; i < 5; i++) {
-  cardsArray1.push(...cardsArray.slice(1));
-  cardsArray1.push(...cardsArray.slice(1));
+  cardsArray1.push(...cardsArray.slice(NUMBER_OF_CASINO_GAMES_ENABLED));
+  cardsArray1.push(...cardsArray.slice(NUMBER_OF_CASINO_GAMES_ENABLED));
 }
 export const DATA_CONTENT = {
   categories: [
