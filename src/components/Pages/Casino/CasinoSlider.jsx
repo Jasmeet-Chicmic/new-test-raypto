@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
+import { Pagination, Autoplay } from "swiper/modules";
 import styled from "styled-components";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import "swiper/css";
@@ -511,6 +511,7 @@ const CasinoSlider = () => {
 
   // Mobile-specific slider configuration
   const mobileSwiperProps = {
+   
     slidesPerView: 1,
     spaceBetween: 16,
     watchSlidesProgress: true,
@@ -519,17 +520,18 @@ const CasinoSlider = () => {
       clickable: true,
       dynamicBullets: true,
     },
-    modules: [Pagination],
+    modules: [Pagination, Autoplay],
   };
 
   // Desktop slider configuration
   const desktopSwiperProps = {
+   
     slidesPerView: 1,
     spaceBetween: 24,
     pagination: {
       clickable: true,
     },
-    modules: [Pagination],
+    modules: [Pagination, Autoplay],
   };
 
   const swiperProps = isMobile ? mobileSwiperProps : desktopSwiperProps;
@@ -543,6 +545,11 @@ const CasinoSlider = () => {
         ref={swiperRef}
         className="slider-view-in" 
         {...swiperProps}
+        autoplay={{
+          delay: 1000,
+          disableOnInteraction: false,
+        }}
+        
       >
         {transformedSlides.map((slide) => (
           <SwiperSlide 

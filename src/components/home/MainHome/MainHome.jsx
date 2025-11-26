@@ -28,8 +28,7 @@ const MainHome = ({ update }) => {
     <>
       {/* <div className="space-page-left"></div>   */}
       <div >
-      <CasinoPageLayout
-      >
+   
         <div>
    
         
@@ -91,7 +90,7 @@ const MainHome = ({ update }) => {
         {/* table view */}
 
         </div>
-        </CasinoPageLayout>
+  
 
       </div>
     </>

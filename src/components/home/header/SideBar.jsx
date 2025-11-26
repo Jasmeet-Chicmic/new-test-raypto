@@ -141,6 +141,13 @@ const SideBar = () => {
                   const optionKey = `${sectionIndex}-${optionIndex}-${option.text}`;
                   const usesCasinoButton = Boolean(option.useCasinoToggleButton);
                   const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
+                  
+                  // Hide "Game category" option when its dropdown is closed
+                  const isGameCategory = sectionIndex === 0 && optionIndex === 1;
+                  if (isGameCategory && !option.isOpenedDropdown) {
+                    return null;
+                  }
+                  
                   const shouldRenderDropdown =
                     option.isOpenedDropdown &&
                     option.dropdownOptions &&
@@ -162,9 +169,33 @@ const SideBar = () => {
 
                   const handleCasinoButtonClick = () => {
                     handleOptionSelection();
-                    if (!option.isOpenedDropdown) {
-                      handleToggle();
+                    
+                    // Update both Casino and Game category dropdowns in a single state update
+                    const updatedSections = [...sections];
+                    const newCasinoDropdownState = !option.isOpenedDropdown;
+                    updatedSections[sectionIndex].options[optionIndex].isOpenedDropdown = newCasinoDropdownState;
+                    
+                    // Handle selectedSubOption logic for Casino option
+                    const selectedSubOption = option.selectedSubOption;
+                    if (selectedSubOption !== null && !newCasinoDropdownState) {
+                      updatedSections[sectionIndex].selectedOption = option.sidebarUrl;
+                      dispatch(setSelectedOption(option.sidebarUrl));
+                    } else if (selectedSubOption !== null && newCasinoDropdownState) {
+                      updatedSections[sectionIndex].selectedOption = null;
                     }
+                    
+                    // Toggle "Game category" dropdown in sync with Casino toggle
+                    const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
+                    const currentSection = sections[sectionIndex];
+                    if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
+                      const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
+                      if (gameCategoryOption && gameCategoryOption.hasDropdown) {
+                        updatedSections[sectionIndex].options[gameCategoryOptionIndex].isOpenedDropdown = newCasinoDropdownState;
+                      }
+                    }
+                    
+                    setSections(updatedSections);
+                    
                     if (location.pathname !== option.sidebarUrl) {
                       navigate(option.sidebarUrl);
                     }

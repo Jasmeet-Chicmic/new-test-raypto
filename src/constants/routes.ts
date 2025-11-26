@@ -22,9 +22,8 @@ export const CASINO_NAVIGATION_ROUTES = [
   ROUTES.BONUS_BATTLES,
 ];
 
-const env = (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env;
-
-export const API_BASE_URL = env.VITE_API_BASE_URL || "https://api.example.com";
+// @ts-expect-error - import.meta.env is available in Vite but TypeScript types may not be configured
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://api.example.com";
 
 export const SOCKET_EVENTS = {
   CONNECT: "connect",
