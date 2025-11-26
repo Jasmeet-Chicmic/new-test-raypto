@@ -161,12 +161,14 @@ const NavBar = () => {
  
         </div>
       </div>
+      </div>
     </StyledNavBar>
     <ChatBox
         className="chat-box-modal"
         isChatBox={isChatBoxOpen}
         setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
       />
+     
     </>
   );
 };
