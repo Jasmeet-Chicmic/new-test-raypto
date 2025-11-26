@@ -480,7 +480,7 @@ export const StyledCardMessage = styled.div`
 
   .message {
     vertical-align: middle;
-    line-height: 15px;
+    line-height: 17px;
     font-weight: 600;
     font-style: normal;
     font-size: 12px;
@@ -492,13 +492,13 @@ export const StyledCardMessage = styled.div`
     margin-bottom:8px;
     word-break: break-all;
     display: flex;
-    gap: 5px;
+    gap: 2px;
     flex-wrap: wrap;
     word-break: break-all;
     white-space: nowrap;
     img {
-        width: 20px;
-        height: 20px;
+        width: 16px;
+        height: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -506,6 +506,7 @@ export const StyledCardMessage = styled.div`
     }
     .user-reference{
       color: #7AC753;
+      line-height: 17px;
     }
   }
   

@@ -542,7 +542,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     <EmojiPicker
                       lazyLoadEmojis
                       theme="dark"
-                      width={280}
+                      width={220}
                       height={360}
                       emojiVersion="5.0"
                       onEmojiClick={handleEmojiSelect}

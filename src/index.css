@@ -1506,7 +1506,7 @@ body:has(.rules-button-wrapper > div) #tidio-chat {
 
 .emoji-popover {
   right: 0px;
-  bottom: 40px;
+  bottom: 60px;
   position: absolute;
   max-width: 210px;
 }
@@ -1721,7 +1721,12 @@ body:has(.notifications-panel)::after{
   border-radius: 6px;
 }
 
-
+.content-wrapper a .active.with-icon img{
+  filter: invert(1) !important;
+}
+.content-wrapper a .with-icon img{
+  filter: invert(74%) sepia(37%) saturate(676%) hue-rotate(66deg) brightness(92%) contrast(92%) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
+}
 
 /* Responsive  */
 @media screen and (max-width:1800.98px) {
