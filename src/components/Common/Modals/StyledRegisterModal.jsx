@@ -28,10 +28,12 @@ export const StyledRegisterModal = styled.div`
       filter: brightness(110%);
     }
     span{
-      font-weight: 800;
+      font-weight: 700;
       font-style: normal;
       font-size: 16px;
       color: #FFFFFF;
+      text-transform: none;
+      letter-spacing: 0px;
       text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     }
   }
