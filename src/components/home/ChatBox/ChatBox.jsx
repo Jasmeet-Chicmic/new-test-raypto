@@ -48,7 +48,6 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
   const { isTabletScreen, isChatBoxCollapsed } = useAppSelector((state) => state.ui);
 
   const editorRef = useRef(null);
-  const [message, setMessage] = useState(""); // Track the input message
   const lastValidMessageRef = useRef("");
   const [messageHtml, setMessageHtml] = useState(""); // Track the rich-text message
   const [messages, setMessages] = useState([]); // Store chat messages
@@ -227,6 +226,12 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
     setActiveButton(button);
     // Add any additional logic based on the clicked button if needed
   };
+
+  const currentPlainTextLength = useMemo(
+    () => getPlainTextFromHtml(messageHtml).length,
+    [messageHtml]
+  );
+  const remainingCharacters = Math.max(0, MAX_CHARACTERS - currentPlainTextLength);
 
   const handleSend = () => {
     const sanitizedMessage = sanitizeMessageHtml(messageHtml);
@@ -562,7 +567,7 @@ const ChatBox = ({ isChatBox, setIsChatBox }) => {
                         <img src={IMAGES.Settings} alt="emoji" className="settings" />
                       </div>
                       <div className="flex justify-end items-center mt-0">
-                        <p className="info-value mr-0 text-right">{MAX_CHARACTERS - message?.length}</p>
+                        <p className="info-value mr-0 text-right">{remainingCharacters}</p>
                       </div> 
                     </StyledIconSection>
                 </div>
