@@ -15,7 +15,6 @@ const Blackjack = () => {
   const category = "Casino";
   const subcategory = "BLACKJACK";
 
-  const { isConnected } = useAppKitAccount();
 
   return (
     <StyledPageContainer>
