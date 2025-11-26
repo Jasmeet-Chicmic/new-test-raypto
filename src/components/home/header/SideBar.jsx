@@ -18,6 +18,14 @@ import IMAGES from "../../../assets/images";
 import { ROUTES } from "../../../constants/routes";
 import { useLocation, useNavigate } from "react-router-dom";
 import CasinoToggleButton from "./CasinoToggleButton";
+
+const CASINO_DROPDOWN_ALLOWED_ROUTES = [
+  ROUTES.CASINO,
+  ROUTES.RAYPTO_ORIGINALS,
+  ROUTES.BONUS_BATTLES,
+  ROUTES.LIVE_CASINO,
+  ROUTES.WITH_SIDEBETS,
+];
 const SideBar = () => {
   const navigate = useNavigate();
   const [sections, setSections] = useState(SECTIONS);
@@ -25,10 +33,7 @@ const SideBar = () => {
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
   const location = useLocation();
   const isCasinoRoute = useMemo(
-    () => {
-      console.log("location.pathname", location.pathname=='/');
-      return !(location.pathname == '/');
-    },
+    () => CASINO_DROPDOWN_ALLOWED_ROUTES.includes(location.pathname),
     [location.pathname]
   );
 
