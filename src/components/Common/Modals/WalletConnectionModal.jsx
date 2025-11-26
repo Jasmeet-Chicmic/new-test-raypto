@@ -48,7 +48,9 @@ const WalletConnectionModal = ({ buttonText }) => {
         return;
       }
       try {
-        await login({ wallet: walletAddress }).unwrap();
+        const data = await login({ wallet: walletAddress }).unwrap();
+        console.log("login success",data);
+        
         setWalletVerified(true);
         dispatch(setLoggedIn(true));
       } catch (error) {

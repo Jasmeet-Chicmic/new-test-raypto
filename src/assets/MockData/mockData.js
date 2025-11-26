@@ -279,14 +279,14 @@ const cardsArray = [
     path: ROUTES.DICE,
     isDisabled: false,
   },
-  {
-    id: 7,
-    name: "Limbo",
-    img: IMAGES_ALIAS.CrashBanner,
-    subcategories: ["Original"],
-    path: ROUTES.LIMBO,
-    isDisabled: false,
-  },
+  // {
+  //   id: 7,
+  //   name: "Limbo",
+  //   img: IMAGES_ALIAS.CrashBanner,
+  //   subcategories: ["Original"],
+  //   path: ROUTES.LIMBO,
+  //   isDisabled: false,
+  // },
   {
     id: 4,
     name: "Wheel",
