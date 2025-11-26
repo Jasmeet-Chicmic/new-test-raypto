@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Fragment, useMemo, useState } from "react";
 import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg?react";
 
 import { SECTIONS } from "../../../assets/MockData/mockData";
@@ -16,12 +16,21 @@ import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setSelectedOption, setSidebarOpen } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
 import { ROUTES } from "../../../constants/routes";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import CasinoToggleButton from "./CasinoToggleButton";
 const SideBar = () => {
   const navigate = useNavigate();
   const [sections, setSections] = useState(SECTIONS);
   const dispatch = useAppDispatch();
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
+  const location = useLocation();
+  const isCasinoRoute = useMemo(
+    () => {
+      console.log("location.pathname", location.pathname=='/');
+      return !(location.pathname == '/');
+    },
+    [location.pathname]
+  );
 
   const handleDropdownClick = (sectionIndex, optionIndex, sidebarUrl) => {
     const updatedSections = [...sections];
@@ -123,46 +132,80 @@ const SideBar = () => {
               )}
 
               <div className="other-section flex">
-                {section.options.map((option, optionIndex) => (
-                  <>
-                    <SidebarOption
-                      key={optionIndex}
-                      onClick={() =>
-                        handleSidebarOptionClick(
-                          sectionIndex,
-                          optionIndex,
-                          option.sidebarUrl
-                        )
-                      }
-                      onClickDropdown={() =>
-                        handleDropdownClick(
-                          sectionIndex,
-                          optionIndex,
-                          option.sidebarUrl
-                        )
-                      }
-                      {...option}
-                      isActive={option.sidebarUrl === selectedOption}
-                      sidebarUrl={option.sidebarUrl}
-                      isBiggerOption={true}
-                    />
+                {section.options.map((option, optionIndex) => {
+                  const optionKey = `${sectionIndex}-${optionIndex}-${option.text}`;
+                  const usesCasinoButton = Boolean(option.useCasinoToggleButton);
+                  const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
+                  const shouldRenderDropdown =
+                    option.isOpenedDropdown &&
+                    option.dropdownOptions &&
+                    (!usesCasinoButton || isCasinoRoute);
 
-                    {option.isOpenedDropdown && option.dropdownOptions && (
-                      <DropdownOptions
-                        options={option.dropdownOptions}
-                        onSubOptionClick={(subOptionIndex, sidebarUrl) =>
-                          handleDropdownOptionClick(
-                            sectionIndex,
-                            optionIndex,
-                            subOptionIndex,
-                            sidebarUrl
-                          )
-                        }
-                        activeSubOptionIndex={selectedOption}
-                      />
-                    )}
-                  </>
-                ))}
+                  const handleOptionSelection = () =>
+                    handleSidebarOptionClick(
+                      sectionIndex,
+                      optionIndex,
+                      option.sidebarUrl
+                    );
+
+                  const handleToggle = () =>
+                    handleDropdownClick(
+                      sectionIndex,
+                      optionIndex,
+                      option.sidebarUrl
+                    );
+
+                  const handleCasinoButtonClick = () => {
+                    handleOptionSelection();
+                    if (!option.isOpenedDropdown) {
+                      handleToggle();
+                    }
+                    if (location.pathname !== option.sidebarUrl) {
+                      navigate(option.sidebarUrl);
+                    }
+                  };
+
+                  return (
+                    <Fragment key={optionKey}>
+                      {usesCasinoButton ? (
+                        <CasinoToggleButton
+                          isOpen={isOpenCasino}
+                          onClick={handleCasinoButtonClick}
+                        />
+                      ) : (
+                        <SidebarOption
+                          onClick={handleOptionSelection}
+                          onClickDropdown={handleToggle}
+                          {...option}
+                          isActive={option.sidebarUrl === selectedOption}
+                          sidebarUrl={option.sidebarUrl}
+                          isBiggerOption={true}
+                        />
+                      )}
+
+                      {shouldRenderDropdown && (
+                        <div
+                          id={
+                            usesCasinoButton ? "casino-dropdown-options" : undefined
+                          }
+                        >
+                          <DropdownOptions
+                            options={option.dropdownOptions}
+                            onSubOptionClick={(subOptionIndex, sidebarUrl) =>
+                              handleDropdownOptionClick(
+                                sectionIndex,
+                                optionIndex,
+                                subOptionIndex,
+                                sidebarUrl
+                              )
+                            }
+                            activeSubOptionIndex={selectedOption}
+                          />
+                        </div>
+                      )}
+                    </Fragment>
+                  );
+                })}
               </div>
             </div>
           ))}

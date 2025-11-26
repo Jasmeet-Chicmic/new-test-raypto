@@ -53,6 +53,9 @@ const MainHome = ({ update }) => {
           showArrows={false}
           casinoGames={[
             { src: IMAGES.MinesCover, route: ROUTES.MINES, playingCount: 100 },
+            { src: IMAGES.KenoCover, route: ROUTES.KENO, playingCount: 89 },
+            { src: IMAGES.DiceCover, route: ROUTES.DICE, playingCount: 52 },
+            { src: IMAGES.CrashBanner, route: ROUTES.LIMBO, playingCount: 64 },
            
           ]}
         />

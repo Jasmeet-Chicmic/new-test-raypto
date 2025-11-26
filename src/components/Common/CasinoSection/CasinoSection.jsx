@@ -14,12 +14,15 @@ import Slider from "../Slider/Slider";
 import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
 import { ROUTES } from "../../../constants/routes";
+import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../../utils/constants.js";
+
 const casinoImages = [
- {src : IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100},
-  {src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: true, playingCount: 0},
-  {src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: true, playingCount: 0},
-  {src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true, playingCount: 0},
-  {src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true, playingCount: 0},
+  { src: IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100 },
+  { src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: false, playingCount: 89 },
+  { src: IMAGES_ALIAS.CrashBanner, route: ROUTES.LIMBO, disabled: false, playingCount: 64 },
+  { src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: false, playingCount: 52 },
+  { src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true, playingCount: 0 },
+  { src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true, playingCount: 0 },
 ];
 
 const CasinoSection = ({
@@ -35,7 +38,7 @@ const CasinoSection = ({
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
   if(!casinoGames.length) {
-    casinoGames = [...casinoImages,...casinoImages.slice(1)];
+    casinoGames = [...casinoImages,...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED),...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED),...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED)];
   }
  
   

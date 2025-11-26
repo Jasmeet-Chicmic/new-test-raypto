@@ -25,6 +25,21 @@ export const authApi = baseApi.injectEndpoints({
         }
       },
     }),
+    logout: builder.mutation({
+      query: () => ({
+        url: API_ENDPOINTS.AUTH.LOGOUT.url,
+        method: HTTP_METHODS.POST,
+      }),
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(clearAuthToken());
+        } catch (error) {
+          dispatch(clearAuthToken());
+          throw error;
+        }
+      },
+    }),
     getCurrentUser: builder.query({
       query: () => ({
         url: API_ENDPOINTS.AUTH.CURRENT_USER.url,
@@ -36,5 +51,5 @@ export const authApi = baseApi.injectEndpoints({
   overrideExisting: false,
 });
 
-export const { useLoginMutation, useGetCurrentUserQuery } = authApi;
+export const { useLoginMutation, useLogoutMutation, useGetCurrentUserQuery } = authApi;
 

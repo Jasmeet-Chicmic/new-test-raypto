@@ -6,7 +6,12 @@ export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
     baseUrl,
-    prepareHeaders: (headers) => {
+    prepareHeaders: (headers, { getState, endpoint }) => {
+      const token = getState?.().auth?.token;
+      console.log("token",token);
+      if (token) {
+        headers.set("Authorization", `${token}`);
+      }
       return headers;
     },
   }),

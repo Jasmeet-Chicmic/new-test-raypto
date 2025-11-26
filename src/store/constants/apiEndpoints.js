@@ -11,8 +11,16 @@ export const API_ENDPOINTS = {
     LOGIN: {
       url: `${API_VERSION}/user/login`,
     },
+    LOGOUT: {
+      url: `${API_VERSION}/user/logout`,
+    },
     CURRENT_USER: {
       url: `${API_VERSION}/user/me`,
+    },
+  },
+  USER: {
+    UPDATE_PROFILE: {
+      url: `${API_VERSION}/user/update-profile`,
     },
   },
 };

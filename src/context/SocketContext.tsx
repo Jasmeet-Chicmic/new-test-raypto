@@ -14,10 +14,9 @@ const useSocket = () => {
 
 export function SocketProvider({ children }) {
   const [socket, setSocket] = useState(null);
-  // const token = useAppSelector((state) => state.auth?.token);
+  const token = useAppSelector((state) => state.auth?.token);
   // for testing purpose, using a hardcoded token
-  const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MjU1ZGU3NzNjNTRkNTUwM2MzMTU0NCIsInRpbWVzdGFtcCI6MTc2NDA1NjU1MTQwMiwic2Vzc2lvbktleSI6IjJjMWI0NGJiOTRiN2UwNWMwYTI2MGFkZGM4Y2ZmZTc2NjkyNTVkZTc3M2M1NGQ1NTAzYzMxNTQ0IiwiaWF0IjoxNzY0MDU2NTUxfQ.v0ZR1P_gFw4sMVk0gIJBJz1WPsZUPTa2gOw_nAuMbbg";
+
 
   useEffect(() => {
     if (!token) {
