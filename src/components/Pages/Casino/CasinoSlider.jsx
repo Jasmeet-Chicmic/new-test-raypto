@@ -28,7 +28,7 @@ const SliderWrapper = styled.section`
   width: 100%;
   margin: 1.5rem auto 2rem;
   // max-width: 1221px;
-  aspect-ratio: 1221 / 444;
+  aspect-ratio: 1171 / 395;
   .swiper {
     width: 100%;
     height: 100%;
@@ -448,7 +448,7 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
       {limitedCards.map((card, index) => (
         <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
           {card.objectImage && <img src={card.objectImage} className={card.id} alt={card.headline || ""} />}
-          {card.image && <CardImage src={card.image} alt={card.headline || ""} />}
+          {card.image && <CardImage src={card.image} className="bg" alt={card.headline || ""} />}
           <CardContent className="card-content">
             {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 
