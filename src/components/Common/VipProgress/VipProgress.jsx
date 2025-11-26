@@ -24,7 +24,7 @@ const VipProgress = ({
   nextTier = "Platinum V",
   progress = 0.5944,
 }) => {
-  const { address, isConnected } = useAppKitAccount();
+  const { address } = useAppKitAccount();
   const fallbackAddress =
     address && address.length > 10 ? `${address.slice(0, 6)}...${address.slice(-4)}` : address;
 
@@ -33,9 +33,6 @@ const VipProgress = ({
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
 
-  if (!isConnected || !address) {
-    return null;
-  }
 
   const storedProfileName = walletProfile?.name?.trim();
 
