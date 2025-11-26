@@ -27,7 +27,6 @@ const WalletConnectionModal = ({ buttonText }) => {
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
   const {  isLoggedIn } = useAppSelector((state) => state.ui);
-  const [isProfileSubmitting, setProfileSubmitting] = useState(false);
   const [profileSkipped, setProfileSkipped] = useState(false);
 
   // Check if profile was skipped for current wallet address
@@ -155,26 +154,21 @@ const WalletConnectionModal = ({ buttonText }) => {
   };
 
   const handleProfileSubmit = async (values) => {
-    try {
-      setProfileSubmitting(true);
-      setProfileCompleted(true);
-      if (address) {
-        const trimmedProfile = {
-          ...values,
-          name: values.name?.trim() ?? "",
-        };
-        dispatch(
-          setWalletProfile({
-            address,
-            profile: trimmedProfile,
-          })
-        );
-      }
-      markProfileAsSkipped(address);
-      setProfileModalOpen(false);
-    } finally {
-      setProfileSubmitting(false);
+    setProfileCompleted(true);
+    if (address) {
+      const trimmedProfile = {
+        ...values,
+        name: values.name?.trim() ?? "",
+      };
+      dispatch(
+        setWalletProfile({
+          address,
+          profile: trimmedProfile,
+        })
+      );
     }
+    markProfileAsSkipped(address);
+    setProfileModalOpen(false);
   };
 
   const label =
@@ -206,7 +200,6 @@ const WalletConnectionModal = ({ buttonText }) => {
         visible={isProfileModalOpen}
         onClose={handleSkipProfile}
         onSubmit={handleProfileSubmit}
-        isSubmitting={isProfileSubmitting}
         initialValues={walletProfile}
       />
     </>

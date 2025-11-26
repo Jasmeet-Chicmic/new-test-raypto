@@ -171,7 +171,6 @@ const SideBar = () => {
                         <CasinoToggleButton
                           isOpen={isOpenCasino}
                           onClick={handleCasinoButtonClick}
-                          isRouteActive={isCasinoRoute}
                         />
                       ) : (
                         <SidebarOption

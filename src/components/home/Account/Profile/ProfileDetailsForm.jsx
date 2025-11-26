@@ -1,7 +1,8 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import { useUpdateProfileMutation } from "../../../../store/api/userApi";
 
 const DEFAULT_VALUES = {
   name: "",
@@ -27,11 +28,25 @@ const ProfileDetailsForm = ({
     [initialValues]
   );
 
+  const [submissionError, setSubmissionError] = useState("");
+  const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
+
   const formik = useFormik({
     initialValues: formInitialValues,
     enableReinitialize: true,
     onSubmit: async (values, formikHelpers) => {
-      await onSubmit?.(values, formikHelpers);
+      setSubmissionError("");
+      try {
+        const response = await updateProfile(values).unwrap();
+        await onSubmit?.(values, response, formikHelpers);
+      } catch (error) {
+        const message =
+          error?.data?.message ||
+          error?.error ||
+          "Unable to update profile. Please try again.";
+        setSubmissionError(message);
+        throw error;
+      }
     },
   });
 
@@ -79,6 +94,10 @@ const ProfileDetailsForm = ({
         </div>
       </div>
 
+      {submissionError && (
+        <p className="text-sm text-red-400 font-medium">{submissionError}</p>
+      )}
+
       <div className="flex flex-col gap-3 pt-2 items-end justify-center">
         <div className="flex items-center justify-end gap-3 flex-wrap">
           {showSkip && (
@@ -92,10 +111,10 @@ const ProfileDetailsForm = ({
           )}
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isUpdating || formik.isSubmitting}
             className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 whitespace-nowrap"
           >
-            {isSubmitting ? "Saving..." : submitLabel}
+            {isSubmitting || isUpdating || formik.isSubmitting ? "Saving..." : submitLabel}
           </button>
         </div>
       </div>

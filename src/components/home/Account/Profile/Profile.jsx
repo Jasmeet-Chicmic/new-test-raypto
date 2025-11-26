@@ -30,7 +30,6 @@ const Profile = () => {
     email: "",
     phoneNumber: "",
   });
-  const [isSavingProfileDetails, setIsSavingProfileDetails] = useState(false);
 
   const displayToast = (message) => {
     setToastMessage(message);
@@ -62,22 +61,17 @@ const Profile = () => {
   }, [walletProfile, localProfileDetails]);
 
   const handleProfileDetailsSubmit = async (values) => {
-    setIsSavingProfileDetails(true);
-    try {
-      if (address) {
-        dispatch(
-          setWalletProfile({
-            address,
-            profile: values,
-          })
-        );
-        markWalletProfileAsSkipped(address);
-      }
-      setLocalProfileDetails(values);
-      displayToast("Profile details saved.");
-    } finally {
-      setIsSavingProfileDetails(false);
+    if (address) {
+      dispatch(
+        setWalletProfile({
+          address,
+          profile: values,
+        })
+      );
+      markWalletProfileAsSkipped(address);
     }
+    setLocalProfileDetails(values);
+    displayToast("Profile details saved.");
   };
 
   // Validation schema for the username field
@@ -110,7 +104,6 @@ const Profile = () => {
         <ProfileDetailsForm
           initialValues={profileDetailsValues}
           onSubmit={handleProfileDetailsSubmit}
-          isSubmitting={isSavingProfileDetails}
           submitLabel="Save Details"
         />
       </div>
