@@ -6,7 +6,8 @@ import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 import { useNavigate } from "react-router-dom";
-
+import { clearAuthToken } from "../../../store/slices/authSlice";
+    
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
   const { address, isConnected } = useAppKitAccount({});
@@ -22,6 +23,7 @@ const AccountDropdown = ({ placement = "top" }) => {
       .catch(() => null)
       .finally(() => {
         dispatch(setLoggedIn(false));
+        dispatch(clearAuthToken());
         handleClose();
       });
   };
