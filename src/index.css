@@ -191,7 +191,7 @@ html {
 }
 
 .chatbox-footer {
-  position: absolute;
+  /* position: absolute; */
   bottom: 0px;
   width: 100%;
   padding: 16px;
@@ -2405,4 +2405,15 @@ body:has(.notifications-panel)::after{
   .payment-icon {
     max-width: 26px;
   }
+}
+
+.chat-content {
+  flex: 1;
+  display: flex;
+  align-self: center;
+  justify-content: flex-start;
+  flex-direction: column-reverse;
+  overflow: auto;
+  width: 100%;
+  overscroll-behavior: contain;
 }
