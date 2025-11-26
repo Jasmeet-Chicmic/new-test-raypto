@@ -26,6 +26,7 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (!address) return null;
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
+  const {  isLoggedIn } = useAppSelector((state) => state.ui);
   const [isProfileSubmitting, setProfileSubmitting] = useState(false);
   const [profileSkipped, setProfileSkipped] = useState(false);
 
@@ -185,7 +186,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   return (
     <>
-      <StyledRegisterModal className="register-modal">
+     { !isLoggedIn && <StyledRegisterModal className="register-modal">
       {!isConnected&&  <button
           type="button"
           className={`${address ? "address-connected-button" : "register-button uppercase"}`}
@@ -200,7 +201,7 @@ const WalletConnectionModal = ({ buttonText }) => {
         <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
         <span>{label}</span>
         </button>}
-      </StyledRegisterModal>
+      </StyledRegisterModal>}
 
       <WalletProfileModal
         className="register-modal"
