@@ -19,6 +19,9 @@ export const API_ENDPOINTS = {
     },
   },
   USER: {
+    PROFILE: {
+      url: `${API_VERSION}/user/profile`,
+    },
     UPDATE_PROFILE: {
       url: `${API_VERSION}/user/update-profile`,
     },
