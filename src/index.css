@@ -355,6 +355,19 @@ html {
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
   border: 1px solid transparent !important;
 }
+.casino-btn.active {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
+    inset 0px -2px 0px #48ae25;
+  color: #fff;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
+  border: 1px solid transparent !important;
+  
+}
+.casino-btn.active img,
+.casino-btn.active svg {
+  filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
+}
 
 .casino-btn:hover img,
 .casino-btn:hover svg {

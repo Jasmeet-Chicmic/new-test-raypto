@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 //assets
 import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
@@ -78,15 +78,23 @@ const gameInfoData = baseGameInfoData.map((item, index) => ({
   payoutIcon: currencyIcons[(index + 2) % currencyIcons.length],
 }));
 
-
+const BASE_FILTER_OPTIONS = ["ALL BETS", "BIG WINS", "LUCKY WINS"];
+const LOGGED_IN_FILTER_OPTIONS = ["MY BETS", ...BASE_FILTER_OPTIONS];
 
 const NewTableView = () => {
-  const isTabletScreen = useAppSelector((state) => state.ui.isTabletScreen);
+  const { isTabletScreen, isLoggedIn } = useAppSelector((state) => state.ui);
   const isMobile = useIsMobile();
-  const filterOptions = ["MY BETS", "ALL BETS", "BIG WINS", "LUCKY WINS"];
+  const filterOptions = useMemo(
+    () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
+    [isLoggedIn]
+  );
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
   const [uniqueKey, setUniqueKey] = useState(0);
+
+  useEffect(() => {
+    setActiveOption(filterOptions[0]);
+  }, [filterOptions]);
 
   const handleOptionChange = (option) => {
     setActiveOption(option);
