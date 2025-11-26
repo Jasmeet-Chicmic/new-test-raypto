@@ -1500,15 +1500,34 @@ button.logo.mobile-logo {
   right: 0;
 }
 
-body:has(.rules-button-wrapper > div) #tidio-chat {
+body:has(.rules-button-wrapper > div) #tidio-chat,
+body:has(.emoji-popover) #tidio-chat{
   display: none;
 }
 
 .emoji-popover {
-  right: 0px;
-  bottom: 60px;
+  right: 227px;
+  bottom: -60px;
   position: absolute;
-  max-width: 210px;
+  z-index: 0;
+}
+.emoji-bx .EmojiPickerReact{
+  /* background:linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important; */
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 2;
+}
+.emoji-bx .EmojiPickerReact::after{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: blur(20px);
+  background:linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important;
+  z-index: -1;
+}
+.chatbox-footer input, .epr-emoji-category-label{
+  background: #21321F !important;
 }
 
 .mobile-bottom-navbar {
@@ -1893,12 +1912,6 @@ body:has(.notifications-panel)::after{
   button.close-btn {
     right: 40px;
     position: absolute;
-  }
-
-  .rules-modal {
-    width: 500px;
-    bottom: 100px;
-    min-height: 510px;
   }
 
   /* Slider */
@@ -2456,4 +2469,31 @@ body:has(.notifications-panel)::after{
 }
 .chat-input:focus{
   outline: 2px solid rgba(112, 208, 40, 1) !important;
+}
+
+.rules_overlay {
+  width: 350px;
+}
+.rules-modal {
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+}
+.rules-modal-in{
+  max-height: 350px;
+  overflow: auto;
+  padding: 20px 24px;
+}
+.rules-modal::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: blur(20px);
+  background: linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important;
+  z-index: -1;
+  top: 0px;
+  left: 0px;
 }

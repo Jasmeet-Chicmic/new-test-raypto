@@ -542,7 +542,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     <EmojiPicker
                       lazyLoadEmojis
                       theme="dark"
-                      width={220}
+                      width={348}
                       height={360}
                       emojiVersion="5.0"
                       onEmojiClick={handleEmojiSelect}
@@ -612,6 +612,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                         onClick={(event) => event.stopPropagation()}
                       >
                         <div className="rules-modal">
+                          <div className="rules-modal-in">
                           <header className="modal-header">
                             <div className="title-group">
                               <span role="img" aria-hidden="true">
@@ -636,6 +637,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                               </li>
                             ))}
                           </ol>
+                          </div>
                         </div>
                       </StyledRulesModalOverlay>
                     )}

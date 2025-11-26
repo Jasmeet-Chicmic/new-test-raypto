@@ -353,10 +353,10 @@ export const StyledIconSection = styled.div`
 
   .emoji-popover {
     position: absolute;
-    right: -8px;
-    left: auto;
-    bottom: 40px;
-    z-index: 20;
+    // right: -8px;
+    // left: auto;
+    // bottom: 40px;
+    // z-index: 20;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     border-radius: 12px;
     overflow: hidden;
@@ -521,18 +521,16 @@ export const StyledRulesModalOverlay = styled.div`
   z-index: 50;
 
   .rules-modal {
-    width: 500px;
-    background: #1f2330;
+    // width: 500px;
+    // background: #1f2330;
     // background: linear-gradient(180deg, #111826 0%, #090f18 100%);
     // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    // background:linear-gradient(90deg,#232C21 0%,#2A4127 49.52%,#2D4D2A 79.28%,#2C4434 100%);
     border: 1px solid #355421;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(35px);
-    /* Note: backdrop-filter has minimal browser support */
     border-radius: 10px;
 
-    padding: 20px 24px;
-    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+    // padding: 20px 24px;
     color: #d7e0d1;
     max-width: 360px;
     max-height: 360px;
