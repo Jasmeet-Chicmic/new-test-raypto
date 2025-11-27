@@ -112,18 +112,21 @@ const SearchAndFilters = ({
   }, [dispatch, providerOptions, sortByOptions, collectionOptions, traitsOptions]);
 
   return (
-    <StyledSearchFilters className="search-filters">
-      <SearchInput
-        className="search-filters-input"
-        type="text"
-        placeholder={`Search ${placeholderLabel}`}
-        // placeholder="Search"
-        value={searchState.searchQuery}
-        onChange={(e) => dispatch(setSearchQuery(e.target.value))}
-      />
-      <div className="search-icon">
-      <img src={IMAGES.SearchIcon} alt="search" />
+    <StyledSearchFilters className="search-filters flex flex-wrap gap-2">
+      <div className="search-filters-input-container flex relative flex-1 w-full">
+        <SearchInput
+          className="search-filters-input"
+          type="text"
+          placeholder={`Search ${placeholderLabel}`}
+          // placeholder="Search"
+          value={searchState.searchQuery}
+          onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+        />
+        <div className="searchbar-icon">
+          <img src={IMAGES.SearchIcon} alt="search" />
+        </div>
       </div>
+      <div className="flex flex-wrap gap-2">
       {hasSwitchToggle && (
         <SwitchToggle
           checked={isToggle}
@@ -164,6 +167,7 @@ const SearchAndFilters = ({
           onSelectOption={(value) => dispatch(setSelectedTrait(value))}
         />
       )}
+      </div>
     </StyledSearchFilters>
   );
 };

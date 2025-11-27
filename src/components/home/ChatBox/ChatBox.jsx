@@ -68,13 +68,73 @@ export const CUSTOM_EMOJIS = [
       "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png",
     id: "vest",
   },
+
+  // -------------------------------
+  // 🔥 Added Custom Emojis (10 new)
+  // -------------------------------
+  {
+    names: ["Cat", "Kitty"],
+    imgUrl: "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+    id: "cat",
+  },
+  {
+    names: ["Laugh", "LOL"],
+    imgUrl: "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif",
+    id: "laugh",
+  },
+  {
+    names: ["Thumbs Up", "Like"],
+    imgUrl: "https://media.giphy.com/media/l4pTfx2qLszoacZRS/giphy.gif",
+    id: "thumbsup",
+  },
+  {
+    names: ["Fire"],
+    imgUrl: "https://media.giphy.com/media/l3q2K5jinAlChoCLS/giphy.gif",
+    id: "fire",
+  },
+  {
+    names: ["Heart", "Love"],
+    imgUrl: "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+    id: "heart",
+  },
+  {
+    names: ["Cool", "Sunglasses"],
+    imgUrl: "https://media.giphy.com/media/12XMGIWtrHBl5e/giphy.gif",
+    id: "cool",
+  },
+  {
+    names: ["Party", "Celebration"],
+    imgUrl: "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+    id: "party",
+  },
+  {
+    names: ["Angry", "Mad"],
+    imgUrl: "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif",
+    id: "angry",
+  },
+  {
+    names: ["Cry", "Sad"],
+    imgUrl: "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+    id: "cry",
+  },
+  {
+    names: ["Thinking", "Hmm"],
+    imgUrl: "https://media.giphy.com/media/3og0IPMeRE8ZQWzP8k/giphy.gif",
+    id: "thinking",
+  },
 ];
+
 const DEFAULT_COUNTRY = "India";
 const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const dispatch = useAppDispatch();
   const { isTabletScreen, isChatBoxCollapsed } = useAppSelector(
     (state) => state.ui
   );
+  const [portalHost, setPortalHost] = useState(null);
+  useEffect(() => {
+    setPortalHost(document.getElementById("suggestions-root"));
+  }, []);
+
   const scrollableDivRef = useRef(null);
   const { socket } = useSocket();
   const editorRef = useRef(null);
@@ -397,7 +457,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     }
   }, [isChatBox]);
 
-  return isChatBox ? (
+  return <><div id="suggestions-root" style={{ position: "relative", zIndex: 9999 }} />{isChatBox ? (
     <StyledChatBoxContainer
       className="chatboxmain"
       isTabletScreen={isTabletScreen}
@@ -408,12 +468,12 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         width: isChatBoxCollapsed ? "248px" : "253px",
       }}
     >
+
       <div className="top-actions-container border-b border-green/30">
         <div className="chat-trades !hidden">
           <div
-            className={`btn-chatbox ${
-              activeButton === "chat" ? "active-btn" : ""
-            }`}
+            className={`btn-chatbox ${activeButton === "chat" ? "active-btn" : ""
+              }`}
             onClick={() => handleButtonClick("chat")}
           >
             <MSG />
@@ -444,7 +504,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
             menuPortalTarget={menuPortalTarget}
             placeholder="Select country"
             getOptionValue={(data) => data?._id}
-            // menuIsOpen={true}
+          // menuIsOpen={true}
           />
         </div>
 
@@ -574,6 +634,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onChange={(e) => setMessage(e.target.value)}
                   value={message}
                   maxLength={MAX_CHARACTERS}
+                  suggestionsPortalHost={portalHost}
                 >
                   <Mention
                     trigger="@"
@@ -623,30 +684,32 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                       >
                         <div className="rules-modal">
                           <div className="rules-modal-in">
-                          <header className="modal-header">
-                            <div className="title-group">
-                              <span role="img" aria-hidden="true">
-                                📜
-                              </span>
-                              <h2>Chat Rules</h2>
+                            <header className="modal-header">
+                              <div className="title-group">
+                                <span role="img" aria-hidden="true">
+                                  📜
+                                </span>
+                                <h2>Chat Rules</h2>
+                              </div>
+                              <button
+                                type="button"
+                                className="close-button"
+                                onClick={() => setIsRulesModalOpen(false)}
+                                aria-label="Close"
+                              >
+                                <img src={IMAGES.CloseIcon} alt="close" />
+                              </button>
+                            </header>
+                            <div className="rules-modal-content">
+                              <ol className="rules-list">
+                                {CHAT_RULES.map((rule, index) => (
+                                  <li key={rule}>
+                                    <span className="rule-index">{index + 1}.</span>
+                                    <span className="rule-text">{rule}</span>
+                                  </li>
+                                ))}
+                              </ol>
                             </div>
-                            <button
-                              type="button"
-                              className="close-button"
-                              onClick={() => setIsRulesModalOpen(false)}
-                              aria-label="Close"
-                            >
-                              <img src={IMAGES.CloseIcon} alt="close" />
-                            </button>
-                          </header>
-                          <ol className="rules-list">
-                            {CHAT_RULES.map((rule, index) => (
-                              <li key={rule}>
-                                <span className="rule-index">{index + 1}.</span>
-                                <span className="rule-text">{rule}</span>
-                              </li>
-                            ))}
-                          </ol>
                           </div>
                         </div>
                       </StyledRulesModalOverlay>
@@ -684,7 +747,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         </div>
       )}
     </StyledChatBoxContainer>
-  ) : null;
+  ) : null}</>
 };
 
 export default ChatBox;

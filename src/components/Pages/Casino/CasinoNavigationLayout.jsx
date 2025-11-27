@@ -19,7 +19,7 @@ const CasinoNavigationLayout = () => {
   return (
     <StyledPageContainer>
       <CasinoPageLayout
-        showVipProgress={!isGameRoute}
+        showVipProgress={isGameRoute}
         showCasinoSlider={!isGameRoute}
       >
         {isHomeRoute||!isGameRoute && <NavigationHeader isNftPage={false} />}
