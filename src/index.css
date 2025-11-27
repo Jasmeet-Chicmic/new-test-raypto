@@ -1498,6 +1498,37 @@ body:has(.notifications-panel)::after{
   margin-left: 12px;
 }
 
+/* Slider Mobile */
+/* Mobile Slide Buttons */
+.mainbanner.mobile-slider .slideritem-mobile-6 .card-content .card-btn {
+  height: 52px;
+  width: 165px;
+  margin-top: -20px;
+  margin-left: 12px;
+}
+/* Mobile Slide Buttons */
+
+.mainbanner.mobile-slider .slideritem-mobile-1 .card-content .card-btn,
+.mainbanner.mobile-slider .slideritem-mobile-3 .card-content .card-btn,
+.mainbanner.mobile-slider .slideritem-mobile-4 .card-content .card-btn,
+.mainbanner.mobile-slider .slideritem-mobile-5 .card-content .card-btn,
+.mainbanner.mobile-slider .slideritem-mobile-6 .card-content .card-btn,
+.mainbanner.mobile-slider .slideritem-mobile-7 .card-content .card-btn {
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 3.44879px rgba(132, 23, 201, 0.25), inset 0px 1.1496px 2.29919px #C9FFB1, inset 0px -1.1496px 0px #48AE25;
+  border-radius: 3.44879px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: normal;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
+}
+
+
+
+
 
 /* Responsive  */
 @media screen and (max-width:1800.98px) {
@@ -1525,12 +1556,28 @@ body:has(.notifications-panel)::after{
   }
 }
 @media screen and (max-width: 1280.98px) {
+  /* .desktop-slider{
+    aspect-ratio: 1280 / 500;
+  } */
   .timerbx {
     transform: scale(0.8);
     margin-left: -20px;
   }
 }
 @media screen and (max-width: 1024.98px) {
+  .mobile-slider{
+    aspect-ratio: 991 / 340;
+  }
+  .swiper .slider-slide img {
+      border: 2px solid rgba(74,175,39,.4);
+      box-shadow: 0 0 24.9px #4aaf2780;
+      border-radius: 20px;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+  }
+  
   .top-navbar .chatbox-btn {
     display: none;
   }
@@ -1613,6 +1660,7 @@ body:has(.notifications-panel)::after{
 
 }
 @media screen and (max-width: 991.98px) {
+  
   .footer-menu a {
     gap: 10px;
     flex-wrap: wrap;
@@ -1701,10 +1749,7 @@ body:has(.notifications-panel)::after{
     max-width: 33px;
   }
 }
-@media screen and (max-width: 640.98px) {
-  .custom-container {
-    /* max-width: 90%; */
-  }
+@media screen and (max-width: 640.98px) { 
 
   .payment-icons img {
     /* grid-template-columns: repeat(4, 1fr); */
@@ -1737,11 +1782,102 @@ body:has(.notifications-panel)::after{
     right: -40px;
   }
 }
-@media screen and (max-width: 480.98px) {
-  .custom-container {
-    /* max-width: 90%; */
-  }
-
+@media screen and (max-width: 480.98px) { 
+  /* Mobile Slide 1 */
+.mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content {
+  top: 0;
+  position: absolute;
+  right: 0;
+  left: 62%;
+  bottom: 0px;
+  margin-block: auto;
+  height: fit-content;
+}
+.mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .timerbx {
+  transform: scale(1);
+  margin-left:0px;
+}
+.mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .timerbx .timer::after {
+  /* transform: scale(1);
+  margin-left: 0px; */
+  outline: 2px solid #b3fcae;
+  /* height: 30px;
+  width: 30px;
+  left: -5px;
+  top: -6px; */
+}
+.mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Mobile Slide 3 */
+.mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content{
+  top: 50px;
+  position: absolute;
+  right: auto;
+  left: 22%;
+}
+.mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Mobile Slide 4 */
+.mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content{
+  top: 69px;
+  position: absolute;
+  right: 22%;
+  left: auto;
+}
+.mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Mobile Slide 5 */
+.mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content{
+  top: 60px;
+  position: absolute;
+  right: auto;
+  left: 9%;
+}
+.mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Mobile Slide 6 */
+.mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout  .card-content{
+  top: 94px;
+  position: absolute;
+  right: auto;
+  left: 2%;
+}
+.mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Mobile Slide 7 */
+.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content{
+  top: 73px;
+  position: absolute;
+  right: auto;
+  left: 9%;
+}
+.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn{
+  padding: 4px 10px;
+  font-size: 12px;
+  width: auto;
+  height: auto;
+}
+/* Slider Ends */
   .payment-icons {
     max-width: unset;
     margin: 0 auto;
@@ -1769,7 +1905,7 @@ body:has(.notifications-panel)::after{
     grid-template-columns: repeat(auto-fill, minmax(110px, 2fr));
   }
 }
-@media screen and (max-width: 360.98px) {
+@media screen and (max-width: 360.98px) { 
   .payment-icon {
     max-width: 26px;
   }
