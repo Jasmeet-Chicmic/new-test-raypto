@@ -172,31 +172,39 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
             const handleCasinoButtonClick = () => {
               handleOptionSelection();
               
-              // Update both Casino and Game category dropdowns in a single state update
               const updatedSections = [...sections];
-              const newCasinoDropdownState = !option.isOpenedDropdown;
-              updatedSections[sectionIndex].options[optionIndex].isOpenedDropdown = newCasinoDropdownState;
-              
-              // Handle selectedSubOption logic for Casino option
-              const selectedSubOption = option.selectedSubOption;
-              if (selectedSubOption !== null && !newCasinoDropdownState) {
-                updatedSections[sectionIndex].selectedOption = option.sidebarUrl;
-                dispatch(setSelectedOption(option.sidebarUrl));
-              } else if (selectedSubOption !== null && newCasinoDropdownState) {
-                updatedSections[sectionIndex].selectedOption = null;
+              const currentSection = updatedSections[sectionIndex];
+              if (!currentSection?.options?.[optionIndex]) {
+                return;
               }
-              
-              // Toggle "Game category" dropdown in sync with Casino toggle
-              const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
-              const currentSection = sections[sectionIndex];
-              if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
-                const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
-                if (gameCategoryOption && gameCategoryOption.hasDropdown) {
-                  updatedSections[sectionIndex].options[gameCategoryOptionIndex].isOpenedDropdown = newCasinoDropdownState;
+
+              const wasOpen = currentSection.options[optionIndex].isOpenedDropdown;
+              let stateChanged = false;
+
+              if (!wasOpen) {
+                currentSection.options[optionIndex].isOpenedDropdown = true;
+                stateChanged = true;
+
+                const selectedSubOption = option.selectedSubOption;
+                if (selectedSubOption !== null) {
+                  currentSection.selectedOption = null;
                 }
               }
               
-              setSections(updatedSections);
+              const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
+              if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
+                const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
+                if (gameCategoryOption && gameCategoryOption.hasDropdown) {
+                  if (!gameCategoryOption.isOpenedDropdown) {
+                    currentSection.options[gameCategoryOptionIndex].isOpenedDropdown = true;
+                    stateChanged = true;
+                  }
+                }
+              }
+              
+              if (stateChanged) {
+                setSections(updatedSections);
+              }
               
               if (location.pathname !== option.sidebarUrl) {
                 navigate(option.sidebarUrl);
