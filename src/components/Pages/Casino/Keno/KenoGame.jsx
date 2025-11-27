@@ -309,7 +309,7 @@ const KenoGame = () => {
 
   return (
     <section className={styles.page}>
-      <GameHeaderBar />
+
       {renderPayoutTable()}
 
       <div className={styles.gameLayout}>
@@ -394,11 +394,29 @@ const KenoGame = () => {
               </div>
             </div>
           </div>
+
+          {/* Drawn Numbers Display */}
+          <div className={styles.drawnNumbersPanel}>
+            <div className={styles.drawnNumbersTrack}>
+              {drawnNumbers.map((num, index) => {
+                const isLatest = index === drawnNumbers.length - 1;
+                const isSelected = selectedNumbers.includes(num);
+                return (
+                  <div
+                    key={`${num}-${index}`}
+                    className={`${styles.drawnNumber} ${isLatest ? styles.latestNumber : ""} ${isSelected ? styles.matchedNumber : ""}`}
+                  >
+                    {num}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+      <GameHeaderBar />
+    </section >
   );
 };
 
 export default KenoGame;
-
