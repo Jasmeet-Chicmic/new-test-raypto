@@ -147,6 +147,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const emojiPickerRef = useRef(null);
   const emojiButtonRef = useRef(null);
   const rulesModalRef = useRef(null);
+  const rulesButtonRef = useRef(null);
   const countryOptions = useMemo(
     () =>
       chatRooms?.map((item) => ({
@@ -401,6 +402,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     if (!isEmojiPickerVisible) return;
 
     const handleOutsideClick = (event) => {
+
       if (
         emojiPickerRef.current &&
         !emojiPickerRef.current.contains(event.target) &&
@@ -415,11 +417,15 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   }, [isEmojiPickerVisible]);
 
   // Use the custom hook for chat rules modal
-  useClickOutside(rulesModalRef, () => {
-    if (isRulesModalOpen) {
-      setIsRulesModalOpen(false);
-    }
-  });
+  useClickOutside(
+    rulesModalRef,
+    () => {
+      if (isRulesModalOpen) {
+        setIsRulesModalOpen(false);
+      }
+    },
+    [rulesButtonRef] // Exception: don't close when clicking the rules button
+  );
 
   useEffect(() => {
     if (countryOptions?.length) {
@@ -667,8 +673,10 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     <button
                       type="button"
                       className="rules-button"
+                      id="rules-button-id"
                       onClick={toggleRulesModal}
                       aria-label="View chat rules"
+                      ref={rulesButtonRef}
                     >
                       <img
                         src={IMAGES.exclamationIcon}
