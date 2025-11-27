@@ -18,6 +18,7 @@ export const ROUTES = {
   CASINO14: "/casino14",
   CASINO15: "/casino15",
   CASINO8:"/casino8",
+  HOME:"/",
   // SLOTS: "/slots",
 };
 
