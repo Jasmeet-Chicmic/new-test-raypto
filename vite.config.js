@@ -38,8 +38,10 @@ export default defineConfig(({ mode }) => {
       "process.env": env,
     },
     server: {
-      host: true,
+      host: "192.180.0.3",
       port: 3000,
+      allowedHosts: ["192.168.0.3"],
+      strictPort: true,
     },
     preview: {
       host: true,

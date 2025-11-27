@@ -42,7 +42,7 @@
     "yup": "^1.3.2"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest"
