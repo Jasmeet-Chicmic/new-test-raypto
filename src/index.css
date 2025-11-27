@@ -1192,11 +1192,16 @@ button.logo.mobile-logo {
 }
 
 .header-search .searchbar-top .expanded {
-  width: 220px;
-  padding: 0px 0 0 15px;
+  /* width: 220px; */
+  width: 40px;
+  /* padding: 0px 0 0 15px; */
+  padding: 0px;
   position: absolute;
   top: -20px;
   right: 0;
+}
+.header-search .searchbar-top .expanded input{
+  display: none;
 }
 
 body:has(.rules-button-wrapper > div) #tidio-chat,
@@ -1209,6 +1214,7 @@ body:has(.emoji-popover) #tidio-chat {
   bottom: -60px;
   position: absolute;
   z-index: 0;
+  background:linear-gradient(90deg,#232c21 0%,#2a4127 49.52%,#2d4d2a 79.28%,#2c4434 100%);
 }
 .emoji-bx .EmojiPickerReact {
   background: linear-gradient(
@@ -2196,7 +2202,7 @@ body:has(.notifications-panel)::after{
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
 }
-.game-container {
+.playgame-container {
     background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
     border: 1.35917px solid #355421;
     box-shadow: 0px 5.43667px 20.3875px rgba(0, 0, 0, 0.25);

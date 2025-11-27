@@ -25,7 +25,7 @@ const ModalSidebar = ({ selectedCategory, onCategoryChange }) => {
       {BUTTONS_CASINO.map((button, index) => (
         <div
           className={`option ${
-            button.label === selectedCategory ? "active" : ""
+            button.label === selectedCategory ? "active !text-[#7AC753]" : ""
           }`}
           onClick={() => {
             onCategoryChange(button.label);

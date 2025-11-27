@@ -50,7 +50,7 @@ export const StyleAccountNavigation = styled.div`
 
   .active {
     color: rgb(255, 255, 193);
-    text-shadow: rgb(255, 93, 0) 0px 0px 8px;
+    // text-shadow: rgb(255, 93, 0) 0px 0px 8px;
   }
 
   .active-icon {

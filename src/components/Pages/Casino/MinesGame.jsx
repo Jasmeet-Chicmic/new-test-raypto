@@ -712,7 +712,7 @@ const MinesGame = () => {
             </aside>
           )}
 
-          <div className="flex items-start w-full game-container">
+          <div className="flex items-start w-full playgame-container">
             <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
               <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
                 {Array.from({ length: TOTAL_TILES }).map((_, index) => {

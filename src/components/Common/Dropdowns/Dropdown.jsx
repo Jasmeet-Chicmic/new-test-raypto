@@ -70,7 +70,7 @@ const Dropdown = ({
                 {filteredOptions.map((option, index) => (
                   <Menu.Item key={index}>
                     <button
-                      className={`option ${option.label === selectedOption ? "active-option" : ""
+                      className={`option ${option.label === selectedOption ? "active-option !text-[#7ac753]" : ""
                         } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         onSelectOption(option.label);
