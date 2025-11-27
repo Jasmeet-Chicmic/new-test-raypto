@@ -546,7 +546,7 @@ const CasinoSlider = () => {
         className="slider-view-in" 
         {...swiperProps}
         autoplay={{
-          delay: 1000,
+          delay: 2500,
           disableOnInteraction: false,
         }}
         
