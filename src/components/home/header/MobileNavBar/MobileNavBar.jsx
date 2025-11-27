@@ -9,10 +9,14 @@ import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 import NotificationButton from "../NotificationButton/NotificationButton";
+import { ROUTES } from "../../../../constants/routes";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const MobileNavBar = () => {
   const dispatch = useAppDispatch();
-  const { isChatBoxOpen, isLoggedIn, openDropdown,isSidebarOpen } = useAppSelector((state) => state.ui);
+  const navigate = useNavigate()
+  const location = useLocation();
+  const { isChatBoxOpen, isLoggedIn, openDropdown, isSidebarOpen } = useAppSelector((state) => state.ui);
 
   const handleSidebarToggle = () => {
     if (isSidebarOpen) {
@@ -33,28 +37,37 @@ const MobileNavBar = () => {
       dispatch(openModalExclusively("chatbox"));
     }
   };
+  const handleGamepadOpen = () => {
+    navigate(ROUTES.HOME)
+  };
   return (
     <StyledMobileNavBar className="mobile-bottom-navbar">
       <div className="buttons-container">
-        <button className={`menu-btn mobile-menubtn ${isSidebarOpen? "active" : ""}`} onClick={handleSidebarToggle}>
+        <button className={`menu-btn mobile-menubtn ${isSidebarOpen ? "active" : ""}`} onClick={handleSidebarToggle}>
           <img src={IMAGES.hamburgerIcon} alt="treasure" />
-        </button> 
+        </button>
         <SearchModal />
-        <div className={`chatbox-btn ${isChatBoxOpen? "active" : ""}`}>
+        {!isLoggedIn && <div className={`gamepad-btn`}>
+          <Button className="" onClick={handleGamepadOpen}>
+            {/* <MESSAGE_ICON /> */}
+            <img src={IMAGES.gamepadIcon} alt="" />
+          </Button>
+        </div>}
+        {isLoggedIn && <div className={`chatbox-btn ${isChatBoxOpen ? "active" : ""}`}>
           <Button className="" onClick={handleChatBoxOpen}>
             {/* <MESSAGE_ICON /> */}
             <img src={IMAGES.ChatIcon} alt="" />
           </Button>
-        </div>
+        </div>}
         {isLoggedIn && (
           <>
             {/* <AccountButton dropdownPlacement="bottom" /> */}
             {/* <CashierModal button={"Cashier"} /> */}
-            <div className={`notify-btn ${openDropdown === "notifications"? "active" : ""}`} >
+            <div className={`notify-btn ${openDropdown === "notifications" ? "active" : ""}`} >
               <NotificationButton dropdownPlacement="bottom" outsideClick={false} />
             </div>
           </>
-        )} 
+        )}
       </div>
     </StyledMobileNavBar>
   );

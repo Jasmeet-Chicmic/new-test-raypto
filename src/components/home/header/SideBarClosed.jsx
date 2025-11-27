@@ -4,9 +4,11 @@ import { useAppDispatch } from "../../../store/hooks";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
 import SideBarClosedExpanded from "./SideBarClosedExpanded";
 import IMAGES from "../../../assets/images";
+import { useNavigate } from "react-router-dom";
 
 const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate()
 
   const handleOptionClick = (sidebarUrl) => {
     dispatch(setSelectedOption(sidebarUrl));

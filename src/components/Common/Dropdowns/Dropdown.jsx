@@ -4,6 +4,7 @@ import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.
 import { ReactComponent as ARROW_UP } from "../../../assets/images/Arrow-Up.svg?react";
 import { SearchInput } from "../SearchAndFilters/styles";
 import { StyleDropdown } from "./styles";
+import IMAGES from "../../../assets/images";
 
 const Dropdown = ({
   options,
@@ -26,9 +27,8 @@ const Dropdown = ({
   return (
     <StyleDropdown
       w-56
-      className={`block top-16 text-right ${
-        hasSearchInput ? "with-search" : ""
-      }`}
+      className={`block top-16 text-right ${hasSearchInput ? "with-search" : ""
+        }`}
     >
       <Menu as="div" className="relative inline-block text-left">
         <div className="dropdown-button-container">
@@ -49,13 +49,19 @@ const Dropdown = ({
           leaveTo="transform opacity-0 scale-95"
         >
           <Menu.Items className="dropdown-container options-container absolute right-0 mt-2 w-56 origin-top-right rounded-md focus:outline-none">
+
             {hasSearchInput && (
-              <SearchInput
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+              <div className="search-icon-drop relative">
+                <div className="searchbar-icon">
+                  <img src={IMAGES.SearchIcon} alt="search" />
+                </div>
+                <SearchInput
+                  type="text"
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
             )}
             {filteredOptions.length === 0 ? (
               <div className="no-results">No results</div>
@@ -64,9 +70,8 @@ const Dropdown = ({
                 {filteredOptions.map((option, index) => (
                   <Menu.Item key={index}>
                     <button
-                      className={`option ${
-                        option.label === selectedOption ? "active-option" : ""
-                      } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
+                      className={`option ${option.label === selectedOption ? "active-option" : ""
+                        } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         onSelectOption(option.label);
                         toggleDropdown();

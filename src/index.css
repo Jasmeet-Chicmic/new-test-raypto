@@ -73,13 +73,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #7ac753;
+  background: #426e2c;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 6px;
-  background: #426e2c;
+  background: #7ac753;
 }
 
 .custom-scroll {
@@ -1176,9 +1176,8 @@ body:has(.emoji-popover) #tidio-chat {
   position: absolute;
   z-index: 0;
 }
-
-.emoji-bx .EmojiPickerReact {
-  /* background:linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important; */
+.emoji-bx .EmojiPickerReact{
+  background:linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important;
   backdrop-filter: blur(20px);
   position: relative;
   z-index: 2;
@@ -1326,6 +1325,21 @@ body:has(.notifications-panel)::after{
   transition: all 0.5s ease-in-out;
 }
 
+.slider-wrapper.mainbanner.desktop-slider .swiper {
+  padding: 0px 0;
+  /* box-shadow: 0px 0px 24.9px rgba(74, 175, 39, 0.5); */
+  /* border-radius: 16px; */
+  /* overflow: hidden; */
+}
+.gamepad-btn:hover,
+.gamepad-btn:focus,
+.gamepad-btn:focus-visible,
+.gamepad-btn:active{
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  box-shadow: 0px 0px 4.59023px rgba(132, 23, 201, 0.25),
+    inset 0px 1.53008px 3.06015px #c9ffb1, inset 0px -3.06015px 0px #48ae25;
+  border-radius: 60px !important;
+}
 .mobile-bottom-navbar button:hover,
 .mobile-bottom-navbar .mobile-menubtn.active,
 .mobile-bottom-navbar .chatbox-btn.active button,
@@ -2006,4 +2020,98 @@ body:has(.notifications-panel)::after{
   }
 }
 
+.chat-content {
+  scrollbar-width: none;
+  flex: 1;
+  padding: 0 15px;
+  display: flex;
+  align-self: center;
+  justify-content: flex-start;
+  flex-direction: column-reverse;
+  overflow: auto;
+  width: 100%;
+  overscroll-behavior: contain;
+}
+.chat-input textarea:focus {
+  outline: none;
+}
+.chat-input{
+  background: rgba(0,0,0,0.4);
+  border-radius: 5px;
+  overflow: auto;
+  color: #97B588;
+  font-size: 14px;
+  padding: 12px 45px 12px 16px;
+}
+.chat-input > div{
+  max-height: 50px !important;
+}
+.chat-input > div > div{
+  max-height: 50px !important;
+}
+.chat-input > div > div > div {
+  max-height: 50px !important;
+}
+.chat-input textarea {
+  max-height: 44px !important;
+  overflow: auto !important;
+  scrollbar-width: none;
+}
+.chat-input:focus{
+  outline: 2px solid rgba(112, 208, 40, 1) !important;
+}
 
+.rules_overlay {
+  width: 350px;
+}
+.rules-modal {
+  /* background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%); */
+  background: linear-gradient(90deg, #232C21 0%, #2A4127 49.52%, #2D4D2A 79.28%, #2C4434 100%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+}
+.rules-modal-in{
+  max-height: 350px;
+  overflow: auto;
+  /* padding: 20px 24px; */
+}
+.rules-modal::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: blur(20px);
+  background: linear-gradient(90deg, #222b20bd 0%, #2c4928bd 50%, #2b4333b0 100%) !important;
+  z-index: -1;
+  top: 0px;
+  left: 0px;
+}
+.rules-modal-content {
+  padding: 0px 24px;
+}
+
+/* BLUR Effect */
+
+/* button.emoji-button {
+  position: absolute;
+  right: -36px;
+  bottom: 39px;
+}
+
+.emoji-bx {
+  position: absolute;
+  right: 45px;
+  z-index: 1;
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  backdrop-filter: blur(10px);
+  top: -290px;
+  bottom: auto;
+} */
+
+.searchbar-icon {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+}

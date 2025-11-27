@@ -495,7 +495,9 @@ export const StyledCardMessage = styled.div`
     gap: 2px;
     flex-wrap: wrap;
     word-break: break-all;
-    white-space: nowrap;
+    // white-space: nowrap;
+    // white-space: normal;
+    // max-width: 123px;
     img {
         width: 16px;
         height: 16px;
@@ -509,7 +511,12 @@ export const StyledCardMessage = styled.div`
       line-height: 17px;
     }
   }
-  
+  .message-item .message-text {
+      max-width: 130px;
+  }
+  .container-name .name {
+    max-width: 130px;
+  }
 `;
 
 export const StyledRulesModalOverlay = styled.div`
@@ -542,6 +549,11 @@ export const StyledRulesModalOverlay = styled.div`
     align-items: center;
     justify-content: space-between;
     margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(90deg, #232C21 0%, #2A4127 49.52%, #2D4D2A 79.28%, #2C4434 100%);
+    z-index: 1;
+    padding: 20px 24px;
   }
 
   .title-group {

@@ -11,14 +11,18 @@ const CasinoNavigationLayout = () => {
     () => GAME_ROUTES.includes(location.pathname),
     [location.pathname]
   );
+  const isHomeRoute = useMemo(
+    () => location.pathname === '/',
+    [location.pathname]
+  );
 
   return (
     <StyledPageContainer>
       <CasinoPageLayout
-        showVipProgress={!isGameRoute}
+        showVipProgress={isGameRoute}
         showCasinoSlider={!isGameRoute}
       >
-        {!isGameRoute && <NavigationHeader isNftPage={false} />}
+        {isHomeRoute||!isGameRoute && <NavigationHeader isNftPage={false} />}
         <Outlet />
       </CasinoPageLayout>
     </StyledPageContainer>
