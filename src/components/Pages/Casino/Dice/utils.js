@@ -43,4 +43,26 @@ export const rollDiceValue = () => {
   return parseFloat(value.toFixed(1));
 };
 
+/**
+ * Calculate win chance percentage based on roll value and direction
+ * @param {number} value - The threshold value (0.1 - 99.9)
+ * @param {string} direction - "over" or "under"
+ * @returns {number} Win chance as a percentage
+ */
+export const calculateWinChance = (value, direction) => {
+  const maxValue = DICE_LIMITS.MAX_THRESHOLD;
+  const minValue = DICE_LIMITS.MIN_THRESHOLD;
+  const clampedValue = clamp(value, minValue, maxValue);
+  
+  // Calculate win chance as percentage
+  if (direction === "over") {
+    // For "over", win if result > value
+    // Range is from value to maxValue
+    return ((maxValue - clampedValue) / maxValue) * 100;
+  } else {
+    // For "under", win if result < value
+    // Range is from minValue to value
+    return (clampedValue / maxValue) * 100;
+  }
+};
 
