@@ -37,10 +37,10 @@ const AccountDropdown = ({ placement = "top" }) => {
   };
 
   const handleOptionClick = (route) => {
-    handleClose();
-    if (route) {
-      navigate(route);
-    }
+    // handleClose();
+    // if (route) {
+    //   navigate(route);
+    // }
   };
 
   const renderOptionContent = (option) => {
