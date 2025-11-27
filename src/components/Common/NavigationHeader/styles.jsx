@@ -28,6 +28,7 @@ export const StyledNavigationHeader = styled.div`
   .content-wrapper {
     flex: 1 1 0%;
     display: flex;
+    scrollbar-width: none;
     -webkit-box-align: center;
     align-items: center;
     gap: 12px;
