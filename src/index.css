@@ -1326,7 +1326,8 @@ body:has(.notifications-panel)::after{
 }
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
-  padding: 0px 0;
+  /* padding: 0px 0; */
+  padding-bottom: 40px;
   /* box-shadow: 0px 0px 24.9px rgba(74, 175, 39, 0.5); */
   /* border-radius: 16px; */
   /* overflow: hidden; */
@@ -1388,7 +1389,7 @@ body:has(.notifications-panel)::after{
 .swiper .slideritem-2 .desktop-layout .slider-0 .card-content,
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
   left: 30px;
-  bottom: 0px;
+  bottom: -20px;
 }
 .slider-wrapper{
   margin: 1.5rem auto;
@@ -1491,7 +1492,7 @@ body:has(.notifications-panel)::after{
 /* Slide 3 */
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content{
   left: 15px;
-  top: -30px;
+  top: 0px;
 }
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content p{
   color: #ffffff;
@@ -1508,7 +1509,7 @@ body:has(.notifications-panel)::after{
 .swiper .slideritem-3 .desktop-layout .slider-1 .card-content .card-btn {
   height: 52px;
   width: 165px;
-  margin-top: -180px;
+  margin-top: -140px;
   margin-left: 12px;
 }
 
@@ -1667,6 +1668,19 @@ body:has(.notifications-panel)::after{
   }
 }
 @media screen and (max-width: 1024.98px) {
+  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout  .card-content {
+      top: 40%;
+      position: absolute;
+      right: auto;
+      left: 5%;
+  }
+  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
+      top: auto;
+      position: absolute;
+      right: auto;
+      left: 7%;
+      bottom: 25%;
+  }
   .mobile-slider{
     aspect-ratio: 991 / 340;
   }
