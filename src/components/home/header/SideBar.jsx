@@ -47,6 +47,37 @@ const SideBar = () => {
     [location.pathname]
   );
 
+  // Automatically open Casino & Game category dropdowns on casino routes
+  useEffect(() => {
+    if (isCasinoRoute) {
+      setSections((prevSections) => {
+        const updatedSections = [...prevSections];
+        const casinoSectionIndex = 0;
+        const casinoOptionIndex = 0;
+        const gameCategoryOptionIndex = 1;
+        let changed = false;
+
+        if (
+          updatedSections[casinoSectionIndex]?.options[casinoOptionIndex] &&
+          !updatedSections[casinoSectionIndex].options[casinoOptionIndex].isOpenedDropdown
+        ) {
+          updatedSections[casinoSectionIndex].options[casinoOptionIndex].isOpenedDropdown = true;
+          changed = true;
+        }
+
+        if (
+          updatedSections[casinoSectionIndex]?.options[gameCategoryOptionIndex] &&
+          !updatedSections[casinoSectionIndex].options[gameCategoryOptionIndex].isOpenedDropdown
+        ) {
+          updatedSections[casinoSectionIndex].options[gameCategoryOptionIndex].isOpenedDropdown = true;
+          changed = true;
+        }
+
+        return changed ? updatedSections : prevSections;
+      });
+    }
+  }, [isCasinoRoute]);
+
   // Close both Casino and Game category dropdowns when navigating away from casino routes
   useEffect(() => {
     if (!isCasinoRoute) {
