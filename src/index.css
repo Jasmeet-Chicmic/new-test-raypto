@@ -1591,23 +1591,26 @@ body:has(.notifications-panel)::after{
 .mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content{
   top: 0px;
   position: absolute;
-  right: auto;
-  left: 16%;
+  left: 0;
+  width: 65%;
 } 
 /* Mobile Slide 4 */
 .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content{
-  top: 30%;
-  position: absolute;
-  right: 14%;
-  left: auto;
+    top: auto;
+    position: absolute;
+    right: 0;
+    left: auto;
+    width: 58%;
+    gap: 0;
+    bottom: 18%;
 } 
 /* Mobile Slide 5 */
-.mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content{
-  top: 10%;
-  position: absolute;
-  right: auto;
-  left: 9%;
-} 
+.mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content {
+    top: 20%;
+    position: absolute;
+    right: auto;
+    left: 0;
+}
 /* Mobile Slide 6 */
 .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout  .card-content{
   top: 40%;
@@ -1616,12 +1619,17 @@ body:has(.notifications-panel)::after{
   left: 5%;
 } 
 /* Mobile Slide 7 */
-.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content{
-  top: 40%;
-  position: absolute;
-  right: auto;
-  left: 1%;
-} 
+.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
+    top: auto;
+    position: absolute;
+    right: auto;
+    left: 9%;
+    bottom: 16%;
+}
+
+.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn{
+  margin: 0;
+}
 /* Slider Ends */
 
 /* Responsive  */
@@ -1858,6 +1866,9 @@ body:has(.notifications-panel)::after{
     margin-top: 10px;
     margin-inline: auto;
   } 
+  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn {
+      margin: 0;
+  }
 
   .payment-icons img {
     /* grid-template-columns: repeat(4, 1fr); */
@@ -1890,58 +1901,28 @@ body:has(.notifications-panel)::after{
     right: -40px;
   }
 }
-@media screen and (max-width: 480.98px) { 
-
-  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content{
-    gap: 2px;
-    top: -20px;
+@media screen and (max-width: 480.98px) {
+  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
+    gap: 0px;
+    top: auto;
+    bottom: 22%;
   }
-  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
+  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content {
+      gap: 0px;
+      top: 14%;
+      bottom: auto;
   }
-
-  .mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content {
-      left: 16%;
+  .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content {
+    top: 10%; 
   }
-
-  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content{
-    gap: 2px;
-    top: 50px;
+  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout  .card-content {
+    top: 5%; 
+    left: 6%;
   }
-  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content .card-btn{
-    font-size: 14px;
-    padding: 4px 8px;
+  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
+    left: 6%;
+    bottom: 28%;
   }
-
-  .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content{
-    gap: 2px;
-    top: 20px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content .card-btn{
-    font-size: 14px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content{
-    gap: 2px;
-    top: 70px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content .card-btn{
-    font-size: 14px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content{
-    gap: 2px;
-    top: 70px;
-    left: 14px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn{
-    font-size: 14px;
-    padding: 4px 8px;
-  }
-  
   .payment-icons {
     max-width: unset;
     margin: 0 auto;
@@ -1970,51 +1951,6 @@ body:has(.notifications-panel)::after{
   }
 }
 @media screen and (max-width: 360.98px) { 
-  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content{
-    gap: 2px;
-    top: -20px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content{
-    gap: 2px;
-    top: 20px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content{
-    gap: 2px;
-    top: 20px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content{
-    gap: 2px;
-    top: 35px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
-  }
-
-  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content{
-    gap: 2px;
-    top: 35px;
-    left: 14px;
-  }
-  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn{
-    font-size: 8px;
-    padding: 4px 8px;
-  }
   .payment-icon {
     max-width: 26px;
   }
