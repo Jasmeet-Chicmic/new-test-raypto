@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Divider from "../../Common/Divider/Divider";
 import { ROUTES } from "../../../constants/routes";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
+import { Tooltip } from "react-tooltip";
 
 const CASINO_DROPDOWN_ALLOWED_ROUTES = [
   ROUTES.CASINO,
@@ -226,6 +227,8 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                       navigate(option.sidebarUrl);
                     }
                   }}
+                  data-tooltip-id="sidebar-tooltip"
+                  data-tooltip-content={option.text}
                 >
                   {renderIcon(option.icon, isParentActive)}
                 </div>
@@ -242,6 +245,8 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                             handleOptionSelection();
                             navigate(subOption.sidebarUrl);
                           }}
+                          data-tooltip-id="sidebar-tooltip"
+                          data-tooltip-content={subOption.text}
                         >
                           {renderIcon(subOption.icon, isSubActive, 22)}
                         </div>
@@ -259,6 +264,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
         </div>
         </React.Fragment>
       ))}
+      <Tooltip id="sidebar-tooltip" place="right" />
     </div>
   );
 };
