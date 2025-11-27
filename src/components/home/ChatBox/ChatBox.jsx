@@ -26,6 +26,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { Mention, MentionsInput } from "react-mentions";
 import { format } from "date-fns";
+import { useClickOutside } from "../../../hooks/useClickOutside";
 
 const CHAT_RULES = [
   "Don't spam or use excessive capital letters when chatting.",
@@ -85,6 +86,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const emojiPickerRef = useRef(null);
   const emojiButtonRef = useRef(null);
+  const rulesModalRef = useRef(null);
   const countryOptions = useMemo(
     () =>
       chatRooms?.map((item) => ({
@@ -352,6 +354,13 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [isEmojiPickerVisible]);
 
+  // Use the custom hook for chat rules modal
+  useClickOutside(rulesModalRef, () => {
+    if (isRulesModalOpen) {
+      setIsRulesModalOpen(false);
+    }
+  });
+
   useEffect(() => {
     if (countryOptions?.length) {
       const defaultCountry =
@@ -610,6 +619,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                       <StyledRulesModalOverlay
                         className="rules_overlay"
                         onClick={(event) => event.stopPropagation()}
+                        ref={rulesModalRef}
                       >
                         <div className="rules-modal">
                           <div className="rules-modal-in">
