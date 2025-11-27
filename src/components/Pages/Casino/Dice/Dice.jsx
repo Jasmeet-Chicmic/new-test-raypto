@@ -156,7 +156,7 @@ const Dice = () => {
         />
       </div>
 
-
+{/* 
       <div className={styles.resultBanner}>
         <div className={styles.resultMeta}>
           <span>Status</span>
@@ -203,7 +203,7 @@ const Dice = () => {
             Stick to a budget and reset the round any time you want to re-evaluate your bet strategy.
           </p>
         </div>
-      </div>
+      </div> */}
       <GameHeaderBar></GameHeaderBar>
     </section>
   );
