@@ -3,8 +3,8 @@ import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
 
 const StyledGameHeaderBar = styled.div`
-  width: 100%;
-  background: linear-gradient(90deg, rgba(15, 17, 26, 0.95) 0%, rgba(20, 25, 35, 0.95) 100%);
+  // width: 100%;
+  // background: linear-gradient(90deg, rgba(15, 17, 26, 0.95) 0%, rgba(20, 25, 35, 0.95) 100%);
   border-bottom: 1px solid rgba(122, 199, 83, 0.2);
   padding: 12px 20px;
   display: flex;
@@ -40,8 +40,8 @@ const StyledGameHeaderBar = styled.div`
     .action-button {
       width: 36px;
       height: 36px;
-      background: rgba(122, 199, 83, 0.1);
-      border: 1px solid rgba(122, 199, 83, 0.3);
+      // background: rgba(122, 199, 83, 0.1);
+      // border: 1px solid rgba(122, 199, 83, 0.3);
       border-radius: 6px;
       display: flex;
       align-items: center;
@@ -89,16 +89,9 @@ const StyledGameHeaderBar = styled.div`
 
 const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick }) => {
     return (
-        <StyledGameHeaderBar>
+        <StyledGameHeaderBar className="game-headerbar mt-0">
             <div className="logo-section">
-                <div className="logo-icon">
-                    {/* Using game icon as placeholder - replace with actual Raypto logo */}
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" />
-                        <path d="M2 17L12 22L22 17V12L12 17L2 12V17Z" opacity="0.7" />
-                    </svg>
-                </div>
-                <span className="logo-text">RAYPTO</span>
+                <img src={IMAGES.fullLogo} alt="logo"/>
             </div>
 
             <div className="actions-section">

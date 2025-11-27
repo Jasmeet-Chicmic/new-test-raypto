@@ -2,22 +2,14 @@ import React from "react";
 import styled from "styled-components";
 
 const StyledGameBetPanel = styled.div`
-  background: linear-gradient(135deg, rgba(32, 46, 52, 0.95) 0%, rgba(25, 36, 41, 0.95) 100%);
-  border: 1px solid rgba(122, 199, 83, 0.2);
-  border-radius: 12px;
-  padding: 20px;
-  width: 100%;
-  max-width: 280px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
+  
   .tab-switcher {
     display: flex;
-    background: rgba(15, 17, 26, 0.6);
+    // background: rgba(15, 17, 26, 0.6);
     border-radius: 8px;
-    padding: 4px;
+    padding: 9px;
     gap: 4px;
+    backdrop-filter:blur(8px);
 
     button {
       flex: 1;
@@ -32,8 +24,8 @@ const StyledGameBetPanel = styled.div`
       color: #97B588;
 
       &.active {
-        background: #7AC753;
-        color: #0F111A;
+        // background: #7AC753;
+        // color: #0F111A;
       }
 
       &:hover:not(.active) {
@@ -43,9 +35,9 @@ const StyledGameBetPanel = styled.div`
   }
 
   .panel-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    // display: flex;
+    // flex-direction: column;
+    // gap: 16px;
   }
 
   @media (max-width: 768px) {
@@ -69,7 +61,7 @@ const GameBetPanel = ({
     disabled = false,
 }) => {
     return (
-        <StyledGameBetPanel>
+        <StyledGameBetPanel className="game-settings-in">
             <div className="tab-switcher">
                 <button
                     className={activeTab === "manual" ? "active" : ""}

@@ -649,12 +649,25 @@ const MinesGame = () => {
   };
 
   return (
-    <MinesWrapper>
+    <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="flex w-full justify-center">
+      <div className="flex w-full justify-center game-area p-8">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
-          <div className="flex items-center w-full">
-            <div className={`${isMobile ? "w-11/12" : "w-[500px] xl:w-[630px] p-5"} mx-auto relative`}>
+          {!isMobile && (
+            <aside className="xl:w-[300px] p-6 flex-shrink-0 game-settings max-w-[36%]">
+              <GameBetPanel
+                className="game-bet-panel"
+                activeTab={isAuto ? "auto" : "manual"}
+                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                manualContent={renderManualControls()}
+                autoContent={renderAutoControls()}
+                disabled={disabled}
+              />
+            </aside>
+          )}
+
+          <div className="flex items-center w-full game-container">
+            <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
               <div className={`grid grid-cols-5 gap-2.5 p-1.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
                 {Array.from({ length: TOTAL_TILES }).map((_, index) => {
                   const mine = mineAreas.find((m) => m.point === index);
@@ -664,7 +677,7 @@ const MinesGame = () => {
                   return (
                     <div
                       key={index}
-                      className={`overflow-hidden max-h-[126px] ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
+                      className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
                     >
                       <MineButton
                         point={index}
@@ -689,20 +702,10 @@ const MinesGame = () => {
             </div>
           </div>
 
-          {!isMobile && (
-            <aside className="xl:w-[300px] bg-black/20 p-3 flex-shrink-0">
-              <GameBetPanel
-                activeTab={isAuto ? "auto" : "manual"}
-                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                manualContent={renderManualControls()}
-                autoContent={renderAutoControls()}
-                disabled={disabled}
-              />
-            </aside>
-          )}
+          
 
           {isMobile && (
-            <div className="w-11/12 bg-black/20 p-3">
+            <div className="w-full p-8 bet-block">
               {isAuto ? (
                 <>
                   {renderActionButton()}
@@ -739,6 +742,7 @@ const MinesGame = () => {
         </div>
       </div>
       <GameHeaderBar
+        className="game-header-bar"
         onInfoClick={handleInfoClick}
         onFullscreenClick={handleFullscreenClick}
         onStatsClick={handleStatsClick}
