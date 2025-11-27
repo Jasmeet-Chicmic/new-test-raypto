@@ -21,6 +21,7 @@ import {
   resetSearchState,
 } from "../../../store/slices/searchSlice";
 import { NAVIGATION_LABEL_MAP } from "../../../constants/navigationButtons";
+import IMAGES from "../../../assets/images";
 
 const SearchAndFilters = ({
   hasSwitchToggle = false,
@@ -120,6 +121,9 @@ const SearchAndFilters = ({
         value={searchState.searchQuery}
         onChange={(e) => dispatch(setSearchQuery(e.target.value))}
       />
+      <div className="search-icon">
+      <img src={IMAGES.SearchIcon} alt="search" />
+      </div>
       {hasSwitchToggle && (
         <SwitchToggle
           checked={isToggle}
