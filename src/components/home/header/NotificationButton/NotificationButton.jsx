@@ -4,6 +4,7 @@ import { StyleNotificationButton, StyledNotificationPanel, StyledNotificationCar
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
+import useIsMobile from "../../../../hooks/useIsMobile";
 
 const notifications = [
   {
@@ -57,6 +58,7 @@ const BellIcon = ({ hasUnread = true }) => (
 
 const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => {
   const dispatch = useAppDispatch();
+  const isMobile = useIsMobile(1024);
   const { openDropdown,isSidebarOpen } = useAppSelector((state) => state.ui);
 
   const handleToggle = () => {
@@ -64,7 +66,12 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
       dispatch(setOpenDropdown(""));
     } else {
       // Close all others and open notification dropdown atomically
-      dispatch(openModalExclusively("notification"));
+      if(!isMobile){
+        dispatch(setOpenDropdown("notifications"));
+      }else{
+        dispatch(openModalExclusively("notification"));
+
+      }
     }
   };
 
