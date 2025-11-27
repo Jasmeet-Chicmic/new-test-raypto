@@ -82,11 +82,15 @@ import WalletIcon3 from "./icons/wallet-icon3.svg"
 
 import CurrencySol from "./currency/sol.svg"
 
-import Banner1 from "./banners/banner1.png"
-import Banner2 from "./banners/banner2.png"
-import Banner3 from "./banners/banner3.png"
-import Banner4 from "./banners/banner4.png"
-import Banner5 from "./banners/banner-lady.png"
+import Banner1 from "./banners/banner1.jpg"
+import Banner1_1 from "./banners/banner-lady.png"
+import Banner2 from "./banners/banner2.jpg"
+import Banner3 from "./banners/banner3.jpg"
+import Banner4 from "./banners/banner4.jpg"
+
+import Banner5 from "./banners/slide-5.png"
+import Banner6 from "./banners/slide-6.png"
+import Banner7 from "./banners/slide-7.png"
 
 //Games without shadow
 import CoinFlipCover from "./images/games/coin-flip-cover.png"
@@ -145,6 +149,9 @@ import USDT_ACTIVE from "./currency/usdt-active.svg"
 import XRP_ACTIVE from "./currency/xrp-active.svg"
 
 const IMAGES = {
+    Banner6,
+    Banner7,
+    Banner1_1,
     BCH_ACTIVE,
     DAI_ACTIVE,
     DOGE_ACTIVE,

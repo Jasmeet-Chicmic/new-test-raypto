@@ -20,6 +20,9 @@ import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.png";
 import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.png";
 import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.png";
 import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.png";
+import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.png";
+import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.png";
+import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.png";
 
 
 import IMAGES from "../../../assets/images";
@@ -302,15 +305,38 @@ const promoSlides = [
     cards: [
       {
         id: "second-slider",
-        image: CONTAINER_IMG_5,
+        image: IMAGES.Banner5,
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
         // subline: "Time left 08 : 45 : 12",
-        // ctaLabel: "Claim Bonus",
+        ctaLabel: "Register Now",
       }
      
     ],
   },
+  {
+    id: "3",
+    cards: [
+      {
+        id: "third-slider",
+        image: IMAGES.Banner6,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Register Now",
+      },
+      {
+        id: "fourth-slider",
+        image: IMAGES.Banner7,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Play Now",
+      }
+     
+    ],
+  },
+   
   
 ];
 const promoSlidesForMobile = [
@@ -363,6 +389,33 @@ const promoSlidesForMobile = [
         ctaLabel: "Claim",
       }]
 
+  },
+  {
+    id: "mobile-5",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_5,
+        ctaLabel: "Register Now",
+      }]
+  },
+  {
+    id: "mobile-6",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_6,
+        ctaLabel: "Claim Bonus",
+      }]
+  },
+  {
+    id: "mobile-7",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_7,
+        ctaLabel: "Play Now",
+      }]
   },
 ]
 
@@ -545,10 +598,10 @@ const CasinoSlider = () => {
         ref={swiperRef}
         className="slider-view-in" 
         {...swiperProps}
-        autoplay={{
-          delay: 1000,
-          disableOnInteraction: false,
-        }}
+        // autoplay={{
+        //   delay: 1000,
+        //   disableOnInteraction: false,
+        // }}
         
       >
         {transformedSlides.map((slide) => (

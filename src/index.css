@@ -2307,7 +2307,7 @@ body:has(.notifications-panel)::after{
   }
 
   .mobile-slider .slider-item.slider-0 .card-content p {
-    margin-top: 4px;
+    margin-top: 0px;
     font-size: 0.5rem;
   }
 
@@ -2336,7 +2336,7 @@ body:has(.notifications-panel)::after{
   .mobile-slider .slider-0 .card-content .card-btn {
     padding: 5px 10px;
     font-size: 55%;
-    top: 8px;
+    top: -2px;
   }
 
   /* Slider Ends */
@@ -2408,7 +2408,7 @@ body:has(.notifications-panel)::after{
   }
 
   .mobile-slider .slider-item.slider-0 .card-content p {
-    margin-top: 0px;
+    margin-top: 10px;
     font-size: 0.5rem;
   }
 
@@ -2420,7 +2420,7 @@ body:has(.notifications-panel)::after{
   }
 
   .mobile-slider .slider-item.slider-0 .card-content {
-    gap: 0px;
+    gap: 10px;
     margin-top: 0px;
   }
 
@@ -2431,7 +2431,7 @@ body:has(.notifications-panel)::after{
   .mobile-slider .slider-0 .card-content .card-btn {
     padding: 5px;
     font-size: 45%;
-    top: 4px;
+    top: 2px;
   }
 
   /* Slider Ends */
