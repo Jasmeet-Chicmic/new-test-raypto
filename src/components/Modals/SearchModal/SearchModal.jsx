@@ -111,6 +111,7 @@ const SearchModal = () => {
 
                   <div className="game-list">
                     <ImagesSection
+                      onClick={handleClose}
                       className="images-section"
                       category={selectedCategory}
                       subcategory={selectedSubcategory}

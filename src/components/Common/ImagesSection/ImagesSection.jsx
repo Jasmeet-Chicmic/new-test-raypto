@@ -7,7 +7,7 @@ import NotFound from "../NotFound/NotFound";
 import { StyledImageSection } from "./styles";
 import { useAppSelector } from "../../../store/hooks";
 
-const ImagesSection = ({ category, subcategory, images }) => {
+const ImagesSection = ({ category, subcategory, images,onClick }) => {
   const searchState = useAppSelector((state) => state.search);
   const navigate = useNavigate();
   const { visibleCards, filteredImages, loadMoreImages } = useCardsLoadMore(
@@ -61,7 +61,10 @@ const ImagesSection = ({ category, subcategory, images }) => {
             type="button"
             key={`${image.name}-${index}`}
             className="image-card-button"
-            onClick={() => !image.isDisabled && image.path && navigate(image.path)}
+            onClick={() => {!image.isDisabled && image.path && navigate(image.path);
+
+              !image.isDisabled && onClick && onClick();
+            }}
           >
             <HoverableImage src={image.img} alt="casino" isDisabled={image.isDisabled} />
           </button>
