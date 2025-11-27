@@ -61,7 +61,7 @@ const GameBetPanel = ({
     disabled = false,
 }) => {
     return (
-        <StyledGameBetPanel className="game-settings-in">
+        <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
             <div className="tab-switcher">
                 <button
                     className={activeTab === "manual" ? "active" : ""}
@@ -79,7 +79,7 @@ const GameBetPanel = ({
                 </button>
             </div>
 
-            <div className="panel-content">
+            <div className="panel-content mt-0">
                 {activeTab === "manual" ? manualContent : autoContent}
             </div>
         </StyledGameBetPanel>

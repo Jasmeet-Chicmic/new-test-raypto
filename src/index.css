@@ -5,6 +5,8 @@
 @tailwind components;
 @tailwind utilities;
 
+
+
 @layer base {
   html {
     font-size: 15px;
@@ -12,7 +14,7 @@
 
   body {
     @apply font-inter;
-  }
+  } 
 }
 
 :root {
@@ -1445,7 +1447,8 @@ body:has(.notifications-panel)::after{
 }
 .slider-wrapper {
   margin: 1.5rem auto;
-  aspect-ratio: 1040 / 400;
+  /* aspect-ratio: 1040 / 400; */
+  aspect-ratio: 1200 / 400;
 }
 .swiper {
   margin: -15px;
@@ -2252,7 +2255,135 @@ body:has(.notifications-panel)::after{
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     border-radius: 6px;
 }
+.mine-buttons .bet-button-bx button{
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+  border-radius: 6px;
+  color: #fff;
+  height: 44px;
+  text-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+}
+.mine-buttons .bet-button-bx button:hover{
+  filter: brightness(120%);
+}
+.mine-buttons .mine-button-bx button:hover{
+  background: rgba(255 255 255 / 0.010);
+}
+.mine-button-bx.w-full p{
+  text-align: center;
+}
+.mine-buttons .mine-button-bx button{
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1px solid rgba(74, 175, 39, 0.5);
+  border-radius: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19px;
+  color: #7AC753;
+  text-shadow: 0px 1.62069px 2.43103px rgba(45, 114, 13, 0.6);
+} 
+.bet-bxout {
+    box-sizing: border-box;
+    background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+}
+.bet-badge-bg {
+    line-height: 20px;
+    font-size: 15px;
+    color: #7AC753;
+    background: rgba(64, 124, 56, 0.52);
+    border-radius: 6px;
+    padding: 2px 5px;
+    font-weight: 600;
+}
+.multiple-bx {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    height: 100%;
+}
+.multiple-bx button {
+    line-height: 20px;
+    font-size: 10px;
+    color: #7AC753;
+    background: rgba(64, 124, 56, 0.52);
+    border-radius: 6px;
+    padding: 0px 10px;
+    max-height: 25px;
+    margin: 8px 8px 0 0;
+}
+.bet-custom-input {
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 6px;
+    padding: 0 10px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bet-custom-input input[type="number"].amount-bx{
+    min-height: 42px;
+    border-radius: 0px !important;
+    background: none;
+    width: calc(100% - 120px);
+}
+.bet-custom-input input{
+    min-height: 42px;
+    border-radius: 0px !important;
+    background: none; 
+}
+.mine-bomb {
+    max-width: 22px;
+}
+.range-slider {
+    max-height: 42px;
+}
+.reset-button {
+    line-height: 20px;
+    font-size: 12px;
+    color: #7AC753;
+    background: rgba(64, 124, 56, 0.52);
+    border-radius: 6px;
+    padding: 0px 10px;
+    max-height: 25px;
+    margin: 0px 1px 0 0;
+}
 
+.custom-toast .Toastify__toast {
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 10px;
+}
+.mine-button-bx  button {
+  border-radius: 0px;
+  min-height: 44px;
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1px solid rgba(74, 175, 39, 0.5);
+  border-radius: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19px;
+  color: #7AC753;
+  text-shadow: 0px 1.62069px 2.43103px rgba(45, 114, 13, 0.6);
+}
+.mine-game-boxes button:active {
+    /* background: red !important; */
+}
+
+.game-icon-revealed{
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1px solid rgba(74, 175, 39, 0.5);
+  border-radius: 10px;
+}
+.game-icon-clcked{
+  background: #202322;
+}
 
 
 /* Animation */

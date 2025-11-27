@@ -250,7 +250,7 @@ function App() {
         /> */}
         <ToastContainer
           position="top-right"
-          autoClose={100}
+          autoClose={3000}
           hideProgressBar={false}
           newestOnTop={false}
           closeOnClick
@@ -258,6 +258,7 @@ function App() {
           pauseOnFocusLoss
           draggable
           pauseOnHover
+          className="custom-toast"
           theme="dark"
         />
         </PageLayout>

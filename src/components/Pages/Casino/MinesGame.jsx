@@ -473,55 +473,71 @@ const MinesGame = () => {
   };
 
   const renderMineCount = () => (
-    <div className="mt-2 flex flex-col">
-      <p className={`text-xs ${disabled ? "text-[#879097]" : "text-white"}`}>Mines</p>
-      <div
-        className={`flex items-center p-1.5 ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-          } rounded-full border-[2px] border-[#2f4553] hover:border-[#557086]`}
-      >
-        <img src={IMAGES.MineDiamond}></img>
-        <div className="px-4 w-[10px] text-white">{mineCount}</div>
-        <input
-          type="range"
-          min="1"
-          max="24"
-          disabled={disabled}
-          value={mineCount}
-          onChange={(event) => setMineCount(Number(event.target.value))}
-          className="mx-2 w-full h-2 bg-[#879097] rounded-lg cursor-pointer"
-        />
-        <div className="px-4 text-white">24</div>
-        <img src={IMAGES.MineBomb}></img>
+    <div className="mt-0 flex flex-col">
+      <div className="bet-bxout p-4">
+        <div className="flex justify-between mb-3">
+          <p className={`text-xs ${disabled ? "text-[#879097]" : "font-semibold text-[15px] leading-[18px] flex items-center text-white"}`}>Gem/Bomb Count</p>
+        </div>
+        <div
+          className={`flex items-center ${disabled ? "bg-transparent" : "bet-custom-input"
+            } rounded-full`}
+        >
+          <img src={IMAGES.MineDiamond}></img>
+          <div className="px-4 w-[10px] font-semibold text-[15px] leading-[18px] flex items-center text-white">{mineCount}</div>
+          <div className="range-slider w-full">
+            <input
+              type="range"
+              min="1"
+              max="24"
+              disabled={disabled}
+              value={mineCount}
+              onChange={(event) => setMineCount(Number(event.target.value))}
+              className="mx-2 custom-range-slider w-full h-2 bg-[#879097] rounded-lg cursor-pointer"
+            />
+          </div>
+          <div className="px-4 font-semibold text-[15px] leading-[18px] flex items-center text-white">24</div>
+          <div className="mine-bomb">
+            <img src={IMAGES.MineBomb}></img>
+          </div>
+        </div>
       </div>
     </div>
   );
 
   const renderMineStatus = () => (
-    <div className="mt-2 grid grid-cols-2 gap-4 w-full">
-      <div className="flex flex-col">
-        <p className={`text-sm w-full ${disabled ? "text-[#879097]" : "text-white"}`}>Mines</p>
-        <input
-          value={mineCount}
-          disabled
-          className="bg-[#2f4553] text-white border-[2px] border-[#2f4553] hover:border-[#557086] rounded w-full p-1.5 text-sm"
-        />
-      </div>
-      <div className="flex flex-col">
-        <p className={`text-sm w-full ${disabled ? "text-[#879097]" : "text-white"}`}>Safe tiles</p>
-        <input
-          value={TOTAL_TILES - mineCount - mineAreas.length}
-          disabled
-          className="bg-[#2f4553] text-white border-[2px] border-[#2f4553] hover:border-[#557086] rounded w-full p-1.5 text-sm"
-        />
+    <div className="bet-bxout p-4 flex w-full">
+      <div className="mt-2 grid grid-cols-2 gap-4 w-full">
+        <div className="flex flex-col">
+        <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
+        <div className="bet-custom-input w-full gap-2">
+          <input
+            value={mineCount}
+            disabled
+            className="text-white w-full text-[12px]"
+          />
+        </div>
+        </div>
+        <div className="flex flex-col">
+          <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Safe tiles</p>
+          <div className="bet-custom-input w-full gap-2">
+            <input
+            value={TOTAL_TILES - mineCount - mineAreas.length}
+            disabled
+            className="text-white w-full text-[12px]"
+          />
+          </div>
+        </div>
       </div>
     </div>
   );
 
   const renderRandomPickBtn = () => (
-    <div className="mt-3 w-full">
-      <SecondaryButton onClick={randomBet} disabled={status !== GAME_STATUS.LIVE}>
-        Pick random tile
-      </SecondaryButton>
+    <div className="mt-3 w-full">      
+      <div className="mine-button-bx w-full">
+        <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
+          Pick random tile
+        </SecondaryButton>
+      </div>
     </div>
   );
 
@@ -549,60 +565,90 @@ const MinesGame = () => {
     };
 
     return (
-      <div className="mt-3 w-full">
-        <PrimaryButton disabled={disabledAction} onClick={handleClick}>
-          <span className="flex items-center gap-2">
-            {label}
-            {loading && (
-              <span className="h-5 w-5 flex items-center justify-center animate-zoom">
-                <BombSvg />
+      <div className="mt-0 w-full">
+        <div className="mine-buttons flex flex-col justify-center items-center gap-3">
+          <div className="bet-button-bx w-full">
+            <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
+              <span className="flex items-center gap-2">
+                {label}
+                {loading && (
+                  <span className="h-5 w-5 flex items-center justify-center animate-zoom">
+                    <BombSvg />
+                  </span>
+                )}
               </span>
-            )}
-          </span>
-        </PrimaryButton>
+            </PrimaryButton>
+          </div>
+          <div className="mine-button-bx w-full">
+            <PrimaryButton className="basic-green-button w-full">
+              <span className="flex items-center gap-2">
+                Random Pick
+              </span>
+            </PrimaryButton>
+          </div>
+          <div className="mine-button-bx w-full">
+            <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+          </div>
+        </div>
       </div>
     );
   };
 
   const renderStopProfitAmount = () => (
-    <div className="mt-2">
-      <p className={`text-sm ${disabled ? "text-[#879097]" : "text-white"}`}>Stop on Profit</p>
-      <div
-        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-          } rounded-full p-1.5`}
-      >
-        <input
-          disabled={disabled}
-          type="number"
-          min={0}
-          value={stopProfitA}
-          onChange={(event) => setStopProfitA(Number(event.target.value))}
-          className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
-        />
-        <div className="w-5">
-          <EthSvg />
+    <div className="mt-0 flex flex-col">
+      <div className="bet-bxout p-4">
+        <div className="flex justify-between mb-3">
+          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Stop on Profit</p>
+        </div>
+        <div
+          className={`flex w-full items-center ${disabled ? "bg-transparent" : ""
+            } rounded-full `}
+        >
+          <div className="bet-custom-input w-full gap-2">
+
+          
+          <div className="flex items-center justify-center p-1 w-[30px]">
+            <EthSvg />
+          </div>
+          <input
+            disabled={disabled}
+            type="number"
+            min={0}
+            value={stopProfitA}
+            onChange={(event) => setStopProfitA(Number(event.target.value))}
+            className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
+          />
+          </div>
         </div>
       </div>
     </div>
   );
 
   const renderStopLossAmount = () => (
-    <div className="mt-2">
-      <p className={`text-sm ${disabled ? "text-[#879097]" : "text-white"}`}>Stop on Loss</p>
-      <div
-        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-          } rounded-full p-1.5`}
-      >
-        <input
-          disabled={disabled}
-          type="number"
-          min={0}
-          value={stopLossA}
-          onChange={(event) => setStopLossA(Number(event.target.value))}
-          className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
-        />
-        <div className="w-5">
-          <EthSvg />
+    <div className="mt-0 flex flex-col">
+      <div className="bet-bxout p-4">
+        <div className="flex justify-between mb-3">
+          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Stop on Loss</p>
+        </div>
+        <div
+          className={`flex w-full items-center ${disabled ? "bg-transparent" : ""
+            } `}
+        >
+          <div className="bet-custom-input w-full gap-2">
+            <div className="flex items-center justify-center p-1 w-[30px]">
+              <EthSvg />
+            </div>
+            <input
+              disabled={disabled}
+              type="number"
+              min={0}
+              value={stopLossA}
+              onChange={(event) => setStopLossA(Number(event.target.value))}
+              className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
+            />
+          </div>
+          
+          
         </div>
       </div>
     </div>
@@ -610,21 +656,21 @@ const MinesGame = () => {
 
   const renderManualControls = () => {
     const manualContent = (
-      <div className="flex flex-col">
-        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-        {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-        {status === GAME_STATUS.LIVE && (
-          <>
-            <ProfitAmount
-              disabled={disabled}
-              multiplier={profitAndOdds.probability}
-              profit={profitAndOdds.roundedWinAmount}
-              icon={<EthSvg />}
-            />
-            {renderRandomPickBtn()}
-          </>
-        )}
-        {renderActionButton()}
+      <div className="flex flex-col gap-3">
+          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+          {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
+          {status === GAME_STATUS.LIVE && (
+            <>
+              <ProfitAmount
+                disabled={disabled}
+                multiplier={profitAndOdds.probability}
+                profit={profitAndOdds.roundedWinAmount}
+                icon={<EthSvg />}
+              />
+              {renderRandomPickBtn()}
+            </>
+          )}
+          {renderActionButton()}
       </div>
     );
 
@@ -633,15 +679,15 @@ const MinesGame = () => {
 
   const renderAutoControls = () => {
     const autoContent = (
-      <div className="flex flex-col">
-        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-        {renderMineCount()}
-        <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-        <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-        <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
-        {renderStopProfitAmount()}
-        {renderStopLossAmount()}
-        {renderActionButton()}
+      <div className="flex flex-col auto-bets gap-3">
+          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+          {renderMineCount()}
+          <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
+          <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
+          <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
+          {renderStopProfitAmount()}
+          {renderStopLossAmount()}
+          {renderActionButton()}
       </div>
     );
 
@@ -651,10 +697,10 @@ const MinesGame = () => {
   return (
     <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="flex w-full justify-center game-area p-8">
+      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area p-8">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           {!isMobile && (
-            <aside className="xl:w-[300px] p-6 flex-shrink-0 game-settings max-w-[36%]">
+            <aside className="xl:w-[300px] p-6 flex-shrink-0 game-settings max-w-[363px]">
               <GameBetPanel
                 className="game-bet-panel"
                 activeTab={isAuto ? "auto" : "manual"}
@@ -666,9 +712,9 @@ const MinesGame = () => {
             </aside>
           )}
 
-          <div className="flex items-center w-full game-container">
+          <div className="flex items-start w-full game-container">
             <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
-              <div className={`grid grid-cols-5 gap-2.5 p-1.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
+              <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
                 {Array.from({ length: TOTAL_TILES }).map((_, index) => {
                   const mine = mineAreas.find((m) => m.point === index);
                   const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
