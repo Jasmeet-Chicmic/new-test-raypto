@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./DiceGame.module.css";
 import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
+import IMAGES from "../../../../assets/images";
 
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
@@ -13,9 +14,11 @@ const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
 
   return (
     <div className={styles.resultMarker} style={{ left: `${percentage}%` }}>
-      {!isAnimating && <span className={classNames(styles.resultCaption, markerClass)}>{isWin ? "Win" : "Lose"}</span>}
-      <span className={classNames(styles.resultValue, markerClass)}>{value}</span>
-      <span className={styles.divider} />
+      <div className={styles.resultValueContainer}>
+        <span className={classNames(styles.resultValue, markerClass)}>{value.toFixed(2)}</span>
+        <div className={styles.resultArrow} />
+      </div>
+      <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
     </div>
   );
 };
