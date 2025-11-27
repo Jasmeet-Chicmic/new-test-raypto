@@ -4,7 +4,8 @@ import { PAYOUT_COLUMNS, PAYOUT_ROWS, PAYTABLE } from "./paytable";
 import clickSound from "@/assets/sounds/keno/click.wav";
 import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
-
+import GameHeaderBar from "../Mines/components/GameHeaderBar";
+import KenoBetPanel from "./KenoBetPanel";
 const ROWS = 8;
 const COLS = 10;
 const TOTAL_SPOTS = ROWS * COLS;
@@ -45,6 +46,9 @@ const KenoGame = () => {
   const [message, setMessage] = useState("Press Play to Draw Numbers");
   const [isDrawing, setIsDrawing] = useState(false);
   const [showPayouts, setShowPayouts] = useState(false);
+  const [betAmount, setBetAmount] = useState(0);
+  const [difficulty, setDifficulty] = useState("medium");
+  const [activeTab, setActiveTab] = useState("manual");
 
   const drawIntervalRef = useRef(null);
   const awardIntervalRef = useRef(null);
@@ -96,6 +100,16 @@ const KenoGame = () => {
     clearDrawing();
     setSelectedNumbers([]);
     updateMessage("Selections cleared. Pick up to 15 numbers.");
+  }, [clearDrawing, isDrawing, updateMessage]);
+
+  const handleRandomPick = useCallback(() => {
+    if (isDrawing) return;
+    clearDrawing();
+    const numToSelect = Math.floor(Math.random() * 6) + 5;
+    const shuffled = shuffleNumbers();
+    const randomPicks = shuffled.slice(0, numToSelect).sort((a, b) => a - b);
+    setSelectedNumbers(randomPicks);
+    updateMessage("Randomly selected numbers.");
   }, [clearDrawing, isDrawing, updateMessage]);
 
   const handleCellClick = useCallback(
@@ -295,111 +309,93 @@ const KenoGame = () => {
 
   return (
     <section className={styles.page}>
+      <GameHeaderBar />
       {renderPayoutTable()}
-      <h1 className={styles.title}>Keno</h1>
 
-      <div className={styles.gridContainer}>
-        <svg
-          className={styles.svgGrid}
-          viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {cells.map((cell) => {
-            const x = cell.col * GRID_X + SPACING * STROKE_WIDTH;
-            const y = cell.row * GRID_Y + SPACING * STROKE_WIDTH;
-            const width = GRID_X - SPACING * STROKE_WIDTH;
-            const height = GRID_Y - SPACING * STROKE_WIDTH;
-            const isSelected = selectedNumbers.includes(cell.value);
-            const isDrawn = drawnNumbers.includes(cell.value);
+      <div className={styles.gameLayout}>
+        <div className={styles.leftPanel}>
+          <KenoBetPanel
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            betAmount={betAmount}
+            onBetAmountChange={setBetAmount}
+            difficulty={difficulty}
+            onDifficultyChange={setDifficulty}
+            onRandomPick={handleRandomPick}
+            onClearTable={clearSelection}
+            onBet={slowPlay}
+            disabled={isDrawing}
+            maxWin={1000000}
+          />
+        </div>
 
-            return (
-              <g
-                key={cell.value}
-                className={styles.rectGroup}
-                fontSize={4}
-                onClick={() => handleCellClick(cell.value)}
-              >
-                <rect
-                  x={x}
-                  y={y}
-                  width={width}
-                  height={height}
-                  rx={ROUNDING}
-                  className={`${styles.rect} ${isSelected ? styles.selected : ""} ${
-                    isDrawn ? styles.drawn : ""
-                  }`}
-                />
-                <text
-                  x={x + width / 2}
-                  y={y + height / 1.5}
-                  textAnchor="middle"
-                  className={styles.text}
-                >
-                  {cell.value}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
+        <div className={styles.rightPanel}>
+          <div className={styles.gridContainer}>
+            <svg
+              className={styles.svgGrid}
+              viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {cells.map((cell) => {
+                const x = cell.col * GRID_X + SPACING * STROKE_WIDTH;
+                const y = cell.row * GRID_Y + SPACING * STROKE_WIDTH;
+                const width = GRID_X - SPACING * STROKE_WIDTH;
+                const height = GRID_Y - SPACING * STROKE_WIDTH;
+                const isSelected = selectedNumbers.includes(cell.value);
+                const isDrawn = drawnNumbers.includes(cell.value);
 
-      <div className={styles.controls}>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.secondary}`}
-          onClick={handlePayoutsToggle}
-          disabled={isDrawing}
-        >
-          Payouts
-        </button>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.secondary}`}
-          onClick={clearSelection}
-          disabled={isDrawing}
-        >
-          Clear
-        </button>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.secondary}`}
-          onClick={quickPlay}
-          disabled={isDrawing}
-        >
-          Quick Play
-        </button>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.primary}`}
-          onClick={slowPlay}
-          disabled={isDrawing}
-        >
-          Play
-        </button>
-      </div>
+                return (
+                  <g
+                    key={cell.value}
+                    className={styles.rectGroup}
+                    fontSize={4}
+                    onClick={() => handleCellClick(cell.value)}
+                  >
+                    <rect
+                      x={x}
+                      y={y}
+                      width={width}
+                      height={height}
+                      rx={ROUNDING}
+                      className={`${styles.rect} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""
+                        }`}
+                    />
+                    <text
+                      x={x + width / 2}
+                      y={y + height / 1.5}
+                      textAnchor="middle"
+                      className={styles.text}
+                    >
+                      {cell.value}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
 
-      <div className={styles.infoContainer}>
-        <div className={styles.infoMessage}>{message}</div>
-        <div className={styles.infoGrid}>
-          <div className={styles.infoPanel}>
-            <strong>Credits:</strong> {credits}
-          </div>
-          <div className={styles.infoPanel}>
-            <strong>Your Numbers:</strong>
-            <br />
-            {selectedDisplay}
-          </div>
-          <div className={styles.infoPanel}>
-            <strong>Drawn Numbers:</strong>
-            <br />
-            {drawnDisplay}
-          </div>
-          <div className={styles.infoPanel}>
-            <strong>Number of Matches:</strong> {matchCount} out of {selectedNumbers.length}
+            <div className={styles.payoutDisplay}>
+              <div className={styles.payoutRow}>
+                {[0, 1, 2, 3, 4].map((hits) => {
+                  const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
+                  const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
+                  return (
+                    <div key={hits} className={styles.payoutCard}>
+                      <div className={styles.payoutValue}>{multiplier}x</div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className={styles.hitsRow}>
+                {[0, 1, 2, 3, 4].map((hits) => (
+                  <div key={hits} className={styles.hitCard}>
+                    <span>{hits}x</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
     </section>
   );
 };
