@@ -30,21 +30,21 @@ import { useAppSelector } from "../../../store/hooks";
 
 const SliderWrapper = styled.section`
   width: 100%;
-  margin: 1.5rem auto 2rem;
+  // margin: 1.5rem auto 2rem;
   // max-width: 1221px;
-  aspect-ratio: 1171 / 395;
-  .swiper {
-    width: 100%;
-    height: 100%;
-  }
+  // aspect-ratio: 1171 / 395;
+  // .swiper {
+  //   width: 100%;
+  //   height: 100%;
+  // }
 
-  .swiper-slide {
-    height: 100%;
-  }
+  // .swiper-slide {
+  //   height: 100%;
+  // }
 
   .swiper-pagination-bullet {
     background: #3e536d;
-    opacity: 1;
+    opacity: 0;
   }
 
   .swiper-pagination-bullet-active {
@@ -52,28 +52,28 @@ const SliderWrapper = styled.section`
   }
 
   /* Mobile-specific styles */
-  &.mobile-slider {
-    margin: 1rem auto 1.5rem;
+  // &.mobile-slider {
+  //   margin: 1rem auto 1.5rem;
 
-    .swiper-pagination {
-      bottom: 0.5rem;
-    }
+  //   .swiper-pagination {
+  //     bottom: 0.5rem;
+  //   }
 
-    .swiper-pagination-bullet {
-      width: 8px;
-      height: 8px;
-      margin: 0 4px;
-    }
-  }
+  //   .swiper-pagination-bullet {
+  //     width: 8px;
+  //     height: 8px;
+  //     margin: 0 4px;
+  //   }
+  // }
 
-  /* Desktop-specific styles */
-  &.desktop-slider {
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 12px;
-      margin: 0 6px;
-    }
-  }
+  // /* Desktop-specific styles */
+  // &.desktop-slider {
+  //   .swiper-pagination-bullet {
+  //     width: 12px;
+  //     height: 12px;
+  //     margin: 0 6px;
+  //   }
+  // }
 `;
 
 const PromoGrid = styled.div`
@@ -322,8 +322,11 @@ const promoSlides = [
         image: IMAGES.Banner6,
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
-        // subline: "Time left 08 : 45 : 12",
-        ctaLabel: "Register Now",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "CLAIM BONUS",
       },
       {
         id: "fourth-slider",
