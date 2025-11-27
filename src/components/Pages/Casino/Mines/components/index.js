@@ -7,4 +7,4 @@ export { default as PrimaryButton } from "./PrimaryButton";
 export { default as SecondaryButton } from "./SecondaryButton";
 export { default as ProfitAmount } from "./ProfitAmount";
 export { default as SwitchTab } from "./SwitchTab";
-
+export { default as GameHeaderBar } from "./GameHeaderBar";

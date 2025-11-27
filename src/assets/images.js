@@ -144,6 +144,16 @@ import UNI_ACTIVE from "./currency/uni-active.svg"
 import USDT_ACTIVE from "./currency/usdt-active.svg"
 import XRP_ACTIVE from "./currency/xrp-active.svg"
 
+//MINES games 
+import MineBomb from "./images/games/mines/minebomb.svg"
+import MineStar from "./images/games/mines/minestar.svg"
+import MineDiamond from "./images/games/mines/minediamond.svg"
+
+//Games Header 
+import MiniPlayer from "./images/games/header/miniplayer.svg"
+import Stat from "./images/games/header/stat.svg"
+import Fullscreen from "./images/games/header/fullscreen.svg"
+
 const IMAGES = {
     BCH_ACTIVE,
     DAI_ACTIVE,
@@ -272,7 +282,13 @@ const IMAGES = {
     solcurrency,
     trxcurrency,
     slotIcon,
-    bronzeIcon
+    bronzeIcon,
+    MineBomb,
+    MineStar,
+    MineDiamond,
+    MiniPlayer,
+    Stat,
+    Fullscreen
 }
 
 export default IMAGES;

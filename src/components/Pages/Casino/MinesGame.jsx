@@ -12,10 +12,12 @@ import {
   ProfitAmount,
   SecondaryButton,
   SwitchTab,
+  GameHeaderBar,
 } from "./Mines/components";
 import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg, EthSvg } from "./Mines/svgs";
+import IMAGES from "../../../assets/images";
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -167,7 +169,7 @@ const MinesGame = () => {
 
   const placeBet = useCallback(
     (point) => {
-     
+
       if (status !== GAME_STATUS.LIVE || loading) {
         toast.error("Please place a bet first");
         return;
@@ -442,14 +444,41 @@ const MinesGame = () => {
     }
   }, [autoAreas.length]);
 
+  // Game header bar handlers
+  const handleInfoClick = () => {
+    console.log("Info clicked");
+    // TODO: Show game info modal
+  };
+
+  const handleFullscreenClick = () => {
+    console.log("Fullscreen clicked");
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  };
+
+  const handleStatsClick = () => {
+    console.log("Stats clicked");
+    // TODO: Show statistics modal
+  };
+
+  const handleSettingsClick = () => {
+    console.log("Settings clicked");
+    // TODO: Show settings modal
+  };
+
   const renderMineCount = () => (
     <div className="mt-2 flex flex-col">
       <p className={`text-xs ${disabled ? "text-[#879097]" : "text-white"}`}>Mines</p>
       <div
-        className={`flex items-center p-1.5 ${
-          disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-        } rounded-full border-[2px] border-[#2f4553] hover:border-[#557086]`}
+        className={`flex items-center p-1.5 ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
+          } rounded-full border-[2px] border-[#2f4553] hover:border-[#557086]`}
       >
+        <img src={IMAGES.MineDiamond}></img>
         <div className="px-4 w-[10px] text-white">{mineCount}</div>
         <input
           type="range"
@@ -461,6 +490,7 @@ const MinesGame = () => {
           className="mx-2 w-full h-2 bg-[#879097] rounded-lg cursor-pointer"
         />
         <div className="px-4 text-white">24</div>
+        <img src={IMAGES.MineBomb}></img>
       </div>
     </div>
   );
@@ -537,9 +567,8 @@ const MinesGame = () => {
     <div className="mt-2">
       <p className={`text-sm ${disabled ? "text-[#879097]" : "text-white"}`}>Stop on Profit</p>
       <div
-        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${
-          disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-        } rounded-full p-1.5`}
+        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
+          } rounded-full p-1.5`}
       >
         <input
           disabled={disabled}
@@ -560,9 +589,8 @@ const MinesGame = () => {
     <div className="mt-2">
       <p className={`text-sm ${disabled ? "text-[#879097]" : "text-white"}`}>Stop on Loss</p>
       <div
-        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${
-          disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
-        } rounded-full p-1.5`}
+        className={`flex w-full items-center border-[2px] border-[#2f4553] hover:border-[#557086] ${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"
+          } rounded-full p-1.5`}
       >
         <input
           disabled={disabled}
@@ -615,6 +643,7 @@ const MinesGame = () => {
 
   return (
     <MinesWrapper>
+     
       <div className="flex w-full justify-center">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           <div className="flex items-center w-full">
@@ -696,6 +725,12 @@ const MinesGame = () => {
           )}
         </div>
       </div>
+       <GameHeaderBar
+        onInfoClick={handleInfoClick}
+        onFullscreenClick={handleFullscreenClick}
+        onStatsClick={handleStatsClick}
+        onSettingsClick={handleSettingsClick}
+      />
     </MinesWrapper>
   );
 };

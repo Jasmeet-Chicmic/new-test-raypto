@@ -1,13 +1,14 @@
 import React from "react";
 import { MINE_OBJECT } from "../constants";
 import { BombSvg, ExpolitionBombSvg, JewlSvg } from "../svgs";
+import IMAGES from "../../../../../assets/images";
 
 const buttonBaseClass =
   "p-2 w-full h-full rounded-lg aspect-square transition-all duration-200 flex items-center justify-center";
 
 const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) => {
   const handleClick = () => {
-    
+
     onClick(point);
   };
 
@@ -17,7 +18,7 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
     if (mine.mine === MINE_OBJECT.GEM) {
       return (
         <div className="animate-bounding">
-          <JewlSvg />
+          <img src={IMAGES.MineStar} alt="" />
         </div>
       );
     }
@@ -25,7 +26,7 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
     if (mine.mine === MINE_OBJECT.BOMB) {
       return (
         <div className="animate-bounding relative">
-          <ExpolitionBombSvg />
+          <img src={IMAGES.MineBomb} alt="" />
         </div>
       );
     }
@@ -66,15 +67,15 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
   const buttonStateClass = mine?.mine
     ? `bg-white/20 ${isAuto ? "border-[5px] border-[#9000ff]" : ""}`
     : isAuto
-    ? "bg-[#9000ff]"
-    : "bg-white/20";
+      ? "bg-[#9000ff]"
+      : "bg-white/20";
 
   const revealClass =
     isRevealing && revealType === "bomb"
       ? "reveal-bomb"
       : isRevealing
-      ? "reveal-gem"
-      : "";
+        ? "reveal-gem"
+        : "";
 
   return (
     <button

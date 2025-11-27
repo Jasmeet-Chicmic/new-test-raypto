@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { DATA_CONTENT } from "../../../assets/MockData/mockData";
 import ImagesSection from "../../Common/ImagesSection/ImagesSection";
 import SearchAndFilters from "../../Common/SearchAndFilters/SearchAndFilters";
@@ -9,6 +9,7 @@ import { StyledSearchContent, StyledSearchTrigger } from "./styles";
 import { useAppSelector, useAppDispatch } from "../../../store/hooks";
 import { setSearchModalOpen, openModalExclusively } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
+import { useClickOutside } from "../../../hooks/useClickOutside";
 
 const SearchModal = () => {
   const dispatch = useAppDispatch();
@@ -20,6 +21,10 @@ const SearchModal = () => {
     useState("AK_ORIGINALS");
   const [query, setQuery] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
+
+  // Refs for click outside detection
+  const searchModalRef = useRef(null);
+  const searchButtonRef = useRef(null);
 
   const handleClose = () => {
     dispatch(setSearchModalOpen(false));
@@ -33,97 +38,110 @@ const SearchModal = () => {
     setSelectedSubcategory(newSubcategory);
   };
 
+  // Use the custom hook for closing search modal on outside click
+  useClickOutside(
+    searchModalRef,
+    () => {
+      if (isOpen) {
+        handleClose();
+      }
+    },
+    [searchButtonRef] // Exception: don't close when clicking the search button
+  );
+
   return (
     <>
-        <div className="searchbar-top relative">
-          <StyledSearchTrigger className={isExpanded ? "expanded" : ""}>
-            <input
-              type="text"
-              placeholder="Search Your Game"
-              value={query}
-              onFocus={() => setIsExpanded(true)}
-              onBlur={() => {
-                if (!query.trim()) {
-                  setIsExpanded(false);
-                }
-              }}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <button
-              type="button"
-              className={`search-icon ${isSearchModalOpen? "active" : ""}`}
-              onClick={() => {
-                if(!isTabletScreen){
+      <div className="searchbar-top relative">
+        <StyledSearchTrigger className={isExpanded ? "expanded" : ""}>
+          <input
+            type="text"
+            placeholder="Search Your Game"
+            value={query}
+            onFocus={() => setIsExpanded(true)}
+            onBlur={() => {
+              if (!query.trim()) {
+                setIsExpanded(false);
+              }
+            }}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <button
+            type="button"
+            className={`search-icon ${isSearchModalOpen ? "active" : ""}`}
+            onClick={() => {
+              if (!isTabletScreen) {
                 setIsExpanded((prev) => !prev || Boolean(query))
-                }
-                if (isOpen) {
-                  // If already open, just close it
-                  dispatch(setSearchModalOpen(false));
-                } else {
-                  // Close all others and open search modal atomically
-                  dispatch(openModalExclusively("search"));
-                }
-              }}
-            >
-              <img src={IMAGES.SearchIcon} alt="Search" />
-            </button>
-          </StyledSearchTrigger>
+              }
+              if (isOpen) {
+                // If already open, just close it
+                dispatch(setSearchModalOpen(false));
+              } else {
+                // Close all others and open search modal atomically
+                dispatch(openModalExclusively("search"));
+              }
+            }}
+            ref={searchButtonRef}
+          >
+            <img src={IMAGES.SearchIcon} alt="Search" />
+          </button>
+        </StyledSearchTrigger>
       </div>
 
-        
-        <Modal
-          maxWidth={1408}
-          maxHeight={"90vh"}
-          isOpen={isOpen}
-          onClose={handleClose}
-          className="search-modal"
-          canDismiss={false}
-        >
-          <StyledSearchContent
-            className="search-modal"
-            url={
-              "https://rollbit.com/static/media/hero-rlb-bot.80736408d58b43236799.jpg"
-            }
-          >
-            
-            <div className="content-container">
-              {/* <CloseButtonModal  /> */}
-              <button className="close-btn lg:right-10 lg:absolute">
-                <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
-              </button>
-              <div className="div-container">
-                {!isTabletScreen && (
-                  <ModalSidebar
-                    selectedCategory={selectedCategory}
-                    onCategoryChange={handleCategoryChange}
-                  />
-                )}
-                <div className="game-container">
-                  <h1 className="title">Select Game</h1>
 
-                  <div className="serach-bar">
-                    <SearchAndFilters
+      <Modal
+        maxWidth={1408}
+        maxHeight={"90vh"}
+        isOpen={isOpen}
+        onClose={handleClose}
+        className="search-modal"
+        canDismiss={false}
+      >
+        <StyledSearchContent
+          className="search-modal"
+          url={
+            IMAGES.SearchIcon
+          }
+          ref={searchModalRef}
+        >
+
+          <div className="content-container">
+            {/* <CloseButtonModal  /> */}
+            <button className="close-btn lg:right-10 lg:absolute">
+              <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
+            </button>
+            <div className="div-container">
+              {!isTabletScreen && (
+                <ModalSidebar
+                  selectedCategory={selectedCategory}
+                  onCategoryChange={handleCategoryChange}
+                />
+              )}
+              <div className="game-container">
+                <h1 className="title">Select Game</h1>
+
+                <div className="serach-bar">
+                  <SearchAndFilters
                     className="search-filters"
                     hasSortByOptions={true}
                     hasProviderOptions={true}
                   />
-                  </div>
+                </div>
 
-                  <div className="game-list">
-                    <ImagesSection
-                      onClick={handleClose}
-                      className="images-section"
-                      category={selectedCategory}
-                      subcategory={selectedSubcategory}
-                      images={DATA_CONTENT}
-                    />
-                  </div>
+                <div className="game-list">
+                  <ImagesSection
+                    onClick={handleClose}
+                    className="images-section"
+                    category={selectedCategory}
+                    subcategory={selectedSubcategory}
+                    images={DATA_CONTENT}
+                  />
                 </div>
               </div>
             </div>
-          </StyledSearchContent>
-        </Modal> 
-       
+          </div>
+        </StyledSearchContent>
+      </Modal>
+
     </>
   );
 };
