@@ -18,6 +18,7 @@ import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg, EthSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
+import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -607,43 +608,49 @@ const MinesGame = () => {
     </div>
   );
 
-  const renderManualControls = () => (
-    <div className="flex flex-col">
-      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-      <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-      {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-      {status === GAME_STATUS.LIVE && (
-        <>
-          <ProfitAmount
-            disabled={disabled}
-            multiplier={profitAndOdds.probability}
-            profit={profitAndOdds.roundedWinAmount}
-            icon={<EthSvg />}
-          />
-          {renderRandomPickBtn()}
-        </>
-      )}
-      {renderActionButton()}
-    </div>
-  );
+  const renderManualControls = () => {
+    const manualContent = (
+      <div className="flex flex-col">
+        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
+        {status === GAME_STATUS.LIVE && (
+          <>
+            <ProfitAmount
+              disabled={disabled}
+              multiplier={profitAndOdds.probability}
+              profit={profitAndOdds.roundedWinAmount}
+              icon={<EthSvg />}
+            />
+            {renderRandomPickBtn()}
+          </>
+        )}
+        {renderActionButton()}
+      </div>
+    );
 
-  const renderAutoControls = () => (
-    <div className="flex flex-col">
-      <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-      <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-      {renderMineCount()}
-      <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-      <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-      <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
-      {renderStopProfitAmount()}
-      {renderStopLossAmount()}
-      {renderActionButton()}
-    </div>
-  );
+    return manualContent;
+  };
+
+  const renderAutoControls = () => {
+    const autoContent = (
+      <div className="flex flex-col">
+        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        {renderMineCount()}
+        <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
+        <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
+        <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
+        {renderStopProfitAmount()}
+        {renderStopLossAmount()}
+        {renderActionButton()}
+      </div>
+    );
+
+    return autoContent;
+  };
 
   return (
     <MinesWrapper>
-     
+
       <div className="flex w-full justify-center">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           <div className="flex items-center w-full">
@@ -684,7 +691,13 @@ const MinesGame = () => {
 
           {!isMobile && (
             <aside className="xl:w-[300px] bg-black/20 p-3 flex-shrink-0">
-              {isAuto ? renderAutoControls() : renderManualControls()}
+              <GameBetPanel
+                activeTab={isAuto ? "auto" : "manual"}
+                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                manualContent={renderManualControls()}
+                autoContent={renderAutoControls()}
+                disabled={disabled}
+              />
             </aside>
           )}
 
@@ -725,7 +738,7 @@ const MinesGame = () => {
           )}
         </div>
       </div>
-       <GameHeaderBar
+      <GameHeaderBar
         onInfoClick={handleInfoClick}
         onFullscreenClick={handleFullscreenClick}
         onStatsClick={handleStatsClick}
