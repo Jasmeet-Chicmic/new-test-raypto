@@ -20,6 +20,9 @@ import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.png";
 import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.png";
 import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.png";
 import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.png";
+import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.png";
+import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.png";
+import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.png";
 
 
 import IMAGES from "../../../assets/images";
@@ -27,21 +30,21 @@ import { useAppSelector } from "../../../store/hooks";
 
 const SliderWrapper = styled.section`
   width: 100%;
-  margin: 1.5rem auto 2rem;
+  // margin: 1.5rem auto 2rem;
   // max-width: 1221px;
-  aspect-ratio: 1171 / 395;
-  .swiper {
-    width: 100%;
-    height: 100%;
-  }
+  // aspect-ratio: 1171 / 395;
+  // .swiper {
+  //   width: 100%;
+  //   height: 100%;
+  // }
 
-  .swiper-slide {
-    height: 100%;
-  }
+  // .swiper-slide {
+  //   height: 100%;
+  // }
 
   .swiper-pagination-bullet {
     background: #3e536d;
-    opacity: 1;
+    opacity: 0;
   }
 
   .swiper-pagination-bullet-active {
@@ -49,28 +52,28 @@ const SliderWrapper = styled.section`
   }
 
   /* Mobile-specific styles */
-  &.mobile-slider {
-    margin: 1rem auto 1.5rem;
+  // &.mobile-slider {
+  //   margin: 1rem auto 1.5rem;
 
-    .swiper-pagination {
-      bottom: 0.5rem;
-    }
+  //   .swiper-pagination {
+  //     bottom: 0.5rem;
+  //   }
 
-    .swiper-pagination-bullet {
-      width: 8px;
-      height: 8px;
-      margin: 0 4px;
-    }
-  }
+  //   .swiper-pagination-bullet {
+  //     width: 8px;
+  //     height: 8px;
+  //     margin: 0 4px;
+  //   }
+  // }
 
-  /* Desktop-specific styles */
-  &.desktop-slider {
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 12px;
-      margin: 0 6px;
-    }
-  }
+  // /* Desktop-specific styles */
+  // &.desktop-slider {
+  //   .swiper-pagination-bullet {
+  //     width: 12px;
+  //     height: 12px;
+  //     margin: 0 6px;
+  //   }
+  // }
 `;
 
 const PromoGrid = styled.div`
@@ -302,15 +305,41 @@ const promoSlides = [
     cards: [
       {
         id: "second-slider",
-        image: CONTAINER_IMG_5,
+        image: IMAGES.Banner5,
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
         // subline: "Time left 08 : 45 : 12",
-        // ctaLabel: "Claim Bonus",
+        ctaLabel: "Register Now",
       }
      
     ],
   },
+  {
+    id: "3",
+    cards: [
+      {
+        id: "third-slider",
+        image: IMAGES.Banner6,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        subline: "Time left",
+        subline2:" 08", 
+        subline3:" 45", 
+        subline4:" 12",
+        ctaLabel: "CLAIM BONUS",
+      },
+      {
+        id: "fourth-slider",
+        image: IMAGES.Banner7,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Play Now",
+      }
+     
+    ],
+  },
+   
   
 ];
 const promoSlidesForMobile = [
@@ -363,6 +392,33 @@ const promoSlidesForMobile = [
         ctaLabel: "Claim",
       }]
 
+  },
+  {
+    id: "mobile-5",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_5,
+        ctaLabel: "Register Now",
+      }]
+  },
+  {
+    id: "mobile-6",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_6,
+        ctaLabel: "Claim Bonus",
+      }]
+  },
+  {
+    id: "mobile-7",
+    cards: [
+      {  
+        id: "lady",
+        image: MOBILE_BANNER_IMG_7,
+        ctaLabel: "Play Now",
+      }]
   },
 ]
 
