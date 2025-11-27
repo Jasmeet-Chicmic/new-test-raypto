@@ -241,7 +241,7 @@ export const SECTIONS = [
     selectedOption: null,
     options: [
       { icon: IMAGES_ALIAS.Sponsorships, text: "Sponsorships", sidebarUrl: "/casino5", },
-      { icon: IMAGES_ALIAS.SidebarEarphone, text: "Live Support", sidebarUrl: "/casino6", },
+      // { icon: IMAGES_ALIAS.SidebarEarphone, text: "Live Support", sidebarUrl: "/casino6", },
       { icon: IMAGES_ALIAS.Forum, text: "Forum", sidebarUrl: "/casino16", },
     ],
   },
