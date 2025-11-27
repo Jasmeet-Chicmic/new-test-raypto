@@ -247,31 +247,41 @@ const SideBar = () => {
                   const handleCasinoButtonClick = () => {
                     handleOptionSelection();
                     
-                    // Update both Casino and Game category dropdowns in a single state update
                     const updatedSections = [...sections];
-                    const newCasinoDropdownState = !option.isOpenedDropdown;
-                    updatedSections[sectionIndex].options[optionIndex].isOpenedDropdown = newCasinoDropdownState;
-                    
-                    // Handle selectedSubOption logic for Casino option
-                    const selectedSubOption = option.selectedSubOption;
-                    if (selectedSubOption !== null && !newCasinoDropdownState) {
-                      updatedSections[sectionIndex].selectedOption = option.sidebarUrl;
-                      dispatch(setSelectedOption(option.sidebarUrl));
-                    } else if (selectedSubOption !== null && newCasinoDropdownState) {
-                      updatedSections[sectionIndex].selectedOption = null;
+                    const currentSection = updatedSections[sectionIndex];
+                    if (!currentSection?.options?.[optionIndex]) {
+                      return;
                     }
-                    
-                    // Toggle "Game category" dropdown in sync with Casino toggle
+
+                    const wasOpen = currentSection.options[optionIndex].isOpenedDropdown;
+                    let stateChanged = false;
+                    if (!wasOpen) {
+                      // Force open Casino dropdown
+                      currentSection.options[optionIndex].isOpenedDropdown = true;
+                      stateChanged = true;
+
+                      // Reset selected option if a sub-option was active
+                      const selectedSubOption = option.selectedSubOption;
+                      if (selectedSubOption !== null) {
+                        currentSection.selectedOption = null;
+                      }
+                    }
+
+                    // Ensure "Game category" dropdown stays in sync (always open when Casino is open)
                     const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
-                    const currentSection = sections[sectionIndex];
                     if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
                       const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
                       if (gameCategoryOption && gameCategoryOption.hasDropdown) {
-                        updatedSections[sectionIndex].options[gameCategoryOptionIndex].isOpenedDropdown = newCasinoDropdownState;
+                        if (!gameCategoryOption.isOpenedDropdown) {
+                          currentSection.options[gameCategoryOptionIndex].isOpenedDropdown = true;
+                          stateChanged = true;
+                        }
                       }
                     }
-                    
-                    setSections(updatedSections);
+
+                    if (stateChanged) {
+                      setSections(updatedSections);
+                    }
                     
                     if (location.pathname !== option.sidebarUrl) {
                       navigate(option.sidebarUrl);
