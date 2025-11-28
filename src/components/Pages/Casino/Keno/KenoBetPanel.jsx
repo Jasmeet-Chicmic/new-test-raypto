@@ -237,7 +237,7 @@ const KenoBetPanel = ({
       </SecondaryButton>
 
       <SecondaryButton
-        className="action-button"
+        className="button-secondary-green w-full"
         onClick={onClearTable}
         disabled={disabled}
       >
@@ -278,6 +278,7 @@ const KenoBetPanel = ({
       manualContent={manualContent}
       autoContent={autoContent}
       disabled={disabled}
+      showAuto={false}
     />
   );
 };
