@@ -170,6 +170,10 @@ function App() {
       <AppKitProvider>
          <SocketProvider>
         <ScrollToTop />
+        <div className="bg-animation">
+          <div class="circle circle1"></div>
+          <div class="circle circle2"></div>
+        </div>
         <SideBar className="main-sidebar"/>
         <PageLayout className="main-page-layout">
           <NavBar className="main-navigation-bar" />
@@ -254,6 +258,7 @@ function App() {
           pauseOnFocusLoss
           draggable
           pauseOnHover
+          className="custom-toast"
           theme="dark"
         />
         </PageLayout>

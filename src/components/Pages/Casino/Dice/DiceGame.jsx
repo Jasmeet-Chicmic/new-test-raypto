@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./DiceGame.module.css";
-import { DICE_LIMITS, GamePhase } from "./utils";
+import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
+import IMAGES from "../../../../assets/images";
 
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
@@ -13,9 +14,11 @@ const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
 
   return (
     <div className={styles.resultMarker} style={{ left: `${percentage}%` }}>
-      {!isAnimating && <span className={classNames(styles.resultCaption, markerClass)}>{isWin ? "Win" : "Lose"}</span>}
-      <span className={classNames(styles.resultValue, markerClass)}>{value}</span>
-      <span className={styles.divider} />
+      <div className={styles.resultValueContainer}>
+        <span className={classNames(styles.resultValue, markerClass)}>{value.toFixed(2)}</span>
+        <div className={styles.resultArrow} />
+      </div>
+      <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
     </div>
   );
 };
@@ -80,6 +83,44 @@ const DiceGame = ({
   const indicatorAnimating = Boolean(gamePhase === GamePhase.RESULT && animatedResult !== null && animatedResult !== resultValue);
 
   const displayMultiplier = useMemo(() => multiplier.toFixed(2), [multiplier]);
+  const winChance = useMemo(() => calculateWinChance(rangeValue, roll), [rangeValue, roll]);
+
+  // Handler to adjust win chance with buttons
+  const handleWinChanceAdjust = (action) => {
+    let newWinChance;
+
+    switch (action) {
+      case "min":
+        newWinChance = 0.1; // Minimum win chance
+        break;
+      case "max":
+        newWinChance = 99; // Maximum win chance
+        break;
+      case "decrease":
+        newWinChance = Math.max(0.1, winChance - 5);
+        break;
+      case "increase":
+        newWinChance = Math.min(99, winChance + 5);
+        break;
+      default:
+        return;
+    }
+
+    // Convert win chance back to range value
+    // For "over": winChance = ((99.9 - value) / 99.9) * 100
+    // Solve for value: value = 99.9 - (winChance * 99.9 / 100)
+    // For "under": winChance = (value / 99.9) * 100
+    // Solve for value: value = (winChance * 99.9 / 100)
+
+    let newValue;
+    if (roll === "over") {
+      newValue = DICE_LIMITS.MAX_THRESHOLD - (newWinChance * DICE_LIMITS.MAX_THRESHOLD / 100);
+    } else {
+      newValue = (newWinChance * DICE_LIMITS.MAX_THRESHOLD / 100);
+    }
+
+    onRangeChange(parseFloat(newValue.toFixed(1)));
+  };
 
   return (
     <div className={styles.board}>
@@ -127,6 +168,46 @@ const DiceGame = ({
             />
             <button type="button" className={styles.switchButton} onClick={switchDirection} disabled={sliderDisabled}>
               ↕
+            </button>
+          </div>
+        </div>
+        <div className={styles.inputCard}>
+          <span className={styles.inputLabel}>Win Chance</span>
+          <div className={styles.readonlyField}>
+            <span className={styles.winChanceValue}>{winChance.toFixed(2)} %</span>
+          </div>
+          <div className={styles.winChanceButtons}>
+            <button
+              type="button"
+              className={styles.adjustButton}
+              onClick={() => handleWinChanceAdjust("min")}
+              disabled={sliderDisabled}
+            >
+              Min
+            </button>
+            <button
+              type="button"
+              className={styles.adjustButton}
+              onClick={() => handleWinChanceAdjust("decrease")}
+              disabled={sliderDisabled}
+            >
+              -5
+            </button>
+            <button
+              type="button"
+              className={styles.adjustButton}
+              onClick={() => handleWinChanceAdjust("increase")}
+              disabled={sliderDisabled}
+            >
+              +5
+            </button>
+            <button
+              type="button"
+              className={styles.adjustButton}
+              onClick={() => handleWinChanceAdjust("max")}
+              disabled={sliderDisabled}
+            >
+              Max
             </button>
           </div>
         </div>

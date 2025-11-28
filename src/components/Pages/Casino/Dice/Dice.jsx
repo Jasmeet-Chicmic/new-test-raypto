@@ -4,6 +4,8 @@ import DiceGame from "./DiceGame";
 import styles from "./Dice.module.css";
 import { GamePhase, calculateMultiplier, clamp, rollDiceValue, DICE_LIMITS } from "./utils";
 import classNames from "../../../../utils/classNames";
+import { GameHeaderBar } from "../Mines/components";
+import DiceBetPanel from "./DiceBetPanel";
 
 const STARTING_BALANCE = 1000;
 
@@ -14,6 +16,7 @@ const Dice = () => {
   const [direction, setDirection] = useState("over");
   const [gamePhase, setGamePhase] = useState(GamePhase.BET);
   const [result, setResult] = useState(null);
+  const [activeTab, setActiveTab] = useState("manual");
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -80,10 +83,14 @@ const Dice = () => {
     return "Place Bet";
   }, [gamePhase]);
 
+  const profitOnWin = useMemo(() => {
+    return betAmount > 0 ? betAmount * (multiplier - 1) : 0;
+  }, [betAmount, multiplier]);
+
   return (
     <section className={styles.page}>
       <div className={styles.layout}>
-        <div className={styles.panel}>
+        {/* <div className={styles.panel}>
           <div className={styles.panelHeader}>
             <span>Bankroll</span>
             <span
@@ -127,7 +134,17 @@ const Dice = () => {
           >
             {primaryButtonLabel}
           </button>
-        </div>
+          </div> */}
+          <DiceBetPanel
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            betAmount={betAmount}
+            onBetAmountChange={setBetAmount}
+            profitOnWin={profitOnWin}
+            maxWin={1000000}
+            onBet={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
+            disabled={gamePhase === GamePhase.RUNNING}
+          />
         <DiceGame
           multiplier={multiplier}
           rangeValue={rangeValue}
@@ -139,6 +156,7 @@ const Dice = () => {
         />
       </div>
 
+{/* 
       <div className={styles.resultBanner}>
         <div className={styles.resultMeta}>
           <span>Status</span>
@@ -185,7 +203,8 @@ const Dice = () => {
             Stick to a budget and reset the round any time you want to re-evaluate your bet strategy.
           </p>
         </div>
-      </div>
+      </div> */}
+      <GameHeaderBar></GameHeaderBar>
     </section>
   );
 };

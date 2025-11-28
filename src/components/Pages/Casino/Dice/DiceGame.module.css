@@ -186,6 +186,46 @@
   letter-spacing: 0.08em;
 }
 
+.winChanceValue {
+  color: #7AC753;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.winChanceButtons {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.adjustButton {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(122, 199, 83, 0.1);
+  border: 1px solid rgba(122, 199, 83, 0.3);
+  border-radius: 6px;
+  color: #7AC753;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adjustButton:hover:not(:disabled) {
+  background: rgba(122, 199, 83, 0.2);
+  border-color: rgba(122, 199, 83, 0.5);
+  transform: translateY(-1px);
+}
+
+.adjustButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.adjustButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 @media (max-width: 768px) {
   .board {
     padding: 24px 18px 120px;
@@ -193,6 +233,11 @@
 
   .inputsRow {
     flex-direction: column;
+  }
+
+  .adjustButton {
+    padding: 6px 8px;
+    font-size: 11px;
   }
 }
 

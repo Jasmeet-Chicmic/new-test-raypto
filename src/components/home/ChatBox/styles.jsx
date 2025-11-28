@@ -491,9 +491,9 @@ export const StyledCardMessage = styled.div`
     text-transform: none;
     margin-bottom:8px;
     word-break: break-all;
-    display: flex;
+    // display: flex;
     gap: 2px;
-    flex-wrap: wrap;
+    // flex-wrap: wrap;
     word-break: break-all;
     // white-space: nowrap;
     // white-space: normal;
@@ -501,10 +501,11 @@ export const StyledCardMessage = styled.div`
     img {
         width: 16px;
         height: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
+        display:inline;
+        // display: flex;
+        // align-items: center;
+        // justify-content: center;
+        // flex-wrap: wrap;
     }
     .user-reference{
       color: #7AC753;

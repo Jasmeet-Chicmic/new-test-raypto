@@ -331,7 +331,7 @@ export const StyledClosedSidebar = styled.div`
   .activated {
     filter: drop-shadow(rgba(45, 114, 13, 0.6) 0px 0px 6px);
     color: rgb(255, 255, 193);
-    text-shadow: rgb(255, 93, 0) 0px 0px 8px;
+    // text-shadow: rgb(255, 93, 0) 0px 0px 8px;
     // filter: invert(1) sepia(1) saturate(0) brightness(200) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
   }
 
