@@ -508,23 +508,23 @@ const MinesGame = () => {
     <div className="bet-bxout p-4 flex w-full">
       <div className="mt-2 grid grid-cols-2 gap-4 w-full">
         <div className="flex flex-col">
-        <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
-        <div className="bet-custom-input w-full gap-2">
-          <input
-            value={mineCount}
-            disabled
-            className="text-white w-full text-[12px]"
-          />
-        </div>
+          <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
+          <div className="bet-custom-input w-full gap-2">
+            <input
+              value={mineCount}
+              disabled
+              className="text-white w-full text-[12px]"
+            />
+          </div>
         </div>
         <div className="flex flex-col">
           <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Safe tiles</p>
           <div className="bet-custom-input w-full gap-2">
             <input
-            value={TOTAL_TILES - mineCount - mineAreas.length}
-            disabled
-            className="text-white w-full text-[12px]"
-          />
+              value={TOTAL_TILES - mineCount - mineAreas.length}
+              disabled
+              className="text-white w-full text-[12px]"
+            />
           </div>
         </div>
       </div>
@@ -532,10 +532,10 @@ const MinesGame = () => {
   );
 
   const renderRandomPickBtn = () => (
-    <div className="mt-3 w-full">      
+    <div className="mt-0 w-full">
       <div className="mine-button-bx w-full">
         <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
-          Pick random tile
+          Random Pick
         </SecondaryButton>
       </div>
     </div>
@@ -566,7 +566,7 @@ const MinesGame = () => {
 
     return (
       <div className="mt-0 w-full">
-        <div className="mine-buttons flex flex-col justify-center items-center gap-3">
+        <div className="mine-buttons flex flex-col justify-center items-center">
           <div className="bet-button-bx w-full">
             <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
               <span className="flex items-center gap-2">
@@ -580,15 +580,13 @@ const MinesGame = () => {
             </PrimaryButton>
           </div>
           <div className="mine-button-bx w-full">
-            <PrimaryButton className="basic-green-button w-full">
+            {/* <PrimaryButton className="basic-green-button w-full">
               <span className="flex items-center gap-2">
                 Random Pick
               </span>
-            </PrimaryButton>
+            </PrimaryButton> */}
           </div>
-          <div className="mine-button-bx w-full">
-            <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
-          </div>
+
         </div>
       </div>
     );
@@ -606,18 +604,18 @@ const MinesGame = () => {
         >
           <div className="bet-custom-input w-full gap-2">
 
-          
-          <div className="flex items-center justify-center p-1 w-[30px]">
-            <EthSvg />
-          </div>
-          <input
-            disabled={disabled}
-            type="number"
-            min={0}
-            value={stopProfitA}
-            onChange={(event) => setStopProfitA(Number(event.target.value))}
-            className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
-          />
+
+            <div className="flex items-center justify-center p-1 w-[30px]">
+              <EthSvg />
+            </div>
+            <input
+              disabled={disabled}
+              type="number"
+              min={0}
+              value={stopProfitA}
+              onChange={(event) => setStopProfitA(Number(event.target.value))}
+              className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
+            />
           </div>
         </div>
       </div>
@@ -647,8 +645,8 @@ const MinesGame = () => {
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
             />
           </div>
-          
-          
+
+
         </div>
       </div>
     </div>
@@ -657,20 +655,24 @@ const MinesGame = () => {
   const renderManualControls = () => {
     const manualContent = (
       <div className="flex flex-col gap-3">
-          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-          {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-          {status === GAME_STATUS.LIVE && (
-            <>
-              <ProfitAmount
-                disabled={disabled}
-                multiplier={profitAndOdds.probability}
-                profit={profitAndOdds.roundedWinAmount}
-                icon={<EthSvg />}
-              />
-              {renderRandomPickBtn()}
-            </>
-          )}
-          {renderActionButton()}
+        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
+        {status === GAME_STATUS.LIVE && (
+          <>
+            <ProfitAmount
+              disabled={disabled}
+              multiplier={profitAndOdds.probability}
+              profit={profitAndOdds.roundedWinAmount}
+              icon={<EthSvg />}
+            />
+
+          </>
+        )}
+        {renderActionButton()}
+        {renderRandomPickBtn()}
+        <div className="mine-button-bx w-full">
+          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+        </div>
       </div>
     );
 
@@ -680,14 +682,17 @@ const MinesGame = () => {
   const renderAutoControls = () => {
     const autoContent = (
       <div className="flex flex-col auto-bets gap-3">
-          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-          {renderMineCount()}
-          <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-          <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-          <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
-          {renderStopProfitAmount()}
-          {renderStopLossAmount()}
-          {renderActionButton()}
+        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        {renderMineCount()}
+        <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
+        <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
+        <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
+        {renderStopProfitAmount()}
+        {renderStopLossAmount()}
+        {renderActionButton()}
+        <div className="mine-button-bx w-full">
+          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+        </div>
       </div>
     );
 
@@ -697,10 +702,10 @@ const MinesGame = () => {
   return (
     <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area md:p-8">
+      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           {!isMobile && (
-            <aside className="xl:w-[300px] p-6 flex-shrink-0 game-settings max-w-[363px]">
+            <aside className="xl:w-[363px] p-6 flex-shrink-0 game-settings">
               <GameBetPanel
                 className="game-bet-panel"
                 activeTab={isAuto ? "auto" : "manual"}
@@ -748,41 +753,17 @@ const MinesGame = () => {
             </div>
           </div>
 
-          
+
 
           {isMobile && (
             <div className="w-full p-8 bet-block">
-              {isAuto ? (
-                <>
-                  {renderActionButton()}
-                  <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-                  {renderMineCount()}
-                  <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-                  <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-                  <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
-                  {renderStopProfitAmount()}
-                  {renderStopLossAmount()}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-                </>
-              ) : (
-                <>
-                  <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-                  {renderActionButton()}
-                  {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-                  {status === GAME_STATUS.LIVE && (
-                    <>
-                      <ProfitAmount
-                        disabled={disabled}
-                        multiplier={profitAndOdds.probability}
-                        profit={profitAndOdds.roundedWinAmount}
-                        icon={<EthSvg />}
-                      />
-                      {renderRandomPickBtn()}
-                    </>
-                  )}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-                </>
-              )}
+              <GameBetPanel
+                activeTab={isAuto ? "auto" : "manual"}
+                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                manualContent={renderManualControls()}
+                autoContent={renderAutoControls()}
+                disabled={disabled}
+              />
             </div>
           )}
         </div>
