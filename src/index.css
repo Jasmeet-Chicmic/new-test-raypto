@@ -2518,7 +2518,7 @@ body:has(.notifications-panel)::after{
 }
 .dice-results {
     position: relative;
-    top: -170px;
+    top: -136px;
 }
 
 input[type=number]::-webkit-inner-spin-button, 
