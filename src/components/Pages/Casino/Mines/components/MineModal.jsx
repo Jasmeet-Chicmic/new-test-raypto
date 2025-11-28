@@ -1,25 +1,30 @@
 import React from "react";
 import { EthSvg } from "../svgs";
+import { formatCompactNumber } from "../../../../../utils/formatters";
 
 const MineModal = ({ visible, data }) => {
   if (!visible) return null;
 
   const Icon = data?.icon || <EthSvg />;
+  const formattedProfit = formatCompactNumber(data?.profit || 0, 8);
 
   return (
-    <div className="absolute left-1/2 top-1/2 opacity-90 z-10">
-      <div className="w-36 h-28 absolute left-[-4.5rem] top-[-3rem] pb-3 rounded-md bg-[#1a2c38] text-sm shadow-md border-4 border-[#00e701] text-center animate-zoomIn">
-        <div className="flex flex-col items-center p-4">
-          <div className="text-[#00e701] font-bold text-4xl leading-[1.5]">{data.odds.toFixed(2)}×</div>
-          <div className="inline-flex items-center">
-            <div className="text-[#00e701] font-bold whitespace-nowrap tabular-nums">{data.profit.toFixed(8)}</div>
-            <div className="w-[20px] px-1 flex items-center justify-center">
-              {Icon}
+    <div className="absolute left-0 top-0 w-full h-full m-auto">
+      <div className="w-full h-full absolute m-auto left-0 top-0 rounded-md shadow-md text-center animate-zoomIn">
+        <div className="w-full h-full flex flex-col items-center justify-center absolute m-auto bottom-0 right-0 left-0 top-0 max-w-[200px] max-h-[100px] backdrop-blur-xl bg-[linear-gradient(90deg,rgba(87,142,74,0.15)_0%,rgba(123,130,122,0.15)_100%)] border-4 border-[#00e701]">
+          <div className="text-[#00e701] font-bold text-[1.5rem] leading-[1.5]">{data?.odds?.toFixed(2) || "0.00"}×</div>
+          <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center flex-shrink-0">
+                {Icon}
+              </div>
+            <div className="text-[#00e701] font-bold whitespace-nowrap text-[1rem]">
+              {formattedProfit}
+              
             </div>
           </div>
         </div>
       </div>
-    </div>
+      </div>
   );
 };
 

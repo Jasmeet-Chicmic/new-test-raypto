@@ -390,7 +390,15 @@ const MinesGame = () => {
 
     const finishRound = (hitBomb, revealed) => {
       const finalBoard = mergeWithBombs(bombs, revealed, { revealBombs: true, revealAllSafe: true });
-      setMineAreas(finalBoard);
+      // Mark pre-selected areas as selected
+      const finalBoardWithSelection = finalBoard.map((tile) => {
+        const wasPreSelected = autoAreas.some((area) => area.point === tile.point);
+        return {
+          ...tile,
+          selected: wasPreSelected || tile.selected,
+        };
+      });
+      setMineAreas(finalBoardWithSelection);
 
       let shouldAbort = false;
 
@@ -442,12 +450,14 @@ const MinesGame = () => {
 
       const point = picks[index];
       const isBomb = bombs.has(point);
+      const wasPreSelected = autoAreas.some((area) => area.point === point);
       const updated = [
         ...revealed,
         {
           point,
           mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
           mined: true,
+          selected: wasPreSelected,
         },
       ];
       setMineAreas(updated);
@@ -597,7 +607,7 @@ const MinesGame = () => {
             <input
               value={mineCount}
               disabled
-              className="text-white w-full text-[12px]"
+              className="bg-transparent text-white w-full text-[12px]"
             />
           </div>
         </div>
@@ -607,7 +617,7 @@ const MinesGame = () => {
             <input
               value={TOTAL_TILES - mineCount - mineAreas.length}
               disabled
-              className="text-white w-full text-[12px]"
+              className="bg-transparent text-white w-full text-[12px]"
             />
           </div>
         </div>
@@ -815,7 +825,7 @@ const MinesGame = () => {
             </aside>
           )}
 
-          <div className="flex items-start w-full playgame-container">
+          <div className="flex items-start w-full playgame-container relative">
             <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
               <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
                 {Array.from({ length: TOTAL_TILES }).map((_, index) => {
