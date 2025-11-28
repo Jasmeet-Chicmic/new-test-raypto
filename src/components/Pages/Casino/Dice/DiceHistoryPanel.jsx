@@ -10,7 +10,7 @@ const DiceHistoryPanel = ({ history = [], maxItems = 7 }) => {
   }
 
   return (
-    <div className="dice-history-panel relative h-[50px] items-center justify-center top-0">
+    <div className="dice-history-panel absolute w-full h-[50px] items-center justify-center top-0">
       <div className="dice-history-container absolute flex gap-2 right-0 items-end justify-end flex-row">
         {displayHistory.map((item, index) => {
           const isWin = item.didWin;
