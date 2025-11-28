@@ -153,6 +153,9 @@ import MineBomb from "./images/games/mines/minebomb.svg"
 import MineStar from "./images/games/mines/minestar.svg"
 import MineDiamond from "./images/games/mines/minediamond.svg"
 
+//Dice Icons
+import DiceIcon from "./images/games/dice/diceicon.png"
+
 //Games Header 
 import MiniPlayer from "./images/games/header/miniplayer.svg"
 import Stat from "./images/games/header/stat.svg"
@@ -295,7 +298,8 @@ const IMAGES = {
     MineDiamond,
     MiniPlayer,
     Stat,
-    Fullscreen
+    Fullscreen,
+    DiceIcon,
 }
 
 export default IMAGES;
