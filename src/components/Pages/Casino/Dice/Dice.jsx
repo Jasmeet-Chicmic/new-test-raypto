@@ -34,6 +34,8 @@ const Dice = () => {
   const roundIdRef = useRef(0);
   const recordedRoundRef = useRef(null);
   const lastSliderSoundRef = useRef(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const previousResultRef = useRef(null);
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -57,18 +59,6 @@ const Dice = () => {
     setDirection((prev) => (prev === "over" ? "under" : "over"));
     setGamePhase(GamePhase.BET);
   }, []);
-
-  const resetGame = useCallback(() => {
-    setGamePhase(GamePhase.BET);
-    setResult(null);
-    handleRoll()
-  }, []);
-
-  const handleBetChange = useCallback((event) => {
-    const value = Number(event.target.value);
-    setBetAmount(value > 0 ? value : 0);
-  }, []);
-
   const handleRoll = useCallback(() => {
     if (!betAmount || betAmount <= 0) {
       toast.error("Enter a valid wager.");
@@ -106,6 +96,19 @@ const Dice = () => {
       playSound(didWin ? "win" : "lose");
     }, 900);
   }, [balance, betAmount, direction, multiplier, rangeValue, playSound]);
+  const resetGame = useCallback(() => {
+    setGamePhase(GamePhase.BET);
+    setResult(null);
+    // Don't reset previousResultRef - keep it so animation continues from last position
+    handleRoll();
+  }, [handleRoll]);
+
+  const handleBetChange = useCallback((event) => {
+    const value = Number(event.target.value);
+    setBetAmount(value > 0 ? value : 0);
+  }, []);
+
+ 
 
   const handleAnimationComplete = useCallback(() => {
     if (!result || typeof result.value !== "number") return;
@@ -118,7 +121,12 @@ const Dice = () => {
     };
     recordedRoundRef.current = result.roundId;
     setGameHistory((prev) => [...prev, historyEntry].slice(-20));
+    previousResultRef.current = result.value;
   }, [result]);
+
+  const handleAnimationStateChange = useCallback((animating) => {
+    setIsAnimating(animating);
+  }, []);
 
   useEffect(() => {
     if (gamePhase !== GamePhase.RESULT) {
@@ -200,7 +208,7 @@ const Dice = () => {
                 profitOnWin={profitOnWin}
                 maxWin={1000000}
                 onBet={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
-                disabled={gamePhase === GamePhase.RUNNING}
+                disabled={gamePhase === GamePhase.RUNNING || isAnimating}
               />
             </div>
             <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
@@ -214,6 +222,8 @@ const Dice = () => {
                 resultValue={result?.value ?? null}
                 gamePhase={gamePhase}
                 onAnimationComplete={handleAnimationComplete}
+                previousResult={previousResultRef.current}
+                onAnimationStateChange={handleAnimationStateChange}
               />
               <div class="rotate-bg"></div>
             </div>

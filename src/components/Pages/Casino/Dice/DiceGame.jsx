@@ -41,9 +41,12 @@ const DiceGame = ({
   resultValue,
   gamePhase,
   onAnimationComplete,
+  previousResult,
+  onAnimationStateChange,
 }) => {
   const sliderDisabled = gamePhase === GamePhase.RUNNING;
   const [animatedResult, setAnimatedResult] = useState(null);
+  const [isAnimating, setIsAnimating] = useState(false);
   const animationFrameRef = useRef(null);
 
   useEffect(() => {
@@ -53,10 +56,14 @@ const DiceGame = ({
     }
 
     if (gamePhase === GamePhase.RESULT && typeof resultValue === "number") {
-      const startValue = DICE_LIMITS.MIN_THRESHOLD;
+      const startValue = previousResult ?? DICE_LIMITS.MIN_THRESHOLD;
       const target = resultValue;
-      const duration = 800;
+      const duration = 200;
       const startTime = performance.now();
+      setIsAnimating(true);
+      if (onAnimationStateChange) {
+        onAnimationStateChange(true);
+      }
 
       const animate = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
@@ -66,6 +73,10 @@ const DiceGame = ({
           animationFrameRef.current = requestAnimationFrame(animate);
         } else {
           animationFrameRef.current = null;
+          setIsAnimating(false);
+          if (onAnimationStateChange) {
+            onAnimationStateChange(false);
+          }
           if (onAnimationComplete) {
             onAnimationComplete();
           }
@@ -73,8 +84,20 @@ const DiceGame = ({
       };
 
       animationFrameRef.current = requestAnimationFrame(animate);
+    } else if (gamePhase === GamePhase.RUNNING) {
+      // Keep the dice at its current position during RUNNING phase
+      // Don't clear animatedResult - let it stay at the previous position
+      setIsAnimating(false);
+      if (onAnimationStateChange) {
+        onAnimationStateChange(false);
+      }
     } else {
+      // Only clear when going back to BET phase
       setAnimatedResult(null);
+      setIsAnimating(false);
+      if (onAnimationStateChange) {
+        onAnimationStateChange(false);
+      }
     }
 
     return () => {
@@ -83,9 +106,9 @@ const DiceGame = ({
         animationFrameRef.current = null;
       }
     };
-  }, [gamePhase, resultValue]);
+  }, [gamePhase, resultValue, previousResult, onAnimationComplete, onAnimationStateChange]);
 
-  const displayedResult = animatedResult ?? (gamePhase === GamePhase.RESULT ? resultValue : null);
+  const displayedResult = animatedResult ?? (gamePhase === GamePhase.RESULT ? resultValue : (gamePhase === GamePhase.RUNNING ? previousResult : null));
   const indicatorAnimating = Boolean(gamePhase === GamePhase.RESULT && animatedResult !== null && animatedResult !== resultValue);
 
   const displayMultiplier = useMemo(() => multiplier.toFixed(2), [multiplier]);
@@ -134,7 +157,7 @@ const DiceGame = ({
         <div className="dice-gameplay w-full min-h-[600px] flex justify-end flex-col gap-4 mt-auto">
           <div className="p-8 w-full">
             <div className="number-slider">
-              <div className="diceslider-out p-3 px-6">
+              <div className="diceslider-out p-2 px-5">
                 <div className={styles.sliderWrapper}>
                   <div className="dice-results">
                     <SliderResultMarker className="dice-betresult" value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
@@ -254,6 +277,8 @@ DiceGame.propTypes = {
   resultValue: PropTypes.number,
   gamePhase: PropTypes.string.isRequired,
   onAnimationComplete: PropTypes.func,
+  previousResult: PropTypes.number,
+  onAnimationStateChange: PropTypes.func,
 };
 
 export default DiceGame;
