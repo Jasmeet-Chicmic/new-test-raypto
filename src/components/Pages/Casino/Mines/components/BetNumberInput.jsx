@@ -59,7 +59,7 @@ const BetNumberInput = ({ disabled, value, onChange }) => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#ffffff]"} font-bold`}>Number of Bets</p>
+          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753]"} font-bold`}>Number of Bets</p>
         </div>
         <div className="bet-custom-input">
           <div
