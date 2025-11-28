@@ -20,9 +20,11 @@ import {
 } from "./Mines/components";
 import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
-import { BombSvg, EthSvg } from "./Mines/svgs";
+import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
+import CurrencyIcon from "./Mines/components/CurrencyIcon";
+import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 
 const MANUAL_REVEAL_DELAY = 140;
 
@@ -101,6 +103,7 @@ const MinesGame = () => {
   const [, setProfitA] = useState(0);
   const [, setLossA] = useState(0);
   const [result, setResult] = useState({ odds: 0, profit: 0 });
+  const [currency, setCurrency] = useState("BTC");
   const bombsRef = useRef(null);
   const autoTimerRef = useRef(null);
   const autoSequenceTimerRef = useRef(null);
@@ -117,6 +120,15 @@ const MinesGame = () => {
 
   const isAuto = useMemo(() => activeTab === 1, [activeTab]);
   const disabled = status === GAME_STATUS.LIVE || loading;
+
+  const selectedCurrency = useMemo(
+    () => CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0],
+    [currency]
+  );
+  const currencyIconElement = useMemo(
+    () => <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />,
+    [selectedCurrency]
+  );
 
   const triggerRevealAnimation = useCallback((point, type) => {
     if (revealTimeoutRef.current) {
@@ -678,7 +690,7 @@ const MinesGame = () => {
 
 
             <div className="flex items-center justify-center p-1 w-[30px]">
-              <EthSvg />
+              {currencyIconElement}
             </div>
             <input
               disabled={disabled}
@@ -706,7 +718,7 @@ const MinesGame = () => {
         >
           <div className="bet-custom-input w-full gap-2">
             <div className="flex items-center justify-center p-1 w-[30px]">
-              <EthSvg />
+              {currencyIconElement}
             </div>
             <input
               disabled={disabled}
@@ -727,16 +739,22 @@ const MinesGame = () => {
   const renderManualControls = () => {
     const manualContent = (
       <div className="flex flex-col gap-3">
-        <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        <AmountInput
+          value={betAmount}
+          onChange={handleAmountChange}
+          disabled={disabled}
+          currency={currency}
+          onCurrencyChange={setCurrency}
+        />
         {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
         {status === GAME_STATUS.LIVE && (
           <>
-            <ProfitAmount
-              disabled={disabled}
-              multiplier={profitAndOdds.probability}
-              profit={profitAndOdds.roundedWinAmount}
-              icon={<EthSvg />}
-            />
+          <ProfitAmount
+            disabled={disabled}
+            multiplier={profitAndOdds.probability}
+            profit={profitAndOdds.roundedWinAmount}
+            icon={currencyIconElement}
+          />
 
           </>
         )}
@@ -755,7 +773,13 @@ const MinesGame = () => {
     const autoContent = (
       <div className="auto-bets gap-3">
         <div className="max-h-[400px] flex flex-col gap-3 overflow-y-auto mb-3">
-          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+        <AmountInput
+          value={betAmount}
+          onChange={handleAmountChange}
+          disabled={disabled}
+          currency={currency}
+          onCurrencyChange={setCurrency}
+        />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
           <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />

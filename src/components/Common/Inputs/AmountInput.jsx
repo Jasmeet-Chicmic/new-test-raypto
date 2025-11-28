@@ -1,17 +1,38 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
 
-const AmountInput = ({ onChange, disabled, value, className, label, amount }) => {
-  const [currency, setCurrency] = useState("BTC");
+const AmountInput = ({
+  onChange,
+  disabled,
+  value,
+  className,
+  label,
+  amount,
+  currency: controlledCurrency,
+  onCurrencyChange,
+}) => {
+  const isCurrencyControlled = typeof controlledCurrency === "string" && controlledCurrency.length > 0;
+  const [internalCurrency, setInternalCurrency] = useState(controlledCurrency || "BTC");
   const [inputValue, setInputValue] = useState(value.toString());
 
-  React.useEffect(() => {
+  useEffect(() => {
+    if (isCurrencyControlled) {
+      setInternalCurrency(controlledCurrency);
+    }
+  }, [controlledCurrency, isCurrencyControlled]);
+
+  useEffect(() => {
     if (Number(inputValue) !== value) {
       setInputValue(value.toString());
     }
   }, [value]);
+
+  const currentCurrency = useMemo(
+    () => (isCurrencyControlled ? controlledCurrency : internalCurrency),
+    [controlledCurrency, internalCurrency, isCurrencyControlled]
+  );
 
   const handleInputChange = (val) => {
     let newValue = val;
@@ -22,6 +43,15 @@ const AmountInput = ({ onChange, disabled, value, className, label, amount }) =>
     }
     setInputValue(newValue);
     onChange(Number(newValue));
+  };
+
+  const handleCurrencyChange = (nextCurrency) => {
+    if (!isCurrencyControlled) {
+      setInternalCurrency(nextCurrency);
+    }
+    if (onCurrencyChange) {
+      onCurrencyChange(nextCurrency);
+    }
   };
 
   return (
@@ -43,7 +73,7 @@ const AmountInput = ({ onChange, disabled, value, className, label, amount }) =>
                 value={inputValue}
                 disabled={disabled}
                 type="number"
-                icon={<CurrencyDropdown selectedValue={currency} onChange={setCurrency} />}
+                icon={<CurrencyDropdown selectedValue={currentCurrency} onChange={handleCurrencyChange} />}
               />
             </div>
             <div className="flex relative multiple-bx">
