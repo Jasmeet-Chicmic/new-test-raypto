@@ -250,6 +250,7 @@ const MinesGame = () => {
           point,
           mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
           mined: true,
+          selected: true,
         },
       ];
       triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
