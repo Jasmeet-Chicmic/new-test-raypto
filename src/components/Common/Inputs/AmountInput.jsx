@@ -58,7 +58,7 @@ const AmountInput = ({
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between gap-3 mb-3">
-          <p className={`text-[15px] ${disabled ? "text-text_1" : "whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]"}`}>
+          <p className={`whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753] ${disabled ? "text-text_1" : ""}`}>
             {label || "Bet Amount"}
           </p>
           {/* <div className="text-ms font-bold text-[15px] leading-[18px] flex items-center text-white">${amount || 0}</div> */}
