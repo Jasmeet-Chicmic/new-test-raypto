@@ -845,7 +845,7 @@ const MinesGame = () => {
                 data={{
                   odds: result.odds,
                   profit: result.profit,
-                  coin: null,
+                  icon: currencyIconElement,
                 }}
               />
             </div>
