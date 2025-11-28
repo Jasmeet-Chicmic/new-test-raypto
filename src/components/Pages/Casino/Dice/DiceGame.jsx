@@ -153,11 +153,12 @@ const DiceGame = ({
               </div>
               <div className="flex justify-between items-center text-center mt-4">
                 <div className={styles.scale}>
-                  <span>0</span>
-                  <span>25</span>
-                  <span>50</span>
-                  <span>75</span>
-                  <span>100</span>
+                  0
+                  25
+                  50
+                  75
+                  100
+                   
                 </div>
               </div>
             </div>
