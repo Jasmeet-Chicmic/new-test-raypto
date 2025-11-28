@@ -1,6 +1,8 @@
 import React from "react";
 import styled from "styled-components";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
+import AmountInput from "../../../Common/Inputs/AmountInput";
+import { PrimaryButton } from "../Mines/components";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -107,10 +109,9 @@ const StyledBetContent = styled.div`
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 17, 26, 0.8);
-      border: 1px solid rgba(122, 199, 83, 0.3);
-      border-radius: 8px;
-      padding: 10px 12px;
+      // border: 1px solid rgba(122, 199, 83, 0.3);
+      // border-radius: 8px;
+      // padding: 10px 12px;
 
       .coin-icon {
         width: 20px;
@@ -186,84 +187,46 @@ const DiceBetPanel = ({
     onBet,
     disabled = false,
 }) => {
-    const handleQuickBet = (action) => {
-        let newAmount = betAmount;
-
-        switch (action) {
-            case "set":
-                newAmount = 10;
-                break;
-            case "half":
-                newAmount = betAmount / 2;
-                break;
-            case "double":
-                newAmount = betAmount * 2;
-                break;
-            default:
-                break;
-        }
-
-        onBetAmountChange(Math.max(0, newAmount));
-    };
-
     const manualContent = (
         <div className="bet-controller">
             <StyledBetContent className="flex flex-col gap-3">
               <div className="bet-section">
-                  <div className="section-header">
-                      <span>Bet Amount</span>
-                      <span className="amount">${betAmount.toFixed(2)}</span>
+                  <AmountInput
+                    value={betAmount}
+                    onChange={(value) => onBetAmountChange(Math.max(0, value))}
+                    disabled={disabled}
+                    label="Bet Amount"
+                  />
+              </div>
+
+              <div className="profit-section mt-0 flex flex-col">
+              <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
+                <div className="flex justify-between mb-3">
+                      <p className="text-[15px] font-semibold leading-[18px] flex items-center text-white">Profit on Win</p>
+                      <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin.toFixed(2)}</p>
                   </div>
 
-                  <div className="bet-input-group">
-                      <CoinIcon />
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={betAmount}
-                        onChange={(e) => onBetAmountChange(Number(e.target.value))}
-                        placeholder="0.00"
-                        disabled={disabled}
-                      />
-                      <div className="quick-buttons">
-                          {/* <button onClick={() => handleQuickBet("set")} disabled={disabled}>
-                              <CoinIcon /> $10
-                          </button> */}
-                          <button onClick={() => handleQuickBet("half")} disabled={disabled}>
-                              1/2
-                          </button>
-                          <button onClick={() => handleQuickBet("double")} disabled={disabled}>
-                              x2
-                          </button>
+                  
+                  <div className="bet-custom-input">
+                      <div className="profit-display w-full bg-transparent border-none outline-none">
+                          <CoinIcon />
+                          <span className="profit-value !text-white">
+                              {profitOnWin.toFixed(12)}
+                          </span>
                       </div>
                   </div>
               </div>
-
-              <div className="profit-section">
-                  <div className="section-header">
-                      <span>Profit on Win</span>
-                      <span className="amount">${profitOnWin.toFixed(2)}</span>
-                  </div>
-
-                  <div className="profit-display">
-                      <CoinIcon />
-                      <span className="profit-value">
-                          {profitOnWin.toFixed(12)}
-                      </span>
-                  </div>
+                  
               </div>
 
-              <button
-                  className="bet-button"
-                  onClick={onBet}
-                  disabled={disabled || betAmount <= 0}
-              >
-                  Bet
-              </button>
+              <div className="bet-button-bx w-full">
 
-              <div className="max-win">
-                  Max Win: <span className="amount">${maxWin.toLocaleString()}</span>
+                <PrimaryButton className="basic-green-button w-full" onClick={onBet} disabled={disabled || betAmount <= 0}>
+                  Bet
+                </PrimaryButton>
+              </div> 
+              <div className="mine-button-bx w-full">
+                <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
               </div>
           </StyledBetContent>
         </div>
