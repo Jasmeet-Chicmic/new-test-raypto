@@ -57,8 +57,8 @@ const AmountInput = ({
   return (
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
-        <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-text_1" : "font-semibold leading-[18px] flex items-center text-[#7AC753]"}`}>
+        <div className="flex justify-between gap-3 mb-3">
+          <p className={`text-[15px] ${disabled ? "text-text_1" : "whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]"}`}>
             {label || "Bet Amount"}
           </p>
           {/* <div className="text-ms font-bold text-[15px] leading-[18px] flex items-center text-white">${amount || 0}</div> */}
@@ -72,7 +72,7 @@ const AmountInput = ({
                 onChange={handleInputChange}
                 value={inputValue}
                 disabled={disabled}
-                type="number"
+                type="number" 
                 icon={<CurrencyDropdown selectedValue={currentCurrency} onChange={handleCurrencyChange} />}
               />
               <div className="flex relative multiple-bx flex-row gap-2">

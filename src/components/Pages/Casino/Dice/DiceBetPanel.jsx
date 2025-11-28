@@ -125,6 +125,7 @@ const StyledBetContent = styled.div`
         color: #7AC753;
         font-size: 14px;
         font-weight: 600;
+        overflow: hidden;
       }
     }
   }
