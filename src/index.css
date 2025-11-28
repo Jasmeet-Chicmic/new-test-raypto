@@ -2287,6 +2287,8 @@ body:has(.notifications-panel)::after{
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
   border-radius: 6px;
   color: #fff;
+  font-size: 16px;
+  font-weight: 700;
   height: 44px;
   text-shadow: 0px 0px 10px rgba(0,0,0,0.5);
 }
@@ -2327,9 +2329,9 @@ body:has(.notifications-panel)::after{
     font-weight: 600;
 }
 .multiple-bx {
-    position: absolute;
-    top: 0px;
-    right: 0px;
+    /* position: absolute; */
+    /* top: 0px; */
+    /* right: 0px; */
     height: 100%;
 }
 .multiple-bx button {
@@ -2340,7 +2342,7 @@ body:has(.notifications-panel)::after{
     border-radius: 6px;
     padding: 0px 10px;
     max-height: 25px;
-    margin: 8px 8px 0 0;
+    margin: 8px 0px 0 0;
 }
 .bet-custom-input {
     background: rgba(22, 21, 23, 0.5);
@@ -2361,7 +2363,7 @@ body:has(.notifications-panel)::after{
     min-height: 42px;
     border-radius: 0px !important;
     background: none; 
-    width: calc(100% - 140px);
+    /* width: calc(100% - 140px); */
     font-size: 14px;
     font-weight: 600;
 }
