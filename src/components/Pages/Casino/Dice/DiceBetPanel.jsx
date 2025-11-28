@@ -207,16 +207,17 @@ const DiceBetPanel = ({
     };
 
     const manualContent = (
-        <StyledBetContent>
-            <div className="bet-section">
-                <div className="section-header">
-                    <span>Bet Amount</span>
-                    <span className="amount">${betAmount.toFixed(2)}</span>
-                </div>
+        <div className="bet-controller">
+            <StyledBetContent className="flex flex-col gap-3">
+              <div className="bet-section">
+                  <div className="section-header">
+                      <span>Bet Amount</span>
+                      <span className="amount">${betAmount.toFixed(2)}</span>
+                  </div>
 
-                <div className="bet-input-group">
-                    <CoinIcon />
-                    <input
+                  <div className="bet-input-group">
+                      <CoinIcon />
+                      <input
                         type="number"
                         min="0"
                         step="0.01"
@@ -224,48 +225,48 @@ const DiceBetPanel = ({
                         onChange={(e) => onBetAmountChange(Number(e.target.value))}
                         placeholder="0.00"
                         disabled={disabled}
-                    />
-                </div>
+                      />
+                      <div className="quick-buttons">
+                          {/* <button onClick={() => handleQuickBet("set")} disabled={disabled}>
+                              <CoinIcon /> $10
+                          </button> */}
+                          <button onClick={() => handleQuickBet("half")} disabled={disabled}>
+                              1/2
+                          </button>
+                          <button onClick={() => handleQuickBet("double")} disabled={disabled}>
+                              x2
+                          </button>
+                      </div>
+                  </div>
+              </div>
 
-                <div className="quick-buttons">
-                    <button onClick={() => handleQuickBet("set")} disabled={disabled}>
-                        <CoinIcon /> $10
-                    </button>
-                    <button onClick={() => handleQuickBet("half")} disabled={disabled}>
-                        1/2
-                    </button>
-                    <button onClick={() => handleQuickBet("double")} disabled={disabled}>
-                        x2
-                    </button>
-                </div>
-            </div>
+              <div className="profit-section">
+                  <div className="section-header">
+                      <span>Profit on Win</span>
+                      <span className="amount">${profitOnWin.toFixed(2)}</span>
+                  </div>
 
-            <div className="profit-section">
-                <div className="section-header">
-                    <span>Profit on Win</span>
-                    <span className="amount">${profitOnWin.toFixed(2)}</span>
-                </div>
+                  <div className="profit-display">
+                      <CoinIcon />
+                      <span className="profit-value">
+                          {profitOnWin.toFixed(12)}
+                      </span>
+                  </div>
+              </div>
 
-                <div className="profit-display">
-                    <CoinIcon />
-                    <span className="profit-value">
-                        {profitOnWin.toFixed(12)}
-                    </span>
-                </div>
-            </div>
+              <button
+                  className="bet-button"
+                  onClick={onBet}
+                  disabled={disabled || betAmount <= 0}
+              >
+                  Bet
+              </button>
 
-            <button
-                className="bet-button"
-                onClick={onBet}
-                disabled={disabled || betAmount <= 0}
-            >
-                Bet
-            </button>
-
-            <div className="max-win">
-                Max Win: <span className="amount">${maxWin.toLocaleString()}</span>
-            </div>
-        </StyledBetContent>
+              <div className="max-win">
+                  Max Win: <span className="amount">${maxWin.toLocaleString()}</span>
+              </div>
+          </StyledBetContent>
+        </div>
     );
 
     const autoContent = (
