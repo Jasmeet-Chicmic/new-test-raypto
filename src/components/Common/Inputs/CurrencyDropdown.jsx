@@ -4,7 +4,7 @@ import styled from "styled-components";
 import IMAGES from "../../../assets/images";
 
 
-const CURRENCIES = [
+export const CURRENCIES = [
   { label: "Bitcoin", icon: IMAGES.bitcoincurrency, value: "BTC" },
   { label: "BNB", icon: IMAGES.bnbcurrency, value: "BNB" },
   { label: "Doge", icon: IMAGES.dogecurrency, value: "DOGE" },

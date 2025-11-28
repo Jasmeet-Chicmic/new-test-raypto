@@ -79,12 +79,24 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         ? "reveal-gem"
         : "";
 
+  const revealStyleClass = isRevealing
+    ? revealType === "bomb"
+      ? revealedBombCss
+      : selectedBtnCss
+    : "";
+
+  const minedStyleClass = mine?.selected
+    ? mine.mine === MINE_OBJECT.BOMB
+      ? revealedBombCss
+      : selectedBtnCss
+    : "";
+
   
     
   return (
     <button
       type="button"
-      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass} `}
+      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass} ${revealStyleClass} ${minedStyleClass}`}
       onClick={handleClick}
     >
       {content}
