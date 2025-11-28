@@ -944,8 +944,8 @@ span.info-text.hasdropdown {
 }
 
 #tidio-chat {
-  bottom: -40px !important;
-  right: -10px !important;
+  bottom: 0px !important;
+  right: 0px !important;
 }
 
 body:has(.chatboxmain) #tidio-chat {
@@ -1829,8 +1829,10 @@ body:has(.notifications-panel)::after{
   }
 
   #tidio-chat {
-    bottom: 40px !important;
-    right: 0px !important;
+      bottom: 25px !important;
+      right: 0px !important;
+      max-height: 80vh;
+      transform: translate(0px, -35px);
   }
 
   footer.footer-main {
