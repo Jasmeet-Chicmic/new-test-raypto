@@ -2,6 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import styled from "styled-components";
 import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
+import useGameSound from "../../../hooks/useGameSound";
+import clickSound from "../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../assets/sounds/keno/bell.wav";
 import {
   AmountInput,
   BetNumberInput,
@@ -69,6 +73,14 @@ const MinesWrapper = styled.section`
 
 const MinesGame = () => {
   const isMobile = useIsMobile();
+
+  // Initialize game sounds
+  const { playSound } = useGameSound({
+    click: clickSound,
+    gem: dingSound,
+    bomb: bellSound,
+    win: bellSound,
+  });
   const [activeTab, setActiveTab] = useState(0);
   const [mineCount, setMineCount] = useState(3);
   const [betAmount, setBetAmount] = useState(0);
@@ -189,12 +201,16 @@ const MinesGame = () => {
       ];
       triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
 
+      // Play sound based on result
+      playSound(isBomb ? "bomb" : "gem");
+
       if (isBomb) {
         endRoundWithLoss(updated);
         return;
       }
       setMineAreas(updated);
       if (updated.length >= TOTAL_TILES - mineCount) {
+        playSound("win");
         endRoundWithWin(updated);
       }
     },
