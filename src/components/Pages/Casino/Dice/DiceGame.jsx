@@ -18,7 +18,7 @@ const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
         <span className={classNames(styles.resultValue, markerClass)}>{value.toFixed(2)}</span>
         <div className={styles.resultArrow} />
       </div>
-      <div className="moving-dice">
+      <div className="moving-dice transition-colors duration-200 delay-200">
         <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
       </div>
     </div>
@@ -137,7 +137,7 @@ const DiceGame = ({
               <div className="diceslider-out p-3 px-6">
                 <div className={styles.sliderWrapper}>
                   <div className="dice-results">
-                    <SliderResultMarker value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
+                    <SliderResultMarker className="dice-betresult" value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
                   </div>
                   <input
                     className={styles.slider}
