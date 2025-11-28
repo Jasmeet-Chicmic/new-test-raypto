@@ -44,9 +44,13 @@ const StyledDropdown = styled.div`
     top: 100%;
     left: 0;
     margin-top: 4px;
-    background: #1a2c38;
-    border: 1px solid #2f4553;
-    border-radius: 4px;
+    // background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+    // border: 1px solid #355421;
+    background: linear-gradient( 90deg, #232c21 0%, #2a4127 49.52%, #2d4d2a 79.28%, #2c4434 100%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    border-radius: 6px;
     padding: 4px;
     z-index: 50;
     min-width: 150px;
@@ -66,7 +70,7 @@ const StyledDropdown = styled.div`
     transition: all 0.2s;
 
     &:hover, &.active {
-      background: #2f4553;
+      background: linear-gradient( 90deg, #232c21 0%, #2a4127 49.52%, #2d4d2a 79.28%, #2c4434 100%);
       color: white;
     }
 

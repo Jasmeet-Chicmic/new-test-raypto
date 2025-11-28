@@ -17,15 +17,19 @@ const CasinoNavigationLayout = () => {
   );
 
   return (
-    <StyledPageContainer>
-      <CasinoPageLayout
-        showVipProgress={isGameRoute}
-        showCasinoSlider={!isGameRoute}
-      >
-        {isHomeRoute||!isGameRoute && <NavigationHeader isNftPage={false} />}
-        <Outlet />
-      </CasinoPageLayout>
-    </StyledPageContainer>
+    <>
+    <div className="game-play">
+        <StyledPageContainer>
+          <CasinoPageLayout
+            showVipProgress={isGameRoute}
+            showCasinoSlider={!isGameRoute}
+          >
+            {isHomeRoute||!isGameRoute && <NavigationHeader isNftPage={false} />}
+            <Outlet />
+          </CasinoPageLayout>
+        </StyledPageContainer>
+    </div>
+    </>
   );
 };
 

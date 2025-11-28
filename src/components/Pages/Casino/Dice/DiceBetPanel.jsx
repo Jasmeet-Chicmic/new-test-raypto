@@ -202,7 +202,7 @@ const DiceBetPanel = ({
               <div className="profit-section mt-0 flex flex-col">
               <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
                 <div className="flex justify-between mb-3">
-                      <p className="text-[15px] font-semibold leading-[18px] flex items-center text-white">Profit on Win</p>
+                      <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
                       <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin.toFixed(2)}</p>
                   </div>
 
@@ -210,7 +210,7 @@ const DiceBetPanel = ({
                   <div className="bet-custom-input">
                       <div className="profit-display w-full bg-transparent border-none outline-none">
                           <CoinIcon />
-                          <span className="profit-value !text-white">
+                          <span className="profit-value !text-[#97B588]">
                               {profitOnWin.toFixed(12)}
                           </span>
                       </div>

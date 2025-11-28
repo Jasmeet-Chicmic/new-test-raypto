@@ -13,7 +13,7 @@ const Input = ({ icon, type = "number", value, onChange, disabled, className }) 
       step={0.01}
       onChange={(event) => onChange && onChange(event.target.value)}
       value={value}
-      className="outline-none h-full w-full py-[7px] px-2 bg-transparent text-white"
+      className="outline-none h-full w-full py-[7px] px-2 bg-transparent text-[#97B588]"
     />
   </div>
 );
