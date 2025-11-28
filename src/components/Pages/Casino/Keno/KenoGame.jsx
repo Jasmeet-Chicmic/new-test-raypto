@@ -308,114 +308,126 @@ const KenoGame = () => {
   );
 
   return (
-    <section className={styles.page}>
+    <>
+      <div className="kemo-game mines-wrapper rounded-[6px] my-8 w-full">
+        <section className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
+          {renderPayoutTable()}
+          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
+            <div className="w-full">
+              <div className={styles.gameLayout}>
+                <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+                  <KenoBetPanel
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
+                    betAmount={betAmount}
+                    onBetAmountChange={setBetAmount}
+                    difficulty={difficulty}
+                    onDifficultyChange={setDifficulty}
+                    onRandomPick={handleRandomPick}
+                    onClearTable={clearSelection}
+                    onBet={slowPlay}
+                    disabled={isDrawing}
+                    maxWin={1000000}
+                  />
+                </div>
 
-      {renderPayoutTable()}
-
-      <div className={styles.gameLayout}>
-        <div className={styles.leftPanel}>
-          <KenoBetPanel
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            betAmount={betAmount}
-            onBetAmountChange={setBetAmount}
-            difficulty={difficulty}
-            onDifficultyChange={setDifficulty}
-            onRandomPick={handleRandomPick}
-            onClearTable={clearSelection}
-            onBet={slowPlay}
-            disabled={isDrawing}
-            maxWin={1000000}
-          />
-        </div>
-
-        <div className={styles.rightPanel}>
-          <div className={styles.gridContainer}>
-            <svg
-              className={styles.svgGrid}
-              viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {cells.map((cell) => {
-                const x = cell.col * GRID_X + SPACING * STROKE_WIDTH;
-                const y = cell.row * GRID_Y + SPACING * STROKE_WIDTH;
-                const width = GRID_X - SPACING * STROKE_WIDTH;
-                const height = GRID_Y - SPACING * STROKE_WIDTH;
-                const isSelected = selectedNumbers.includes(cell.value);
-                const isDrawn = drawnNumbers.includes(cell.value);
-
-                return (
-                  <g
-                    key={cell.value}
-                    className={styles.rectGroup}
-                    fontSize={4}
-                    onClick={() => handleCellClick(cell.value)}
-                  >
-                    <rect
-                      x={x}
-                      y={y}
-                      width={width}
-                      height={height}
-                      rx={ROUNDING}
-                      className={`${styles.rect} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""
-                        }`}
-                    />
-                    <text
-                      x={x + width / 2}
-                      y={y + height / 1.5}
-                      textAnchor="middle"
-                      className={styles.text}
+                <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden gap-8 p-8">
+                  <div className="flex flex-row w-full gap-8">
+                    <div className="kero-game w-full">
+                      <svg
+                      className={styles.svgGrid}
+                      viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      {cell.value}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+                      {cells.map((cell) => {
+                        const x = cell.col * GRID_X + SPACING * STROKE_WIDTH;
+                        const y = cell.row * GRID_Y + SPACING * STROKE_WIDTH;
+                        const width = GRID_X - SPACING * STROKE_WIDTH;
+                        const height = GRID_Y - SPACING * STROKE_WIDTH;
+                        const isSelected = selectedNumbers.includes(cell.value);
+                        const isDrawn = drawnNumbers.includes(cell.value);
 
-            <div className={styles.payoutDisplay}>
-              <div className={styles.payoutRow}>
-                {[0, 1, 2, 3, 4].map((hits) => {
-                  const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
-                  const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
-                  return (
-                    <div key={hits} className={styles.payoutCard}>
-                      <div className={styles.payoutValue}>{multiplier}x</div>
+                        return (
+                          <g
+                            key={cell.value}
+                            className={styles.rectGroup}
+                            fontSize={4}
+                            onClick={() => handleCellClick(cell.value)}
+                          >
+                            <rect
+                              x={x}
+                              y={y}
+                              width={width}
+                              height={height}
+                              rx={ROUNDING}
+                              className={`${styles.rect} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""
+                                }`}
+                            />
+                            <text
+                              x={x + width / 2}
+                              y={y + height / 1.5}
+                              textAnchor="middle"
+                              className={styles.text}
+                            >
+                              {cell.value}
+                            </text>
+                          </g>
+                        );
+                      })}
+                      </svg>
                     </div>
-                  );
-                })}
-              </div>
-              <div className={styles.hitsRow}>
-                {[0, 1, 2, 3, 4].map((hits) => (
-                  <div key={hits} className={styles.hitCard}>
-                    <span>{hits}x</span>
+                    <div className="kero-sidebox">
+                      {/* Drawn Numbers Display */}
+                        <div className={styles.drawnNumbersPanel}>
+                          <div className={styles.drawnNumbersTrack}>
+                            {drawnNumbers.map((num, index) => {
+                              const isLatest = index === drawnNumbers.length - 1;
+                              const isSelected = selectedNumbers.includes(num);
+                              return (
+                                <div
+                                  key={`${num}-${index}`}
+                                  className={`${styles.drawnNumber} ${isLatest ? styles.latestNumber : ""} ${isSelected ? styles.matchedNumber : ""}`}
+                                >
+                                  {num}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div> 
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
 
-          {/* Drawn Numbers Display */}
-          <div className={styles.drawnNumbersPanel}>
-            <div className={styles.drawnNumbersTrack}>
-              {drawnNumbers.map((num, index) => {
-                const isLatest = index === drawnNumbers.length - 1;
-                const isSelected = selectedNumbers.includes(num);
-                return (
-                  <div
-                    key={`${num}-${index}`}
-                    className={`${styles.drawnNumber} ${isLatest ? styles.latestNumber : ""} ${isSelected ? styles.matchedNumber : ""}`}
-                  >
-                    {num}
+                  <div className="kero-cashout w-full p-8">
+                      <div className={styles.payoutDisplay}>
+                        <div className={styles.payoutRow}>
+                          {[0, 1, 2, 3, 4].map((hits) => {
+                            const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
+                            const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
+                            return (
+                              <div key={hits} className={styles.payoutCard}>
+                                <div className={styles.payoutValue}>{multiplier}x</div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="px-4 py-2 hitbg">
+                            {[0, 1, 2, 3, 4].map((hits) => (
+                              <div key={hits} className={styles.hitCard}>
+                                <span>{hits}x</span>
+                              </div>
+                            ))}
+                        </div>
+                      </div>
                   </div>
-                );
-              })}
+                  
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </section >
+        <GameHeaderBar />
       </div>
-      <GameHeaderBar />
-    </section >
+    </>
   );
 };
 

@@ -40,15 +40,16 @@
 }
 
 .rect {
-  fill: #1f2d3d;
-  stroke: rgba(255, 255, 255, 0.2);
-  stroke-width: 0.3;
+  border-radius: 8.9169px;
+  fill: rgba(22, 21, 23, 0.5);
+  /* stroke: rgba(255, 255, 255, 0.2); */
+  /* stroke-width: 0.3; */
   transition: fill 140ms ease, stroke 140ms ease, stroke-width 140ms ease;
 }
 
 .text {
-  fill: #fcfcfc;
-  font-family: "Space Mono", ui-monospace, monospace;
+  fill: #7AC753;
+  font-family: "inter";
   font-size: 6px;
   pointer-events: none;
 }
@@ -269,8 +270,7 @@
 .payoutDisplay {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 8px;  
 }
 
 .payoutRow {
@@ -280,28 +280,29 @@
 }
 
 .payoutCard {
-  background: rgba(15, 17, 26, 0.8);
-  border: 1px solid rgba(122, 199, 83, 0.3);
-  border-radius: 8px;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 5.2573px;
   padding: 12px;
   text-align: center;
 }
 
 .payoutValue {
-  color: #7AC753;
-  font-size: 16px;
-  font-weight: 700;
+  color: #97B588;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .hitsRow {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 5.2573px;
 }
 
 .hitCard {
-  background: rgba(122, 199, 83, 0.1);
-  border: 1px solid rgba(122, 199, 83, 0.3);
+  /* background: rgba(122, 199, 83, 0.1); */
+  /* border: 1px solid rgba(122, 199, 83, 0.3); */
   border-radius: 8px;
   padding: 8px;
   text-align: center;
@@ -309,14 +310,22 @@
   font-size: 14px;
   font-weight: 600;
 }
+.hitCard:hover{
+  background: rgba(64, 124, 56, 0.52);
+  border-radius: 5.2573px;
+  cursor: pointer;
+  color: #7AC753;
+}
 
 .drawnNumbersPanel {
   position: relative;
   width: 60px;
   height: 400px;
-  background: rgba(15, 17, 26, 0.9);
-  border: 2px solid rgba(122, 199, 83, 0.3);
-  border-radius: 12px;
+  background: rgba(22, 21, 23, 0.25);
+  border: 1px solid rgba(122, 199, 83, 0.7);
+  box-shadow: inset 0px -6px 12.8px #7AC753;
+  border-radius: 0px 0px 50px 50px;
+  /* background: rgba(15, 17, 26, 0.9); */
   padding: 8px;
   overflow: hidden;
   flex-shrink: 0;

@@ -56,7 +56,10 @@ a,
 button,
 input,
 select,
-textarea {
+textarea,
+text,
+rect,
+svg{
   font-family: "Inter";
   /* font-weight: 600; */
 }
@@ -2236,13 +2239,20 @@ body:has(.notifications-panel)::after{
 }
 .game-headerbar {
     background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
-    border: 1px solid rgba(74, 175, 39, 0.5);
-    border-radius: 0px 0px 6px 6px;
+    border-radius: 0px 0px 8px 8px;
+    border: 1px solid #355421;
+    border-top: none;
 }
 .mine-game-boxes button{
   /* background: rgba(22, 21, 23, 0.5); */
   border-radius: 13px;
   transition: all 0.2s ease;
+}
+
+.game-outer{
+  border: 1px solid #355421;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
 }
 
 .game-headerbar .actions-section .action-button{
@@ -2532,6 +2542,20 @@ input[type=number]::-webkit-outer-spin-button {
   background: rgba(22, 21, 23, 0.8);
 }
 
+.kero-cashout{
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 0.876217px solid #355421;
+  box-shadow: 0px 3.50487px 13.1433px rgba(0, 0, 0, 0.25);
+  border-radius: 5.2573px;
+}
+.hitbg{ 
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 5.2573px;
+}
+
 /* Moving Dice Animation */
 /* .marker {
   position: absolute;
@@ -2628,6 +2652,3 @@ input[type=number]::-webkit-outer-spin-button {
         left: -20%;
     }
 }
-
-
-

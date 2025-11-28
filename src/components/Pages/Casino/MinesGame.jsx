@@ -800,7 +800,7 @@ const MinesGame = () => {
   return (
     <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
+      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           {!isMobile && (
             <aside className="xl:w-[363px] max-w-[363px] p-6 flex-shrink-0 game-settings">
