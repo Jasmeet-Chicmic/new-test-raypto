@@ -7,10 +7,21 @@ import classNames from "../../../../utils/classNames";
 import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
+import useGameSound from "../../../../hooks/useGameSound";
+import clickSound from "../../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../../assets/sounds/keno/bell.wav";
 
 const STARTING_BALANCE = 1000;
 
 const Dice = () => {
+  // Initialize game sounds
+  const { playSound } = useGameSound({
+    roll: clickSound,
+    win: dingSound,
+    lose: bellSound,
+  });
+
   const [balance, setBalance] = useState(STARTING_BALANCE);
   const [betAmount, setBetAmount] = useState(10);
   const [rangeValue, setRangeValue] = useState(50);
@@ -22,6 +33,7 @@ const Dice = () => {
   const historyIdRef = useRef(0);
   const roundIdRef = useRef(0);
   const recordedRoundRef = useRef(null);
+  const lastSliderSoundRef = useRef(0);
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -32,7 +44,14 @@ const Dice = () => {
     const nextValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
     setRangeValue(nextValue);
     setGamePhase((prev) => (prev === GamePhase.RESULT ? GamePhase.BET : prev));
-  }, []);
+
+    // Throttle slider sound to prevent audio spam (play at most once every 100ms)
+    const now = Date.now();
+    if (now - lastSliderSoundRef.current > 100) {
+      playSound("roll");
+      lastSliderSoundRef.current = now;
+    }
+  }, [playSound]);
 
   const switchDirection = useCallback(() => {
     setDirection((prev) => (prev === "over" ? "under" : "over"));
@@ -63,6 +82,9 @@ const Dice = () => {
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
 
+    // Play roll sound
+    playSound("roll");
+
     const rolled = rollDiceValue();
     const roundId = roundIdRef.current + 1;
     roundIdRef.current = roundId;
@@ -79,8 +101,11 @@ const Dice = () => {
       };
       setResult(gameResult);
       setGamePhase(GamePhase.RESULT);
+
+      // Play win or lose sound after result is shown
+      playSound(didWin ? "win" : "lose");
     }, 900);
-  }, [balance, betAmount, direction, multiplier, rangeValue]);
+  }, [balance, betAmount, direction, multiplier, rangeValue, playSound]);
 
   const handleAnimationComplete = useCallback(() => {
     if (!result || typeof result.value !== "number") return;
@@ -165,35 +190,35 @@ const Dice = () => {
               {primaryButtonLabel}
             </button>
             </div> */}
-            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 md:p-8">
-              <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
-                <DiceBetPanel
-                  activeTab={activeTab}
-                  onTabChange={setActiveTab}
-                  betAmount={betAmount}
-                  onBetAmountChange={setBetAmount}
-                  profitOnWin={profitOnWin}
-                  maxWin={1000000}
-                  onBet={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
-                  disabled={gamePhase === GamePhase.RUNNING}
-                />
-              </div>
-              <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
-                  <DiceHistoryPanel history={gameHistory} maxItems={7} />
-                  <DiceGame
-                    multiplier={multiplier}
-                    rangeValue={rangeValue}
-                    onRangeChange={handleRangeChange}
-                    roll={direction}
-                    switchDirection={switchDirection}
-                    resultValue={result?.value ?? null}
-                    gamePhase={gamePhase}
-                    onAnimationComplete={handleAnimationComplete}
-                  />
-                  <div class="rotate-bg"></div>
-              </div>      
+          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 md:p-8">
+            <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+              <DiceBetPanel
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                betAmount={betAmount}
+                onBetAmountChange={setBetAmount}
+                profitOnWin={profitOnWin}
+                maxWin={1000000}
+                onBet={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
+                disabled={gamePhase === GamePhase.RUNNING}
+              />
             </div>
-  {/* 
+            <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
+              <DiceHistoryPanel history={gameHistory} maxItems={7} />
+              <DiceGame
+                multiplier={multiplier}
+                rangeValue={rangeValue}
+                onRangeChange={handleRangeChange}
+                roll={direction}
+                switchDirection={switchDirection}
+                resultValue={result?.value ?? null}
+                gamePhase={gamePhase}
+                onAnimationComplete={handleAnimationComplete}
+              />
+              <div class="rotate-bg"></div>
+            </div>
+          </div>
+          {/* 
         <div className={styles.resultBanner}>
           <div className={styles.resultMeta}>
             <span>Status</span>
