@@ -2,16 +2,17 @@ import React from "react";
 import { StyledUserContainer } from "./styles";
 import { useAppKitAccount } from "@reown/appkit/react";
 import IMAGES from "../../../../assets/images";
+import { truncateAddress } from "../../../../utils/formatters";
 const UserContainer = () => {
   const { address } = useAppKitAccount();
   const fallbackAddress =
-    address && address.length > 10 ? `${address.slice(0, 6)}...${address.slice(-4)}` : address;
+    address && address.length > 10 ? truncateAddress(address) : address;
   return (
     <StyledUserContainer>
       <div size="70" class="rank-logo">
-      {/* <div className="profile-icon"> */}
-            <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
-          {/* </div> */}
+        {/* <div className="profile-icon"> */}
+        <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
+        {/* </div> */}
       </div>
       <div class="user-info-container">
         <div class="user-name">{fallbackAddress}</div>
