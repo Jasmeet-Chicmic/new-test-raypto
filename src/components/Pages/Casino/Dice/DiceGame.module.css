@@ -12,22 +12,15 @@
   gap: 32px;
 }
 
-/* .scale {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(40px, 1fr));
-  font-size: 0.85rem;
-  color: #b6c2c2;
-  width: 100%;
-} */
- .scale {
-    display: flex;
+.scale {
+  display: flex;
     font-size: 0.85rem;
     color: #b6c2c2;
     width: calc(100% - 40px);
     justify-content: space-between;
     margin: auto;
 }
-
+  
 .sliderWrapper {
   position: relative;
   width: 100%;
