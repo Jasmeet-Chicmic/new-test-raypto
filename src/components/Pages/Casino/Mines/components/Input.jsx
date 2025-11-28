@@ -2,11 +2,10 @@ import React from "react";
 
 const Input = ({ icon, type = "number", value, onChange, disabled, className }) => (
   <div
-    className={`flex ${
-      disabled ? "bg-inputborader" : "bg-panel"
-    }  w-full ${className || ""}`}
+    className={`flex ${disabled ? "bg-inputborader" : "bg-panel"
+      }  w-full ${className || ""}`}
   >
-    {icon ? <div className="flex items-center justify-center p-1 w-[30px]">{icon}</div> : null}
+    {icon ? <div className="flex items-center justify-center p-1">{icon}</div> : null}
     <input
       disabled={disabled}
       type={type}

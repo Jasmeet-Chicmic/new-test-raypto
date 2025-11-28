@@ -1,4 +1,4 @@
-export { default as AmountInput } from "./AmountInput";
+export { default as AmountInput } from "../../../../Common/Inputs/AmountInput";
 export { default as BetNumberInput } from "./BetNumberInput";
 export { default as MineButton } from "./MineButton";
 export { default as MineCustomInput } from "./MineCustomInput";

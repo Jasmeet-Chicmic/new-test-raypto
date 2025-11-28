@@ -77,7 +77,7 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         ? "reveal-gem"
         : "";
 
-      console.log("reveal class",revealClass);
+      
       
   return (
     <button

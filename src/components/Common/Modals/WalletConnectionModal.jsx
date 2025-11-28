@@ -11,6 +11,7 @@ import { clearWalletProfile, setWalletProfile } from "../../../store/slices/wall
 import { setLoggedIn } from "../../../store/slices/uiSlice";
 import { clearAuthToken } from "../../../store/slices/authSlice";
 import { isWalletProfileSkipped, markWalletProfileAsSkipped } from "../../../utils/walletProfileStorage";
+import { truncateAddress } from "../../../utils/formatters";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount({});
@@ -26,7 +27,7 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (!address) return null;
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
-  const {  isLoggedIn } = useAppSelector((state) => state.ui);
+  const { isLoggedIn } = useAppSelector((state) => state.ui);
   const [profileSkipped, setProfileSkipped] = useState(false);
 
   // Check if profile was skipped for current wallet address
@@ -49,8 +50,8 @@ const WalletConnectionModal = ({ buttonText }) => {
       }
       try {
         const data = await login({ wallet: walletAddress }).unwrap();
-        console.log("login success",data);
-        
+        console.log("login success", data);
+
         setWalletVerified(true);
         dispatch(setLoggedIn(true));
       } catch (error) {
@@ -68,7 +69,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   useEffect(() => {
     if (isConnected && address) {
       const walletChanged = lastWalletRef.current !== address;
-      if (!token &&walletChanged && !isLoginLoading) {
+      if (!token && walletChanged && !isLoginLoading) {
         lastWalletRef.current = address;
         handleLogin(address);
         return;
@@ -175,13 +176,13 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   const label =
     walletVerified && address
-      ? walletProfile?.name?.trim() || `${address.slice(0, 6)}...${address.slice(-4)}`
+      ? walletProfile?.name?.trim() || truncateAddress(address)
       : buttonText ?? "Wallet Connect";
 
   return (
     <>
-     { !isLoggedIn && <StyledRegisterModal className="register-modal">
-      {!isConnected&&  <button
+      {!isLoggedIn && <StyledRegisterModal className="register-modal">
+        {!isConnected && <button
           type="button"
           className={`${address ? "address-connected-button" : "register-button uppercase"}`}
           onClick={() => {
@@ -192,8 +193,8 @@ const WalletConnectionModal = ({ buttonText }) => {
             openAppKitModal();
           }}
         >
-        <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
-        <span>{label}</span>
+          <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
+          <span>{label}</span>
         </button>}
       </StyledRegisterModal>}
 

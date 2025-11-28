@@ -2,6 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import styled from "styled-components";
 import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
+import useGameSound from "../../../hooks/useGameSound";
+import clickSound from "../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../assets/sounds/keno/bell.wav";
 import {
   AmountInput,
   BetNumberInput,
@@ -19,6 +23,8 @@ import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/hel
 import { BombSvg, EthSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
+
+const MANUAL_REVEAL_DELAY = 140;
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -69,6 +75,14 @@ const MinesWrapper = styled.section`
 
 const MinesGame = () => {
   const isMobile = useIsMobile();
+
+  // Initialize game sounds
+  const { playSound } = useGameSound({
+    click: clickSound,
+    gem: dingSound,
+    bomb: bellSound,
+    win: bellSound,
+  });
   const [activeTab, setActiveTab] = useState(0);
   const [mineCount, setMineCount] = useState(3);
   const [betAmount, setBetAmount] = useState(0);
@@ -92,6 +106,8 @@ const MinesGame = () => {
   const autoSequenceTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
   const revealTimeoutRef = useRef(null);
+  const manualRevealQueueRef = useRef([]);
+  const manualRevealTimerRef = useRef(null);
   const [revealState, setRevealState] = useState(null);
 
   const profitAndOdds = useMemo(
@@ -102,7 +118,72 @@ const MinesGame = () => {
   const isAuto = useMemo(() => activeTab === 1, [activeTab]);
   const disabled = status === GAME_STATUS.LIVE || loading;
 
+  const triggerRevealAnimation = useCallback((point, type) => {
+    if (revealTimeoutRef.current) {
+      clearTimeout(revealTimeoutRef.current);
+    }
+    setRevealState({ point, type });
+    revealTimeoutRef.current = setTimeout(() => setRevealState(null), 500);
+  }, []);
+  const clearManualRevealSequence = useCallback(() => {
+    if (manualRevealTimerRef.current) {
+      clearTimeout(manualRevealTimerRef.current);
+      manualRevealTimerRef.current = null;
+    }
+    manualRevealQueueRef.current = [];
+  }, []);
+
+  const runManualRevealQueue = useCallback(() => {
+    if (manualRevealQueueRef.current.length === 0) {
+      manualRevealTimerRef.current = null;
+      return;
+    }
+    const next = manualRevealQueueRef.current.shift();
+    if (!next) {
+      manualRevealTimerRef.current = null;
+      return;
+    }
+    setMineAreas((prev) => {
+      if (prev.some((area) => area.point === next.point)) {
+        return prev;
+      }
+      return [...prev, next];
+    });
+    const revealType = next.mine === MINE_OBJECT.BOMB ? "bomb" : "gem";
+    triggerRevealAnimation(next.point, revealType);
+    playSound(revealType);
+    manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
+  }, [playSound, triggerRevealAnimation]);
+
+  const startManualRevealSequence = useCallback(
+    (finalBoard, currentAreas) => {
+      clearManualRevealSequence();
+      const currentPoints = new Set(currentAreas.map((area) => area.point));
+      setMineAreas([...currentAreas]);
+      manualRevealQueueRef.current = finalBoard.filter((tile) => !currentPoints.has(tile.point));
+      if (manualRevealQueueRef.current.length === 0) {
+        return;
+      }
+      runManualRevealQueue();
+    },
+    [clearManualRevealSequence, runManualRevealQueue]
+  );
+
+  const endRoundWithLoss = useCallback(
+    (currentAreas) => {
+      const bombs = bombsRef.current ?? new Set();
+      const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
+      startManualRevealSequence(revealed, currentAreas);
+      statusRef.current = GAME_STATUS.READY;
+      setStatus(GAME_STATUS.READY);
+      setResult({ odds: 0, profit: 0 });
+      setResultVisible(false);
+      bombsRef.current = null;
+    },
+    [startManualRevealSequence]
+  );
   const resetGame = useCallback(() => {
+    clearManualRevealSequence();
     setResultVisible(false);
     setMineAreas([]);
     statusRef.current = GAME_STATUS.READY;
@@ -110,7 +191,7 @@ const MinesGame = () => {
     setLoading(false);
     bombsRef.current = null;
     setRevealState(null);
-  }, []);
+  }, [clearManualRevealSequence]);
 
   const ensureBetAmount = useCallback(() => {
     if (betAmount <= 0) {
@@ -131,17 +212,6 @@ const MinesGame = () => {
     setResultVisible(false);
   }, [ensureBetAmount, loading, mineCount, resetGame, status]);
 
-  const endRoundWithLoss = useCallback((currentAreas) => {
-    const bombs = bombsRef.current ?? new Set();
-    const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
-    setMineAreas(revealed);
-    statusRef.current = GAME_STATUS.READY;
-    setStatus(GAME_STATUS.READY);
-    setResult({ odds: 0, profit: 0 });
-    setResultVisible(false);
-    bombsRef.current = null;
-  }, []);
-
   const endRoundWithWin = useCallback(
     (currentAreas) => {
       const bombs = bombsRef.current ?? new Set();
@@ -160,13 +230,8 @@ const MinesGame = () => {
     [betAmount, mineCount]
   );
 
-  const triggerRevealAnimation = useCallback((point, type) => {
-    if (revealTimeoutRef.current) {
-      clearTimeout(revealTimeoutRef.current);
-    }
-    setRevealState({ point, type });
-    revealTimeoutRef.current = setTimeout(() => setRevealState(null), 500);
-  }, []);
+
+  
 
   const placeBet = useCallback(
     (point) => {
@@ -189,12 +254,16 @@ const MinesGame = () => {
       ];
       triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
 
+      // Play sound based on result
+      playSound(isBomb ? "bomb" : "gem");
+
       if (isBomb) {
         endRoundWithLoss(updated);
         return;
       }
       setMineAreas(updated);
       if (updated.length >= TOTAL_TILES - mineCount) {
+        playSound("win");
         endRoundWithWin(updated);
       }
     },
@@ -257,6 +326,7 @@ const MinesGame = () => {
   }, []);
 
   const stopBet = useCallback(() => {
+    clearManualRevealSequence();
     if (autoTimerRef.current) {
       clearTimeout(autoTimerRef.current);
       autoTimerRef.current = null;
@@ -275,7 +345,7 @@ const MinesGame = () => {
     setResultVisible(false);
     setMineAreas([]);
     setRevealState(null);
-  }, []);
+  }, [clearManualRevealSequence]);
 
   const scheduleNextAutoRound = useCallback((callback) => {
     if (autoTimerRef.current) {
@@ -436,8 +506,9 @@ const MinesGame = () => {
       if (revealTimeoutRef.current) {
         clearTimeout(revealTimeoutRef.current);
       }
+      clearManualRevealSequence();
     };
-  }, []);
+  }, [clearManualRevealSequence]);
 
   useEffect(() => {
     if (autoAreas.length > 0) {
@@ -533,11 +604,11 @@ const MinesGame = () => {
 
   const renderRandomPickBtn = () => (
     <div className="mt-0 w-full">
-      <div className="mine-button-bx w-full">
+      
         <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
           Random Pick
         </SecondaryButton>
-      </div>
+  
     </div>
   );
 
@@ -566,8 +637,8 @@ const MinesGame = () => {
 
     return (
       <div className="mt-0 w-full">
-        <div className="mine-buttons flex flex-col justify-center items-center">
-          <div className="bet-button-bx w-full">
+
+         
             <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
               <span className="flex items-center gap-2">
                 {label}
@@ -578,7 +649,7 @@ const MinesGame = () => {
                 )}
               </span>
             </PrimaryButton>
-          </div>
+
           <div className="mine-button-bx w-full">
             {/* <PrimaryButton className="basic-green-button w-full">
               <span className="flex items-center gap-2">
@@ -587,7 +658,7 @@ const MinesGame = () => {
             </PrimaryButton> */}
           </div>
 
-        </div>
+
       </div>
     );
   };

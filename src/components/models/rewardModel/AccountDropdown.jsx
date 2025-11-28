@@ -8,7 +8,8 @@ import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 import { useNavigate } from "react-router-dom";
 import { clearAuthToken } from "../../../store/slices/authSlice";
 import { useLogoutMutation } from "../../../store/api/authApi";
-    
+import { truncateAddress } from "../../../utils/formatters";
+
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
   const { address, isConnected } = useAppKitAccount({});
@@ -49,8 +50,8 @@ const AccountDropdown = ({ placement = "top" }) => {
       typeof Icon === "string"
         ? <img src={Icon} alt={option.label} />
         : Icon
-        ? <Icon />
-        : null;
+          ? <Icon />
+          : null;
 
     return (
       <div className={`menu-option ${option?.variant === "highlight" ? "menu-option--highlight" : ""}`}>
@@ -67,7 +68,7 @@ const AccountDropdown = ({ placement = "top" }) => {
           <span className="menu-icon">
             <img src={IMAGES.WalletIcon} alt="Wallet icon" />
           </span>
-          <span className="wallet-address !mb-0">{`${address.slice(0, 6)}...${address.slice(-4)}`}</span>
+          <span className="wallet-address !mb-0">{truncateAddress(address)}</span>
         </div>
       ) : null}
 
