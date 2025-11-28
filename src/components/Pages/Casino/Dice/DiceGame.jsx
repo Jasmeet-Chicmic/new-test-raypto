@@ -157,7 +157,7 @@ const DiceGame = ({
         <div className="dice-gameplay w-full min-h-[600px] flex justify-end flex-col gap-4 mt-auto">
           <div className="p-8 w-full">
             <div className="number-slider">
-              <div className="diceslider-out p-3 px-6">
+              <div className="diceslider-out p-2 px-5">
                 <div className={styles.sliderWrapper}>
                   <div className="dice-results">
                     <SliderResultMarker className="dice-betresult" value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
