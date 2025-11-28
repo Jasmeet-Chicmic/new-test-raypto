@@ -2238,8 +2238,9 @@ body:has(.notifications-panel)::after{
     border-radius: 0px 0px 6px 6px;
 }
 .mine-game-boxes button{
-  background: rgba(22, 21, 23, 0.5);
+  /* background: rgba(22, 21, 23, 0.5); */
   border-radius: 13px;
+  transition: all 0.2s ease;
 }
 
 .game-headerbar .actions-section .action-button{
@@ -2358,6 +2359,9 @@ body:has(.notifications-panel)::after{
     min-height: 42px;
     border-radius: 0px !important;
     background: none; 
+    width: calc(100% - 140px);
+    font-size: 14px;
+    font-weight: 600;
 }
 .mine-bomb {
     max-width: 22px;
@@ -2472,6 +2476,16 @@ body:has(.notifications-panel)::after{
     top: -170px;
 }
 
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+.mine-game-boxes button:hover {
+  background: rgba(22, 21, 23, 0.8);
+}
 
 /* Moving Dice Animation */
 /* .marker {
@@ -2569,3 +2583,6 @@ body:has(.notifications-panel)::after{
         left: -20%;
     }
 }
+
+
+
