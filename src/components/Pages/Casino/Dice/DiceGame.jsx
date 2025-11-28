@@ -158,7 +158,7 @@ const DiceGame = ({
               </div>
             </div>
 
-            <div className="numbers-bx mt-8 p-6">
+            <div className="numbers-bx mt-8 p-2 md:p-8">
               <div class="number-bx-input flex flex-col gap-3 items-center">
                 <div className="flex-row flex w-full gap-3">
                   <div className="w-1/2 d-flex gap-3">
