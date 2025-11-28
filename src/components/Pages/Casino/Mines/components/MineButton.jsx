@@ -66,6 +66,8 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
 
   const selectedBtnCss = "bg-[linear-gradient(270.86deg,rgba(32,19,82,0.65)_-34.88%,rgba(47,82,43,0.65)_11.84%,rgba(32,36,31,0.65)_116.59%,rgba(75,15,117,0.65)_158.08%)] border border-[rgba(74,175,39,0.5)] rounded-[10px]"
   const revealedBombCss = "bg-[linear-gradient(360deg,#871B1B_0%,#2E211A_100%)]  border border-[#8F4535] border-[1.35917px]  shadow-[0_5.43667px_27.1834px_rgba(0,0,0,0.25)]  rounded-[13.5917px]"
+  const autoRevealedGemCss = "bg-[rgba(22,21,23,0.7)] border border-[rgba(122,199,83,0.2)] rounded-[10px] grayscale-[30%] opacity-[50%]"
+  const autoRevealedBombCss = "bg-[rgba(135,27,27,0.4)] border border-[rgba(143,69,53,0.3)] rounded-[10px] grayscale-[30%] opacity-[50%]"
   const buttonStateClass = mine?.mine
     ? `bg-[rgba(22,21,23,0.5)] ${isAuto ? selectedBtnCss : ""}`
     : isAuto
@@ -85,10 +87,14 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
       : selectedBtnCss
     : "";
 
-  const minedStyleClass = mine?.selected
-    ? mine.mine === MINE_OBJECT.BOMB
-      ? revealedBombCss
-      : selectedBtnCss
+  const minedStyleClass = mine?.mined
+    ? mine?.selected
+      ? mine.mine === MINE_OBJECT.BOMB
+        ? revealedBombCss
+        : selectedBtnCss
+      : mine.mine === MINE_OBJECT.BOMB
+        ? autoRevealedBombCss
+        : autoRevealedGemCss
     : "";
 
   
