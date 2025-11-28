@@ -20,7 +20,7 @@ const casinoImages = [
   { src: IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100 },
   { src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: false, playingCount: 89 },
   // { src: IMAGES_ALIAS.CrashBanner, route: ROUTES.LIMBO, disabled: false, playingCount: 64 },
-  { src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: false, playingCount: 52 },
+  { src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: true, playingCount: 89 },
   { src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true, playingCount: 0 },
   { src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true, playingCount: 0 },
 ];
