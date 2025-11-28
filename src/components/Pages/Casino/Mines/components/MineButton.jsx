@@ -64,11 +64,13 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
       </div>
     );
 
+  const selectedBtnCss = "bg-[linear-gradient(270.86deg,rgba(32,19,82,0.65)_-34.88%,rgba(47,82,43,0.65)_11.84%,rgba(32,36,31,0.65)_116.59%,rgba(75,15,117,0.65)_158.08%)] border border-[rgba(74,175,39,0.5)] rounded-[10px]"
+  const revealedBombCss = "bg-[linear-gradient(360deg,#871B1B_0%,#2E211A_100%)]  border border-[#8F4535] border-[1.35917px]  shadow-[0_5.43667px_27.1834px_rgba(0,0,0,0.25)]  rounded-[13.5917px]"
   const buttonStateClass = mine?.mine
-    ? `bg-white/20 ${isAuto ? "border-[5px] border-[#9000ff]" : ""}`
+    ? `bg-[rgba(22,21,23,0.5)] ${isAuto ? selectedBtnCss : ""}`
     : isAuto
-      ? "bg-[#9000ff]"
-      : "bg-white/20";
+      ? selectedBtnCss
+      : "bg-[rgba(22,21,23,0.5)]";
 
   const revealClass =
     isRevealing && revealType === "bomb"
@@ -77,12 +79,24 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         ? "reveal-gem"
         : "";
 
-      console.log("reveal class",revealClass);
-      
+  const revealStyleClass = isRevealing
+    ? revealType === "bomb"
+      ? revealedBombCss
+      : selectedBtnCss
+    : "";
+
+  const minedStyleClass = mine?.selected
+    ? mine.mine === MINE_OBJECT.BOMB
+      ? revealedBombCss
+      : selectedBtnCss
+    : "";
+
+  
+    
   return (
     <button
       type="button"
-      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass}`}
+      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass} ${revealStyleClass} ${minedStyleClass}`}
       onClick={handleClick}
     >
       {content}

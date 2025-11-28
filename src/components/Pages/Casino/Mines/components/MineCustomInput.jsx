@@ -1,23 +1,65 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { PercentSvg } from "../svgs";
 
 const MineCustomInput = ({ disabled, onChange, value, label }) => {
-  const [visible, setVisible] = useState(false);
-  const [inputValue, setInputValue] = useState(value);
+  const toStringValue = useCallback(
+    (val) => {
+      if (val === undefined || val === null || Number.isNaN(val)) {
+        return "0";
+      }
+      const numeric = Number(val);
+      return Number.isFinite(numeric) ? numeric.toString() : "0";
+    },
+    []
+  );
+
+  const [inputValue, setInputValue] = useState(toStringValue(value));
 
   useEffect(() => {
-    if (!visible) {
-      onChange(0);
-    } else {
-      onChange(inputValue);
-    }
-  }, [visible, inputValue, onChange]);
+    setInputValue(toStringValue(value));
+  }, [toStringValue, value]);
 
-  useEffect(() => {
-    if (!visible) {
-      setInputValue(value);
+  const emitChange = useCallback(
+    (val) => {
+      const numericValue = Number(val);
+      onChange(Number.isNaN(numericValue) ? 0 : numericValue);
+    },
+    [onChange]
+  );
+
+  const handleChange = (event) => {
+    if (disabled) return;
+    const rawValue = event.target.value;
+    if (rawValue === "") {
+      setInputValue("");
+      emitChange(0);
+      return;
     }
-  }, [value, visible]);
+    const normalized = rawValue.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
+    setInputValue(normalized);
+    emitChange(normalized === "" ? 0 : normalized);
+  };
+
+  const handleFocus = () => {
+    if (disabled) return;
+    if (inputValue === "0") {
+      setInputValue("");
+    }
+  };
+
+  const handleBlur = () => {
+    if (disabled) return;
+    if (inputValue === "") {
+      setInputValue("0");
+      emitChange(0);
+    }
+  };
+
+  const handleReset = () => {
+    if (disabled) return;
+    setInputValue("0");
+    emitChange(0);
+  };
 
   return (
     <div className="mt-0 flex flex-col">
@@ -29,14 +71,16 @@ const MineCustomInput = ({ disabled, onChange, value, label }) => {
         <div className="bet-custom-input w-full gap-2 relative">
           <div className="flex  overflow-hidden p-[1px]">
             <div
-              className={`flex ${!visible || disabled ? "bg-transparent" : ""} w-full`}
+              className={`flex ${disabled ? "bg-transparent" : ""} w-full`}
             >
               <input
                 type="number"
-                value={visible ? inputValue : value}
+                value={inputValue}
                 min={0}
-                disabled={disabled || !visible}
-                onChange={(event) => setInputValue(Number(event.target.value))}
+                disabled={disabled}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+                onChange={handleChange}
                 className="px-3 py-1 text-white bg-transparent w-[80%] focus:outline-none"
               />
               <div className="flex items-center justify-center pl-2 pr-1.5 w-[35px]">
@@ -44,22 +88,14 @@ const MineCustomInput = ({ disabled, onChange, value, label }) => {
               </div>
             </div>
           </div>
-          <div className="flex gap-2">  
-              {/* <button
-                type="button"
-                onClick={() => !disabled && setVisible(true)}
-                className={`px-0 text-[#879097] text-[10px] whitespace-nowrap ${
-                  visible ? "bg-transparent" : "hover:text-[#ffffff]"
-                }`}
-              >
-                Increase By:
-              </button> */}
+          <div className="flex gap-2">
               <button
                 type="button"
                 className={`px-0 text-[#ffffff] text-[10px] reset-button ${
-                  visible === false ? "" : "hover:text-[#ffffff]"
+                disabled ? "opacity-50 cursor-not-allowed" : "hover:text-[#ffffff]"
                 }`}
-                onClick={() => !disabled && setVisible(false)}
+              onClick={handleReset}
+              disabled={disabled}
               >
                 Reset
               </button>

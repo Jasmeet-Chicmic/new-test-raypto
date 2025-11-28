@@ -1381,7 +1381,8 @@ body:has(.notifications-panel)::after{
 }
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
-  padding: 0px 0;
+  /* padding: 0px 0; */
+  padding-bottom: 40px;
   /* box-shadow: 0px 0px 24.9px rgba(74, 175, 39, 0.5); */
   /* border-radius: 16px; */
   /* overflow: hidden; */
@@ -1449,12 +1450,12 @@ body:has(.notifications-panel)::after{
 .swiper .slideritem-2 .desktop-layout .slider-0 .card-content,
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
   left: 30px;
-  bottom: 0px;
+  bottom: -20px;
 }
 .slider-wrapper {
   margin: 1.5rem auto;
-  /* aspect-ratio: 1040 / 400; */
-  aspect-ratio: 1200 / 400;
+  /* aspect-ratio: 1200 / 400; */
+    aspect-ratio: 1080 / 400;
 }
 .swiper {
   margin: -15px;
@@ -1556,7 +1557,7 @@ body:has(.notifications-panel)::after{
 /* Slide 3 */
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
   left: 15px;
-  top: -30px;
+  top: 0px;
 }
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content p {
   color: #ffffff;
@@ -1573,7 +1574,7 @@ body:has(.notifications-panel)::after{
 .swiper .slideritem-3 .desktop-layout .slider-1 .card-content .card-btn {
   height: 52px;
   width: 165px;
-  margin-top: -180px;
+  margin-top: -140px;
   margin-left: 12px;
 }
 
@@ -1758,6 +1759,9 @@ body:has(.notifications-panel)::after{
   }
 }
 @media screen and (max-width: 1600.98px) {
+  /* .slider-wrapper{
+    aspect-ratio: 1080 / 400;
+  } */
 }
 @media screen and (max-width: 1440.98px) {
   .chat-box-open.sidebar-open .custom-container,
@@ -1773,13 +1777,27 @@ body:has(.notifications-panel)::after{
   /* .desktop-slider{
     aspect-ratio: 1280 / 500;
   } */
+  
   .timerbx {
     transform: scale(0.8);
     margin-left: -20px;
   }
 }
 @media screen and (max-width: 1024.98px) {
-  .mobile-slider {
+  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout  .card-content {
+      top: 40%;
+      position: absolute;
+      right: auto;
+      left: 5%;
+  }
+  .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
+      top: auto;
+      position: absolute;
+      right: auto;
+      left: 7%;
+      bottom: 25%;
+  }
+  .mobile-slider{
     aspect-ratio: 991 / 340;
   }
   .swiper .slider-slide img {
@@ -2222,8 +2240,9 @@ body:has(.notifications-panel)::after{
     border-radius: 0px 0px 6px 6px;
 }
 .mine-game-boxes button{
-  background: rgba(22, 21, 23, 0.5);
+  /* background: rgba(22, 21, 23, 0.5); */
   border-radius: 13px;
+  transition: all 0.2s ease;
 }
 
 .game-headerbar .actions-section .action-button{
@@ -2338,17 +2357,61 @@ body:has(.notifications-panel)::after{
     background: none;
     width: calc(100% - 120px);
 }
-.bet-custom-input input{
+.bet-custom-input input[type="number"]{
     min-height: 42px;
     border-radius: 0px !important;
     background: none; 
+    width: calc(100% - 140px);
+    font-size: 14px;
+    font-weight: 600;
 }
 .mine-bomb {
     max-width: 22px;
 }
 .range-slider {
     max-height: 42px;
+    margin-left: 0.8rem;
 }
+
+.range-slider .custom-range-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 2.14169px rgba(132, 23, 201, 0.25), inset 0px 0.713896px 1.42779px #C9FFB1, inset 0px -0.713896px 0px #48AE25;
+  outline: none;
+  margin: 0;
+}
+
+.range-slider .custom-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 2.14169px rgba(132, 23, 201, 0.25), inset 0px 0.713896px 1.42779px #C9FFB1, inset 0px -0.713896px 0px #48AE25;
+  border-radius: 90px;
+}
+
+.range-slider .custom-range-slider:disabled::-webkit-slider-thumb {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.range-slider .custom-range-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e3f8d6;
+  cursor: pointer;
+}
+
 .reset-button {
     line-height: 20px;
     font-size: 12px;
@@ -2392,9 +2455,118 @@ body:has(.notifications-panel)::after{
 .game-icon-clcked{
   background: #202322;
 }
+.game-settings-in .tab-switcher .active{
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
+    color: #FFFFFF;
+    text-shadow: 0px 1.62069px 2.43103px rgba(45, 114, 13, 0.6);
+}
 
+.game-input-label{
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+  color: #7AC753;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+.dice-gameplay .numbers-bx{
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+.dice-gameplay .input-field-bg{
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  height:42px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #97B588;
+} 
+.dice-gameplay .input-field-bg input, .dice-gameplay .input-field-bg span{
+  background: none;
+  border: none;
+  color: #97B588;
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+  height: 100%;
+  padding: 00px;
+}
+.dice-gameplay .winbuttons button{
+  font-size: 13px;
+  color: #7AC753;
+  background: rgba(64, 124, 56, 0.52);
+  border-radius: 6px;
+  padding: 2px 8px;
+  max-height: 25px;
+  border: none;
+}
 
-/* Animation */
+.diceslider-out{
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+.dice-results {
+    position: relative;
+    top: -170px;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+.mine-game-boxes button:hover {
+  background: rgba(22, 21, 23, 0.8);
+}
+
+/* Moving Dice Animation */
+/* .marker {
+  position: absolute;
+  animation: moveAndScale 0.3s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes moveAndScale {
+  0% {
+    left: 0%;
+    transform: scale(0.5) translateX(-50%);
+    transform-origin: left bottom;
+  }
+  100% {
+    left: 100%;
+    transform: scale(1) translateX(-60%);
+    transform-origin: left bottom;
+  }
+} */
+
+/* Dice Game Animation */
+.rotate-bg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  background: url('assets/images/bg-flare.png') center/cover no-repeat;
+  animation: spin 25s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+/* Background Animation */
 .bg-animation{
   height: 100%;
   width: 100%;
@@ -2454,3 +2626,6 @@ body:has(.notifications-panel)::after{
         left: -20%;
     }
 }
+
+
+

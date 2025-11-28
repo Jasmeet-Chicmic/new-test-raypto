@@ -18,7 +18,9 @@ const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
         <span className={classNames(styles.resultValue, markerClass)}>{value.toFixed(2)}</span>
         <div className={styles.resultArrow} />
       </div>
-      <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
+      <div className="moving-dice">
+        <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
+      </div>
     </div>
   );
 };
@@ -123,96 +125,118 @@ const DiceGame = ({
   };
 
   return (
-    <div className={styles.board}>
-      <div className={styles.scale}>
-        <span>0</span>
-        <span>25</span>
-        <span>50</span>
-        <span>75</span>
-        <span>100</span>
-      </div>
+    <>
+    <div className="dice-game-play w-full">
+        <div className="dice-gameplay w-full min-h-[600px] flex justify-end flex-col gap-4 mt-auto">
+          <div className="p-8 w-full">
+            <div className="number-slider">
+              <div className="diceslider-out p-3 px-6">
+                <div className={styles.sliderWrapper}>
+                  <div className="dice-results">
+                    <SliderResultMarker value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
+                  </div>
+                  <input
+                    className={styles.slider}
+                    type="range"
+                    min={DICE_LIMITS.MIN_THRESHOLD}
+                    max={DICE_LIMITS.MAX_THRESHOLD}
+                    step={0.1}
+                    value={rangeValue}
+                    disabled={sliderDisabled}
+                    onChange={(event) => onRangeChange(parseFloat(event.target.value))}
+                  />
+                </div>
+              </div>
+              <div className="flex justify-between items-center text-center mt-4">
+                <div className={styles.scale}>
+                  <span>0</span>
+                  <span>25</span>
+                  <span>50</span>
+                  <span>75</span>
+                  <span>100</span>
+                </div>
+              </div>
+            </div>
 
-      <div className={styles.sliderWrapper}>
-        <SliderResultMarker value={displayedResult} rangeValue={rangeValue} roll={roll} isAnimating={indicatorAnimating} />
-        <input
-          className={styles.slider}
-          type="range"
-          min={DICE_LIMITS.MIN_THRESHOLD}
-          max={DICE_LIMITS.MAX_THRESHOLD}
-          step={0.1}
-          value={rangeValue}
-          disabled={sliderDisabled}
-          onChange={(event) => onRangeChange(parseFloat(event.target.value))}
-        />
-      </div>
-
-      <div className={styles.inputsRow}>
-        <div className={styles.inputCard}>
-          <span className={styles.inputLabel}>Multiplier</span>
-          <div className={styles.readonlyField}>{displayMultiplier}x</div>
+            <div className="numbers-bx mt-8 p-6">
+              <div class="number-bx-input flex flex-col gap-3 items-center">
+                <div className="flex-row flex w-full gap-3">
+                  <div className="w-1/2 d-flex gap-3">
+                    <span className="game-input-label">Multiplier</span>
+                    <div className="input-field-bg">{displayMultiplier}x</div>
+                  </div>
+                  <div className="w-1/2 d-flex gap-3">
+                    <span className="game-input-label">
+                      Roll {roll} ({rangeValue.toFixed(1)})
+                    </span>
+                    <div className="input-field-bg flex justify-between items-center">
+                      <input
+                        className={styles.numberField}
+                        type="number"
+                        value={rangeValue}
+                        min={DICE_LIMITS.MIN_THRESHOLD}
+                        max={DICE_LIMITS.MAX_THRESHOLD}
+                        step="0.1"
+                        disabled={sliderDisabled}
+                        onChange={(event) => onRangeChange(parseFloat(event.target.value))}
+                      />
+                      {/* <button type="button" className={styles.switchButton} onClick={switchDirection} disabled={sliderDisabled}>
+                        ↕
+                      </button> */}
+                      <div>%</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="w-full">
+                  <span className="game-input-label">Win Chance</span>
+                  <div className="flex w-full items-center justify-between">
+                    <div className="input-field-bg w-full flex items-center justify-between gap-3">
+                      <div className="win-chance">
+                        <span className={styles.winChanceValue}>{winChance.toFixed(2)} %</span>
+                      </div>
+                      <div className="winbuttons flex gap-2">
+                        <button
+                          type="button"
+                          className={styles.adjustButton}
+                          onClick={() => handleWinChanceAdjust("min")}
+                          disabled={sliderDisabled}
+                        >
+                          Min
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.adjustButton}
+                          onClick={() => handleWinChanceAdjust("decrease")}
+                          disabled={sliderDisabled}
+                        >
+                          -5
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.adjustButton}
+                          onClick={() => handleWinChanceAdjust("increase")}
+                          disabled={sliderDisabled}
+                        >
+                          +5
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.adjustButton}
+                          onClick={() => handleWinChanceAdjust("max")}
+                          disabled={sliderDisabled}
+                        >
+                          Max
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
         </div>
-        <div className={styles.inputCard}>
-          <span className={styles.inputLabel}>
-            Roll {roll} ({rangeValue.toFixed(1)})
-          </span>
-          <div className={styles.readonlyField}>
-            <input
-              className={styles.numberField}
-              type="number"
-              value={rangeValue}
-              min={DICE_LIMITS.MIN_THRESHOLD}
-              max={DICE_LIMITS.MAX_THRESHOLD}
-              step="0.1"
-              disabled={sliderDisabled}
-              onChange={(event) => onRangeChange(parseFloat(event.target.value))}
-            />
-            <button type="button" className={styles.switchButton} onClick={switchDirection} disabled={sliderDisabled}>
-              ↕
-            </button>
-          </div>
-        </div>
-        <div className={styles.inputCard}>
-          <span className={styles.inputLabel}>Win Chance</span>
-          <div className={styles.readonlyField}>
-            <span className={styles.winChanceValue}>{winChance.toFixed(2)} %</span>
-          </div>
-          <div className={styles.winChanceButtons}>
-            <button
-              type="button"
-              className={styles.adjustButton}
-              onClick={() => handleWinChanceAdjust("min")}
-              disabled={sliderDisabled}
-            >
-              Min
-            </button>
-            <button
-              type="button"
-              className={styles.adjustButton}
-              onClick={() => handleWinChanceAdjust("decrease")}
-              disabled={sliderDisabled}
-            >
-              -5
-            </button>
-            <button
-              type="button"
-              className={styles.adjustButton}
-              onClick={() => handleWinChanceAdjust("increase")}
-              disabled={sliderDisabled}
-            >
-              +5
-            </button>
-            <button
-              type="button"
-              className={styles.adjustButton}
-              onClick={() => handleWinChanceAdjust("max")}
-              disabled={sliderDisabled}
-            >
-              Max
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
+    </>
   );
 };
 

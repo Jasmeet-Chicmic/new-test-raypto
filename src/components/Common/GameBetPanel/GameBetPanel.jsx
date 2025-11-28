@@ -59,10 +59,13 @@ const GameBetPanel = ({
     manualContent,
     autoContent,
     disabled = false,
+    showManual = true,
+    showAuto = true,
 }) => {
     return (
         <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
             <div className="tab-switcher">
+                {showManual && (
                 <button
                     className={activeTab === "manual" ? "active" : ""}
                     onClick={() => !disabled && onTabChange("manual")}
@@ -70,6 +73,8 @@ const GameBetPanel = ({
                 >
                     Manual
                 </button>
+                )}
+                {showAuto && (
                 <button
                     className={activeTab === "auto" ? "active" : ""}
                     onClick={() => !disabled && onTabChange("auto")}
@@ -77,6 +82,7 @@ const GameBetPanel = ({
                 >
                     Auto
                 </button>
+                )}
             </div>
 
             <div className="panel-content mt-0">

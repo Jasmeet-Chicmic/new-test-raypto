@@ -300,20 +300,7 @@ const promoSlides = [
       },
     ],
   },
-  {
-    id: "2",
-    cards: [
-      {
-        id: "second-slider",
-        image: IMAGES.Banner5,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        // subline: "Time left 08 : 45 : 12",
-        ctaLabel: "Register Now",
-      }
-     
-    ],
-  },
+  
   {
     id: "3",
     cards: [
@@ -335,6 +322,20 @@ const promoSlides = [
         // headline: "Play with $5000 Bonus + Free Spins",
         // subline: "Time left 08 : 45 : 12",
         ctaLabel: "Play Now",
+      }
+     
+    ],
+  },
+  {
+    id: "2",
+    cards: [
+      {
+        id: "second-slider",
+        image: IMAGES.Banner5,
+        // tag: "Featured",
+        // headline: "Play with $5000 Bonus + Free Spins",
+        // subline: "Time left 08 : 45 : 12",
+        ctaLabel: "Register Now",
       }
      
     ],

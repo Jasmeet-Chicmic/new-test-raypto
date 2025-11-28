@@ -2,6 +2,7 @@ import React from "react";
 import { StyledCardMessage } from "./styles";
 import IMAGES from "../../../assets/images";
 import { CUSTOM_EMOJIS } from "./ChatBox";
+import { truncateAddress } from "../../../utils/formatters";
 
 const CardMessage = ({ message }) => {
   return (
@@ -12,7 +13,7 @@ const CardMessage = ({ message }) => {
         </div>
         <div className="message-text flex flex-col justify-center items-start gap-1">
           <div class="name">
-            {message?.senderUser?.name || message?.senderUser?.wallet}:
+            {message?.senderUser?.name || truncateAddress(message?.senderUser?.wallet)}:
           </div>
           <span
             class="message"

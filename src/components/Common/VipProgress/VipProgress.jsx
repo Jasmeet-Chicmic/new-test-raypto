@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { useAppSelector } from "../../../store/hooks";
+import { truncateAddress } from "../../../utils/formatters";
 
 const clampProgress = (value) => {
   if (Number.isNaN(value)) {
@@ -26,7 +27,7 @@ const VipProgress = ({
 }) => {
   const { address } = useAppKitAccount();
   const fallbackAddress =
-    address && address.length > 10 ? `${address.slice(0, 6)}...${address.slice(-4)}` : address;
+    address && address.length > 10 ? truncateAddress(address) : address;
 
   const walletProfile = useAppSelector((state) => {
     if (!address) return null;

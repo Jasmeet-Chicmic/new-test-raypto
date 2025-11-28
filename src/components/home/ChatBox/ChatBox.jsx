@@ -284,6 +284,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const remainingCharacters = Math.max(0, MAX_CHARACTERS - message?.length);
 
   const handleSend = () => {
+    if(message.trim() === "") return;
     socket?.emit(
       "chatSendMessage",
       {

@@ -2,6 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import styled from "styled-components";
 import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
+import useGameSound from "../../../hooks/useGameSound";
+import clickSound from "../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../assets/sounds/keno/bell.wav";
 import {
   AmountInput,
   BetNumberInput,
@@ -16,9 +20,13 @@ import {
 } from "./Mines/components";
 import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
-import { BombSvg, EthSvg } from "./Mines/svgs";
+import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
+import CurrencyIcon from "./Mines/components/CurrencyIcon";
+import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
+
+const MANUAL_REVEAL_DELAY = 140;
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -69,6 +77,14 @@ const MinesWrapper = styled.section`
 
 const MinesGame = () => {
   const isMobile = useIsMobile();
+
+  // Initialize game sounds
+  const { playSound } = useGameSound({
+    click: clickSound,
+    gem: dingSound,
+    bomb: bellSound,
+    win: bellSound,
+  });
   const [activeTab, setActiveTab] = useState(0);
   const [mineCount, setMineCount] = useState(3);
   const [betAmount, setBetAmount] = useState(0);
@@ -87,11 +103,14 @@ const MinesGame = () => {
   const [, setProfitA] = useState(0);
   const [, setLossA] = useState(0);
   const [result, setResult] = useState({ odds: 0, profit: 0 });
+  const [currency, setCurrency] = useState("BTC");
   const bombsRef = useRef(null);
   const autoTimerRef = useRef(null);
   const autoSequenceTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
   const revealTimeoutRef = useRef(null);
+  const manualRevealQueueRef = useRef([]);
+  const manualRevealTimerRef = useRef(null);
   const [revealState, setRevealState] = useState(null);
 
   const profitAndOdds = useMemo(
@@ -102,7 +121,81 @@ const MinesGame = () => {
   const isAuto = useMemo(() => activeTab === 1, [activeTab]);
   const disabled = status === GAME_STATUS.LIVE || loading;
 
+  const selectedCurrency = useMemo(
+    () => CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0],
+    [currency]
+  );
+  const currencyIconElement = useMemo(
+    () => <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />,
+    [selectedCurrency]
+  );
+
+  const triggerRevealAnimation = useCallback((point, type) => {
+    if (revealTimeoutRef.current) {
+      clearTimeout(revealTimeoutRef.current);
+    }
+    setRevealState({ point, type });
+    revealTimeoutRef.current = setTimeout(() => setRevealState(null), 500);
+  }, []);
+  const clearManualRevealSequence = useCallback(() => {
+    if (manualRevealTimerRef.current) {
+      clearTimeout(manualRevealTimerRef.current);
+      manualRevealTimerRef.current = null;
+    }
+    manualRevealQueueRef.current = [];
+  }, []);
+
+  const runManualRevealQueue = useCallback(() => {
+    if (manualRevealQueueRef.current.length === 0) {
+      manualRevealTimerRef.current = null;
+      return;
+    }
+    const next = manualRevealQueueRef.current.shift();
+    if (!next) {
+      manualRevealTimerRef.current = null;
+      return;
+    }
+    setMineAreas((prev) => {
+      if (prev.some((area) => area.point === next.point)) {
+        return prev;
+      }
+      return [...prev, next];
+    });
+    const revealType = next.mine === MINE_OBJECT.BOMB ? "bomb" : "gem";
+    triggerRevealAnimation(next.point, revealType);
+    playSound(revealType);
+    manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
+  }, [playSound, triggerRevealAnimation]);
+
+  const startManualRevealSequence = useCallback(
+    (finalBoard, currentAreas) => {
+      clearManualRevealSequence();
+      const currentPoints = new Set(currentAreas.map((area) => area.point));
+      setMineAreas([...currentAreas]);
+      manualRevealQueueRef.current = finalBoard.filter((tile) => !currentPoints.has(tile.point));
+      if (manualRevealQueueRef.current.length === 0) {
+        return;
+      }
+      runManualRevealQueue();
+    },
+    [clearManualRevealSequence, runManualRevealQueue]
+  );
+
+  const endRoundWithLoss = useCallback(
+    (currentAreas) => {
+      const bombs = bombsRef.current ?? new Set();
+      const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
+      startManualRevealSequence(revealed, currentAreas);
+      statusRef.current = GAME_STATUS.READY;
+      setStatus(GAME_STATUS.READY);
+      setResult({ odds: 0, profit: 0 });
+      setResultVisible(false);
+      bombsRef.current = null;
+    },
+    [startManualRevealSequence]
+  );
   const resetGame = useCallback(() => {
+    clearManualRevealSequence();
     setResultVisible(false);
     setMineAreas([]);
     statusRef.current = GAME_STATUS.READY;
@@ -110,7 +203,7 @@ const MinesGame = () => {
     setLoading(false);
     bombsRef.current = null;
     setRevealState(null);
-  }, []);
+  }, [clearManualRevealSequence]);
 
   const ensureBetAmount = useCallback(() => {
     if (betAmount <= 0) {
@@ -131,17 +224,6 @@ const MinesGame = () => {
     setResultVisible(false);
   }, [ensureBetAmount, loading, mineCount, resetGame, status]);
 
-  const endRoundWithLoss = useCallback((currentAreas) => {
-    const bombs = bombsRef.current ?? new Set();
-    const revealed = mergeWithBombs(bombs, currentAreas, { revealBombs: true, revealAllSafe: true });
-    setMineAreas(revealed);
-    statusRef.current = GAME_STATUS.READY;
-    setStatus(GAME_STATUS.READY);
-    setResult({ odds: 0, profit: 0 });
-    setResultVisible(false);
-    bombsRef.current = null;
-  }, []);
-
   const endRoundWithWin = useCallback(
     (currentAreas) => {
       const bombs = bombsRef.current ?? new Set();
@@ -160,13 +242,8 @@ const MinesGame = () => {
     [betAmount, mineCount]
   );
 
-  const triggerRevealAnimation = useCallback((point, type) => {
-    if (revealTimeoutRef.current) {
-      clearTimeout(revealTimeoutRef.current);
-    }
-    setRevealState({ point, type });
-    revealTimeoutRef.current = setTimeout(() => setRevealState(null), 500);
-  }, []);
+
+  
 
   const placeBet = useCallback(
     (point) => {
@@ -185,9 +262,13 @@ const MinesGame = () => {
           point,
           mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
           mined: true,
+          selected: true,
         },
       ];
       triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
+
+      // Play sound based on result
+      playSound(isBomb ? "bomb" : "gem");
 
       if (isBomb) {
         endRoundWithLoss(updated);
@@ -195,6 +276,7 @@ const MinesGame = () => {
       }
       setMineAreas(updated);
       if (updated.length >= TOTAL_TILES - mineCount) {
+        playSound("win");
         endRoundWithWin(updated);
       }
     },
@@ -257,6 +339,7 @@ const MinesGame = () => {
   }, []);
 
   const stopBet = useCallback(() => {
+    clearManualRevealSequence();
     if (autoTimerRef.current) {
       clearTimeout(autoTimerRef.current);
       autoTimerRef.current = null;
@@ -275,7 +358,7 @@ const MinesGame = () => {
     setResultVisible(false);
     setMineAreas([]);
     setRevealState(null);
-  }, []);
+  }, [clearManualRevealSequence]);
 
   const scheduleNextAutoRound = useCallback((callback) => {
     if (autoTimerRef.current) {
@@ -436,8 +519,9 @@ const MinesGame = () => {
       if (revealTimeoutRef.current) {
         clearTimeout(revealTimeoutRef.current);
       }
+      clearManualRevealSequence();
     };
-  }, []);
+  }, [clearManualRevealSequence]);
 
   useEffect(() => {
     if (autoAreas.length > 0) {
@@ -508,23 +592,23 @@ const MinesGame = () => {
     <div className="bet-bxout p-4 flex w-full">
       <div className="mt-2 grid grid-cols-2 gap-4 w-full">
         <div className="flex flex-col">
-        <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
-        <div className="bet-custom-input w-full gap-2">
-          <input
-            value={mineCount}
-            disabled
-            className="text-white w-full text-[12px]"
-          />
-        </div>
+          <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
+          <div className="bet-custom-input w-full gap-2">
+            <input
+              value={mineCount}
+              disabled
+              className="text-white w-full text-[12px]"
+            />
+          </div>
         </div>
         <div className="flex flex-col">
           <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Safe tiles</p>
           <div className="bet-custom-input w-full gap-2">
             <input
-            value={TOTAL_TILES - mineCount - mineAreas.length}
-            disabled
-            className="text-white w-full text-[12px]"
-          />
+              value={TOTAL_TILES - mineCount - mineAreas.length}
+              disabled
+              className="text-white w-full text-[12px]"
+            />
           </div>
         </div>
       </div>
@@ -532,12 +616,12 @@ const MinesGame = () => {
   );
 
   const renderRandomPickBtn = () => (
-    <div className="mt-3 w-full">      
-      <div className="mine-button-bx w-full">
+    <div className="mt-0 w-full">
+      
         <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
-          Pick random tile
+          Random Pick
         </SecondaryButton>
-      </div>
+  
     </div>
   );
 
@@ -566,8 +650,8 @@ const MinesGame = () => {
 
     return (
       <div className="mt-0 w-full">
-        <div className="mine-buttons flex flex-col justify-center items-center gap-3">
-          <div className="bet-button-bx w-full">
+
+         
             <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
               <span className="flex items-center gap-2">
                 {label}
@@ -578,18 +662,16 @@ const MinesGame = () => {
                 )}
               </span>
             </PrimaryButton>
-          </div>
+
           <div className="mine-button-bx w-full">
-            <PrimaryButton className="basic-green-button w-full">
+            {/* <PrimaryButton className="basic-green-button w-full">
               <span className="flex items-center gap-2">
                 Random Pick
               </span>
-            </PrimaryButton>
+            </PrimaryButton> */}
           </div>
-          <div className="mine-button-bx w-full">
-            <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
-          </div>
-        </div>
+
+
       </div>
     );
   };
@@ -606,18 +688,18 @@ const MinesGame = () => {
         >
           <div className="bet-custom-input w-full gap-2">
 
-          
-          <div className="flex items-center justify-center p-1 w-[30px]">
-            <EthSvg />
-          </div>
-          <input
-            disabled={disabled}
-            type="number"
-            min={0}
-            value={stopProfitA}
-            onChange={(event) => setStopProfitA(Number(event.target.value))}
-            className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
-          />
+
+            <div className="flex items-center justify-center p-1 w-[30px]">
+              {currencyIconElement}
+            </div>
+            <input
+              disabled={disabled}
+              type="number"
+              min={0}
+              value={stopProfitA}
+              onChange={(event) => setStopProfitA(Number(event.target.value))}
+              className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
+            />
           </div>
         </div>
       </div>
@@ -636,7 +718,7 @@ const MinesGame = () => {
         >
           <div className="bet-custom-input w-full gap-2">
             <div className="flex items-center justify-center p-1 w-[30px]">
-              <EthSvg />
+              {currencyIconElement}
             </div>
             <input
               disabled={disabled}
@@ -647,8 +729,8 @@ const MinesGame = () => {
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
             />
           </div>
-          
-          
+
+
         </div>
       </div>
     </div>
@@ -657,20 +739,30 @@ const MinesGame = () => {
   const renderManualControls = () => {
     const manualContent = (
       <div className="flex flex-col gap-3">
-          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-          {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-          {status === GAME_STATUS.LIVE && (
-            <>
-              <ProfitAmount
-                disabled={disabled}
-                multiplier={profitAndOdds.probability}
-                profit={profitAndOdds.roundedWinAmount}
-                icon={<EthSvg />}
-              />
-              {renderRandomPickBtn()}
-            </>
-          )}
-          {renderActionButton()}
+        <AmountInput
+          value={betAmount}
+          onChange={handleAmountChange}
+          disabled={disabled}
+          currency={currency}
+          onCurrencyChange={setCurrency}
+        />
+        {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
+        {status === GAME_STATUS.LIVE && (
+          <>
+          <ProfitAmount
+            disabled={disabled}
+            multiplier={profitAndOdds.probability}
+            profit={profitAndOdds.roundedWinAmount}
+            icon={currencyIconElement}
+          />
+
+          </>
+        )}
+        {renderActionButton()}
+        {renderRandomPickBtn()}
+        <div className="mine-button-bx w-full">
+          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+        </div>
       </div>
     );
 
@@ -679,15 +771,26 @@ const MinesGame = () => {
 
   const renderAutoControls = () => {
     const autoContent = (
-      <div className="flex flex-col auto-bets gap-3">
-          <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
+      <div className="auto-bets gap-3">
+        <div className="max-h-[400px] flex flex-col gap-3 overflow-y-auto mb-3">
+        <AmountInput
+          value={betAmount}
+          onChange={handleAmountChange}
+          disabled={disabled}
+          currency={currency}
+          onCurrencyChange={setCurrency}
+        />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
           <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
           <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
           {renderStopProfitAmount()}
           {renderStopLossAmount()}
-          {renderActionButton()}
+        </div>
+        {renderActionButton()}
+        <div className="mine-button-bx w-full mt-3">
+          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+        </div>
       </div>
     );
 
@@ -697,10 +800,10 @@ const MinesGame = () => {
   return (
     <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area md:p-8">
+      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
         <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
           {!isMobile && (
-            <aside className="xl:w-[300px] p-6 flex-shrink-0 game-settings max-w-[363px]">
+            <aside className="xl:w-[363px] max-w-[363px] p-6 flex-shrink-0 game-settings">
               <GameBetPanel
                 className="game-bet-panel"
                 activeTab={isAuto ? "auto" : "manual"}
@@ -742,47 +845,23 @@ const MinesGame = () => {
                 data={{
                   odds: result.odds,
                   profit: result.profit,
-                  coin: null,
+                  icon: currencyIconElement,
                 }}
               />
             </div>
           </div>
 
-          
+
 
           {isMobile && (
             <div className="w-full p-8 bet-block">
-              {isAuto ? (
-                <>
-                  {renderActionButton()}
-                  <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-                  {renderMineCount()}
-                  <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-                  <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-                  <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
-                  {renderStopProfitAmount()}
-                  {renderStopLossAmount()}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-                </>
-              ) : (
-                <>
-                  <AmountInput value={betAmount} onChange={handleAmountChange} disabled={disabled} />
-                  {renderActionButton()}
-                  {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
-                  {status === GAME_STATUS.LIVE && (
-                    <>
-                      <ProfitAmount
-                        disabled={disabled}
-                        multiplier={profitAndOdds.probability}
-                        profit={profitAndOdds.roundedWinAmount}
-                        icon={<EthSvg />}
-                      />
-                      {renderRandomPickBtn()}
-                    </>
-                  )}
-                  <SwitchTab onChange={handleTabChange} active={activeTab} disabled={disabled} />
-                </>
-              )}
+              <GameBetPanel
+                activeTab={isAuto ? "auto" : "manual"}
+                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                manualContent={renderManualControls()}
+                autoContent={renderAutoControls()}
+                disabled={disabled}
+              />
             </div>
           )}
         </div>
