@@ -212,7 +212,12 @@ const Dice = () => {
               />
             </div>
             <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
-              <DiceHistoryPanel history={gameHistory} maxItems={7} />
+              <DiceHistoryPanel history={gameHistory} maxItems={8} />
+              <div className="your-rolled">
+                <p className="uppercase font-extrabold text-2xl text-white/10">
+                  You Rolled
+                </p>
+              </div>
               <DiceGame
                 multiplier={multiplier}
                 rangeValue={rangeValue}
