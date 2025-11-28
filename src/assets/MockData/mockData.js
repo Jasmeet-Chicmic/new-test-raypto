@@ -264,14 +264,6 @@ const cardsArray = [
   //   path: ROUTES.KENO,
   // },
   {
-    id: 5,
-    name: "Keno",
-    img: IMAGES_ALIAS.KenoCover,
-    subcategories: ["Original"],
-    path: ROUTES.KENO,
-    isDisabled: false,
-  },
-  {
     id: 3,
     name: "Dice",
     img: IMAGES_ALIAS.DiceCover,
@@ -279,6 +271,15 @@ const cardsArray = [
     path: ROUTES.DICE,
     isDisabled: false,
   },
+  {
+    id: 5,
+    name: "Keno",
+    img: IMAGES_ALIAS.KenoCover,
+    subcategories: ["Original"],
+    path: ROUTES.KENO,
+    isDisabled: true,
+  },
+  
   // {
   //   id: 7,
   //   name: "Limbo",

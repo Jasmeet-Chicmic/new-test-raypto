@@ -560,7 +560,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-xs ${disabled ? "text-[#879097]" : "font-semibold text-[15px] leading-[18px] flex items-center text-white"}`}>Gem/Bomb Count</p>
+          <p className={`text-xs ${disabled ? "text-[#879097]" : "font-semibold text-[15px] leading-[18px] flex items-center text-[#7AC753]"}`}>Gem/Bomb Count</p>
         </div>
         <div
           className={`flex items-center ${disabled ? "bg-transparent" : "bet-custom-input"
@@ -680,7 +680,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Stop on Profit</p>
+          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Profit</p>
         </div>
         <div
           className={`flex w-full items-center ${disabled ? "bg-transparent" : ""
@@ -710,7 +710,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Stop on Loss</p>
+          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Loss</p>
         </div>
         <div
           className={`flex w-full items-center ${disabled ? "bg-transparent" : ""

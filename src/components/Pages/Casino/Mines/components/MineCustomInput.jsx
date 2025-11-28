@@ -65,7 +65,7 @@ const MineCustomInput = ({ disabled, onChange, value, label }) => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          {label && <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>{label}</p>}
+          {label && <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>{label}</p>}
           <p className="px-0 text-white/50 text-[12px] whitespace-nowrap hover:text-[#ffffff]">Increase By</p>
         </div>
         <div className="bet-custom-input w-full gap-2 relative">
