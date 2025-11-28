@@ -136,8 +136,8 @@ const Dice = () => {
               {primaryButtonLabel}
             </button>
             </div> */}
-            <div className="flex gap-6 w-full">
-              <div className="dice-bet-box xl:w-[363px] p-6 flex-shrink-0 game-settings">
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 md:p-8">
+              <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
                 <DiceBetPanel
                   activeTab={activeTab}
                   onTabChange={setActiveTab}
