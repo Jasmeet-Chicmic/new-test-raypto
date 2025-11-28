@@ -252,6 +252,7 @@ const DiceBetPanel = ({
             manualContent={manualContent}
             autoContent={autoContent}
             disabled={disabled}
+            showAuto={false}
         />
     );
 };
