@@ -946,10 +946,10 @@ span.info-text.hasdropdown {
   border-bottom: 1px solid rgba(122, 199, 83, 0.29) !important;
 }
 
-#tidio-chat {
+/* #tidio-chat {
   bottom: 0px !important;
   right: 0px !important;
-}
+} */
 
 body:has(.chatboxmain) #tidio-chat {
   right: 246px !important;
@@ -2528,7 +2528,7 @@ body:has(.notifications-panel)::after{
 }
 .dice-results {
     position: relative;
-    top: -136px;
+    /* top: -136px; */
 }
 
 input[type=number]::-webkit-inner-spin-button, 
@@ -2554,6 +2554,12 @@ input[type=number]::-webkit-outer-spin-button {
   gap: 8px;
   background: rgba(22, 21, 23, 0.5);
   border-radius: 5.2573px;
+}
+
+@media screen and (min-width:1240px) {
+  #tidio-chat{
+    bottom:-30px !important;
+  }
 }
 
 /* Moving Dice Animation */

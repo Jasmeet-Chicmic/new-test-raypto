@@ -18,9 +18,9 @@ const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
         <span className={classNames(styles.resultValue, markerClass)}>{value.toFixed(2)}</span>
         <div className={styles.resultArrow} />
       </div>
-      <div className="moving-dice transition-colors duration-200 delay-200">
+      {/* <div className="moving-dice transition-colors duration-200 delay-200">
         <img src={IMAGES.DiceIcon} alt="Dice" className={styles.diceIcon} />
-      </div>
+      </div> */}
     </div>
   );
 };
