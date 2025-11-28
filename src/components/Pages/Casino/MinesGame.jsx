@@ -604,11 +604,11 @@ const MinesGame = () => {
 
   const renderRandomPickBtn = () => (
     <div className="mt-0 w-full">
-      <div className="mine-button-bx w-full">
+      
         <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
           Random Pick
         </SecondaryButton>
-      </div>
+  
     </div>
   );
 
@@ -637,8 +637,8 @@ const MinesGame = () => {
 
     return (
       <div className="mt-0 w-full">
-        <div className="mine-buttons flex flex-col justify-center items-center">
-          <div className="bet-button-bx w-full">
+
+         
             <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
               <span className="flex items-center gap-2">
                 {label}
@@ -649,7 +649,7 @@ const MinesGame = () => {
                 )}
               </span>
             </PrimaryButton>
-          </div>
+
           <div className="mine-button-bx w-full">
             {/* <PrimaryButton className="basic-green-button w-full">
               <span className="flex items-center gap-2">
@@ -658,7 +658,7 @@ const MinesGame = () => {
             </PrimaryButton> */}
           </div>
 
-        </div>
+
       </div>
     );
   };

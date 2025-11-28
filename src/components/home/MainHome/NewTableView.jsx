@@ -78,7 +78,7 @@ const gameInfoData = baseGameInfoData.map((item, index) => ({
   payoutIcon: currencyIcons[(index + 2) % currencyIcons.length],
 }));
 
-const BASE_FILTER_OPTIONS = ["ALL BETS", "BIG WINS", "LUCKY WINS"];
+const BASE_FILTER_OPTIONS = ["ALL BETS", "BIG WINS"];
 const LOGGED_IN_FILTER_OPTIONS = ["MY BETS", ...BASE_FILTER_OPTIONS];
 
 const NewTableView = () => {

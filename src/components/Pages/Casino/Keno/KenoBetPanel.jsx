@@ -2,6 +2,8 @@ import React from "react";
 import styled from "styled-components";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
 import AmountInput from "../../../Common/Inputs/AmountInput";
+import PrimaryButton from "../../../Common/Buttons/PrimaryButton";
+import SecondaryButton from "../../../Common/Buttons/SecondaryButton";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -226,29 +228,29 @@ const KenoBetPanel = ({
         </select>
       </div>
 
-      <button
-        className="action-button"
+      <SecondaryButton
         onClick={onRandomPick}
         disabled={disabled}
+        className="button-secondary-green w-full"
       >
-        Random Pick
-      </button>
+        RANDOM PICK
+      </SecondaryButton>
 
-      <button
+      <SecondaryButton
         className="action-button"
         onClick={onClearTable}
         disabled={disabled}
       >
         Clear Table
-      </button>
+      </SecondaryButton>
 
-      <button
-        className="bet-button"
+      <PrimaryButton
         onClick={onBet}
         disabled={disabled || betAmount <= 0}
+        className="basic-green-button w-full"
       >
-        Bet
-      </button>
+        BET
+      </PrimaryButton>
 
       <div className="max-win">
         Max Win: <span className="amount">${maxWin.toLocaleString()}</span>
