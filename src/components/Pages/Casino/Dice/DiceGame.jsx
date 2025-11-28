@@ -40,6 +40,7 @@ const DiceGame = ({
   switchDirection,
   resultValue,
   gamePhase,
+  onAnimationComplete,
 }) => {
   const sliderDisabled = gamePhase === GamePhase.RUNNING;
   const [animatedResult, setAnimatedResult] = useState(null);
@@ -65,6 +66,9 @@ const DiceGame = ({
           animationFrameRef.current = requestAnimationFrame(animate);
         } else {
           animationFrameRef.current = null;
+          if (onAnimationComplete) {
+            onAnimationComplete();
+          }
         }
       };
 
@@ -248,6 +252,7 @@ DiceGame.propTypes = {
   switchDirection: PropTypes.func.isRequired,
   resultValue: PropTypes.number,
   gamePhase: PropTypes.string.isRequired,
+  onAnimationComplete: PropTypes.func,
 };
 
 export default DiceGame;

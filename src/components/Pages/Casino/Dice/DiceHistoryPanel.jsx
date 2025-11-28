@@ -1,0 +1,43 @@
+import React from "react";
+import PropTypes from "prop-types";
+import "./DiceHistoryPanel.css";
+
+const DiceHistoryPanel = ({ history = [], maxItems = 7 }) => {
+  const displayHistory = history.slice(-maxItems);
+
+  if (displayHistory.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="dice-history-panel">
+      <div className="dice-history-container">
+        {displayHistory.map((item, index) => {
+          const isWin = item.didWin;
+          return (
+            <div
+              key={item.id || index}
+              className={`dice-history-item ${isWin ? "dice-history-win" : "dice-history-loss"}`}
+            >
+              <span className="dice-history-value">{item.value.toFixed(2)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+DiceHistoryPanel.propTypes = {
+  history: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      value: PropTypes.number.isRequired,
+      didWin: PropTypes.bool.isRequired,
+    })
+  ),
+  maxItems: PropTypes.number,
+};
+
+export default DiceHistoryPanel;
+

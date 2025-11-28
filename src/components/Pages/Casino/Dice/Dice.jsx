@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import DiceGame from "./DiceGame";
 import styles from "./Dice.module.css";
@@ -6,6 +6,7 @@ import { GamePhase, calculateMultiplier, clamp, rollDiceValue, DICE_LIMITS } fro
 import classNames from "../../../../utils/classNames";
 import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
+import DiceHistoryPanel from "./DiceHistoryPanel";
 
 const STARTING_BALANCE = 1000;
 
@@ -17,6 +18,10 @@ const Dice = () => {
   const [gamePhase, setGamePhase] = useState(GamePhase.BET);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState("manual");
+  const [gameHistory, setGameHistory] = useState([]);
+  const historyIdRef = useRef(0);
+  const roundIdRef = useRef(0);
+  const recordedRoundRef = useRef(null);
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -37,6 +42,7 @@ const Dice = () => {
   const resetGame = useCallback(() => {
     setGamePhase(GamePhase.BET);
     setResult(null);
+    handleRoll()
   }, []);
 
   const handleBetChange = useCallback((event) => {
@@ -58,19 +64,42 @@ const Dice = () => {
     setBalance((prev) => prev - betAmount);
 
     const rolled = rollDiceValue();
+    const roundId = roundIdRef.current + 1;
+    roundIdRef.current = roundId;
     const didWin = direction === "over" ? rolled > rangeValue : rolled < rangeValue;
     const payout = didWin ? parseFloat((betAmount * multiplier).toFixed(2)) : 0;
 
     setTimeout(() => {
       setBalance((prev) => prev + payout);
-      setResult({
+      const gameResult = {
         value: rolled,
         payout,
         didWin,
-      });
+        roundId,
+      };
+      setResult(gameResult);
       setGamePhase(GamePhase.RESULT);
     }, 900);
   }, [balance, betAmount, direction, multiplier, rangeValue]);
+
+  const handleAnimationComplete = useCallback(() => {
+    if (!result || typeof result.value !== "number") return;
+    if (recordedRoundRef.current === result.roundId) return;
+
+    const historyEntry = {
+      id: historyIdRef.current++,
+      value: result.value,
+      didWin: result.didWin,
+    };
+    recordedRoundRef.current = result.roundId;
+    setGameHistory((prev) => [...prev, historyEntry].slice(-20));
+  }, [result]);
+
+  useEffect(() => {
+    if (gamePhase !== GamePhase.RESULT) {
+      recordedRoundRef.current = null;
+    }
+  }, [gamePhase]);
 
   const statusDescription = useMemo(() => {
     if (gamePhase === GamePhase.RUNNING) return "Rolling in progress";
@@ -149,7 +178,8 @@ const Dice = () => {
                   disabled={gamePhase === GamePhase.RUNNING}
                 />
               </div>
-              <div className="dice-gameplay flex items-start w-full playgame-container relative overflow-hidden">
+              <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
+                  <DiceHistoryPanel history={gameHistory} maxItems={7} />
                   <DiceGame
                     multiplier={multiplier}
                     rangeValue={rangeValue}
@@ -158,6 +188,7 @@ const Dice = () => {
                     switchDirection={switchDirection}
                     resultValue={result?.value ?? null}
                     gamePhase={gamePhase}
+                    onAnimationComplete={handleAnimationComplete}
                   />
                   <div class="rotate-bg"></div>
               </div>      
