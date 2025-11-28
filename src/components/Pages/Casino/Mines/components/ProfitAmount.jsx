@@ -4,7 +4,7 @@ const ProfitAmount = ({ disabled, multiplier, profit, icon }) => (
   <div className="mt-0 flex flex-col">
     <div className="bet-bxout p-4">
       <div className="flex justify-between mb-3">
-        <p className={`text-sm ${disabled ? "text-[#879097]" : ""} text-white font-semibold`}>Total profit ({multiplier})x</p>
+        <p className={`text-[15px] text-[#7AC753] ${disabled ? "text-[#7AC753]" : ""}  font-semibold`}>Total profit ({multiplier})x</p>
       </div>
     
     

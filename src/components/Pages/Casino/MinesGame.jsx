@@ -602,22 +602,22 @@ const MinesGame = () => {
     <div className="bet-bxout p-4 flex w-full">
       <div className="mt-2 grid grid-cols-2 gap-4 w-full">
         <div className="flex flex-col">
-          <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Mines</p>
+          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white"}`}>Mines</p>
           <div className="bet-custom-input w-full gap-2">
             <input
               value={mineCount}
               disabled
-              className="bg-transparent text-white w-full text-[12px]"
+              className="bg-transparent text-white/20 w-full text-[15px]"
             />
           </div>
         </div>
         <div className="flex flex-col">
-          <p className={`text-[15px]  mb-3 w-full ${disabled ? "text-[#879097]" : "text-white font-semibold"}`}>Safe tiles</p>
+          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white font-semibold"}`}>Safe tiles</p>
           <div className="bet-custom-input w-full gap-2">
             <input
               value={TOTAL_TILES - mineCount - mineAreas.length}
               disabled
-              className="bg-transparent text-white w-full text-[12px]"
+              className="bg-transparent text-white/20 w-full text-[15px]"
             />
           </div>
         </div>
@@ -642,7 +642,7 @@ const MinesGame = () => {
         : betAmount <= 0 || loading || autoAreas.length === 0
       : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading);
     const label =
-      status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "CASHOUT") : isAuto ? "Start AutoBet" : "BET";
+      status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "Cashout") : isAuto ? "Start AutoBet" : "Bet";
 
     const handleClick = () => {
       if (!isAuto) {

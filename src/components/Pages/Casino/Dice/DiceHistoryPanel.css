@@ -17,18 +17,17 @@
 
 .dice-history-item {
   min-width: 70px;
-  padding: 8px 20px;
+  padding: 6px 8px;
   border-radius: 50px;
   text-align: center;
   font-weight: 600;
   font-size: 13px;
   flex-shrink: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* animation: previousbets 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; */
+  position: relative;
 }
 
 .dice-history-item:hover {
@@ -100,10 +99,18 @@
 }
 
 .dice-history-loss {
-  background: rgba(22, 21, 23, 0.4);
+  background: rgb(222 61 61 / 13%);
   border-radius: 30px;
   color: #ffffff;
   /* border: 1px solid rgba(255, 255, 255, 0.1); */
+}
+
+.bet-button-bx button:disabled {
+  background: #61706e !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #abb2b1 !important;
+  text-shadow: none !important;
 }
 
 .dice-history-value {
