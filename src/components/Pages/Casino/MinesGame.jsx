@@ -388,8 +388,7 @@ const MinesGame = () => {
 
     const revealDelay = 600;
 
-    const finishRound = (hitBomb, revealed) => {
-      const finalBoard = mergeWithBombs(bombs, revealed, { revealBombs: true, revealAllSafe: true });
+    const proceedToNextRound = (hitBomb, finalBoard) => {
       // Mark pre-selected areas as selected
       const finalBoardWithSelection = finalBoard.map((tile) => {
         const wasPreSelected = autoAreas.some((area) => area.point === tile.point);
@@ -445,6 +444,63 @@ const MinesGame = () => {
       }, revealDelay);
     };
 
+    const revealRemainingBoxes = (bombs, revealed, hitBomb) => {
+      const finalBoard = mergeWithBombs(bombs, revealed, { revealBombs: true, revealAllSafe: true });
+      const revealedPoints = new Set(revealed.map((r) => r.point));
+      const remainingTiles = finalBoard.filter((tile) => !revealedPoints.has(tile.point));
+      
+      if (remainingTiles.length === 0) {
+        // No remaining boxes, proceed to next round
+        proceedToNextRound(hitBomb, finalBoard);
+        return;
+      }
+
+      // Reveal remaining boxes one by one
+      let currentIndex = 0;
+      const revealNext = () => {
+        if (currentIndex >= remainingTiles.length || statusRef.current !== GAME_STATUS.LIVE) {
+          // All boxes revealed, proceed to next round
+          const finalBoardWithSelection = finalBoard.map((tile) => {
+            const wasPreSelected = autoAreas.some((area) => area.point === tile.point);
+            return {
+              ...tile,
+              selected: wasPreSelected || tile.selected,
+            };
+          });
+          setMineAreas(finalBoardWithSelection);
+          proceedToNextRound(hitBomb, finalBoardWithSelection);
+          return;
+        }
+
+        const tile = remainingTiles[currentIndex];
+        setMineAreas((prev) => {
+          const exists = prev.some((area) => area.point === tile.point);
+          if (exists) return prev;
+          const wasPreSelected = autoAreas.some((area) => area.point === tile.point);
+          return [
+            ...prev,
+            {
+              ...tile,
+              selected: wasPreSelected || tile.selected,
+            },
+          ];
+        });
+        
+        triggerRevealAnimation(tile.point, tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
+        playSound(tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
+        
+        currentIndex++;
+        autoSequenceTimerRef.current = setTimeout(revealNext, MANUAL_REVEAL_DELAY);
+      };
+
+      revealNext();
+    };
+
+    const finishRound = (hitBomb, revealed) => {
+      // Reveal remaining boxes one by one, then proceed to next round
+      revealRemainingBoxes(bombs, revealed, hitBomb);
+    };
+
     const revealStep = (index, revealed) => {
       if (statusRef.current !== GAME_STATUS.LIVE) return;
 
@@ -490,6 +546,7 @@ const MinesGame = () => {
     autoAreas,
     betAmount,
     mineCount,
+    playSound,
     scheduleNextAutoRound,
     stopBet,
     stopLossA,
