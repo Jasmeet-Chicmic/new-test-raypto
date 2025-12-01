@@ -18,7 +18,7 @@ import {
   SwitchTab,
   GameHeaderBar,
 } from "./Mines/components";
-import { GAME_STATUS, MINE_OBJECT, TOTAL_TILES } from "./Mines/constants";
+import { GAME_STATUS, MINE_OBJECT, REVEAL_ANIMATION_TYPE, TOTAL_TILES } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
@@ -27,6 +27,10 @@ import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 
 const MANUAL_REVEAL_DELAY = 140;
+// Change this constant to switch between reveal animations
+// REVEAL_ANIMATION_TYPE.ONE_BY_ONE - reveals boxes one by one sequentially
+// REVEAL_ANIMATION_TYPE.REVEAL_ALL - reveals all boxes at once
+const REVEAL_ANIMATION = REVEAL_ANIMATION_TYPE.ONE_BY_ONE;
 
 const MinesWrapper = styled.section`
   width: 100%;
@@ -171,14 +175,28 @@ const MinesGame = () => {
     (finalBoard, currentAreas) => {
       clearManualRevealSequence();
       const currentPoints = new Set(currentAreas.map((area) => area.point));
-      setMineAreas([...currentAreas]);
-      manualRevealQueueRef.current = finalBoard.filter((tile) => !currentPoints.has(tile.point));
-      if (manualRevealQueueRef.current.length === 0) {
+      const remainingTiles = finalBoard.filter((tile) => !currentPoints.has(tile.point));
+      
+      if (remainingTiles.length === 0) {
         return;
       }
-      runManualRevealQueue();
+
+      if (REVEAL_ANIMATION === REVEAL_ANIMATION_TYPE.REVEAL_ALL) {
+        // Reveal all at once
+        setMineAreas([...currentAreas, ...remainingTiles]);
+        remainingTiles.forEach((tile) => {
+          const revealType = tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem";
+          triggerRevealAnimation(tile.point, revealType);
+          playSound(revealType);
+        });
+      } else {
+        // Reveal one by one (default behavior)
+        setMineAreas([...currentAreas]);
+        manualRevealQueueRef.current = remainingTiles;
+        runManualRevealQueue();
+      }
     },
-    [clearManualRevealSequence, runManualRevealQueue]
+    [clearManualRevealSequence, runManualRevealQueue, playSound, triggerRevealAnimation]
   );
 
   const endRoundWithLoss = useCallback(
@@ -455,7 +473,25 @@ const MinesGame = () => {
         return;
       }
 
-      // Reveal remaining boxes one by one
+      if (REVEAL_ANIMATION === REVEAL_ANIMATION_TYPE.REVEAL_ALL) {
+        // Reveal all at once
+        const finalBoardWithSelection = finalBoard.map((tile) => {
+          const wasPreSelected = autoAreas.some((area) => area.point === tile.point);
+          return {
+            ...tile,
+            selected: wasPreSelected || tile.selected,
+          };
+        });
+        setMineAreas(finalBoardWithSelection);
+        remainingTiles.forEach((tile) => {
+          triggerRevealAnimation(tile.point, tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
+          playSound(tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
+        });
+        proceedToNextRound(hitBomb, finalBoardWithSelection);
+        return;
+      }
+
+      // Reveal remaining boxes one by one (default behavior)
       let currentIndex = 0;
       const revealNext = () => {
         if (currentIndex >= remainingTiles.length || statusRef.current !== GAME_STATUS.LIVE) {
