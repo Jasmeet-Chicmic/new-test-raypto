@@ -2,7 +2,9 @@ import React from "react";
 import styled from "styled-components";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
 import AmountInput from "../../../Common/Inputs/AmountInput";
-import { PrimaryButton } from "../Mines/components";
+import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/components";
+import CurrencyIcon from "../Mines/components/CurrencyIcon";
+import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -187,7 +189,23 @@ const DiceBetPanel = ({
     maxWin = 1000000,
     onBet,
     disabled = false,
+    // Auto mode props
+    autoBetCount = 0,
+    onAutoBetCountChange,
+    onWinP = 0,
+    onOnWinPChange,
+    onLossP = 0,
+    onOnLossPChange,
+    stopProfitA = 0,
+    onStopProfitAChange,
+    stopLossA = 0,
+    onStopLossAChange,
+    currency = "BTC",
+    onCurrencyChange,
+    isAutoBetting = false,
 }) => {
+    const selectedCurrency = CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0];
+    const currencyIconElement = <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />;
     const manualContent = (
         <div className="bet-controller">
             <StyledBetContent className="flex flex-col gap-3">
@@ -233,15 +251,84 @@ const DiceBetPanel = ({
         </div>
     );
 
-    const autoContent = (
-        <StyledBetContent>
-            <div className="bet-section">
-                <div className="section-header">
-                    <span>Auto Bet</span>
+    const renderStopProfitAmount = () => (
+        <div className="mt-0 flex flex-col">
+            <div className="bet-bxout p-4">
+                <div className="flex justify-between mb-3">
+                    <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Profit</p>
                 </div>
-                <p style={{ color: "#97B588", fontSize: "14px", textAlign: "center" }}>
-                    Auto betting coming soon...
-                </p>
+                <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""} rounded-full`}>
+                    <div className="bet-custom-input w-full gap-2">
+                        <div className="flex items-center justify-center p-1 w-[30px]">
+                            {currencyIconElement}
+                        </div>
+                        <input
+                            disabled={disabled}
+                            type="number"
+                            min={0}
+                            value={stopProfitA}
+                            onChange={(event) => onStopProfitAChange(Number(event.target.value))}
+                            className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
+    const renderStopLossAmount = () => (
+        <div className="mt-0 flex flex-col">
+            <div className="bet-bxout p-4">
+                <div className="flex justify-between mb-3">
+                    <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Loss</p>
+                </div>
+                <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""}`}>
+                    <div className="bet-custom-input w-full gap-2">
+                        <div className="flex items-center justify-center p-1 w-[30px]">
+                            {currencyIconElement}
+                        </div>
+                        <input
+                            disabled={disabled}
+                            type="number"
+                            min={0}
+                            value={stopLossA}
+                            onChange={(event) => onStopLossAChange(Number(event.target.value))}
+                            className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
+    const autoContent = (
+        <StyledBetContent className="flex flex-col gap-3">
+            <div className="bet-section">
+                <AmountInput
+                    value={betAmount}
+                    onChange={(value) => onBetAmountChange(Math.max(0, value))}
+                    disabled={disabled}
+                    label="Bet Amount"
+                    currency={currency}
+                    onCurrencyChange={onCurrencyChange}
+                />
+            </div>
+            <BetNumberInput value={autoBetCount} disabled={disabled} onChange={onAutoBetCountChange} />
+            <MineCustomInput onChange={onOnWinPChange} value={onWinP} label="On Win" disabled={disabled} />
+            <MineCustomInput onChange={onOnLossPChange} value={onLossP} label="On Loss" disabled={disabled} />
+            {renderStopProfitAmount()}
+            {renderStopLossAmount()}
+            <div className="bet-button-bx w-full">
+                <PrimaryButton 
+                    className="basic-green-button w-full" 
+                    onClick={onBet} 
+                    disabled={(!isAutoBetting && disabled) || betAmount <= 0}
+                >
+                    {isAutoBetting ? "Stop Autobet" : "Start Autobet"}
+                </PrimaryButton>
+            </div>
+            <div className="mine-button-bx w-full">
+                <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
             </div>
         </StyledBetContent>
     );
@@ -253,7 +340,7 @@ const DiceBetPanel = ({
             manualContent={manualContent}
             autoContent={autoContent}
             disabled={disabled}
-            showAuto={false}
+            showAuto={true}
         />
     );
 };
