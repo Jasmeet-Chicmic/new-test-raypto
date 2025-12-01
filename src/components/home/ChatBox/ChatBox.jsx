@@ -459,10 +459,10 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   }, [socket]);
 
   useEffect(() => {
-    if (isChatBox) {
+    if (isChatBox && selectedCountry?._id && typeof refetch === 'function') {
       refetch();
     }
-  }, [isChatBox]);
+  }, [isChatBox, refetch, selectedCountry?._id]);
 
   return <><div id="suggestions-root" style={{ position: "relative", zIndex: 9999 }} />{isChatBox ? (
     <StyledChatBoxContainer

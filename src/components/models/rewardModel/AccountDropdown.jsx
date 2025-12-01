@@ -1,7 +1,7 @@
 import React from "react";
 import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
-import { setLoggedIn, setOpenDropdown } from "../../../store/slices/uiSlice";
+import { setLoggedIn, setOpenDropdown,setChatBoxOpen } from "../../../store/slices/uiSlice";
 import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
@@ -31,6 +31,7 @@ const AccountDropdown = ({ placement = "top" }) => {
         .catch(() => null)
         .finally(() => {
           dispatch(setLoggedIn(false));
+          dispatch(setChatBoxOpen(false));
           dispatch(clearAuthToken());
           handleClose();
         });
