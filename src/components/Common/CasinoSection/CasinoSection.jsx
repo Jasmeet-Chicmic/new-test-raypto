@@ -14,7 +14,7 @@ import Slider from "../Slider/Slider";
 import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
 import { ROUTES } from "../../../constants/routes";
-import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../../utils/constants.js";
+import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../../constants/constants.js";
 
 const casinoImages = [
   { src: IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100 },

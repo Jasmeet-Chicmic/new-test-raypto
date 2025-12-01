@@ -25,6 +25,7 @@ import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
 import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
+import { TOAST_CONFIG } from "../../../constants/constants";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -267,7 +268,9 @@ const MinesGame = () => {
     (point) => {
 
       if (status !== GAME_STATUS.LIVE || loading) {
-        toast.error("Please place a bet first");
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.PLACE_BET_ERROR,{
+          toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
+      });
         return;
       }
       if (mineAreas.find((m) => m.point === point)) return;
