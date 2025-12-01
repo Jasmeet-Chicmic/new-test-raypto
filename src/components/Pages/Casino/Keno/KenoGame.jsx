@@ -11,13 +11,6 @@ const COLS = 10;
 const TOTAL_SPOTS = ROWS * COLS;
 const MAX_SELECTIONS = 15;
 const DRAW_COUNT = 20;
-const VIEWBOX_WIDTH = 101;
-const VIEWBOX_HEIGHT = 81;
-const SPACING = 5;
-const ROUNDING = 0.25;
-const STROKE_WIDTH = 2.5 / ROWS;
-const GRID_X = VIEWBOX_WIDTH / COLS;
-const GRID_Y = VIEWBOX_HEIGHT / ROWS;
 
 const createCells = () =>
   Array.from({ length: TOTAL_SPOTS }, (_, index) => {
@@ -334,47 +327,22 @@ const KenoGame = () => {
                 <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden gap-8 p-8">
                   <div className="flex flex-row w-full gap-8">
                     <div className="kero-game w-full">
-                      <svg
-                      className={styles.svgGrid}
-                      viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      {cells.map((cell) => {
-                        const x = cell.col * GRID_X + SPACING * STROKE_WIDTH;
-                        const y = cell.row * GRID_Y + SPACING * STROKE_WIDTH;
-                        const width = GRID_X - SPACING * STROKE_WIDTH;
-                        const height = GRID_Y - SPACING * STROKE_WIDTH;
-                        const isSelected = selectedNumbers.includes(cell.value);
-                        const isDrawn = drawnNumbers.includes(cell.value);
+                      <div className={styles.kenoGrid}>
+                        {cells.map((cell) => {
+                          const isSelected = selectedNumbers.includes(cell.value);
+                          const isDrawn = drawnNumbers.includes(cell.value);
 
-                        return (
-                          <g
-                            key={cell.value}
-                            className={styles.rectGroup}
-                            fontSize={4}
-                            onClick={() => handleCellClick(cell.value)}
-                          >
-                            <rect
-                              x={x}
-                              y={y}
-                              width={width}
-                              height={height}
-                              rx={ROUNDING}
-                              className={`${styles.rect} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""
-                                }`}
-                            />
-                            <text
-                              x={x + width / 2}
-                              y={y + height / 1.5}
-                              textAnchor="middle"
-                              className={styles.text}
+                          return (
+                            <div
+                              key={cell.value}
+                              className={`${styles.cell} ${styles.rectGroup} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""}`}
+                              onClick={() => handleCellClick(cell.value)}
                             >
-                              {cell.value}
-                            </text>
-                          </g>
-                        );
-                      })}
-                      </svg>
+                              <span className={styles.cellText}>{cell.value}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                     <div className="kero-sidebox">
                       {/* Drawn Numbers Display */}

@@ -25,9 +25,26 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
-.svgGrid {
+.kenoGrid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 5px;
   width: 100%;
-  height: auto;
+  aspect-ratio: 10 / 8;
+  padding: 5px;
+}
+
+.cell {
+  position: relative;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 8.9169px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, border 140ms ease, transform 120ms ease;
+  cursor: pointer;
+  min-height: 0;
 }
 
 .rectGroup {
@@ -39,29 +56,22 @@
   cursor: pointer;
 }
 
-.rect {
-  border-radius: 8.9169px;
-  fill: rgba(22, 21, 23, 0.5);
-  /* stroke: rgba(255, 255, 255, 0.2); */
-  /* stroke-width: 0.3; */
-  transition: fill 140ms ease, stroke 140ms ease, stroke-width 140ms ease;
-}
-
-.text {
-  fill: #7AC753;
-  font-family: "inter";
-  font-size: 6px;
+.cellText {
+  color: #7AC753;
+  font-family: "inter", sans-serif;
+  font-size: clamp(10px, 1.5vw, 16px);
+  font-weight: 600;
   pointer-events: none;
+  user-select: none;
 }
 
 .selected {
-  fill: #a855f7;
-  stroke: #c084fc;
+  background: #a855f7;
+  border: 2px solid #c084fc;
 }
 
 .drawn {
-  stroke: #f87171;
-  stroke-width: 1.5;
+  border: 1.5px solid #f87171;
 }
 
 .controls {
