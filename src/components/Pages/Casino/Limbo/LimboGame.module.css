@@ -3,10 +3,12 @@
   border-radius: 20px;
   border: 1px solid rgba(74, 175, 39, 0.25);
   padding: 28px;
+  padding-top: 70px;
   min-height: 360px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  position: relative;
 }
 
 .multiplierDisplay {
@@ -73,7 +75,7 @@
   border-color: rgba(242, 107, 107, 0.4);
 }
 
-.history {
+.historyContainer {
   background: rgba(17, 17, 22, 0.9);
   border-radius: 16px;
   border: 1px solid rgba(74, 175, 39, 0.2);
@@ -81,20 +83,14 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-height: 100px;
 }
 
-.historyHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  color: #9ab596;
-  letter-spacing: 0.08em;
+.historyPanel {
+  width: 100%;
 }
 
 .historyList {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -102,29 +98,174 @@
   margin: 0;
 }
 
-.historyItem {
-  min-width: 70px;
-  padding: 8px 12px;
-  border-radius: 10px;
+.historyWrapper {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 50px;
+  z-index: 10;
+  padding: 0 28px;
+}
+
+.historyPanelTop {
+  width: 100%;
+  height: 100%;
+}
+
+.historyContainerTop {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+.inputsSection {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(74, 175, 39, 0.2);
+}
+
+.inputRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.inputField {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputLabel {
+  font-size: 13px;
   font-weight: 600;
-  font-size: 0.95rem;
-  text-align: center;
+  color: #7AC753;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
-.historyWin {
-  background: rgba(107, 230, 60, 0.12);
-  color: #6be63c;
-  border: 1px solid rgba(107, 230, 60, 0.45);
+.inputContainer {
+  display: flex;
+  align-items: center;
+  background: rgba(15, 33, 46, 0.8);
+  border-radius: 6px;
+  padding: 0 12px;
+  min-height: 42px;
+  border: 1px solid rgba(122, 199, 83, 0.2);
 }
 
-.historyLose {
-  background: rgba(242, 107, 107, 0.08);
-  color: #f26b6b;
-  border: 1px solid rgba(242, 107, 107, 0.35);
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+  min-width: 0;
 }
 
-.historyEmpty {
-  color: #8aa687;
-  font-size: 0.9rem;
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #97B588;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 8px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.clearButton:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.winChanceControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.arrowButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #97B588;
+  cursor: pointer;
+  padding: 2px;
+  transition: color 0.2s ease;
+}
+
+.arrowButton:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.arrowButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.percentSymbol {
+  color: #97B588;
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+.inputLabel {
+  position: relative;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tooltipArrow {
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #ffffff;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  opacity: 1;
 }
 

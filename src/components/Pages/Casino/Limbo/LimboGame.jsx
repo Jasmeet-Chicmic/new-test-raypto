@@ -1,7 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
+import HistoryPanel from "../../../Common/HistoryPanel";
 import styles from "./LimboGame.module.css";
+
+const MIN_MULTIPLIER = 1.01;
+const MAX_MULTIPLIER = 100;
+const MIN_WIN_CHANCE = 0.1;
+const MAX_WIN_CHANCE = 99;
+
+// Calculate win chance based on target multiplier
+const calculateWinChance = (targetMultiplier) => {
+  // Win chance = 100 / targetMultiplier
+  if (!targetMultiplier || targetMultiplier <= 0) return 0;
+  return 100 / targetMultiplier;
+};
 
 const statusCopy = {
   bet: "Awaiting bet",
@@ -9,8 +22,12 @@ const statusCopy = {
   result: "Round complete",
 };
 
-const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
-  const [displayValue, setDisplayValue] = useState(1);
+const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled }) => {
+  const [displayValue, setDisplayValue] = useState(previousResult || 1);
+  const [targetMultiplierInput, setTargetMultiplierInput] = useState(String(targetMultiplier));
+  const [winChanceInput, setWinChanceInput] = useState(winChance ? String(winChance.toFixed(8)) : '');
+  const [showTargetTooltip, setShowTargetTooltip] = useState(false);
+  const [showWinChanceTooltip, setShowWinChanceTooltip] = useState(false);
   const frameRef = useRef(null);
 
   useEffect(() => {
@@ -20,7 +37,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
     }
 
     if (gamePhase === "running") {
-      setDisplayValue(1);
+      setDisplayValue(previousResult || 1);
       return undefined;
     }
 
@@ -28,7 +45,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
       return undefined;
     }
 
-    const startValue = 1;
+    const startValue = previousResult || 1;
     const targetValue = Math.max(resultValue, 1);
     const duration = Math.min(1600, Math.max(600, targetValue * 90));
     const startedAt = performance.now();
@@ -52,7 +69,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
         frameRef.current = null;
       }
     };
-  }, [gamePhase, resultValue]);
+  }, [gamePhase, resultValue, previousResult]);
 
   useEffect(
     () => () => {
@@ -62,6 +79,21 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
     },
     []
   );
+
+  // Sync input values when props change (update calculated values)
+  useEffect(() => {
+    // Always sync targetMultiplier input when prop changes
+    // Format to 2 decimal places for display
+    const formatted = parseFloat(targetMultiplier.toFixed(2));
+    setTargetMultiplierInput(String(formatted));
+  }, [targetMultiplier]);
+
+  useEffect(() => {
+    // Always sync winChance input when prop changes
+    if (winChance !== undefined && winChance !== null) {
+      setWinChanceInput(String(winChance.toFixed(8)));
+    }
+  }, [winChance]);
 
   const didWin = useMemo(() => {
     if (typeof resultValue !== "number") return false;
@@ -75,8 +107,21 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
     return didWin ? styles.statusWin : styles.statusLose;
   })();
 
+  const renderHistoryItem = (item) => {
+    return `${item.multiplier.toFixed(2)}×`;
+  };
+
   return (
     <div className={styles.board}>
+      <div className={styles.historyWrapper}>
+        <HistoryPanel
+          history={history}
+          maxItems={12}
+          renderItem={renderHistoryItem}
+          className={styles.historyPanelTop}
+          containerClassName={styles.historyContainerTop}
+        />
+      </div>
       <div className={styles.multiplierDisplay}>
         <span className={classNames(styles.value, valueTone)}>{displayValue.toFixed(2)}×</span>
         <span className={styles.target}>Target cashout: {targetMultiplier.toFixed(2)}×</span>
@@ -86,25 +131,181 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history }) => {
         </div>
       </div>
 
-      <div className={styles.history}>
-        <div className={styles.historyHeader}>
-          <span>Recent rounds</span>
-          <span>{history.length ? `${history.length} shown` : "—"}</span>
-        </div>
-        {history.length ? (
-          <ul className={styles.historyList}>
-            {history.map((item) => (
-              <li
-                key={item.id}
-                className={classNames(styles.historyItem, item.didWin ? styles.historyWin : styles.historyLose)}
+      <div className={styles.inputsSection}>
+        <div className={styles.inputRow}>
+          {/* Target Multiplier */}
+          <div className={styles.inputField}>
+            <label className={styles.inputLabel}>
+              Target Multiplier
+              {showTargetTooltip && (
+                <div className={styles.tooltip}>
+                  <span>Minimum is "1.01"</span>
+                  <div className={styles.tooltipArrow}></div>
+                </div>
+              )}
+            </label>
+            <div className={styles.inputContainer}>
+              <input
+                type="number"
+                min={MIN_MULTIPLIER}
+                max={MAX_MULTIPLIER}
+                step="0.01"
+                value={targetMultiplierInput}
+                placeholder={String(MIN_MULTIPLIER)}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setTargetMultiplierInput(value);
+                  
+                  if (value === '' || value === '.') {
+                    setShowTargetTooltip(true);
+                    return;
+                  }
+                  
+                  setShowTargetTooltip(false);
+                  const numValue = Number(value);
+                  if (!isNaN(numValue) && numValue > 0) {
+                    // Update target multiplier - this will trigger winChance recalculation
+                    onTargetMultiplierChange && onTargetMultiplierChange(numValue);
+                    // Win chance will be updated via useEffect when winChance prop changes
+                  }
+                }}
+                onFocus={() => {
+                  if (targetMultiplierInput === '' || targetMultiplierInput === String(MIN_MULTIPLIER)) {
+                    setShowTargetTooltip(true);
+                  }
+                }}
+                onBlur={(event) => {
+                  setShowTargetTooltip(false);
+                  const value = event.target.value;
+                  if (value === '' || value === '.' || isNaN(Number(value)) || Number(value) <= 0) {
+                    setTargetMultiplierInput(String(MIN_MULTIPLIER));
+                    onTargetMultiplierChange && onTargetMultiplierChange(MIN_MULTIPLIER);
+                  } else {
+                    const numValue = Number(value);
+                    onTargetMultiplierChange && onTargetMultiplierChange(numValue);
+                  }
+                }}
+                disabled={disabled}
+                className={styles.input}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!disabled) {
+                    setTargetMultiplierInput('');
+                    setShowTargetTooltip(true);
+                    onTargetMultiplierChange && onTargetMultiplierChange(MIN_MULTIPLIER);
+                  }
+                }}
+                disabled={disabled}
+                className={styles.clearButton}
+                title="Clear"
               >
-                {item.multiplier.toFixed(2)}×
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <span className={styles.historyEmpty}>No rounds yet. Place a bet to begin.</span>
-        )}
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Win Chance */}
+          <div className={styles.inputField}>
+            <label className={styles.inputLabel}>
+              Win Chance
+              {showWinChanceTooltip && (
+                <div className={styles.tooltip}>
+                  <span>Minimum is "{MIN_WIN_CHANCE}"</span>
+                  <div className={styles.tooltipArrow}></div>
+                </div>
+              )}
+            </label>
+            <div className={styles.inputContainer}>
+              <input
+                type="number"
+                min={MIN_WIN_CHANCE}
+                max={MAX_WIN_CHANCE}
+                step="0.1"
+                value={winChanceInput}
+                placeholder={String(MIN_WIN_CHANCE)}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setWinChanceInput(value);
+                  
+                  if (value === '' || value === '.') {
+                    setShowWinChanceTooltip(true);
+                    return;
+                  }
+                  
+                  setShowWinChanceTooltip(false);
+                  const numValue = Number(value);
+                  if (!isNaN(numValue) && numValue > 0) {
+                    // Update win chance - this will trigger targetMultiplier recalculation
+                    onWinChanceChange && onWinChanceChange(numValue);
+                    // Target multiplier will be updated via useEffect when targetMultiplier prop changes
+                  }
+                }}
+                onFocus={() => {
+                  if (winChanceInput === '' || winChanceInput === String(MIN_WIN_CHANCE)) {
+                    setShowWinChanceTooltip(true);
+                  }
+                }}
+                onBlur={(event) => {
+                  setShowWinChanceTooltip(false);
+                  const value = event.target.value;
+                  if (value === '' || value === '.' || isNaN(Number(value)) || Number(value) <= 0) {
+                    // Recalculate from current target multiplier
+                    const currentWinChance = calculateWinChance(targetMultiplier);
+                    setWinChanceInput(String(currentWinChance.toFixed(8)));
+                    onWinChanceChange && onWinChanceChange(currentWinChance);
+                  } else {
+                    const numValue = Number(value);
+                    // Ensure we call the handler to update target multiplier
+                    onWinChanceChange && onWinChanceChange(numValue);
+                  }
+                }}
+                disabled={disabled}
+                className={styles.input}
+              />
+              <div className={styles.winChanceControls}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!disabled && winChance) {
+                      const newValue = Math.min(MAX_WIN_CHANCE, winChance + 0.1);
+                      setWinChanceInput(String(newValue.toFixed(8)));
+                      onWinChanceChange && onWinChanceChange(newValue);
+                    }
+                  }}
+                  disabled={disabled}
+                  className={styles.arrowButton}
+                  title="Increase"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 3V9M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!disabled && winChance) {
+                      const newValue = Math.max(MIN_WIN_CHANCE, winChance - 0.1);
+                      setWinChanceInput(String(newValue.toFixed(8)));
+                      onWinChanceChange && onWinChanceChange(newValue);
+                    }
+                  }}
+                  disabled={disabled}
+                  className={styles.arrowButton}
+                  title="Decrease"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </button>
+                <span className={styles.percentSymbol}>%</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -121,6 +322,11 @@ LimboGame.propTypes = {
       didWin: PropTypes.bool.isRequired,
     })
   ).isRequired,
+  previousResult: PropTypes.number,
+  onTargetMultiplierChange: PropTypes.func,
+  winChance: PropTypes.number,
+  onWinChanceChange: PropTypes.func,
+  disabled: PropTypes.bool,
 };
 
 export default LimboGame;

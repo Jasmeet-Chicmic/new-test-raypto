@@ -1,0 +1,72 @@
+.history-panel {
+  width: 100%;
+  padding: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.history-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: fit-content;
+  padding: 0 4px;
+}
+
+.history-item {
+  min-width: 70px;
+  padding: 6px 8px;
+  border-radius: 50px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.history-item:hover {
+  transform: translateY(0px);
+}
+
+.history-win {
+  background: rgba(64, 124, 56, 0.2);
+  color: #7AC753;
+  border-radius: 30px;
+}
+
+.history-loss {
+  background: rgb(222 61 61 / 13%);
+  border-radius: 30px;
+  color: #ffffff;
+}
+
+.history-value {
+  display: block;
+  line-height: 1.2;
+}
+
+/* Scrollbar styling */
+.history-panel::-webkit-scrollbar {
+  height: 4px;
+}
+
+.history-panel::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+}
+
+.history-panel::-webkit-scrollbar-thumb {
+  background: rgba(122, 199, 83, 0.3);
+  border-radius: 2px;
+}
+
+.history-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 199, 83, 0.5);
+}
+
