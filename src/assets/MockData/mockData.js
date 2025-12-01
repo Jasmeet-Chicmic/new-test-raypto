@@ -277,7 +277,7 @@ const cardsArray = [
     img: IMAGES_ALIAS.KenoCover,
     subcategories: ["Original"],
     path: ROUTES.KENO,
-    isDisabled: true,
+    isDisabled: false,
   },
   
   // {

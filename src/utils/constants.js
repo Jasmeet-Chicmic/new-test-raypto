@@ -1,1 +1,1 @@
-export const NUMBER_OF_CASINO_GAMES_ENABLED = 2;
+export const NUMBER_OF_CASINO_GAMES_ENABLED = 3;
