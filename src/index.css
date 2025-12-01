@@ -2375,7 +2375,7 @@ body:has(.notifications-panel)::after{
     border-radius: 0px !important;
     background: none;
     width: calc(100% - 120px);
-    color: #ffffff33;
+    color: #97B588;
 }
 .bet-custom-input input[type="number"]{
     min-height: 42px;
@@ -2384,7 +2384,11 @@ body:has(.notifications-panel)::after{
     /* width: calc(100% - 140px); */
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff33;
+    color: #97B588;
+}
+.bet-custom-input input[type="number"]:disabled,
+.bet-custom-input input[type="number"].amount-bx{
+  color:#ffffff33;
 }
 .mine-bomb {
     max-width: 22px;
@@ -2582,6 +2586,21 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 
+.game-custom-select select{
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  height: 42px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #97B588;
+}
+
+.game-custom-select select option{
+  font-size: 15px;
+  color: #97B588;
+  background: #ffffff;
+}
+
 /* Moving Dice Animation */
 /* .marker {
   position: absolute;
@@ -2678,4 +2697,44 @@ input[type=number]::-webkit-outer-spin-button {
         bottom: -20%;
         left: -20%;
     }
+}
+.selected-cell.drawn-cell{
+  background: linear-gradient(180deg, #EA4E1B 3.17%, #F7912D 100%);
+  box-shadow: 0px 0px 5.2573px rgba(132, 23, 201, 0.25), inset 0px 1.75243px 3.50487px #FFBB7A, inset 0px -3.50487px 0px #EB561D;
+  border-radius: 5.2573px;
+}
+.selected-cell.drawn-cell .custom-celltext{
+  color: #FFFFFF !important;
+}
+.drawn-cell {
+  background: rgba(22, 21, 23, 0.3);
+}
+.drawn-cell .custom-celltext {
+  color: #DB3737 !important;
+}
+.kemo-game section{
+    border: 1px solid rgba(122, 199, 83, 0.2);
+    border-bottom: none;
+}
+
+/* .mainsidebox,
+.mainsidebox::before {
+    border-radius: 50px !important;
+}
+.kero-sidebox{
+  width: inherit;
+} */
+@keyframes simpleDrop { 
+  0% { 
+    top: -100%; 
+  }
+  60% {  
+    top: calc(100% - 20% - 25px); 
+  }
+  65% {  
+    top: calc(100% - 40% - 25px); 
+  }
+  100% {  
+    top: calc(100% - 13% - 25px); 
+  }
 }

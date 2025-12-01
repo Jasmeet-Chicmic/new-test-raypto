@@ -99,12 +99,12 @@ const StyledBetContent = styled.div`
     }
 
     select {
-      background: rgba(15, 17, 26, 0.8);
-      border: 1px solid rgba(122, 199, 83, 0.3);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-size: 14px;
+      // background: rgba(15, 17, 26, 0.8);
+      // border: 1px solid rgba(122, 199, 83, 0.3);
+      // border-radius: 8px;
+      // padding: 10px 12px;
+      // color: #ffffff;
+      // font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       outline: none;
@@ -215,25 +215,30 @@ const KenoBetPanel = ({
         />
       </div>
 
-      <div className="difficulty-section">
-        <span className="section-label">Difficulty</span>
-        <select
-          value={difficulty}
-          onChange={(e) => onDifficultyChange(e.target.value)}
-          disabled={disabled}
-        >
-          <option value="easy">Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
-        </select>
+      <div className="mt-0 flex flex-col difficulty-section">
+        <div className="bet-bxout p-4">
+          <div className="flex justify-between gap-3 mb-3">
+            <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
+          </div>
+
+          <div className="game-custom-select">
+            <select className="w-full" value={difficulty} onChange={(e) => onDifficultyChange(e.target.value)} disabled={disabled}>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        
+        </div>
       </div>
+
 
       <SecondaryButton
         onClick={onRandomPick}
         disabled={disabled}
         className="button-secondary-green w-full"
       >
-        RANDOM PICK
+        Random Pick
       </SecondaryButton>
 
       <SecondaryButton
@@ -249,7 +254,7 @@ const KenoBetPanel = ({
         disabled={disabled || betAmount <= 0}
         className="basic-green-button w-full"
       >
-        BET
+        Bet
       </PrimaryButton>
 
       <div className="max-win">
