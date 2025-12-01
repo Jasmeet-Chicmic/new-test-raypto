@@ -62,7 +62,8 @@ import KENO_COVER_IMG from "../../assets/images/keno-cover.avif";
 import NFT_Banner from "./../../assets/images/nft-banner.png";
 import { ROUTES } from "../../constants/routes.ts";
 import IMAGES_ALIAS from "../images.js";
-import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../utils/constants.js";
+import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../constants/constants.js";
+
 export const SECTIONS = [
   {
     name: "PLAY RAYPTO GAMES",
