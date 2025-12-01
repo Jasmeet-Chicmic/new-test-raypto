@@ -11,3 +11,8 @@ export const MINE_OBJECT = {
   BOMB: 2,
 };
 
+export const REVEAL_ANIMATION_TYPE = {
+  ONE_BY_ONE: "oneByOne",
+  REVEAL_ALL: "revealAll",
+};
+
