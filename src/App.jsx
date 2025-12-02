@@ -72,6 +72,9 @@ import { AppKitProvider } from "./providers/AppKitProvider";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { SocketProvider } from "./context/SocketContext";
+import { TOAST_CONFIG } from "./constants/constants";
+
+
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
   { path: "/nft/marketplace", component: Marketplace },
@@ -260,6 +263,7 @@ function App() {
           pauseOnHover
           className="custom-toast"
           theme="dark"
+          limit={TOAST_CONFIG.TOAST_LIMIT}
         />
         </PageLayout>
       </SocketProvider>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
 
 import { ReactComponent as CASINO } from "../../../assets/images/Frame (9).svg?react";
@@ -14,7 +14,7 @@ import Slider from "../Slider/Slider";
 import { StyledCasinoSection } from "./StyledCasinoSection";
 import IMAGES_ALIAS from "../../../assets/images.js";
 import { ROUTES } from "../../../constants/routes";
-import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../../utils/constants.js";
+import { NUMBER_OF_CASINO_GAMES_ENABLED } from "../../../constants/constants.js";
 
 const casinoImages = [
   { src: IMAGES_ALIAS.MinesCover, route: ROUTES.MINES, disabled: false, playingCount: 100 },
@@ -36,28 +36,35 @@ const CasinoSection = ({
   route = "",
 }) => {
   const { containerRef, scrollLeft, scrollRight } = useSlider();
-
-  if(!casinoGames.length) {
-    casinoGames = [...casinoImages,...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED),...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED),...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED)];
-  }
- 
   
-  const CardsComponent = casinoGames.map((game, index) => {
-    // Support both object format { src, route } and string format
-    const gameSrc = typeof game === "object" && game !== null ? game.src : game;
-    const gameRoute = typeof game === "object" && game !== null ? game.route : route;
-    const disabled = typeof game === "object" && game !== null ? game.disabled : false;
-    return (
-      <HoverableImgMainHome 
-        key={index} 
-        src={gameSrc} 
-        alt={`casino-${index}`}
-        route={disabled ? "" : gameRoute}
-        disabled={disabled}
-        playingCount={game.playingCount}
-      />
-    );
-  });
+  // Memoize the games list to prevent creating new array on every render
+  const gamesList = useMemo(() => {
+    if (casinoGames.length) {
+      return casinoGames;
+    }
+    return [...casinoImages, ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED), ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED), ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED)];
+  }, [casinoGames]);
+ 
+  // Memoize CardsComponent to prevent recreating on every render
+  const CardsComponent = useMemo(() => {
+    return gamesList.map((game, index) => {
+      // Support both object format { src, route } and string format
+      const gameSrc = typeof game === "object" && game !== null ? game.src : game;
+      const gameRoute = typeof game === "object" && game !== null ? game.route : route;
+      const disabled = typeof game === "object" && game !== null ? game.disabled : false;
+      const playingCount = typeof game === "object" && game !== null ? game.playingCount : 0;
+      return (
+        <HoverableImgMainHome 
+          key={`${gameRoute}-${index}`} 
+          src={gameSrc} 
+          alt={`casino-${index}`}
+          route={disabled ? "" : gameRoute}
+          disabled={disabled}
+          playingCount={playingCount}
+        />
+      );
+    });
+  }, [gamesList, route]);
 
   return (
     <StyledCasinoSection className="slider-section">
@@ -78,4 +85,4 @@ const CasinoSection = ({
   );
 };
 
-export default CasinoSection;
+export default React.memo(CasinoSection);
