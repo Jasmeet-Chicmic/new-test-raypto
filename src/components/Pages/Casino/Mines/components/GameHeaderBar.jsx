@@ -95,15 +95,14 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
             </div>
 
             <div className="actions-section">
-                <button
+                {/* <button
                     className="action-button"
                     onClick={onInfoClick}
                     title="Game Info"
                     aria-label="Game Info"
                 >
-                    {/* Info Icon */}
                     <img src={IMAGES.exclamationIcon} alt="info" />
-                </button>
+                </button> */}
 
                 <button
                     className="action-button"
@@ -115,15 +114,15 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
                    <img src={IMAGES.Fullscreen} alt="fullscreen" />
                 </button>
 
-                <button
+                {/* <button
                     className="action-button"
                     onClick={onStatsClick}
                     title="Statistics"
                     aria-label="View Statistics"
-                >
+                > */}
                     {/* Stats/Chart Icon */}
-                    <img src={IMAGES.Stat} alt="stats" />
-                </button>
+                    {/* <img src={IMAGES.Stat} alt="stats" /> */}
+                {/* </button> */}
 
                 <button
                     className="action-button"

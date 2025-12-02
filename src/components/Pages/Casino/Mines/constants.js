@@ -1,3 +1,5 @@
+import IMAGES from "../../../../assets/images";
+
 export const TOTAL_TILES = 25;
 
 export const GAME_STATUS = {
@@ -67,7 +69,7 @@ export const MINES_GAME_STATE_CONFIG = {
   gameSubtitle: "Raypto Originals",
   maxWin: "9,900.00x",
   maxWinUser: "Viplove156",
-  gameIcon: "💎",
+  gameIcon: IMAGES.MinesCover,
 
   tabs: ["Big Wins", "Lucky Wins", "Challenges", "Description"],
 
@@ -123,6 +125,7 @@ export const MINES_GAME_STATE_CONFIG = {
 
   description: {
     tags: ["Edge: 1.00%", "Mines", "Provably Fair", "Raypto Originals"],
+    title:"Mine",
     paragraphs: [
       "Mines is a Raypto Original casino game and is a simple game of chance with easy-to-understand betting mechanics for players to bet Bitcoin and other supported cryptocurrencies on the Raypto casino.",
       "Take your gambling further with our highly customisable settings for both single play and auto-betting.",

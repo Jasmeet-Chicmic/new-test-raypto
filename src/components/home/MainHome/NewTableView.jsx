@@ -104,20 +104,20 @@ const NewTableView = () => {
   const [data, setData] = useState(gameInfoData.slice(0, visibleCount));
 
 useEffect(() => {
-    const intervalId = setInterval(() => {
-      setData((prevData) => {
-        if (!prevData.length) return prevData;
-        const updatedData = [...prevData];
-        const lastItem = updatedData.pop();
-        updatedData.unshift(lastItem);
-        return updatedData;
-      });
-      setUniqueKey((prevKey) => prevKey + 1); // Increment the key to force re-render
-    }, 1000);
+    // const intervalId = setInterval(() => {
+    //   setData((prevData) => {
+    //     if (!prevData.length) return prevData;
+    //     const updatedData = [...prevData];
+    //     const lastItem = updatedData.pop();
+    //     updatedData.unshift(lastItem);
+    //     return updatedData;
+    //   });
+    //   setUniqueKey((prevKey) => prevKey + 1); // Increment the key to force re-render
+    // }, 1000);
 
-    return () => {
-      clearInterval(intervalId);
-    };
+    // return () => {
+    //   clearInterval(intervalId);
+    // };
   }, []);
 
   useEffect(() => {
