@@ -25,9 +25,11 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
 
     if (mine.mine === MINE_OBJECT.BOMB) {
       return (
-        <div className="animate-bounding relative mine">
-          <img src={IMAGES.MineBomb} alt="" />
+        <>
+        <div className="animate-bounding relative mine bombanimation">
+          {/* <img src={IMAGES.MineBomb} alt="" />  */}
         </div>
+        </>
       );
     }
 
@@ -81,6 +83,7 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         ? "reveal-gem"
         : "";
 
+     
   const revealStyleClass = isRevealing
     ? revealType === "bomb"
       ? revealedBombCss
