@@ -2261,6 +2261,9 @@ body:has(.notifications-panel)::after{
 }
 .mine-game-boxes button .mine {
     padding: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .game-settings .tab-switcher{
   background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
@@ -2605,26 +2608,61 @@ input[type=number]::-webkit-outer-spin-button {
   background: rgba(22, 21, 23, 0.5);
   border-radius: 6px;
 }
+.cashout{
+  background: rgba(19, 50, 20, 0.65);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid;
+  border-image-slice: 1;
+  border-image-repeat: repeat;
+  border-image-source: radial-gradient(
+    100.18% 100.18% at 50% -0.18%,
+    #FBFF00 0%,
+    #42FF00 100%
+  );
+}
+ 
+.bombanimation {
+  height: 100%;
+  width: 100%;
+  animation: explode 1.2s ease-in-out forwards;
+}
+@keyframes explode {
+  0% {
+    background: url("./assets/icons/mine.svg") center/contain no-repeat;
+    transform: scale(1);
+    filter: brightness(1);
+  }
 
-/* Moving Dice Animation */
-/* .marker {
-  position: absolute;
-  animation: moveAndScale 0.3s linear infinite;
-  transform-origin: center;
+  30% {
+    transform: scale(1) rotate(-6deg);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+
+  55% {
+    background: url("./assets/icons/bomb-explod.svg") center/contain no-repeat;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    background: url("./assets/icons/bomb-explod.svg") center no-repeat;
+  }
 }
 
-@keyframes moveAndScale {
-  0% {
-    left: 0%;
-    transform: scale(0.5) translateX(-50%);
-    transform-origin: left bottom;
-  }
-  100% {
-    left: 100%;
-    transform: scale(1) translateX(-60%);
-    transform-origin: left bottom;
-  }
-} */
 
 /* Dice Game Animation */
 .rotate-bg {
