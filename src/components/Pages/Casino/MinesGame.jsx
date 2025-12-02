@@ -287,6 +287,14 @@ const MinesGame = () => {
         });
         setResultVisible(true);
         playSound("win");
+
+        // Reveal remaining boxes so player can see where the bombs were
+        if (bombsRef.current && mineAreas.length > 0) {
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsRef.current, mineAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, mineAreas);
+          }, 500);
+        }
       } else {
         setResult({ odds: 0, profit: 0 });
         setResultVisible(false);
@@ -682,12 +690,56 @@ const MinesGame = () => {
     if (socket) {
       socket.emit(SOCKET_EVENTS.MINES_GAME_CASHED_OUT, {
         gameId: currentGameId,
+      }, (response) => {
+        console.log("MinesGameCashedOut response:", response);
+
+        // Handle successful cashout
+        if (response && response.status === true && response.data) {
+          const { mines, flippedCells, rewardAmount, rewardMultiplier } = response.data;
+
+          // Convert mines array to Set
+          const bombsSet = new Set(mines);
+          bombsRef.current = bombsSet;
+
+          // Show result
+          setResult({
+            odds: rewardMultiplier || 0,
+            profit: rewardAmount || 0,
+          });
+          setResultVisible(true);
+          playSound("win");
+
+          // Build the revealed areas from flippedCells
+          const revealedAreas = flippedCells.map((point) => {
+            const isBomb = bombsSet.has(point);
+            return {
+              point,
+              mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+              mined: true,
+              selected: true,
+            };
+          });
+
+          // Reveal all remaining boxes sequentially
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, revealedAreas);
+          }, 500);
+
+          // Reset game status
+          statusRef.current = GAME_STATUS.READY;
+          setStatus(GAME_STATUS.READY);
+          setLoading(false);
+        } else {
+          // Handle error
+          toast.error(response?.message || "Failed to cash out");
+        }
       });
     } else {
       // Fallback to client-side logic if socket not available
       endRoundWithWin(mineAreas);
     }
-  }, [endRoundWithWin, mineAreas, socket, status]);
+  }, [endRoundWithWin, mineAreas, socket, status, playSound, startManualRevealSequence]);
 
   const randomBet = useCallback(() => {
     if (status !== GAME_STATUS.LIVE) return;
