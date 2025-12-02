@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
 import useGameSound from "../../../hooks/useGameSound";
+import useSocket from "../../../context/SocketContext";
 import clickSound from "../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../assets/sounds/keno/ding.wav";
 import bellSound from "../../../assets/sounds/keno/bell.wav";
@@ -18,7 +19,17 @@ import {
   SwitchTab,
   GameHeaderBar,
 } from "./Mines/components";
-import { GAME_STATUS, MINE_OBJECT, REVEAL_ANIMATION_TYPE, TOTAL_TILES } from "./Mines/constants";
+import {
+  GAME_STATUS,
+  MINE_OBJECT,
+  REVEAL_ANIMATION_TYPE,
+  TOTAL_TILES,
+  ON_WIN_ACTIONS,
+  ON_LOSS_ACTIONS,
+  GAME_RESULT,
+  AUTO_GAME_STATUS,
+  SOCKET_EVENTS,
+} from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
@@ -82,6 +93,7 @@ const MinesWrapper = styled.section`
 
 const MinesGame = () => {
   const isMobile = useIsMobile();
+  const { socket } = useSocket();
 
   // Initialize game sounds
   const { playSound } = useGameSound({
@@ -104,11 +116,19 @@ const MinesGame = () => {
   const [stopLossA, setStopLossA] = useState(0);
   const [onWinP, setOnWinP] = useState(0);
   const [onLossP, setOnLossP] = useState(0);
+  const [onWinAction, setOnWinAction] = useState(ON_WIN_ACTIONS.INCREASE);
+  const [onLossAction, setOnLossAction] = useState(ON_LOSS_ACTIONS.INCREASE);
   const [areaFlag, setAreaFlag] = useState(true);
   const [, setProfitA] = useState(0);
   const [, setLossA] = useState(0);
   const [result, setResult] = useState({ odds: 0, profit: 0 });
   const [currency, setCurrency] = useState("BTC");
+
+  // Backend game tracking
+  const [gameId, setGameId] = useState(null);
+  const [autoGameId, setAutoGameId] = useState(null);
+  const gameIdRef = useRef(null);
+  const autoGameIdRef = useRef(null);
   const bombsRef = useRef(null);
   const autoTimerRef = useRef(null);
   const autoSequenceTimerRef = useRef(null);
@@ -170,14 +190,12 @@ const MinesGame = () => {
     triggerRevealAnimation(next.point, revealType);
     playSound(revealType);
     manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
-  }, [playSound, triggerRevealAnimation]);
-
-  const startManualRevealSequence = useCallback(
+  }, [playSound, triggerRevealAnimation]); const startManualRevealSequence = useCallback(
     (finalBoard, currentAreas) => {
       clearManualRevealSequence();
       const currentPoints = new Set(currentAreas.map((area) => area.point));
       const remainingTiles = finalBoard.filter((tile) => !currentPoints.has(tile.point));
-      
+
       if (remainingTiles.length === 0) {
         return;
       }
@@ -199,6 +217,247 @@ const MinesGame = () => {
     },
     [clearManualRevealSequence, runManualRevealQueue, playSound, triggerRevealAnimation]
   );
+
+  // Sync refs with state
+  useEffect(() => {
+    gameIdRef.current = gameId;
+  }, [gameId]);
+
+  useEffect(() => {
+    autoGameIdRef.current = autoGameId;
+  }, [autoGameId]);
+
+  // Socket event listeners
+  useEffect(() => {
+    if (!socket) return;
+
+    // Listen for minesGameFinished event (contains mines and flippedCells)
+    const handleMinesGameFinished = (data) => {
+      const { gameId: finishedGameId, mines, flippedCells } = data;
+
+      // Only process if this is our current game
+      if (finishedGameId !== gameIdRef.current) return;
+
+      // Convert backend mines array to Set
+      if (mines && Array.isArray(mines)) {
+        const bombsSet = new Set(mines);
+        const flippedSet = new Set(flippedCells || []);
+        bombsRef.current = bombsSet;
+
+        // Build complete board with all 25 tiles
+        const completeBoard = [];
+        for (let point = 0; point < TOTAL_TILES; point++) {
+          const isBomb = bombsSet.has(point);
+          const isFlipped = flippedSet.has(point);
+
+          completeBoard.push({
+            point,
+            mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+            mined: true,
+            selected: isFlipped,
+          });
+        }
+
+        // Get the flipped cells as currentAreas
+        const currentAreas = completeBoard.filter(tile => tile.selected);
+
+        // Use reveal sequence to show all tiles
+        startManualRevealSequence(completeBoard, currentAreas);
+
+        // Reset game status
+        statusRef.current = GAME_STATUS.READY;
+        setStatus(GAME_STATUS.READY);
+        setLoading(false);
+      }
+    };
+
+    // Listen for userGameFinished event (contains game result and reward info)
+    const handleUserGameFinished = (data) => {
+      const { gameId: finishedGameId, rewardAmount, rewardMultiplier, gameResult } = data;
+
+      // Only process if this is our current game
+      if (finishedGameId !== gameIdRef.current) return;
+
+      // Handle game result
+      // GAME_RESULT.CASHED_OUT is 2
+      if (gameResult === GAME_RESULT.CASHED_OUT) {
+        setResult({
+          odds: rewardMultiplier || 0,
+          profit: rewardAmount || 0,
+        });
+        setResultVisible(true);
+        playSound("win");
+
+        // Reveal remaining boxes so player can see where the bombs were
+        if (bombsRef.current && mineAreas.length > 0) {
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsRef.current, mineAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, mineAreas);
+          }, 500);
+        }
+      } else {
+        setResult({ odds: 0, profit: 0 });
+        setResultVisible(false);
+      }
+
+      // Reset game status
+      statusRef.current = GAME_STATUS.READY;
+      setStatus(GAME_STATUS.READY);
+      setLoading(false);
+    };
+
+    // Listen for minesAutoGameUpdated event
+    const handleAutoGameUpdated = (data) => {
+      const { autoGameId: updatedAutoGameId, status: autoStatus, currentBetAmount, remainingRounds, gameData } = data;
+      console.log("=== minesAutoGameUpdated Event ===");
+      console.log("autoStatus:", autoStatus, "| remainingRounds:", remainingRounds, "| gameData:", gameData);
+      console.log("updatedAutoGameId:", updatedAutoGameId, "| autoGameIdRef.current:", autoGameIdRef.current);
+
+      // Only process if this is our current auto game
+      if (updatedAutoGameId !== autoGameIdRef.current) return;
+
+      console.log("✓ AutoGameId matched, processing event");
+
+      // Update auto game state
+      if (remainingRounds !== undefined && remainingRounds !== null) {
+        setAutoCount(remainingRounds);
+        autoRoundsRef.current = remainingRounds;
+      }
+
+      // Update bet amount if changed
+      if (currentBetAmount && currentBetAmount !== betAmount) {
+        setBetAmount(currentBetAmount);
+      }
+
+      // Process game data for EVERY round (not just final round)
+      if (gameData) {
+        console.log("🎮 Processing round with autoStatus:", autoStatus, "remainingRounds:", remainingRounds);
+        const { id: gameId, rewardAmount, rewardMultiplier, gameResult: result, mines } = gameData;
+
+        // Convert backend mines array to Set
+        const bombsSet = new Set(mines);
+        bombsRef.current = bombsSet;
+
+        // Use autoAreas as flippedCells if not provided in gameData
+        const flippedCells = gameData.flippedCells || autoAreas.map(a => a.point);
+
+        // Convert flippedCells to mineAreas format
+        const revealedAreas = flippedCells.map((point) => {
+          const isBomb = bombsSet.has(point);
+          return {
+            point,
+            mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+            mined: true,
+            selected: autoAreas.some((a) => a.point === point),
+          };
+        });
+
+        // Keep the selected cells visible and show reveal animation
+        clearManualRevealSequence();
+
+        // Clear previous round's cells first
+        setMineAreas([]);
+
+        // Small delay to ensure state updates, then show new cells
+        setTimeout(() => {
+          setMineAreas(revealedAreas);
+
+          // Play sounds for revealed areas
+          revealedAreas.forEach((tile) => {
+            const revealType = tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem";
+            triggerRevealAnimation(tile.point, revealType);
+            playSound(revealType);
+          });
+        }, 50);
+
+        // Handle game result
+        if (result === GAME_RESULT.LOSS) {
+          console.log("💥 Round result: LOSS - revealing all boxes");
+          setResult({ odds: 0, profit: 0 });
+          setResultVisible(false);
+
+          // If loss, reveal remaining boxes after a delay
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, revealedAreas);
+          }, 600);
+        } else if (result === GAME_RESULT.CASHED_OUT) {
+          console.log("💰 Round result: CASHED_OUT - showing profit:", rewardAmount);
+          setResult({
+            odds: rewardMultiplier || 0,
+            profit: rewardAmount || 0,
+          });
+          setResultVisible(true);
+
+          // Also reveal remaining boxes for CASHED_OUT (so user can see the full board)
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, revealedAreas);
+          }, 600);
+
+          // Clear cells after showing result for a moment (if not final round)
+          if (autoStatus !== AUTO_GAME_STATUS.FINISHED && autoStatus !== AUTO_GAME_STATUS.STOPPED && autoStatus !== AUTO_GAME_STATUS.WALLET_RAN_OUT) {
+            console.log("⏭️ Preparing for next round...");
+            // Calculate delay based on number of remaining boxes to reveal
+            const remainingBoxes = TOTAL_TILES - revealedAreas.length;
+            const revealDelay = remainingBoxes * MANUAL_REVEAL_DELAY + 1000;
+            setTimeout(() => {
+              setMineAreas([]);
+              setResultVisible(false);
+            }, revealDelay); // Wait for reveal animation to complete before clearing
+          }
+        }
+      }
+
+      // Handle auto game status (final round or stopped)
+      if (autoStatus === AUTO_GAME_STATUS.STOPPED || autoStatus === AUTO_GAME_STATUS.FINISHED || autoStatus === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
+        console.log("🏁 Auto game ending with status:", autoStatus);
+
+        // If there's gameData, reveal all remaining boxes
+        if (gameData) {
+          const { mines } = gameData;
+          const bombsSet = new Set(mines);
+          const flippedCells = gameData.flippedCells || autoAreas.map(a => a.point);
+
+          const revealedAreas = flippedCells.map((point) => {
+            const isBomb = bombsSet.has(point);
+            return {
+              point,
+              mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+              mined: true,
+              selected: autoAreas.some((a) => a.point === point),
+            };
+          });
+
+          // Reveal remaining boxes after the selected cells are shown
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, revealedAreas);
+          }, 600);
+        }
+
+        // Reset auto game state after a delay to allow animations to complete
+        setTimeout(() => {
+          setLoading(false);
+          statusRef.current = GAME_STATUS.READY;
+          setStatus(GAME_STATUS.READY);
+        }, 1000);
+        return;
+      }
+    };
+
+    socket.on(SOCKET_EVENTS.MINES_GAME_FINISHED, handleMinesGameFinished);
+    socket.on(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
+    socket.on(SOCKET_EVENTS.MINES_AUTO_GAME_UPDATED, handleAutoGameUpdated);
+
+    return () => {
+      socket.off(SOCKET_EVENTS.MINES_GAME_FINISHED, handleMinesGameFinished);
+      socket.off(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
+      socket.off(SOCKET_EVENTS.MINES_AUTO_GAME_UPDATED, handleAutoGameUpdated);
+    };
+  }, [socket, mineCount, betAmount, autoAreas, startManualRevealSequence, clearManualRevealSequence, runManualRevealQueue, triggerRevealAnimation, playSound]);
+
+
 
   const endRoundWithLoss = useCallback(
     (currentAreas) => {
@@ -222,6 +481,8 @@ const MinesGame = () => {
     setLoading(false);
     bombsRef.current = null;
     setRevealState(null);
+    setGameId(null);
+    gameIdRef.current = null;
   }, [clearManualRevealSequence]);
 
   const ensureBetAmount = useCallback(() => {
@@ -237,11 +498,53 @@ const MinesGame = () => {
     if (loading || status === GAME_STATUS.LIVE) return;
     if (!ensureBetAmount()) return;
     resetGame();
-    bombsRef.current = generateBombSet(mineCount);
-    statusRef.current = GAME_STATUS.LIVE;
-    setStatus(GAME_STATUS.LIVE);
-    setResultVisible(false);
-  }, [ensureBetAmount, loading, mineCount, resetGame, status]);
+
+    // Emit minesStartManual event
+    if (socket) {
+      setLoading(true);
+      socket.emit(SOCKET_EVENTS.MINES_START_MANUAL, {
+        mines: mineCount,
+        bet: betAmount,
+      }, (response) => {
+        setLoading(false);
+        // Handle error response (can be array or object)
+        let error = null;
+        if (Array.isArray(response) && response.length > 0) {
+          error = response[0];
+        } else if (response && (response.status === false || response.statusCode === 400)) {
+          error = response;
+        }
+
+        if (error && (error.status === false || error.statusCode === 400)) {
+          toast.error(error.message || "Failed to start game", {
+            toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
+          });
+          return;
+        }
+
+        console.log("minesStartManual response", response);
+
+        // Handle response with gameId
+        if (response && response.data && response.data.gameId) {
+          setGameId(response.data.gameId);
+          gameIdRef.current = response.data.gameId;
+          statusRef.current = GAME_STATUS.LIVE;
+          setStatus(GAME_STATUS.LIVE);
+          setResultVisible(false);
+        } else {
+          // Fallback or error if no gameId
+          toast.error("Invalid response from server");
+        }
+      });
+    } else {
+      // Fallback to client-side generation if socket not available (or show error)
+      console.warn("Socket not available, falling back to client-side (dev mode)");
+      bombsRef.current = generateBombSet(mineCount);
+      statusRef.current = GAME_STATUS.LIVE;
+      setStatus(GAME_STATUS.LIVE);
+      setResultVisible(false);
+    }
+  }, [ensureBetAmount, loading, mineCount, resetGame, socket, betAmount, status]);
 
   const endRoundWithWin = useCallback(
     (currentAreas) => {
@@ -262,52 +565,181 @@ const MinesGame = () => {
   );
 
 
-  
+
 
   const placeBet = useCallback(
     (point) => {
-
       if (status !== GAME_STATUS.LIVE || loading) {
-        toast.error(TOAST_CONFIG.TOAST_MESSAGES.PLACE_BET_ERROR,{
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.PLACE_BET_ERROR, {
           toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
-      });
+        });
         return;
       }
       if (mineAreas.find((m) => m.point === point)) return;
-      const bombs = bombsRef.current;
-      if (!bombs) return;
-      const isBomb = bombs.has(point);
-      const updated = [
-        ...mineAreas,
-        {
-          point,
-          mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
-          mined: true,
-          selected: true,
-        },
-      ];
-      triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
 
-      // Play sound based on result
-      playSound(isBomb ? "bomb" : "gem");
-
-      if (isBomb) {
-        endRoundWithLoss(updated);
+      const currentGameId = gameIdRef.current;
+      if (!currentGameId) {
+        toast.error("Game not started. Please start a new game.");
         return;
       }
-      setMineAreas(updated);
-      if (updated.length >= TOTAL_TILES - mineCount) {
-        playSound("win");
-        endRoundWithWin(updated);
+
+      // Emit minesFlipCell event
+      if (socket) {
+        socket.emit(SOCKET_EVENTS.MINES_FLIP_CELL, {
+          cellIndex: point,
+          gameId: currentGameId,
+        }, (response) => {
+          console.log("minesFlipCell response", response);
+
+          // Handle error response
+          if (Array.isArray(response) && response.length > 0) {
+            const error = response[0];
+            if (error.status === false || error.statusCode === 400) {
+              toast.error(error.message || "Failed to flip cell", {
+                toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
+              });
+              return;
+            }
+          } else if (response && (response.status === false || response.statusCode === 400)) {
+            toast.error(response.message || "Failed to flip cell", {
+              toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
+            });
+            return;
+          }
+
+          // Handle successful response
+          if (response && response.status === true && response.data) {
+            const isSafe = response.data.isSafe;
+            const isBomb = !isSafe;
+
+            const updated = [
+              ...mineAreas,
+              {
+                point,
+                mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+                mined: true,
+                selected: true,
+              },
+            ];
+
+            // Trigger animation and sound
+            triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
+            playSound(isBomb ? "bomb" : "gem");
+
+            if (isBomb) {
+              // Hit a bomb - let minesGameFinished handle the game end logic
+              // Just update local state for immediate feedback if needed, or do nothing
+              // We return here to avoid further processing until the event arrives
+              return;
+            }
+
+            // Safe cell - update UI and check if game should continue
+            setMineAreas(updated);
+
+            // Check if all safe cells are revealed (win condition)
+            if (updated.length >= TOTAL_TILES - mineCount) {
+              playSound("win");
+              // endRoundWithWin(updated); // Let socket handle win too? 
+              // Usually win is handled by cashout or auto-finish. 
+              // If manual play, user must cashout? Or auto-cashout on last tile?
+              // If last tile, backend should send minesGameFinished with win result.
+            }
+          }
+        });
+      } else {
+        // Fallback to client-side logic if socket not available
+        const bombs = bombsRef.current;
+        if (!bombs) return;
+        const isBomb = bombs.has(point);
+        const updated = [
+          ...mineAreas,
+          {
+            point,
+            mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+            mined: true,
+            selected: true,
+          },
+        ];
+        triggerRevealAnimation(point, isBomb ? "bomb" : "gem");
+        playSound(isBomb ? "bomb" : "gem");
+
+        if (isBomb) {
+          endRoundWithLoss(updated);
+          return;
+        }
+        setMineAreas(updated);
+        if (updated.length >= TOTAL_TILES - mineCount) {
+          playSound("win");
+          endRoundWithWin(updated);
+        }
       }
     },
-    [endRoundWithLoss, endRoundWithWin, loading, mineAreas, mineCount, status, triggerRevealAnimation]
+    [endRoundWithLoss, endRoundWithWin, loading, mineAreas, mineCount, playSound, socket, status, triggerRevealAnimation]
   );
 
   const cashout = useCallback(() => {
     if (status !== GAME_STATUS.LIVE || mineAreas.length === 0) return;
-    endRoundWithWin(mineAreas);
-  }, [endRoundWithWin, mineAreas, status]);
+
+    const currentGameId = gameIdRef.current;
+    if (!currentGameId) {
+      toast.error("Game not started. Please start a new game.");
+      return;
+    }
+
+    // Emit minesGameCashedOut event
+    if (socket) {
+      socket.emit(SOCKET_EVENTS.MINES_GAME_CASHED_OUT, {
+        gameId: currentGameId,
+      }, (response) => {
+        console.log("MinesGameCashedOut response:", response);
+
+        // Handle successful cashout
+        if (response && response.status === true && response.data) {
+          const { mines, flippedCells, rewardAmount, rewardMultiplier } = response.data;
+
+          // Convert mines array to Set
+          const bombsSet = new Set(mines);
+          bombsRef.current = bombsSet;
+
+          // Show result
+          setResult({
+            odds: rewardMultiplier || 0,
+            profit: rewardAmount || 0,
+          });
+          setResultVisible(true);
+          playSound("win");
+
+          // Build the revealed areas from flippedCells
+          const revealedAreas = flippedCells.map((point) => {
+            const isBomb = bombsSet.has(point);
+            return {
+              point,
+              mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
+              mined: true,
+              selected: true,
+            };
+          });
+
+          // Reveal all remaining boxes sequentially
+          setTimeout(() => {
+            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
+            startManualRevealSequence(finalBoard, revealedAreas);
+          }, 500);
+
+          // Reset game status
+          statusRef.current = GAME_STATUS.READY;
+          setStatus(GAME_STATUS.READY);
+          setLoading(false);
+        } else {
+          // Handle error
+          toast.error(response?.message || "Failed to cash out");
+        }
+      });
+    } else {
+      // Fallback to client-side logic if socket not available
+      endRoundWithWin(mineAreas);
+    }
+  }, [endRoundWithWin, mineAreas, socket, status, playSound, startManualRevealSequence]);
 
   const randomBet = useCallback(() => {
     if (status !== GAME_STATUS.LIVE) return;
@@ -373,13 +805,24 @@ const MinesGame = () => {
       clearTimeout(revealTimeoutRef.current);
       revealTimeoutRef.current = null;
     }
+
+    // Emit minesAutoGameStopped event if auto game is active
+    const currentAutoGameId = autoGameIdRef.current;
+    if (currentAutoGameId && socket) {
+      socket.emit(SOCKET_EVENTS.MINES_AUTO_GAME_STOPPED, {
+        autoGameId: currentAutoGameId,
+      });
+    }
+
     setLoading(false);
     statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setResultVisible(false);
     setMineAreas([]);
     setRevealState(null);
-  }, [clearManualRevealSequence]);
+    setAutoGameId(null);
+    autoGameIdRef.current = null;
+  }, [clearManualRevealSequence, socket, setAutoGameId]);
 
   const scheduleNextAutoRound = useCallback((callback) => {
     if (autoTimerRef.current) {
@@ -469,7 +912,7 @@ const MinesGame = () => {
       const finalBoard = mergeWithBombs(bombs, revealed, { revealBombs: true, revealAllSafe: true });
       const revealedPoints = new Set(revealed.map((r) => r.point));
       const remainingTiles = finalBoard.filter((tile) => !revealedPoints.has(tile.point));
-      
+
       if (remainingTiles.length === 0) {
         // No remaining boxes, proceed to next round
         proceedToNextRound(hitBomb, finalBoard);
@@ -524,10 +967,10 @@ const MinesGame = () => {
             },
           ];
         });
-        
+
         triggerRevealAnimation(tile.point, tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
         playSound(tile.mine === MINE_OBJECT.BOMB ? "bomb" : "gem");
-        
+
         currentIndex++;
         autoSequenceTimerRef.current = setTimeout(revealNext, MANUAL_REVEAL_DELAY);
       };
@@ -596,19 +1039,91 @@ const MinesGame = () => {
   const autoBet = useCallback(() => {
     if (loading || status === GAME_STATUS.LIVE) return;
     if (!ensureBetAmount()) return;
+    if (autoBetCount === 0 && autoRoundsRef.current === 0) {
+      // If 0, it means infinite, but we need to set it to something to start
+      // Or handle as infinite. For now let's assume 0 means infinite in UI but we handle logic
+    }
+
     if (autoAreas.length === 0) {
       setAreaFlag(false);
       return;
     }
-    setAreaFlag(true);
-    setLoading(true);
-    autoRoundsRef.current = autoBetCount;
-    statusRef.current = GAME_STATUS.LIVE;
-    setStatus(GAME_STATUS.LIVE);
-    setResultVisible(false);
-    setMineAreas([]);
-    runAutoRound();
-  }, [autoAreas.length, autoBetCount, ensureBetAmount, loading, runAutoRound, status]);
+
+    const flippedCells = autoAreas.map((a) => a.point);
+
+    // Emit minesStartAuto event
+    if (socket) {
+      socket.emit(SOCKET_EVENTS.MINES_START_AUTO, {
+        bet: betAmount,
+        mines: mineCount,
+        rounds: autoBetCount === 0 ? 999999 : autoBetCount, // 0 means infinity, use large number
+        onWinAction: onWinAction,
+        onWinIncreasePercentage: onWinP,
+        onLossAction: onLossAction,
+        onLossIncreasePercentage: onLossP,
+        flippedCells: flippedCells,
+      }, (response) => {
+        console.log("minesStartAuto response:", response);
+
+        // Handle error response (can be array or object)
+        let error = null;
+        if (Array.isArray(response) && response.length > 0) {
+          error = response[0];
+        } else if (response && (response.status === false || response.statusCode === 400)) {
+          error = response;
+        }
+
+        if (error && (error.status === false || error.statusCode === 400)) {
+          toast.error(error.message || "Failed to start auto bet", {
+            toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
+          });
+          setLoading(false);
+          setAreaFlag(false);
+          return;
+        }
+        console.log("auto response", response);
+
+
+        // Handle response with autoGameId - check both response.autoGameId and response.data.autoGameId
+        const autoGameId = response?.autoGameId || response?.data?.autoGameId;
+
+        console.log("Extracted autoGameId:", autoGameId);
+
+        if (autoGameId) {
+          setAutoGameId(autoGameId);
+          autoGameIdRef.current = autoGameId;
+          setAreaFlag(true);
+          setLoading(true);
+          autoRoundsRef.current = autoBetCount;
+          statusRef.current = GAME_STATUS.LIVE;
+          setStatus(GAME_STATUS.LIVE);
+          setResultVisible(false);
+          setMineAreas([]);
+        } else {
+          console.warn("No autoGameId found in response, falling back to client-side");
+          // Fallback to client-side if no response
+          setAreaFlag(true);
+          setLoading(true);
+          autoRoundsRef.current = autoBetCount;
+          statusRef.current = GAME_STATUS.LIVE;
+          setStatus(GAME_STATUS.LIVE);
+          setResultVisible(false);
+          setMineAreas([]);
+          runAutoRound();
+        }
+      });
+    } else {
+      // Fallback to client-side logic if socket not available
+      setAreaFlag(true);
+      setLoading(true);
+      autoRoundsRef.current = autoBetCount;
+      statusRef.current = GAME_STATUS.LIVE;
+      setStatus(GAME_STATUS.LIVE);
+      setResultVisible(false);
+      setMineAreas([]);
+      runAutoRound();
+    }
+  }, [autoAreas, autoBetCount, betAmount, ensureBetAmount, loading, mineCount, onLossAction, onLossP, onWinAction, onWinP, runAutoRound, socket, status]);
 
   useEffect(() => {
     statusRef.current = status;
@@ -723,11 +1238,11 @@ const MinesGame = () => {
 
   const renderRandomPickBtn = () => (
     <div className="mt-0 w-full">
-      
-        <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
-          Random Pick
-        </SecondaryButton>
-  
+
+      <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
+        Random Pick
+      </SecondaryButton>
+
     </div>
   );
 
@@ -757,25 +1272,25 @@ const MinesGame = () => {
     return (
       <div className="mt-0 w-full">
 
-         
-            <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
-              <span className="flex items-center gap-2">
-                {label}
-                {loading && (
-                  <span className="h-5 w-5 flex items-center justify-center animate-zoom">
-                    <BombSvg />
-                  </span>
-                )}
-              </span>
-            </PrimaryButton>
 
-          <div className="mine-button-bx w-full">
-            {/* <PrimaryButton className="basic-green-button w-full">
+        <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
+          <span className="flex items-center gap-2">
+            {label}
+            {loading && (
+              <span className="h-5 w-5 flex items-center justify-center animate-zoom">
+                <BombSvg />
+              </span>
+            )}
+          </span>
+        </PrimaryButton>
+
+        <div className="mine-button-bx w-full">
+          {/* <PrimaryButton className="basic-green-button w-full">
               <span className="flex items-center gap-2">
                 Random Pick
               </span>
             </PrimaryButton> */}
-          </div>
+        </div>
 
 
       </div>
@@ -855,12 +1370,12 @@ const MinesGame = () => {
         {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
         {status === GAME_STATUS.LIVE && (
           <>
-          <ProfitAmount
-            disabled={disabled}
-            multiplier={profitAndOdds.probability}
-            profit={profitAndOdds.roundedWinAmount}
-            icon={currencyIconElement}
-          />
+            <ProfitAmount
+              disabled={disabled}
+              multiplier={profitAndOdds.probability}
+              profit={profitAndOdds.roundedWinAmount}
+              icon={currencyIconElement}
+            />
 
           </>
         )}
@@ -879,13 +1394,13 @@ const MinesGame = () => {
     const autoContent = (
       <div className="auto-bets gap-3">
         <div className="max-h-[400px] flex flex-col gap-3 overflow-y-auto mb-3">
-        <AmountInput
-          value={betAmount}
-          onChange={handleAmountChange}
-          disabled={disabled}
-          currency={currency}
-          onCurrencyChange={setCurrency}
-        />
+          <AmountInput
+            value={betAmount}
+            onChange={handleAmountChange}
+            disabled={disabled}
+            currency={currency}
+            onCurrencyChange={setCurrency}
+          />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
           <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
