@@ -90,20 +90,23 @@ const StyledGameHeaderBar = styled.div`
 const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick }) => {
     return (
         <StyledGameHeaderBar className="game-headerbar mt-0">
-            <div className="logo-section">
+            {/* <div className="logo-section">
                 <img src={IMAGES.fullLogo} alt="logo"/>
+            </div> */}
+            <div className="fairness flex gap-2 py-2 px-3">
+              <img src={IMAGES.MyBets} alt="logo"/>
+              Fairness
             </div>
 
             <div className="actions-section">
-                <button
+                {/* <button
                     className="action-button"
                     onClick={onInfoClick}
                     title="Game Info"
                     aria-label="Game Info"
                 >
-                    {/* Info Icon */}
                     <img src={IMAGES.exclamationIcon} alt="info" />
-                </button>
+                </button> */}
 
                 <button
                     className="action-button"
@@ -115,15 +118,15 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
                    <img src={IMAGES.Fullscreen} alt="fullscreen" />
                 </button>
 
-                <button
+                {/* <button
                     className="action-button"
                     onClick={onStatsClick}
                     title="Statistics"
                     aria-label="View Statistics"
-                >
+                > */}
                     {/* Stats/Chart Icon */}
-                    <img src={IMAGES.Stat} alt="stats" />
-                </button>
+                    {/* <img src={IMAGES.Stat} alt="stats" /> */}
+                {/* </button> */}
 
                 <button
                     className="action-button"

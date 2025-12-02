@@ -161,8 +161,11 @@ import MiniPlayer from "./images/games/header/miniplayer.svg"
 import Stat from "./images/games/header/stat.svg"
 import Fullscreen from "./images/games/header/fullscreen.svg"
 
+import Star_Outline from "./icons/star-outline.svg"
+
 const IMAGES = {
     Banner6,
+    Star_Outline,
     Banner7,
     Banner1_1,
     BCH_ACTIVE,
