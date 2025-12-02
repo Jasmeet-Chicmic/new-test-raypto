@@ -303,6 +303,13 @@ const DiceBetPanel = ({
 
     const autoContent = (
         <StyledBetContent className="flex flex-col gap-3">
+          <div className="auto-bets gap-3">
+
+            <div className="max-h-[400px] flex flex-col gap-3 overflow-y-auto mb-3">
+
+            
+
+            
             <div className="bet-section">
                 <AmountInput
                     value={betAmount}
@@ -313,11 +320,13 @@ const DiceBetPanel = ({
                     onCurrencyChange={onCurrencyChange}
                 />
             </div>
+
             <BetNumberInput value={autoBetCount} disabled={disabled} onChange={onAutoBetCountChange} />
             <MineCustomInput onChange={onOnWinPChange} value={onWinP} label="On Win" disabled={disabled} />
             <MineCustomInput onChange={onOnLossPChange} value={onLossP} label="On Loss" disabled={disabled} />
             {renderStopProfitAmount()}
             {renderStopLossAmount()}
+            </div>
             <div className="bet-button-bx w-full">
                 <PrimaryButton 
                     className="basic-green-button w-full" 
@@ -330,6 +339,7 @@ const DiceBetPanel = ({
             <div className="mine-button-bx w-full">
                 <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
             </div>
+          </div>
         </StyledBetContent>
     );
 
