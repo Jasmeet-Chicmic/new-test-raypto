@@ -2,8 +2,7 @@ import React, { useCallback, useMemo, useState, useRef, useEffect } from "react"
 import { toast } from "react-toastify";
 import DiceGame from "./DiceGame";
 import styles from "./Dice.module.css";
-import { GamePhase, calculateMultiplier, clamp, rollDiceValue, DICE_LIMITS } from "./utils";
-import classNames from "../../../../utils/classNames";
+import { GamePhase, calculateMultiplier, clamp, DICE_LIMITS, calculateDiceRewardMultiplier, calculateProfitOnWin } from "./utils";
 import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
@@ -175,7 +174,7 @@ const Dice = () => {
     socket.emit(SOCKET_EVENTS.DICE_START_MANUAL, eventData, (response) => {
       if (response?.status && response?.data) {
         console.log(response, "dice manual");
-        const { roll, rewardAmount, rewardMultiplier } = response.data;
+        const { roll, rewardAmount } = response.data;
         const roundId = roundIdRef.current + 1;
         roundIdRef.current = roundId;
 
@@ -244,10 +243,10 @@ const Dice = () => {
 
     // Add stop conditions if set
     if (stopProfitA > 0) {
-      autoGameData.stopProfit = stopProfitA;
+      autoGameData.stopOnProfit = stopProfitA;
     }
     if (stopLossA > 0) {
-      autoGameData.stopLoss = stopLossA;
+      autoGameData.stopOnLoss = stopLossA;
     }
 
     socket.emit(SOCKET_EVENTS.DICE_START_AUTO, autoGameData, (response) => {
@@ -332,7 +331,7 @@ const Dice = () => {
 
           // Update profit/loss tracking
           if (didWin) {
-            setProfitA((prev) => prev + rewardAmount);
+            setProfitA((prev) => prev + (rewardAmount - currentBetAmount)); // Only count profit, not total reward
           } else {
             setLossA((prev) => prev + currentBetAmount);
           }
@@ -375,10 +374,7 @@ const Dice = () => {
     handleManualRoll()
   }, [handleManualRoll]);
 
-  const handleBetChange = useCallback((event) => {
-    const value = Number(event.target.value);
-    setBetAmount(value > 0 ? value : 0);
-  }, []);
+
 
   const handleAnimationComplete = useCallback(() => {
     if (!result || typeof result.value !== "number") return;
@@ -426,20 +422,15 @@ const Dice = () => {
     };
   }, [socket]);
 
-  const statusDescription = useMemo(() => {
-    if (gamePhase === GamePhase.RUNNING) return "Rolling in progress";
-    if (gamePhase === GamePhase.RESULT) return result?.didWin ? "Winning roll" : "Better luck next time";
-    return "Place a bet to start a new round";
-  }, [gamePhase, result]);
 
-  const primaryButtonLabel = useMemo(() => {
-    if (gamePhase === GamePhase.RESULT) return "Play Again";
-    return "Place Bet";
-  }, [gamePhase]);
 
   const profitOnWin = useMemo(() => {
-    return betAmount > 0 ? betAmount * (multiplier - 1) : 0;
-  }, [betAmount, multiplier]);
+    if (betAmount <= 0) return 0;
+    
+    // Use the new dice reward calculation
+    const higherThan = direction === "over" ? rangeValue : (100 - rangeValue);
+    return calculateProfitOnWin(betAmount, higherThan);
+  }, [betAmount, direction, rangeValue]);
 
   return (
     <section className={styles.page}>
