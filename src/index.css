@@ -2375,7 +2375,7 @@ body:has(.notifications-panel)::after{
     border-radius: 0px !important;
     background: none;
     width: calc(100% - 120px);
-    color: #ffffff33;
+    color: #97B588;
 }
 .bet-custom-input input[type="number"]{
     min-height: 42px;
@@ -2384,7 +2384,11 @@ body:has(.notifications-panel)::after{
     /* width: calc(100% - 140px); */
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff33;
+    color: #97B588;
+}
+.bet-custom-input input[type="number"]:disabled,
+.bet-custom-input input[type="number"].amount-bx{
+  color:#ffffff33;
 }
 .mine-bomb {
     max-width: 22px;
@@ -2582,6 +2586,21 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 
+.game-custom-select select{
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  height: 42px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #97B588;
+}
+
+.game-custom-select select option{
+  font-size: 15px;
+  color: #97B588;
+  background: #ffffff;
+}
+
 /* Moving Dice Animation */
 /* .marker {
   position: absolute;
@@ -2679,3 +2698,145 @@ input[type=number]::-webkit-outer-spin-button {
         left: -20%;
     }
 }
+.selected-cell.drawn-cell{
+  background: linear-gradient(180deg, #EA4E1B 3.17%, #F7912D 100%);
+  box-shadow: 0px 0px 5.2573px rgba(132, 23, 201, 0.25), inset 0px 1.75243px 3.50487px #FFBB7A, inset 0px -3.50487px 0px #EB561D;
+  border-radius: 5.2573px;
+}
+.selected-cell.drawn-cell .custom-celltext{
+  color: #FFFFFF !important;
+}
+.drawn-cell {
+  background: rgba(22, 21, 23, 0.3);
+}
+.drawn-cell .custom-celltext {
+  color: #DB3737 !important;
+}
+.kemo-game section{
+    border: 1px solid rgba(122, 199, 83, 0.2);
+    border-bottom: none;
+}
+
+/* .mainsidebox,
+.mainsidebox::before {
+    border-radius: 50px !important;
+}
+.kero-sidebox{
+  width: inherit;
+} */
+@keyframes singleStepDrop {
+   0% { 
+    top: -100%; 
+  }
+  60% {  
+    top: calc(100% - 20% - 25px); 
+  }
+  65% {  
+    top: calc(100% - 30% - 55px); 
+  }
+  100% {  
+    top: calc(100% - 13% - 30px); 
+  }
+}
+.drawnumber {
+    position: absolute;
+    left: 0px;
+    right: 0;
+    margin: auto;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    top: -100%; /* Start outside */
+    border-radius: 50%;
+    animation: singleStepDrop 1.2s 2 forwards ease-in;
+}
+.drawn-1{
+  animation-delay: 0s;
+  transform: translateY(0); 
+}
+.drawn-2 {
+  animation-delay: 1.5s;
+  transform: translateY(calc(-1 * 70%)); 
+}
+.drawn-3 {
+  animation-delay: 3.0s;
+  transform: translateY(calc(-2 * 70%));
+}
+.drawn-4 {
+  animation-delay: 4.5s;
+  transform: translateY(calc(-3 * 70%));
+}
+.drawn-5 {
+  animation-delay: 6.0s;
+  transform: translateY(calc(-4 * 70%));
+}
+.drawn-6 {
+  animation-delay: 7.5s;
+  transform: translateY(calc(-5 * 70%));
+}
+.drawn-7 {
+  animation-delay: 9.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-8 {
+  animation-delay: 10.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-9 {
+  animation-delay: 12.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-10 {
+  animation-delay: 13.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-1{
+  animation-delay: 0s;
+  transform: translateY(0); 
+}
+.drawn-2 {
+  animation-delay: 1.5s;
+  transform: translateY(calc(-1 * 70%)); 
+}
+.drawn-3 {
+  animation-delay: 3.0s;
+  transform: translateY(calc(-2 * 70%));
+}
+.drawn-4 {
+  animation-delay: 4.5s;
+  transform: translateY(calc(-3 * 70%));
+}
+.drawn-5 {
+  animation-delay: 6.0s;
+  transform: translateY(calc(-4 * 70%));
+}
+.drawn-6 {
+  animation-delay: 7.5s;
+  transform: translateY(calc(-5 * 70%));
+}
+.drawn-7 {
+  animation-delay: 9.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-8 {
+  animation-delay: 10.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-9 {
+  animation-delay: 12.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-10 {
+  animation-delay: 13.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+/* .drawn::after {
+  content: attr(data-number);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 2.5vmin;
+  color: #333;
+} */

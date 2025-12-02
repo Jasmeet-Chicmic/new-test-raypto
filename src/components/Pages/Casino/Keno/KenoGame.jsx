@@ -6,7 +6,7 @@ import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
 import GameHeaderBar from "../Mines/components/GameHeaderBar";
 import KenoBetPanel from "./KenoBetPanel";
-const ROWS = 8;
+const ROWS = 4;
 const COLS = 10;
 const TOTAL_SPOTS = ROWS * COLS;
 const MAX_SELECTIONS = 15;
@@ -306,8 +306,8 @@ const KenoGame = () => {
         <section className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
           {renderPayoutTable()}
           <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-            <div className="w-full">
-              <div className={styles.gameLayout}>
+            <div className="w-full max-w-[400px] mx-auto justify-center lg:max-w-none md:p-0">
+              <div className={`${styles.gameLayout} flex-col-reverse lg:flex-row`}>
                 <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
                   <KenoBetPanel
                     activeTab={activeTab}
@@ -324,8 +324,8 @@ const KenoGame = () => {
                   />
                 </div>
 
-                <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden gap-8 p-8">
-                  <div className="flex flex-row w-full gap-8">
+                <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
+                  <div className="flex flex-col items-start justify-center lg:flex-row w-full gap-8">
                     <div className="kero-game w-full">
                       <div className={styles.kenoGrid}>
                         {cells.map((cell) => {
@@ -335,10 +335,10 @@ const KenoGame = () => {
                           return (
                             <div
                               key={cell.value}
-                              className={`${styles.cell} ${styles.rectGroup} ${isSelected ? styles.selected : ""} ${isDrawn ? styles.drawn : ""}`}
+                              className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
                               onClick={() => handleCellClick(cell.value)}
                             >
-                              <span className={styles.cellText}>{cell.value}</span>
+                              <span className={`${styles.cellText} custom-celltext`}>{cell.value}</span>
                             </div>
                           );
                         })}
@@ -346,7 +346,7 @@ const KenoGame = () => {
                     </div>
                     <div className="kero-sidebox">
                       {/* Drawn Numbers Display */}
-                        <div className={styles.drawnNumbersPanel}>
+                        <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
                           <div className={styles.drawnNumbersTrack}>
                             {drawnNumbers.map((num, index) => {
                               const isLatest = index === drawnNumbers.length - 1;
@@ -354,9 +354,11 @@ const KenoGame = () => {
                               return (
                                 <div
                                   key={`${num}-${index}`}
-                                  className={`${styles.drawnNumber} ${isLatest ? styles.latestNumber : ""} ${isSelected ? styles.matchedNumber : ""}`}
+                                  className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
                                 >
-                                  {num}
+                                  <div className="insidedrawnNumber drawn-inner">
+                                    {num}
+                                  </div>
                                 </div>
                               );
                             })}
@@ -365,7 +367,7 @@ const KenoGame = () => {
                     </div>
                   </div>
 
-                  <div className="kero-cashout w-full p-8">
+                  <div className="kero-cashout w-full lg:p-8 p-4">
                       <div className={styles.payoutDisplay}>
                         <div className={styles.payoutRow}>
                           {[0, 1, 2, 3, 4].map((hits) => {
