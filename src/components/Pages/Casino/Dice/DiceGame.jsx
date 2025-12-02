@@ -43,8 +43,9 @@ const DiceGame = ({
   onAnimationComplete,
   previousResult,
   onAnimationStateChange,
+  isAutoBetting,
 }) => {
-  const sliderDisabled = gamePhase === GamePhase.RUNNING;
+  const sliderDisabled = gamePhase === GamePhase.RUNNING || isAutoBetting;
   const [animatedResult, setAnimatedResult] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const animationFrameRef = useRef(null);

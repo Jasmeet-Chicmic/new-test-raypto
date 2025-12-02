@@ -8,13 +8,44 @@ import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
 import useGameSound from "../../../../hooks/useGameSound";
+
 import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
 import bellSound from "../../../../assets/sounds/keno/bell.wav";
+import useSocket from "../../../../context/SocketContext";
 
 const STARTING_BALANCE = 1000;
 
+// Socket event names
+const SOCKET_EVENTS = {
+  DICE_START_MANUAL: "diceStartManual",
+  DICE_START_AUTO: "diceStartAuto",
+  DICE_AUTO_GAME_STOPPED: "diceAutoGameStopped",
+  DICE_AUTO_GAME_UPDATED: "diceAutoGameUpdated",
+};
+
+// Action constants
+const ON_WIN_ACTIONS = {
+  RESET: 1,
+  INCREASE: 2,
+};
+
+const ON_LOSS_ACTIONS = {
+  RESET: 1,
+  INCREASE: 2,
+};
+
+const AUTO_GAME_STATUS = {
+  PENDING: 1,
+  IN_PROGRESS: 2,
+  FINISHED: 3,
+  STOPPED: 4,
+  WALLET_RAN_OUT: 5,
+};
+
 const Dice = () => {
+  const { socket } = useSocket();
+
   // Initialize game sounds
   const { playSound } = useGameSound({
     roll: clickSound,
@@ -36,7 +67,7 @@ const Dice = () => {
   const lastSliderSoundRef = useRef(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const previousResultRef = useRef(null);
-  
+
   // Auto mode state
   const [autoBetCount, setAutoBetCount] = useState(0);
   const [stopProfitA, setStopProfitA] = useState(0);
@@ -50,7 +81,7 @@ const Dice = () => {
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
   const isAutoModeActiveRef = useRef(false);
-  const handleRollRef = useRef(null);
+  const currentAutoGameIdRef = useRef(null);
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -74,7 +105,33 @@ const Dice = () => {
     setDirection((prev) => (prev === "over" ? "under" : "over"));
     setGamePhase(GamePhase.BET);
   }, []);
+
   const stopAutoBet = useCallback(() => {
+    if (!socket || !currentAutoGameIdRef.current) {
+      isAutoModeActiveRef.current = false;
+      setIsAutoBetting(false);
+      if (autoBetTimerRef.current) {
+        clearTimeout(autoBetTimerRef.current);
+        autoBetTimerRef.current = null;
+      }
+      setProfitA(0);
+      setLossA(0);
+      autoRoundsRef.current = 0;
+      currentAutoGameIdRef.current = null;
+      return;
+    }
+
+    // Emit stop event to backend
+    socket.emit(
+      SOCKET_EVENTS.DICE_AUTO_GAME_STOPPED,
+      { autoGameId: currentAutoGameIdRef.current },
+      (response) => {
+        if (response?.status) {
+          console.log("Auto game stopped successfully");
+        }
+      }
+    );
+
     isAutoModeActiveRef.current = false;
     setIsAutoBetting(false);
     if (autoBetTimerRef.current) {
@@ -84,173 +141,244 @@ const Dice = () => {
     setProfitA(0);
     setLossA(0);
     autoRoundsRef.current = 0;
-  }, []);
-  
-  const handleAutoModeResult = useCallback((didWin, payout) => {
-    if (!isAutoModeActiveRef.current) return;
-    
-    // Update profit/loss tracking and check stop conditions
-    let shouldStop = false;
-    
-    if (didWin) {
-      setProfitA((prev) => {
-        const next = prev + payout;
-        if (stopProfitA > 0 && next >= stopProfitA) {
-          shouldStop = true;
-          return 0; // Reset
-        }
-        return next;
-      });
-    } else {
-      setLossA((prev) => {
-        const next = prev + betAmount;
-        if (stopLossA > 0 && next >= stopLossA) {
-          shouldStop = true;
-          return 0; // Reset
-        }
-        return next;
-      });
-    }
-    
-    if (shouldStop) {
-      setTimeout(() => stopAutoBet(), 100);
-      return;
-    }
-    
-    // Adjust bet amount based on On Win/On Loss
-    if (didWin && onWinP > 0) {
-      setBetAmount((prev) => {
-        const increase = (prev * onWinP) / 100;
-        return parseFloat((prev + increase).toFixed(8));
-      });
-    } else if (!didWin && onLossP > 0) {
-      setBetAmount((prev) => {
-        const increase = (prev * onLossP) / 100;
-        return parseFloat((prev + increase).toFixed(8));
-      });
-    }
-    
-    // Check if we should continue (only if not infinity)
-    if (autoRoundsRef.current !== Infinity && autoRoundsRef.current > 0) {
-      autoRoundsRef.current -= 1;
-      setAutoBetCount(autoRoundsRef.current); // Update displayed count
-      if (autoRoundsRef.current === 0) {
-        setTimeout(() => stopAutoBet(), 100);
-        return;
-      }
-    }
-    
-    // Schedule next roll after animation completes
-    autoBetTimerRef.current = setTimeout(() => {
-      if (isAutoModeActiveRef.current && handleRollRef.current) {
-        handleRollRef.current(true);
-      }
-    }, 1500); // Wait for animation to complete
-  }, [stopProfitA, stopLossA, onWinP, onLossP, betAmount, stopAutoBet]);
-  
-  const handleRoll = useCallback((isAutoMode = false) => {
-    if (!betAmount || betAmount <= 0) {
-      if (!isAutoMode) {
-        toast.error("Enter a valid wager.");
-      } else {
-        stopAutoBet();
-      }
+    currentAutoGameIdRef.current = null;
+  }, [socket]);
+
+  // Handle manual game roll
+  const handleManualRoll = useCallback(() => {
+    if (!socket) {
+      toast.error("Socket connection not available");
       return false;
     }
+
+    if (!betAmount || betAmount <= 0) {
+      toast.error("Enter a valid wager.");
+      return false;
+    }
+
     if (betAmount > balance) {
-      if (!isAutoMode) {
-        toast.error("Insufficient balance.");
-      } else {
-        stopAutoBet();
-      }
+      toast.error("Insufficient balance.");
       return false;
     }
 
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
-
-    // Play roll sound
     playSound("roll");
 
-    const rolled = rollDiceValue();
-    const roundId = roundIdRef.current + 1;
-    roundIdRef.current = roundId;
-    const didWin = direction === "over" ? rolled > rangeValue : rolled < rangeValue;
-    const payout = didWin ? parseFloat((betAmount * multiplier).toFixed(2)) : 0;
+    // Emit manual dice start event
+    const eventData = {
+      bet: betAmount,
+      higherThan: direction === "over" ? rangeValue : null,
+      // lowerThan: direction === "under" ? rangeValue : null,
+    };
 
-    setTimeout(() => {
-      setBalance((prev) => prev + payout);
-      const gameResult = {
-        value: rolled,
-        payout,
-        didWin,
-        roundId,
-      };
-      setResult(gameResult);
-      setGamePhase(GamePhase.RESULT);
+    socket.emit(SOCKET_EVENTS.DICE_START_MANUAL, eventData, (response) => {
+      if (response?.status && response?.data) {
+        console.log(response, "dice manual");
+        const { roll, rewardAmount, rewardMultiplier } = response.data;
+        const roundId = roundIdRef.current + 1;
+        roundIdRef.current = roundId;
 
-      // Play win or lose sound after result is shown
-      playSound(didWin ? "win" : "lose");
-      
-      // Handle auto mode logic
-      if (isAutoMode) {
-        handleAutoModeResult(didWin, payout);
+        setTimeout(() => {
+          const didWin = rewardAmount > 0;
+          setBalance((prev) => prev + rewardAmount);
+
+          const gameResult = {
+            value: roll,
+            payout: rewardAmount,
+            didWin,
+            roundId,
+          };
+
+          setResult(gameResult);
+          setGamePhase(GamePhase.RESULT);
+          playSound(didWin ? "win" : "lose");
+        }, 900);
+      } else {
+        // Handle error - refund bet
+        setBalance((prev) => prev + betAmount);
+        setGamePhase(GamePhase.BET);
+        toast.error(response?.message || "Game failed");
       }
-    }, 900);
-    
+    });
+
     return true;
-  }, [balance, betAmount, direction, multiplier, rangeValue, playSound, handleAutoModeResult, stopAutoBet]);
-  
-  // Store handleRoll in ref to avoid circular dependency
-  useEffect(() => {
-    handleRollRef.current = handleRoll;
-  }, [handleRoll]);
-  const resetGame = useCallback(() => {
-    if (isAutoModeActiveRef.current) {
-      // In auto mode, just trigger next roll
-      handleRoll(true);
-    } else {
-      setGamePhase(GamePhase.BET);
-      setResult(null);
-      // Don't reset previousResultRef - keep it so animation continues from last position
-      handleRoll();
-    }
-  }, [handleRoll]);
-  
-  
+  }, [socket, betAmount, balance, direction, rangeValue, playSound]);
+
+  // Start auto betting
   const startAutoBet = useCallback(() => {
     if (isAutoModeActiveRef.current) {
-      // Stop auto bet if already running
       stopAutoBet();
-      setIsAutoBetting(false);
       return;
     }
-    
+
+    if (!socket) {
+      toast.error("Socket connection not available");
+      return;
+    }
+
     if (!betAmount || betAmount <= 0) {
       toast.error("Enter a valid wager.");
       return;
     }
+
     if (betAmount > balance) {
       toast.error("Insufficient balance.");
       return;
     }
-    
-    isAutoModeActiveRef.current = true;
-    setIsAutoBetting(true);
-    autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
-    setProfitA(0);
-    setLossA(0);
-    
-    // Start first roll
-    handleRoll(true);
-  }, [betAmount, balance, autoBetCount, handleRoll, stopAutoBet]);
+
+    // Prepare auto game data
+    const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+    const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+    const autoGameData = {
+      bet: betAmount,
+      higherThan: direction === "over" ? rangeValue : null,
+      // lowerThan: direction === "under" ? rangeValue : null,
+      rounds: autoBetCount , // Use large number for infinity
+      onWinAction,
+      onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+      onLossAction,
+      onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+    };
+
+    // Add stop conditions if set
+    if (stopProfitA > 0) {
+      autoGameData.stopProfit = stopProfitA;
+    }
+    if (stopLossA > 0) {
+      autoGameData.stopLoss = stopLossA;
+    }
+
+    socket.emit(SOCKET_EVENTS.DICE_START_AUTO, autoGameData, (response) => {
+      if (response?.status && response?.data?.autoGameId) {
+        currentAutoGameIdRef.current = response.data.autoGameId;
+        isAutoModeActiveRef.current = true;
+        setIsAutoBetting(true);
+        autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+        setProfitA(0);
+        setLossA(0);
+        console.log("Auto game started:", response.data.autoGameId);
+      } else {
+        toast.error(response?.message || "Failed to start auto game");
+      }
+    });
+  }, [
+    socket,
+    betAmount,
+    balance,
+    direction,
+    rangeValue,
+    autoBetCount,
+    onWinP,
+    onLossP,
+    stopProfitA,
+    stopLossA,
+    stopAutoBet,
+  ]);
+
+  // Listen for auto game updates
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleAutoGameUpdate = (data) => {
+      console.log("Auto game update:", data);
+
+      if (!isAutoModeActiveRef.current || data.autoGameId !== currentAutoGameIdRef.current) {
+        return;
+      }
+
+      const { status, currentBetAmount, remainingRounds, game, gameData } = data;
+
+      // Update bet amount if changed
+      if (currentBetAmount) {
+        setBetAmount(currentBetAmount);
+      }
+
+      // Update remaining rounds
+      if (typeof remainingRounds === "number") {
+        autoRoundsRef.current = remainingRounds;
+        setAutoBetCount(remainingRounds);
+      }
+
+      // Process game result
+      const activeGameData = game || gameData;
+      if (activeGameData) {
+        const { roll, rewardAmount, gameResult } = activeGameData;
+        const didWin = gameResult === 2; // CASHED_OUT = 2 means win
+        const roundId = roundIdRef.current + 1;
+        roundIdRef.current = roundId;
+
+        // Set game to running state
+        setGamePhase(GamePhase.RUNNING);
+        playSound("roll");
+
+        setTimeout(() => {
+          // Update balance with reward
+          if (rewardAmount > 0) {
+            setBalance((prev) => prev + rewardAmount);
+          }
+
+          const gameResultData = {
+            value: roll,
+            payout: rewardAmount,
+            didWin,
+            roundId,
+          };
+
+          setResult(gameResultData);
+          setGamePhase(GamePhase.RESULT);
+          playSound(didWin ? "win" : "lose");
+
+          // Update profit/loss tracking
+          if (didWin) {
+            setProfitA((prev) => prev + rewardAmount);
+          } else {
+            setLossA((prev) => prev + currentBetAmount);
+          }
+        }, 900);
+      }
+
+      // Check if auto game is finished
+      if (
+        status === AUTO_GAME_STATUS.FINISHED ||
+        status === AUTO_GAME_STATUS.STOPPED ||
+        status === AUTO_GAME_STATUS.WALLET_RAN_OUT
+      ) {
+        setTimeout(() => {
+          stopAutoBet();
+
+          if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
+            toast.error("Insufficient balance to continue auto betting");
+          } else if (status === AUTO_GAME_STATUS.FINISHED) {
+            toast.success("Auto betting completed");
+          }
+        }, 1500);
+      }
+    };
+
+    socket.on(SOCKET_EVENTS.DICE_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+
+    return () => {
+      socket.off(SOCKET_EVENTS.DICE_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+    };
+  }, [socket, playSound, stopAutoBet]);
+
+  const resetGame = useCallback(() => {
+    if (isAutoModeActiveRef.current) {
+      // Don't allow manual reset during auto mode
+      return;
+    }
+
+    setGamePhase(GamePhase.BET);
+    setResult(null);
+    handleManualRoll()
+  }, [handleManualRoll]);
 
   const handleBetChange = useCallback((event) => {
     const value = Number(event.target.value);
     setBetAmount(value > 0 ? value : 0);
   }, []);
-
- 
 
   const handleAnimationComplete = useCallback(() => {
     if (!result || typeof result.value !== "number") return;
@@ -275,22 +403,28 @@ const Dice = () => {
       recordedRoundRef.current = null;
     }
   }, [gamePhase]);
-  
+
   // Stop auto bet when switching to manual mode
   useEffect(() => {
     if (activeTab === "manual" && isAutoModeActiveRef.current) {
       stopAutoBet();
     }
   }, [activeTab, stopAutoBet]);
-  
+
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (autoBetTimerRef.current) {
         clearTimeout(autoBetTimerRef.current);
       }
+      if (isAutoModeActiveRef.current && socket && currentAutoGameIdRef.current) {
+        socket.emit(SOCKET_EVENTS.DICE_AUTO_GAME_STOPPED, {
+          autoGameId: currentAutoGameIdRef.current,
+        });
+      }
       isAutoModeActiveRef.current = false;
     };
-  }, []);
+  }, [socket]);
 
   const statusDescription = useMemo(() => {
     if (gamePhase === GamePhase.RUNNING) return "Rolling in progress";
@@ -311,51 +445,6 @@ const Dice = () => {
     <section className={styles.page}>
       <div className="mines-wrapper rounded-[6px] my-8">
         <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
-          {/* <div className={styles.panel}>
-            <div className={styles.panelHeader}>
-              <span>Bankroll</span>
-              <span
-                className={classNames(
-                  styles.statusPill,
-                  gamePhase === GamePhase.RUNNING
-                    ? styles.statusRunning
-                    : gamePhase === GamePhase.RESULT
-                      ? styles.statusResult
-                      : styles.statusReady
-                )}
-              >
-                {gamePhase.toUpperCase()}
-              </span>
-            </div>
-            <div className={styles.summaryCard}>
-              <span className={styles.helperText}>Available Credits</span>
-              <strong className={styles.summaryValue}>{balance.toFixed(2)}</strong>
-            </div>
-            <div className={styles.inputGroup}>
-              <label className={styles.label} htmlFor="betAmount">
-                Bet amount
-              </label>
-              <input
-                id="betAmount"
-                type="number"
-                min="0"
-                step="1"
-                value={betAmount}
-                onChange={handleBetChange}
-                className={styles.betInput}
-                disabled={gamePhase === GamePhase.RUNNING}
-              />
-              <span className={styles.helperText}>Adjust your stake before rolling the dice.</span>
-            </div>
-            <button
-              type="button"
-              className={styles.primaryButton}
-              onClick={gamePhase === GamePhase.RESULT ? resetGame : handleRoll}
-              disabled={gamePhase === GamePhase.RUNNING}
-            >
-              {primaryButtonLabel}
-            </button>
-            </div> */}
           <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
             <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
               <DiceBetPanel
@@ -365,8 +454,14 @@ const Dice = () => {
                 onBetAmountChange={setBetAmount}
                 profitOnWin={profitOnWin}
                 maxWin={1000000}
-                onBet={activeTab === "auto" ? startAutoBet : (gamePhase === GamePhase.RESULT ? resetGame : handleRoll)}
-                disabled={gamePhase === GamePhase.RUNNING || isAnimating}
+                onBet={
+                  activeTab === "auto"
+                    ? startAutoBet
+                    : gamePhase === GamePhase.RESULT
+                      ? resetGame
+                      : handleManualRoll
+                }
+                disabled={gamePhase === GamePhase.RUNNING || isAnimating || isAutoBetting}
                 autoBetCount={autoBetCount}
                 onAutoBetCountChange={setAutoBetCount}
                 onWinP={onWinP}
@@ -400,58 +495,11 @@ const Dice = () => {
                 onAnimationComplete={handleAnimationComplete}
                 previousResult={previousResultRef.current}
                 onAnimationStateChange={handleAnimationStateChange}
+                isAutoBetting={isAutoBetting}
               />
-              <div class="rotate-bg"></div>
+              <div className="rotate-bg"></div>
             </div>
           </div>
-          {/* 
-        <div className={styles.resultBanner}>
-          <div className={styles.resultMeta}>
-            <span>Status</span>
-            <strong
-              className={classNames(
-                gamePhase === GamePhase.RUNNING
-                  ? styles.statusRunning
-                  : gamePhase === GamePhase.RESULT
-                    ? styles.statusResult
-                    : styles.statusReady
-              )}
-            >
-              {gamePhase.toUpperCase()}
-            </strong>
-          </div>
-          <div className={styles.resultMeta}>
-            <span>Outcome</span>
-            <strong className={result?.didWin ? styles.resultPositive : styles.resultNegative}>
-              {result ? `${result.value} (${result.didWin ? "Win +" + result.payout.toFixed(2) : "Loss"})` : "—"}
-            </strong>
-          </div>
-          <div className={styles.resultMeta}>
-            <span>Multiplier</span>
-            <strong>{multiplier.toFixed(2)}x</strong>
-          </div>
-          <p className={styles.fairNotice}>{statusDescription}</p>
-        </div>
-
-        <div className={styles.infoGrid}>
-          <div className={styles.infoCard}>
-            <span className={styles.infoCardTitle}>House edge</span>
-            <strong className={styles.summaryValue}>1%</strong>
-            <p className={styles.infoDescription}>Provably fair dice with transparent odds and adjustable risk.</p>
-          </div>
-          <div className={styles.infoCard}>
-            <span className={styles.infoCardTitle}>How to play</span>
-            <p className={styles.infoDescription}>
-              Choose a target roll, pick over or under, set your stake, then roll. Adjust your risk to chase higher multipliers.
-            </p>
-          </div>
-          <div className={styles.infoCard}>
-            <span className={styles.infoCardTitle}>Responsible play</span>
-            <p className={styles.infoDescription}>
-              Stick to a budget and reset the round any time you want to re-evaluate your bet strategy.
-            </p>
-          </div>
-        </div> */}
         </div>
         <GameHeaderBar></GameHeaderBar>
       </div>
@@ -460,5 +508,3 @@ const Dice = () => {
 };
 
 export default Dice;
-
-
