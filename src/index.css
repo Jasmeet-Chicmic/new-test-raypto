@@ -2309,7 +2309,8 @@ body:has(.notifications-panel)::after{
 .mine-buttons .mine-button-bx button:hover{
   background: rgba(255 255 255 / 0.010);
 }
-.mine-button-bx button:disabled{
+.mine-button-bx button:disabled,
+.mine-buttons .bet-button-bx button:disabled{
   background: #61706e !important;
   box-shadow: none !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -2622,17 +2623,25 @@ input[type=number]::-webkit-outer-spin-button {
     #42FF00 100%
   );
 }
- 
+.mine{
+  background: url("./assets/icons/mine.svg") center no-repeat; 
+  width: 100%;
+  height: 100%;
+} 
 .bombanimation {
   height: 100%;
   width: 100%;
-  animation: explode 1.2s ease-in-out forwards;
+  animation: explode 0.5s ease-in-out forwards;
 }
+.drop-shadow{
+  filter:drop-shadow(0px 4px 8px rgba(0,0,0,0.5)) !important;
+}
+
 @keyframes explode {
   0% {
-    background: url("./assets/icons/mine.svg") center/contain no-repeat;
+    background: url("./assets/icons/mine.svg") center no-repeat;
     transform: scale(1);
-    filter: brightness(1);
+    filter: brightness(1); 
   }
 
   30% {
@@ -2646,9 +2655,10 @@ input[type=number]::-webkit-outer-spin-button {
   }
 
   55% {
-    background: url("./assets/icons/bomb-explod.svg") center/contain no-repeat;
+    background: url("./assets/icons/bomb-explod.svg") center no-repeat;
     transform: scale(1) rotate(0deg);
-    filter: brightness(1);
+    filter: brightness(1); 
+    background-position-y: 20px;
   }
 
   80% {
@@ -2659,7 +2669,8 @@ input[type=number]::-webkit-outer-spin-button {
   100% {
     transform: scale(1);
     opacity: 1;
-    background: url("./assets/icons/bomb-explod.svg") center no-repeat;
+    background: url("./assets/icons/bomb-explod.svg") center no-repeat; 
+    background-position-y: 20px;
   }
 }
 

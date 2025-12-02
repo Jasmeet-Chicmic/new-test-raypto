@@ -11,6 +11,15 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
 
     onClick(point);
   };
+    const isRevealedBomb = (mine) => {
+    if (!mine) return false;
+
+    return (
+      mine.mined === true &&
+      mine.selected === true &&
+      mine.mine === MINE_OBJECT.BOMB
+    );
+  };
 
   const renderMineContent = () => {
     if (!mine?.mined) return null;
@@ -26,9 +35,9 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
     if (mine.mine === MINE_OBJECT.BOMB) {
       return (
         <>
-        <div className="animate-bounding relative mine bombanimation">
-          {/* <img src={IMAGES.MineBomb} alt="" />  */}
-        </div>
+          <div className={`animate-bounding relative mine  ${isRevealedBomb(mine) ? "bombanimation" : ""}`}>
+            {/* <img src={IMAGES.MineBomb} alt="" />  */}
+          </div>
         </>
       );
     }
@@ -83,7 +92,7 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         ? "reveal-gem"
         : "";
 
-     
+
   const revealStyleClass = isRevealing
     ? revealType === "bomb"
       ? revealedBombCss
@@ -100,12 +109,12 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) =
         : autoRevealedGemCss
     : "";
 
-  
-    
+
+
   return (
     <button
       type="button"
-      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass} ${revealStyleClass} ${minedStyleClass}`}
+      className={`${buttonBaseClass} ${buttonStateClass} ${revealClass} ${revealStyleClass} ${minedStyleClass} `}
       onClick={handleClick}
     >
       {content}

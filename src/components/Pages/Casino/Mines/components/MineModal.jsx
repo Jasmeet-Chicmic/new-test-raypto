@@ -12,21 +12,21 @@ const MineModal = ({ visible, data }) => {
     <div className="absolute left-0 top-0 w-full h-full m-auto">
       <div className="w-full h-full absolute m-auto left-0 top-0 rounded-md shadow-md text-center animate-zoomIn bg-[rgba(0,0,0,0.4)]">
         <div className="w-full h-full flex flex-col items-center justify-center absolute m-auto bottom-0 right-0 left-0 top-0 max-w-[200px] max-h-[100px] cashout-outer">
-          <div className="cashout w-full h-full flex flex-col items-center justify-center gap-0 p-2">
+          <div className="cashout w-[109px] h-[109px] flex flex-col items-center justify-center gap-0 p-2">
             <div className="text-[#00e701] font-bold text-[1.5rem] leading-[1.5]">{data?.odds?.toFixed(2) || "0.00"}×</div>
             <div className="flex items-center gap-2 border-t-2 border-[#00e701]/30 pt-1">
-                <div className="flex items-center justify-center flex-shrink-0">
-                  {Icon}
-                </div>
+              <div className="flex items-center justify-center flex-shrink-0">
+                {Icon}
+              </div>
               <div className="text-[#00e701] font-bold whitespace-nowrap text-[1rem]">
                 {formattedProfit}
-                
+
               </div>
             </div>
           </div>
         </div>
       </div>
-      </div>
+    </div>
   );
 };
 
