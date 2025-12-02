@@ -1278,11 +1278,6 @@ const MinesGame = () => {
         <PrimaryButton className="basic-green-button w-full" disabled={disabledAction} onClick={handleClick}>
           <span className="flex items-center gap-2">
             {label}
-            {loading && (
-              <span className="h-5 w-5 flex items-center justify-center animate-zoom">
-                <BombSvg />
-              </span>
-            )}
           </span>
         </PrimaryButton>
 
@@ -1504,19 +1499,18 @@ const MinesGame = () => {
       
     </MinesWrapper>
     {/* Game Statistics Accordion */}
-      <div className="max-w-[1200px] mx-auto px-4">
-        <GameStatsAccordion
-          gameName={MINES_GAME_STATE_CONFIG.gameName}
-          gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
-          maxWin={MINES_GAME_STATE_CONFIG.maxWin}
-          maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
-          gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
-          tabs={MINES_GAME_STATE_CONFIG.tabs}
-          data={MINES_GAME_STATE_CONFIG.data}
-          description={MINES_GAME_STATE_CONFIG.description}
-        />
-
-      </div>
+    <div className="max-w-[1200px]">
+      <GameStatsAccordion
+        gameName={MINES_GAME_STATE_CONFIG.gameName}
+        gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
+        maxWin={MINES_GAME_STATE_CONFIG.maxWin}
+        maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
+        gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
+        tabs={MINES_GAME_STATE_CONFIG.tabs}
+        data={MINES_GAME_STATE_CONFIG.data}
+        description={MINES_GAME_STATE_CONFIG.description}
+      />
+    </div>
     </>
 
 

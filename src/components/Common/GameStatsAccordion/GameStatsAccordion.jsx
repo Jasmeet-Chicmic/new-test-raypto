@@ -1,10 +1,15 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import IMAGES from "../../../assets/images";
 
 const AccordionContainer = styled.div`
-  background: linear-gradient(180deg, #1a2c38 0%, #0f212e 100%);
-  border-radius: 8px;
+  // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
   margin: 20px 0;
   overflow: hidden;
 `;
@@ -17,9 +22,9 @@ const AccordionHeader = styled.div`
   cursor: pointer;
   transition: background 0.2s;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
+  // &:hover {
+  //   background: rgba(255, 255, 255, 0.05);
+  // }
 `;
 
 const HeaderLeft = styled.div`
@@ -31,13 +36,14 @@ const HeaderLeft = styled.div`
 const GameTitle = styled.h3`
   font-size: 18px;
   font-weight: 600;
+  // color: #7AC753;
   color: #ffffff;
   margin: 0;
 `;
 
 const GameSubtitle = styled.span`
   font-size: 14px;
-  color: #b1bad3;
+  color: #9FB87F;
   margin-left: 8px;
 `;
 
@@ -56,12 +62,12 @@ const MaxWinBadge = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 193, 7, 0.1);
-  border: 1px solid rgba(255, 193, 7, 0.3);
+  background: linear-gradient(90deg,#232C21 0%,#2A4127 49.52%,#2D4D2A 79.28%,#2C4434 100%);
+  border: 1px solid rgba(54,88,54,0.6);
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 14px;
-  color: #ffc107;
+  color: #ffffff;
   font-weight: 600;
 `;
 
@@ -70,7 +76,7 @@ const TrophyIcon = styled.span`
 `;
 
 const ArrowIcon = styled.div`
-  color: #b1bad3;
+  color: #ffffff;
   transition: transform 0.3s;
   transform: ${(props) => (props.$isOpen ? "rotate(0deg)" : "rotate(0deg)")};
 `;
@@ -84,66 +90,87 @@ const AccordionContent = styled.div`
 const TabsContainer = styled.div`
   display: flex;
   gap: 8px;
-  padding: 0 20px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 20px 10px;
+  // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
 `;
 
 const Tab = styled.button`
-  background: ${(props) => (props.$active ? "rgba(255, 255, 255, 0.1)" : "transparent")};
+  background: ${(props) => (props.$active ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%) !important" : "transparent")};
   border: none;
   border-radius: 6px;
+  box-shadow:${(props) => (props.$active ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25 !important" : "none")};
   padding: 10px 20px;
-  color: ${(props) => (props.$active ? "#ffffff" : "#b1bad3")};
+  color: ${(props) => (props.$active ? "#ffffff" : "#7ac753")};
   font-size: 14px;
-  font-weight: 500;
+  text-transform: uppercase;
+  font-weight: 700;
   cursor: pointer;
+  text-shadow:0px 0px 10px rgba(0,0,0,0.5);
   transition: all 0.2s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
     color: #ffffff;
   }
 `;
 
 const TableContainer = styled.div`
-  padding: 20px;
+  padding: 0 20px 20px;
   overflow-x: auto;
 `;
 
 const Table = styled.table`
   width: 100%;
-  border-collapse: collapse;
+  border-spacing: 0px 4px;
+  border-collapse: separate;
 `;
 
 const TableHeader = styled.thead`
   tr {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    background: #243229 !important;
   }
 
   th {
     padding: 12px;
     text-align: left;
     font-size: 13px;
-    font-weight: 500;
-    color: #b1bad3;
-    text-transform: capitalize;
+    font-weight: 500; 
+    text-transform: uppercase;
+    font-size: 15px !important;
+    color: #7ac753;
+    &:last-child {
+      text-align: right;
+      padding: 12px;
+    }
   }
 `;
 
 const TableBody = styled.tbody`
   tr {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     transition: background 0.2s;
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 6px;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.03);
+      // background: rgba(255, 255, 255, 0.03);
     }
   }
 
   td {
-    padding: 16px 12px;
-    font-size: 14px;
-    color: #ffffff;
+    padding: 4px 12px;
+    min-height: 28px;
+    font-variant-numeric: tabular-nums;
+    color: #97B588;
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    &:last-child {
+      border-radius: 0 6px 6px 0px;
+    }
   }
 `;
 
@@ -154,14 +181,14 @@ const RankBadge = styled.div`
   width: 32px;
   height: 32px;
   background: ${(props) => {
-        if (props.$rank === 1) return "linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)";
-        if (props.$rank === 2) return "linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%)";
-        if (props.$rank === 3) return "linear-gradient(135deg, #cd7f32 0%, #e8a87c 100%)";
-        return "rgba(255, 255, 255, 0.1)";
-    }};
+      if (props.$rank === 1) return "rgba(122, 199, 83, 0.5)";
+      if (props.$rank === 2) return "rgba(122, 199, 83, 0.5)";
+      if (props.$rank === 3) return "rgba(122, 199, 83, 0.5)";
+      return "rgba(122, 199, 83, 0.5)";
+  }};
   border-radius: 6px;
   font-weight: 600;
-  color: ${(props) => (props.$rank <= 3 ? "#000000" : "#ffffff")};
+  color: ${(props) => (props.$rank <= 3 ? "#ffffff" : "#ffffff")};
   font-size: 14px;
 `;
 
@@ -180,6 +207,7 @@ const AmountWithIcon = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
+  justify-content: flex-end;
 `;
 
 const CurrencyIcon = styled.span`
@@ -200,7 +228,7 @@ const DescriptionHeader = styled.div`
 const GameIcon = styled.div`
   width: 120px;
   height: 120px;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  // background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -223,17 +251,26 @@ const GameTags = styled.div`
 `;
 
 const Tag = styled.span`
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
   padding: 4px 10px;
   font-size: 12px;
   color: #b1bad3;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #97B588;
 `;
 
 const DescriptionText = styled.p`
-  color: #e5e7eb;
+  color: #97B588;
   font-size: 14px;
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.5;
   margin: 8px 0;
 `;
 
@@ -256,7 +293,7 @@ const GameStatsAccordion = ({
         if (currentData.length === 0) {
             return (
                 <tr>
-                    <td colSpan="6" style={{ textAlign: "center", padding: "40px", color: "#b1bad3" }}>
+                    <td colSpan="6" style={{ textAlign: "center", padding: "40px", color: "#9FB87F" }}>
                         No data available
                     </td>
                 </tr>
@@ -274,7 +311,7 @@ const GameStatsAccordion = ({
                         {row.user}
                     </UserCell>
                 </td>
-                <td style={{ color: "#b1bad3" }}>{row.date}</td>
+                <td style={{ color: "#97B588" }}>{row.date}</td>
                 <td>
                     <AmountWithIcon>
                         {row.bet}
@@ -297,15 +334,18 @@ const GameStatsAccordion = ({
             return (
                 <DescriptionContainer>
                     <DescriptionHeader>
-                        <GameIcon>{gameIcon}</GameIcon>
+                        <div className="game game-preview">
+                          <img src={gameIcon} className="image-card" />
+                        </div>
                         <GameInfo>
                             <GameTags>
                                 {description.tags?.map((tag, index) => (
                                     <Tag key={index}>{tag}</Tag>
                                 ))}
                             </GameTags>
+                            {description.title && <h2 className="text-2xl text-[#7AC753] uppercase font-bold mb-2">{description.title}</h2>}
                             {description.paragraphs?.map((paragraph, index) => (
-                                <DescriptionText key={index}>{paragraph}</DescriptionText>
+                              <DescriptionText key={index}>{paragraph}</DescriptionText>
                             ))}
                         </GameInfo>
                     </DescriptionHeader>
@@ -336,17 +376,22 @@ const GameStatsAccordion = ({
         <AccordionContainer>
             <AccordionHeader onClick={() => setIsOpen(!isOpen)}>
                 <HeaderLeft>
-                    <GameTitle>
-                        {gameName}
+                    <GameTitle className="flex gap-2 items-center">
+                        <div className="logo-section">
+                            <img src={IMAGES.fullLogo} alt="logo"/>
+                        </div>
+                        {/* {gameName} */}
                         <GameSubtitle>{gameSubtitle}</GameSubtitle>
                     </GameTitle>
-                    <StarIcon>⭐</StarIcon>
+                    <StarIcon>
+                      <img src={IMAGES.Star_Outline} alt="star" />
+                    </StarIcon>
                 </HeaderLeft>
                 <HeaderRight>
-                    <MaxWinBadge>
+                    {/* <MaxWinBadge>
                         <TrophyIcon>🏆</TrophyIcon>
                         {maxWin} {maxWinUser}
-                    </MaxWinBadge>
+                    </MaxWinBadge> */}
                     <ArrowIcon $isOpen={isOpen}>
                         {isOpen ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                     </ArrowIcon>
