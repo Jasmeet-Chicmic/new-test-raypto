@@ -383,7 +383,9 @@ const GameStatsAccordion = ({
                         {/* {gameName} */}
                         <GameSubtitle>{gameSubtitle}</GameSubtitle>
                     </GameTitle>
-                    <StarIcon>⭐</StarIcon>
+                    <StarIcon>
+                      <img src={IMAGES.Star_Outline} alt="star" />
+                    </StarIcon>
                 </HeaderLeft>
                 <HeaderRight>
                     {/* <MaxWinBadge>

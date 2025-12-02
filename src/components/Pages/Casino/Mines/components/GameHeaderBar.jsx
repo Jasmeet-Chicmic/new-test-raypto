@@ -90,8 +90,12 @@ const StyledGameHeaderBar = styled.div`
 const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick }) => {
     return (
         <StyledGameHeaderBar className="game-headerbar mt-0">
-            <div className="logo-section">
+            {/* <div className="logo-section">
                 <img src={IMAGES.fullLogo} alt="logo"/>
+            </div> */}
+            <div className="fairness flex gap-2 py-2 px-3">
+              <img src={IMAGES.MyBets} alt="logo"/>
+              Fairness
             </div>
 
             <div className="actions-section">
