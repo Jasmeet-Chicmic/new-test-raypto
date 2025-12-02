@@ -125,13 +125,13 @@ export const MINES_GAME_STATE_CONFIG = {
 
   description: {
     tags: ["Edge: 1.00%", "Mines", "Provably Fair", "Raypto Originals"],
-    title:"Mine",
+    title:"Mines",
     paragraphs: [
-      "Mines is a Raypto Original casino game and is a simple game of chance with easy-to-understand betting mechanics for players to bet Bitcoin and other supported cryptocurrencies on the Raypto casino.",
-      "Take your gambling further with our highly customisable settings for both single play and auto-betting.",
-      "With so many different configurations available, you can be assured that Mines caters for any type of crypto casino player!",
-      "Unlike other dice games such as Craps or Sic Bo, Mines on Raypto.com is a virtual game of strategy and luck that is very easy to pick up.",
-      "With betting games like mines online, the concept is simple and the possibilities are endless with a variety of betting options available to players to help manage their bankroll and implement mine betting strategies to their gameplay.",
+      "Mines is a flagship Raypto Original casino game that combines fast-paced gameplay with straightforward betting mechanics, allowing players to wager Bitcoin and other supported cryptocurrencies with ease.",
+      "Enhance your gambling experience through an extensive range of customizable settings designed for both manual single-round play and automated betting modes.",
+      "With a wide selection of configuration options available, Mines is built to suit every style of crypto casino player — from beginners exploring strategies to seasoned bettors chasing big wins.",
+      "Unlike classic dice games like Craps or Sic Bo, Mines on Raypto.com offers a virtual blend of luck and strategy that’s incredibly simple to understand and instantly engaging.",
+      "As one of the most exciting mining-themed betting games online, Mines delivers unlimited possibilities, providing players with versatile betting tools to manage their bankroll, develop mine-based strategies, and level up their gameplay."
     ],
   },
 };

@@ -181,14 +181,14 @@ const RankBadge = styled.div`
   width: 32px;
   height: 32px;
   background: ${(props) => {
-        if (props.$rank === 1) return "linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)";
-        if (props.$rank === 2) return "linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%)";
-        if (props.$rank === 3) return "linear-gradient(135deg, #cd7f32 0%, #e8a87c 100%)";
-        return "rgba(255, 255, 255, 0.1)";
-    }};
+      if (props.$rank === 1) return "rgba(122, 199, 83, 0.5)";
+      if (props.$rank === 2) return "rgba(122, 199, 83, 0.5)";
+      if (props.$rank === 3) return "rgba(122, 199, 83, 0.5)";
+      return "rgba(122, 199, 83, 0.5)";
+  }};
   border-radius: 6px;
   font-weight: 600;
-  color: ${(props) => (props.$rank <= 3 ? "#000000" : "#ffffff")};
+  color: ${(props) => (props.$rank <= 3 ? "#ffffff" : "#ffffff")};
   font-size: 14px;
 `;
 
@@ -334,7 +334,7 @@ const GameStatsAccordion = ({
             return (
                 <DescriptionContainer>
                     <DescriptionHeader>
-                        <div className="game">
+                        <div className="game game-preview">
                           <img src={gameIcon} className="image-card" />
                         </div>
                         <GameInfo>
@@ -343,7 +343,7 @@ const GameStatsAccordion = ({
                                     <Tag key={index}>{tag}</Tag>
                                 ))}
                             </GameTags>
-                            {description.title && <h2>{description.title}</h2>}
+                            {description.title && <h2 className="text-2xl text-[#7AC753] uppercase font-bold mb-2">{description.title}</h2>}
                             {description.paragraphs?.map((paragraph, index) => (
                               <DescriptionText key={index}>{paragraph}</DescriptionText>
                             ))}
