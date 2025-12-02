@@ -29,6 +29,7 @@ import {
   GAME_RESULT,
   AUTO_GAME_STATUS,
   SOCKET_EVENTS,
+  MINES_GAME_STATE_CONFIG,
 } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg } from "./Mines/svgs";
@@ -37,6 +38,7 @@ import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
 import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
+import GameStatsAccordion from "../../Common/GameStatsAccordion";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -1419,6 +1421,7 @@ const MinesGame = () => {
   };
 
   return (
+    <>
     <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
       <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
@@ -1487,6 +1490,9 @@ const MinesGame = () => {
           )}
         </div>
       </div>
+
+      
+
       <GameHeaderBar
         className="game-header-bar"
         onInfoClick={handleInfoClick}
@@ -1494,7 +1500,26 @@ const MinesGame = () => {
         onStatsClick={handleStatsClick}
         onSettingsClick={handleSettingsClick}
       />
+
+      
     </MinesWrapper>
+    {/* Game Statistics Accordion */}
+      <div className="max-w-[1200px] mx-auto px-4">
+        <GameStatsAccordion
+          gameName={MINES_GAME_STATE_CONFIG.gameName}
+          gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
+          maxWin={MINES_GAME_STATE_CONFIG.maxWin}
+          maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
+          gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
+          tabs={MINES_GAME_STATE_CONFIG.tabs}
+          data={MINES_GAME_STATE_CONFIG.data}
+          description={MINES_GAME_STATE_CONFIG.description}
+        />
+
+      </div>
+    </>
+
+
   );
 };
 

@@ -60,3 +60,75 @@ export const SOCKET_EVENTS = {
   USER_GAME_FINISHED: "userGameFinished",
 };
 
+// MINES_GAME_STATE_CONFIG.ts
+
+export const MINES_GAME_STATE_CONFIG = {
+  gameName: "Mines",
+  gameSubtitle: "Raypto Originals",
+  maxWin: "9,900.00x",
+  maxWinUser: "Viplove156",
+  gameIcon: "💎",
+
+  tabs: ["Big Wins", "Lucky Wins", "Challenges", "Description"],
+
+  data: {
+    "Big Wins": [
+      {
+        rank: 1,
+        user: "Hidden",
+        date: "November 21, 2025",
+        bet: "3956289.06250240",
+        multiplier: "1.50x",
+        payout: "5934433.59375360",
+      },
+      {
+        rank: 2,
+        user: "Hidden",
+        date: "November 21, 2025",
+        bet: "3956289.06250240",
+        multiplier: "1.50x",
+        payout: "5934433.59375360",
+      },
+      {
+        rank: 3,
+        user: "Hidden",
+        date: "November 13, 2025",
+        bet: "1803741.57303371",
+        multiplier: "2.00x",
+        payout: "3607483.14606742",
+      },
+    ],
+
+    "Lucky Wins": [
+      {
+        rank: 1,
+        user: "Hidden",
+        date: "November 20, 2025",
+        bet: "1000.00",
+        multiplier: "24.75x",
+        payout: "24750.00",
+      },
+      {
+        rank: 2,
+        user: "Hidden",
+        date: "November 19, 2025",
+        bet: "500.00",
+        multiplier: "18.50x",
+        payout: "9250.00",
+      },
+    ],
+
+    Challenges: [],
+  },
+
+  description: {
+    tags: ["Edge: 1.00%", "Mines", "Provably Fair", "Raypto Originals"],
+    paragraphs: [
+      "Mines is a Raypto Original casino game and is a simple game of chance with easy-to-understand betting mechanics for players to bet Bitcoin and other supported cryptocurrencies on the Raypto casino.",
+      "Take your gambling further with our highly customisable settings for both single play and auto-betting.",
+      "With so many different configurations available, you can be assured that Mines caters for any type of crypto casino player!",
+      "Unlike other dice games such as Craps or Sic Bo, Mines on Raypto.com is a virtual game of strategy and luck that is very easy to pick up.",
+      "With betting games like mines online, the concept is simple and the possibilities are endless with a variety of betting options available to players to help manage their bankroll and implement mine betting strategies to their gameplay.",
+    ],
+  },
+};
