@@ -43,11 +43,26 @@ const KenoGame = () => {
   const [difficulty, setDifficulty] = useState("medium");
   const [activeTab, setActiveTab] = useState("manual");
 
+  // Auto mode state
+  const [autoBetCount, setAutoBetCount] = useState(0);
+  const [isAutoBetting, setIsAutoBetting] = useState(false);
+  const [onWinP, setOnWinP] = useState(0);
+  const [onLossP, setOnLossP] = useState(0);
+  const [stopProfitA, setStopProfitA] = useState(0);
+  const [stopLossA, setStopLossA] = useState(0);
+  const [profitA, setProfitA] = useState(0);
+  const [lossA, setLossA] = useState(0);
+  const [currency, setCurrency] = useState("BTC");
+
   const drawIntervalRef = useRef(null);
   const awardIntervalRef = useRef(null);
   const pickAudioRef = useRef(null);
   const matchAudioRef = useRef(null);
   const creditAudioRef = useRef(null);
+  const autoBetTimerRef = useRef(null);
+  const autoRoundsRef = useRef(0);
+  const isAutoModeActiveRef = useRef(false);
+  const handlePlaceBetRef = useRef(null);
 
   useEffect(() => {
     if (typeof Audio !== "undefined") {
@@ -166,14 +181,121 @@ const KenoGame = () => {
     [playSound, updateMessage]
   );
 
+  const stopAutoBet = useCallback(() => {
+    isAutoModeActiveRef.current = false;
+    setIsAutoBetting(false);
+    if (autoBetTimerRef.current) {
+      clearTimeout(autoBetTimerRef.current);
+      autoBetTimerRef.current = null;
+    }
+    setProfitA(0);
+    setLossA(0);
+    autoRoundsRef.current = 0;
+  }, []);
+
+  const handleAutoModeResult = useCallback((didWin, payout) => {
+    if (!isAutoModeActiveRef.current) return;
+
+    // Update profit/loss tracking and check stop conditions
+    let shouldStop = false;
+
+    if (didWin) {
+      setProfitA((prev) => {
+        const next = prev + payout;
+        if (stopProfitA > 0 && next >= stopProfitA) {
+          shouldStop = true;
+          return 0; // Reset
+        }
+        return next;
+      });
+    } else {
+      setLossA((prev) => {
+        const next = prev + betAmount;
+        if (stopLossA > 0 && next >= stopLossA) {
+          shouldStop = true;
+          return 0; // Reset
+        }
+        return next;
+      });
+    }
+
+    if (shouldStop) {
+      setTimeout(() => stopAutoBet(), 100);
+      return;
+    }
+
+    // Adjust bet amount based on On Win/On Loss
+    if (didWin && onWinP > 0) {
+      setBetAmount((prev) => {
+        const increase = (prev * onWinP) / 100;
+        return parseFloat((prev + increase).toFixed(8));
+      });
+    } else if (!didWin && onLossP > 0) {
+      setBetAmount((prev) => {
+        const increase = (prev * onLossP) / 100;
+        return parseFloat((prev + increase).toFixed(8));
+      });
+    }
+
+    // Check if we should continue (only if not infinity)
+    if (autoRoundsRef.current !== Infinity && autoRoundsRef.current > 0) {
+      autoRoundsRef.current -= 1;
+      setAutoBetCount(autoRoundsRef.current); // Update displayed count
+      if (autoRoundsRef.current === 0) {
+        setTimeout(() => stopAutoBet(), 100);
+        return;
+      }
+    }
+
+    // Schedule next bet after animation completes
+    autoBetTimerRef.current = setTimeout(() => {
+      if (isAutoModeActiveRef.current && handlePlaceBetRef.current) {
+        handlePlaceBetRef.current(true);
+      }
+    }, 1500); // Wait for animation to complete
+  }, [stopProfitA, stopLossA, onWinP, onLossP, betAmount, stopAutoBet]);
+
+  const startAutoBet = useCallback(() => {
+    if (isAutoModeActiveRef.current) {
+      // Already running, do nothing
+      return;
+    }
+
+    if (!betAmount || betAmount <= 0) {
+      updateMessage("Enter a valid wager.");
+      return;
+    }
+    if (credits < betAmount) {
+      updateMessage("Not enough credits.");
+      return;
+    }
+
+    isAutoModeActiveRef.current = true;
+    setIsAutoBetting(true);
+    autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount; // 0 means infinity
+    setProfitA(0);
+    setLossA(0);
+    slowPlay(true); // Start the first bet
+  }, [autoBetCount, betAmount, credits, updateMessage]);
+
+
   const finalizeRound = useCallback(
-    (drawn) => {
+    (drawn, isAutoMode = false) => {
       setIsDrawing(false);
       updateMessage("Game Over. Push Play to Draw Again.");
       const matchCount = selectedNumbers.filter((value) => drawn.includes(value)).length;
+      const payoutRow = PAYTABLE[selectedNumbers.length];
+      const payout = payoutRow ? payoutRow[matchCount] : 0;
+      const didWin = payout > 0;
+
       awardCredit(selectedNumbers.length, matchCount);
+
+      // Handle auto mode logic
+      if (isAutoMode) {
+        handleAutoModeResult(didWin, payout);
+      }
     },
-    [awardCredit, selectedNumbers, updateMessage]
+    [awardCredit, selectedNumbers, updateMessage, handleAutoModeResult]
   );
 
   const quickPlay = useCallback(() => {
@@ -191,10 +313,14 @@ const KenoGame = () => {
     finalizeRound(drawn);
   }, [clearDrawing, credits, finalizeRound, isDrawing, updateMessage, useCredit]);
 
-  const slowPlay = useCallback(() => {
+  const slowPlay = useCallback((isAutoMode = false) => {
     if (isDrawing) return;
     if (credits < 1) {
-      updateMessage("Not enough credits. Restart game to play again.");
+      if (isAutoMode) {
+        stopAutoBet();
+      } else {
+        updateMessage("Not enough credits. Restart game to play again.");
+      }
       return;
     }
 
@@ -222,7 +348,7 @@ const KenoGame = () => {
       if (counter >= DRAW_COUNT) {
         clearInterval(drawIntervalRef.current);
         drawIntervalRef.current = null;
-        finalizeRound(picks);
+        finalizeRound(picks, isAutoMode);
       }
     }, 750);
   }, [
@@ -234,11 +360,17 @@ const KenoGame = () => {
     selectedNumbers,
     updateMessage,
     useCredit,
+    stopAutoBet,
   ]);
 
   const handlePayoutsToggle = useCallback(() => {
     setShowPayouts((prev) => !prev);
   }, []);
+
+  // Store slowPlay in ref to avoid circular dependency
+  useEffect(() => {
+    handlePlaceBetRef.current = slowPlay;
+  }, [slowPlay]);
 
   useEffect(() => {
     return () => {
@@ -247,6 +379,9 @@ const KenoGame = () => {
       }
       if (awardIntervalRef.current) {
         clearInterval(awardIntervalRef.current);
+      }
+      if (autoBetTimerRef.current) {
+        clearTimeout(autoBetTimerRef.current);
       }
     };
   }, []);
@@ -311,16 +446,34 @@ const KenoGame = () => {
                 <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
                   <KenoBetPanel
                     activeTab={activeTab}
-                    onTabChange={setActiveTab}
+                    onTabChange={(tab) => {
+                      setActiveTab(tab);
+                      if (tab === "manual" && isAutoModeActiveRef.current) {
+                        stopAutoBet(); // Stop auto bet if switching to manual
+                      }
+                    }}
                     betAmount={betAmount}
                     onBetAmountChange={setBetAmount}
                     difficulty={difficulty}
                     onDifficultyChange={setDifficulty}
                     onRandomPick={handleRandomPick}
                     onClearTable={clearSelection}
-                    onBet={slowPlay}
+                    onBet={activeTab === "auto" ? (isAutoBetting ? stopAutoBet : startAutoBet) : slowPlay}
                     disabled={isDrawing}
                     maxWin={1000000}
+                    autoBetCount={autoBetCount}
+                    onAutoBetCountChange={setAutoBetCount}
+                    onWinP={onWinP}
+                    onOnWinPChange={setOnWinP}
+                    onLossP={onLossP}
+                    onOnLossPChange={setOnLossP}
+                    stopProfitA={stopProfitA}
+                    onStopProfitAChange={setStopProfitA}
+                    stopLossA={stopLossA}
+                    onStopLossAChange={setStopLossA}
+                    currency={currency}
+                    onCurrencyChange={setCurrency}
+                    isAutoBetting={isAutoBetting}
                   />
                 </div>
 
@@ -346,50 +499,50 @@ const KenoGame = () => {
                     </div>
                     <div className="kero-sidebox">
                       {/* Drawn Numbers Display */}
-                        <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
-                          <div className={styles.drawnNumbersTrack}>
-                            {drawnNumbers.map((num, index) => {
-                              const isLatest = index === drawnNumbers.length - 1;
-                              const isSelected = selectedNumbers.includes(num);
-                              return (
-                                <div
-                                  key={`${num}-${index}`}
-                                  className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
-                                >
-                                  <div className="insidedrawnNumber drawn-inner">
-                                    {num}
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div> 
-                    </div>
-                  </div>
-
-                  <div className="kero-cashout w-full lg:p-8 p-4">
-                      <div className={styles.payoutDisplay}>
-                        <div className={styles.payoutRow}>
-                          {[0, 1, 2, 3, 4].map((hits) => {
-                            const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
-                            const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
+                      <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
+                        <div className={styles.drawnNumbersTrack}>
+                          {drawnNumbers.map((num, index) => {
+                            const isLatest = index === drawnNumbers.length - 1;
+                            const isSelected = selectedNumbers.includes(num);
                             return (
-                              <div key={hits} className={styles.payoutCard}>
-                                <div className={styles.payoutValue}>{multiplier}x</div>
+                              <div
+                                key={`${num}-${index}`}
+                                className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
+                              >
+                                <div className="insidedrawnNumber drawn-inner">
+                                  {num}
+                                </div>
                               </div>
                             );
                           })}
                         </div>
-                        <div className="px-4 py-2 hitbg">
-                            {[0, 1, 2, 3, 4].map((hits) => (
-                              <div key={hits} className={styles.hitCard}>
-                                <span>{hits}x</span>
-                              </div>
-                            ))}
-                        </div>
                       </div>
+                    </div>
                   </div>
-                  
+
+                  <div className="kero-cashout w-full lg:p-8 p-4">
+                    <div className={styles.payoutDisplay}>
+                      <div className={styles.payoutRow}>
+                        {[0, 1, 2, 3, 4].map((hits) => {
+                          const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
+                          const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
+                          return (
+                            <div key={hits} className={styles.payoutCard}>
+                              <div className={styles.payoutValue}>{multiplier}x</div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="px-4 py-2 hitbg">
+                        {[0, 1, 2, 3, 4].map((hits) => (
+                          <div key={hits} className={styles.hitCard}>
+                            <span>{hits}x</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
