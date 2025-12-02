@@ -354,9 +354,9 @@ const KenoGame = () => {
                               return (
                                 <div
                                   key={`${num}-${index}`}
-                                  className={`${styles.drawnNumber} drawnumber ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
+                                  className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
                                 >
-                                  <div className="insidedrawnNumber">
+                                  <div className="insidedrawnNumber drawn-inner">
                                     {num}
                                   </div>
                                 </div>

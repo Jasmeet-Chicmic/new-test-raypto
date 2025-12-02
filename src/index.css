@@ -2724,17 +2724,119 @@ input[type=number]::-webkit-outer-spin-button {
 .kero-sidebox{
   width: inherit;
 } */
-@keyframes simpleDrop { 
-  0% { 
+@keyframes singleStepDrop {
+   0% { 
     top: -100%; 
   }
   60% {  
     top: calc(100% - 20% - 25px); 
   }
   65% {  
-    top: calc(100% - 40% - 25px); 
+    top: calc(100% - 30% - 55px); 
   }
   100% {  
-    top: calc(100% - 13% - 25px); 
+    top: calc(100% - 13% - 30px); 
   }
 }
+.drawnumber {
+    position: absolute;
+    left: 0px;
+    right: 0;
+    margin: auto;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    top: -100%; /* Start outside */
+    border-radius: 50%;
+    animation: singleStepDrop 1.2s 2 forwards ease-in;
+}
+.drawn-1{
+  animation-delay: 0s;
+  transform: translateY(0); 
+}
+.drawn-2 {
+  animation-delay: 1.5s;
+  transform: translateY(calc(-1 * 70%)); 
+}
+.drawn-3 {
+  animation-delay: 3.0s;
+  transform: translateY(calc(-2 * 70%));
+}
+.drawn-4 {
+  animation-delay: 4.5s;
+  transform: translateY(calc(-3 * 70%));
+}
+.drawn-5 {
+  animation-delay: 6.0s;
+  transform: translateY(calc(-4 * 70%));
+}
+.drawn-6 {
+  animation-delay: 7.5s;
+  transform: translateY(calc(-5 * 70%));
+}
+.drawn-7 {
+  animation-delay: 9.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-8 {
+  animation-delay: 10.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-9 {
+  animation-delay: 12.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-10 {
+  animation-delay: 13.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-1{
+  animation-delay: 0s;
+  transform: translateY(0); 
+}
+.drawn-2 {
+  animation-delay: 1.5s;
+  transform: translateY(calc(-1 * 70%)); 
+}
+.drawn-3 {
+  animation-delay: 3.0s;
+  transform: translateY(calc(-2 * 70%));
+}
+.drawn-4 {
+  animation-delay: 4.5s;
+  transform: translateY(calc(-3 * 70%));
+}
+.drawn-5 {
+  animation-delay: 6.0s;
+  transform: translateY(calc(-4 * 70%));
+}
+.drawn-6 {
+  animation-delay: 7.5s;
+  transform: translateY(calc(-5 * 70%));
+}
+.drawn-7 {
+  animation-delay: 9.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-8 {
+  animation-delay: 10.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-9 {
+  animation-delay: 12.0s;
+  transform: translateY(calc(-6 * 70%));
+}
+.drawn-10 {
+  animation-delay: 13.5s;
+  transform: translateY(calc(-6 * 70%));
+}
+/* .drawn::after {
+  content: attr(data-number);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 2.5vmin;
+  color: #333;
+} */
