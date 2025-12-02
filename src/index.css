@@ -2244,7 +2244,6 @@ body:has(.notifications-panel)::after{
     border-top: none;
 }
 .mine-game-boxes button{
-  /* background: rgba(22, 21, 23, 0.5); */
   border-radius: 13px;
   transition: all 0.2s ease;
 }
@@ -2261,7 +2260,6 @@ body:has(.notifications-panel)::after{
   border: none;
 }
 .mine-game-boxes button .mine {
-    /* background: red; */
     padding: 0px;
 }
 .game-settings .tab-switcher{
@@ -2346,9 +2344,6 @@ body:has(.notifications-panel)::after{
     font-weight: 600;
 }
 .multiple-bx {
-    /* position: absolute; */
-    /* top: 0px; */
-    /* right: 0px; */
     height: 100%;
 }
 .multiple-bx button {
