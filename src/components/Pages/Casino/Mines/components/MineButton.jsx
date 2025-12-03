@@ -4,7 +4,7 @@ import { BombSvg, ExpolitionBombSvg, JewlSvg } from "../svgs";
 import IMAGES from "../../../../../assets/images";
 
 const buttonBaseClass =
-  "w-full h-full rounded-lg aspect-square transition-all duration-200 flex items-center justify-center";
+  "w-full h-full rounded-lg aspect-square transition-all duration-200 flex items-center justify-center focus:outline-none";
 
 const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) => {
   const handleClick = () => {
