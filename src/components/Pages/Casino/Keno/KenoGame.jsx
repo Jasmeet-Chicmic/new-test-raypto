@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { AnimatePresence, motion } from "framer-motion";
 import styles from "./KenoGame.module.css";
 import { PAYOUT_COLUMNS, PAYOUT_ROWS, PAYTABLE } from "./paytable";
 import clickSound from "@/assets/sounds/keno/click.wav";
@@ -650,20 +651,35 @@ const KenoGame = () => {
                       {/* Drawn Numbers Display */}
                       <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
                         <div className={styles.drawnNumbersTrack}>
-                          {drawnNumbers.map((num, index) => {
-                            const isLatest = index === drawnNumbers.length - 1;
-                            const isSelected = selectedNumbers.includes(num);
-                            return (
-                              <div
-                                key={`${num} -${index} `}
-                                className={`${styles.drawnNumber} drawnumber drawn - ${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""} `}
-                              >
-                                <div className="insidedrawnNumber drawn-inner">
-                                  {num}
-                                </div>
-                              </div>
-                            );
-                          })}
+                          <AnimatePresence initial={false}>
+                            {drawnNumbers.map((num, index) => {
+                              const isLatest = index === drawnNumbers.length - 1;
+                              const isSelected = selectedNumbers.includes(num);
+                              return (
+                                <motion.div
+                                  key={`${num}-${index}`}
+                                  className={`${styles.drawnNumber} drawnumber drawn - ${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""} `}
+                                  initial={{ y: -120, opacity: 0, scale: 0.85 }}
+                                  animate={{
+                                    y: [-120, 0, -18, 0],
+                                    opacity: 1,
+                                    scale: 1,
+                                  }}
+                                  exit={{ y: 80, opacity: 0, scale: 0.8 }}
+                                  transition={{
+                                    duration: 0.6,
+                                    times: [0, 0.7, 0.85, 1],
+                                    ease: "easeOut",
+                                  }}
+                                  layout
+                                >
+                                  <div className="insidedrawnNumber drawn-inner">
+                                    {num}
+                                  </div>
+                                </motion.div>
+                              );
+                            })}
+                          </AnimatePresence>
                         </div>
                       </div>
                     </div>

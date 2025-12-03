@@ -2805,7 +2805,7 @@ input[type=number]::-webkit-outer-spin-button {
     top: calc(87% - 0px); 
   }
 } 
-.drawnumber {
+/* .drawnumber {
     position: absolute;
     left: 0px;
     right: 0;
@@ -2891,7 +2891,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .drawn-25 { 
   transform: translateY(calc(-24 * 100%));
-} 
+}  */
 @media screen and (min-width:1025px) and (max-width:1440px) {
   #tidio-chat {
       bottom: 0 !important;
