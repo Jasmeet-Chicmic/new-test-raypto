@@ -63,6 +63,7 @@ import MinesGame from "./components/Pages/Casino/MinesGame";
 import KenoGame from "./components/Pages/Casino/Keno/KenoGame";
 import Dice from "./components/Pages/Casino/Dice";
 import Limbo from "./components/Pages/Casino/Limbo";
+import Tower from "./components/Pages/Casino/Tower/Tower";
 import ChatBox from "./components/home/ChatBox/ChatBox";
 import { setChatBoxOpen } from "./store/slices/uiSlice";
 import CasinoNavigationLayout from "./components/Pages/Casino/CasinoNavigationLayout";
@@ -103,6 +104,7 @@ const routesContentLayout = [
   { path: "/games/casino/keno", component: KenoGame },
   { path: "/games/casino/dice", component: Dice },
   { path: "/games/casino/limbo", component: Limbo },
+  { path: "/games/casino/tower", component: Tower },
   { path: "/raypto-originals", component: AKOriginals },
   { path: "/blackjack", component: AKOriginals /*component: Blackjack*/ },
   { path: "/bonus-battles", component: AKOriginals/*component: BonusBattles*/ },
@@ -166,107 +168,107 @@ const ContentLayoutWrapper = ({ isTabletScreen }) => (
 
 function App() {
   const dispatch = useAppDispatch();
-  const { isTabletScreen, isChatBoxOpen  } = useAppSelector((state) => state.ui);
+  const { isTabletScreen, isChatBoxOpen } = useAppSelector((state) => state.ui);
 
   return (
     <BrowserRouter>
       <AppKitProvider>
-         <SocketProvider>
-        <ScrollToTop />
-        <div className="bg-animation">
-          <div class="circle circle1"></div>
-          <div class="circle circle2"></div>
-        </div>
-        <SideBar className="main-sidebar"/>
-        <PageLayout className="main-page-layout">
-          <NavBar className="main-navigation-bar" />
-          <Routes>
-            {routesSportsLayout.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={
-                  <SportsContentLayout isTabletScreen={isTabletScreen}>
-                    <route.component />
-                  </SportsContentLayout>
-                }
-              />
-            ))}
-          </Routes>
+        <SocketProvider>
+          <ScrollToTop />
+          <div className="bg-animation">
+            <div class="circle circle1"></div>
+            <div class="circle circle2"></div>
+          </div>
+          <SideBar className="main-sidebar" />
+          <PageLayout className="main-page-layout">
+            <NavBar className="main-navigation-bar" />
+            <Routes>
+              {routesSportsLayout.map((route) => (
+                <Route
+                  key={route.path}
+                  path={route.path}
+                  element={
+                    <SportsContentLayout isTabletScreen={isTabletScreen}>
+                      <route.component />
+                    </SportsContentLayout>
+                  }
+                />
+              ))}
+            </Routes>
 
-          <Routes>
-            <Route
-              element={<ContentLayoutWrapper isTabletScreen={isTabletScreen} />}
-            >
-              <Route element={<CasinoNavigationLayout />}>
-                {casinoNavigationRoutes.map((route) => (
+            <Routes>
+              <Route
+                element={<ContentLayoutWrapper isTabletScreen={isTabletScreen} />}
+              >
+                <Route element={<CasinoNavigationLayout />}>
+                  {casinoNavigationRoutes.map((route) => (
+                    <Route
+                      key={route.path}
+                      path={route.path}
+                      element={<route.component />
+                      }
+                    />
+                  ))}
+                </Route>
+                {standardContentRoutes.map((route) => (
                   <Route
                     key={route.path}
                     path={route.path}
-                    element={<route.component />
-                    }
+                    element={<route.component />}
                   />
                 ))}
               </Route>
-              {standardContentRoutes.map((route) => (
+            </Routes>
+
+            <Routes>
+              {routesBets.map((route) => (
                 <Route
                   key={route.path}
                   path={route.path}
                   element={<route.component />}
                 />
               ))}
-            </Route>
-          </Routes>
+            </Routes>
 
-          <Routes>
-            {routesBets.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={<route.component />}
-              />
-            ))}
-          </Routes>
-
-          <Routes>
-            {routesAccountLayout.map((route) => (
-              <Route
-                key={route.path}
-                path={route.path}
-                element={
-                  <ContentLayout isTabletScreen={isTabletScreen}>
-                    <ProtectedRoute>
-                      <AccountPageLayout>
-                        <route.component />
-                      </AccountPageLayout>
-                    </ProtectedRoute>
-                  </ContentLayout>
-                }
-              />
-            ))}
-          </Routes>
-          {/* {!isTabletScreen && <SupportButton />} */}
+            <Routes>
+              {routesAccountLayout.map((route) => (
+                <Route
+                  key={route.path}
+                  path={route.path}
+                  element={
+                    <ContentLayout isTabletScreen={isTabletScreen}>
+                      <ProtectedRoute>
+                        <AccountPageLayout>
+                          <route.component />
+                        </AccountPageLayout>
+                      </ProtectedRoute>
+                    </ContentLayout>
+                  }
+                />
+              ))}
+            </Routes>
+            {/* {!isTabletScreen && <SupportButton />} */}
             {/* <ChatBox
             className="chat-box-modal"
           isChatBox={isChatBoxOpen}
           setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
         /> */}
-        <ToastContainer
-          position="top-right"
-          autoClose={3000}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          className="custom-toast"
-          theme="dark"
-          limit={TOAST_CONFIG.TOAST_LIMIT}
-        />
-        </PageLayout>
-      </SocketProvider>
+            <ToastContainer
+              position="top-right"
+              autoClose={3000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              className="custom-toast"
+              theme="dark"
+              limit={TOAST_CONFIG.TOAST_LIMIT}
+            />
+          </PageLayout>
+        </SocketProvider>
       </AppKitProvider>
     </BrowserRouter>
   );

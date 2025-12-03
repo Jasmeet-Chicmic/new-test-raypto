@@ -5,6 +5,7 @@ import LimboGame from "./LimboGame";
 import LimboBetPanel from "./LimboBetPanel";
 import styles from "./Limbo.module.css";
 import { GameHeaderBar } from "../Mines/components";
+import useSocket from "../../../../context/SocketContext";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -12,7 +13,39 @@ const DEFAULT_TARGET = 2;
 const MIN_MULTIPLIER = 1.01;
 const MAX_MULTIPLIER = 100;
 const MAX_HISTORY = 12;
-const HOUSE_EDGE = 0.01; // 1% house edge
+
+// Socket event names
+const SOCKET_EVENTS = {
+  LIMBO_START_MANUAL: "limboStartManual",
+  LIMBO_START_AUTO: "limboStartAuto",
+  LIMBO_AUTO_GAME_STOPPED: "limboAutoGameStopped",
+  LIMBO_AUTO_GAME_UPDATED: "limboAutoGameUpdated",
+  LIMBO_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
+};
+
+// Action constants
+const ON_WIN_ACTIONS = {
+  RESET: 1,
+  INCREASE: 2,
+};
+
+const ON_LOSS_ACTIONS = {
+  RESET: 1,
+  INCREASE: 2,
+};
+
+const AUTO_GAME_STATUS = {
+  PENDING: 1,
+  IN_PROGRESS: 2,
+  FINISHED: 3,
+  STOPPED: 4,
+  WALLET_RAN_OUT: 5,
+};
+
+const GAME_RESULT = {
+  LOSS: 1,
+  CASHED_OUT: 2,
+};
 
 const GamePhase = {
   BET: "bet",
@@ -29,29 +62,22 @@ const createId = () => {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 };
 
-const rollMultiplier = () => {
-  const crashFactor = -Math.log(1 - Math.random());
-  const scaled = 1 + crashFactor * 1.4;
-  return parseFloat(Math.min(scaled, MAX_MULTIPLIER).toFixed(2));
-};
-
 // Calculate win chance based on target multiplier
 const calculateWinChance = (targetMultiplier) => {
-  // Win chance = 100 / targetMultiplier
   if (!targetMultiplier || targetMultiplier <= 0) return 0;
   return 100 / targetMultiplier;
 };
 
 // Calculate target multiplier from win chance
 const calculateTargetMultiplier = (winChance) => {
-  // winChance = 100 / targetMultiplier
-  // Solve for targetMultiplier: targetMultiplier = 100 / winChance
   if (!winChance || winChance <= 0) return MIN_MULTIPLIER;
   const calculated = 100 / winChance;
   return clamp(calculated, MIN_MULTIPLIER, MAX_MULTIPLIER);
 };
 
 const Limbo = () => {
+  const { socket } = useSocket();
+
   const [balance, setBalance] = useState(STARTING_BALANCE);
   const [betAmount, setBetAmount] = useState(DEFAULT_BET);
   const [targetMultiplier, setTargetMultiplier] = useState(DEFAULT_TARGET);
@@ -60,7 +86,7 @@ const Limbo = () => {
   const [history, setHistory] = useState([]);
   const [activeTab, setActiveTab] = useState("manual");
   const [previousResult, setPreviousResult] = useState(null);
-  
+
   // Auto mode state
   const [autoBetCount, setAutoBetCount] = useState(0);
   const [stopProfitA, setStopProfitA] = useState(0);
@@ -74,11 +100,10 @@ const Limbo = () => {
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
   const isAutoModeActiveRef = useRef(false);
-  const handlePlaceBetRef = useRef(null);
-  const isUpdatingFromWinChanceRef = useRef(false); // Prevent circular updates
+  const currentAutoGameIdRef = useRef(null);
+  const isUpdatingFromWinChanceRef = useRef(false);
 
   const winChance = useMemo(() => {
-    // If we're updating from Win Chance, don't recalculate
     if (isUpdatingFromWinChanceRef.current) {
       isUpdatingFromWinChanceRef.current = false;
       return calculateWinChance(targetMultiplier);
@@ -88,14 +113,8 @@ const Limbo = () => {
 
   const profitOnWin = useMemo(() => {
     if (!betAmount || betAmount <= 0 || !targetMultiplier) return 0;
-    // Profit = (betAmount * targetMultiplier) - betAmount
     return parseFloat((betAmount * targetMultiplier - betAmount).toFixed(2));
   }, [betAmount, targetMultiplier]);
-
-  const resetRound = useCallback(() => {
-    setResult(null);
-    setGamePhase(GamePhase.BET);
-  }, []);
 
   const handleTargetMultiplierChange = useCallback((value) => {
     const numValue = Number(value);
@@ -105,32 +124,50 @@ const Limbo = () => {
     }
     const clamped = clamp(numValue, MIN_MULTIPLIER, MAX_MULTIPLIER);
     setTargetMultiplier(clamped);
-    // Win Chance will automatically recalculate via useMemo
   }, []);
 
   const handleWinChanceChange = useCallback((value) => {
-    // Calculate target multiplier from win chance
     const winChanceValue = Number(value);
     if (isNaN(winChanceValue) || winChanceValue <= 0 || winChanceValue > 100) {
       return;
     }
-    
-    // Clamp win chance between 0.1% and 99%
+
     const clampedWinChance = clamp(winChanceValue, 0.1, 99);
     const newTargetMultiplier = calculateTargetMultiplier(clampedWinChance);
-    
-    // Update target multiplier - this will trigger winChance recalculation
-    // But we set the flag to prevent circular update
+
     isUpdatingFromWinChanceRef.current = true;
     setTargetMultiplier(newTargetMultiplier);
-    
-    // Reset flag after state update completes
+
     setTimeout(() => {
       isUpdatingFromWinChanceRef.current = false;
     }, 10);
   }, []);
 
   const stopAutoBet = useCallback(() => {
+    if (!socket || !currentAutoGameIdRef.current) {
+      isAutoModeActiveRef.current = false;
+      setIsAutoBetting(false);
+      if (autoBetTimerRef.current) {
+        clearTimeout(autoBetTimerRef.current);
+        autoBetTimerRef.current = null;
+      }
+      setProfitA(0);
+      setLossA(0);
+      autoRoundsRef.current = 0;
+      currentAutoGameIdRef.current = null;
+      return;
+    }
+
+    socket.emit(
+      SOCKET_EVENTS.LIMBO_AUTO_GAME_STOPPED,
+      { autoGameId: currentAutoGameIdRef.current },
+      (response) => {
+        if (response?.status) {
+          console.log("Auto game stopped successfully");
+        }
+      }
+    );
+
     isAutoModeActiveRef.current = false;
     setIsAutoBetting(false);
     if (autoBetTimerRef.current) {
@@ -140,140 +177,87 @@ const Limbo = () => {
     setProfitA(0);
     setLossA(0);
     autoRoundsRef.current = 0;
-  }, []);
+    currentAutoGameIdRef.current = null;
+  }, [socket]);
 
-  const handleAutoModeResult = useCallback((didWin, payout) => {
-    if (!isAutoModeActiveRef.current) return;
-
-    // Update profit/loss tracking and check stop conditions
-    let shouldStop = false;
-
-    if (didWin) {
-      setProfitA((prev) => {
-        const next = prev + payout;
-        if (stopProfitA > 0 && next >= stopProfitA) {
-          shouldStop = true;
-          return 0; // Reset
-        }
-        return next;
-      });
-    } else {
-      setLossA((prev) => {
-        const next = prev + betAmount;
-        if (stopLossA > 0 && next >= stopLossA) {
-          shouldStop = true;
-          return 0; // Reset
-        }
-        return next;
-      });
+  // Handle manual game
+  const handleManualBet = useCallback(() => {
+    if (!socket) {
+      toast.error("Socket connection not available");
+      return false;
     }
 
-    if (shouldStop) {
-      setTimeout(() => stopAutoBet(), 100);
-      return;
-    }
-
-    // Adjust bet amount based on On Win/On Loss
-    if (didWin && onWinP > 0) {
-      setBetAmount((prev) => {
-        const increase = (prev * onWinP) / 100;
-        return parseFloat((prev + increase).toFixed(8));
-      });
-    } else if (!didWin && onLossP > 0) {
-      setBetAmount((prev) => {
-        const increase = (prev * onLossP) / 100;
-        return parseFloat((prev + increase).toFixed(8));
-      });
-    }
-
-    // Check if we should continue (only if not infinity)
-    if (autoRoundsRef.current !== Infinity && autoRoundsRef.current > 0) {
-      autoRoundsRef.current -= 1;
-      setAutoBetCount(autoRoundsRef.current); // Update displayed count
-      if (autoRoundsRef.current === 0) {
-        setTimeout(() => stopAutoBet(), 100);
-        return;
-      }
-    }
-
-    // Schedule next bet after animation completes
-    autoBetTimerRef.current = setTimeout(() => {
-      if (isAutoModeActiveRef.current && handlePlaceBetRef.current) {
-        handlePlaceBetRef.current(true);
-      }
-    }, 1500); // Wait for animation to complete
-  }, [stopProfitA, stopLossA, onWinP, onLossP, betAmount, stopAutoBet]);
-
-  const placeBet = useCallback((isAutoMode = false) => {
     if (!betAmount || betAmount <= 0) {
-      if (!isAutoMode) {
-        toast.error("Enter a valid wager.");
-      } else {
-        stopAutoBet();
-      }
+      toast.error("Enter a valid wager.");
       return false;
     }
+
     if (betAmount > balance) {
-      if (!isAutoMode) {
-        toast.error("Insufficient balance.");
-      } else {
-        stopAutoBet();
-      }
+      toast.error("Insufficient balance.");
       return false;
     }
+
     if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
-      if (!isAutoMode) {
-        toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
-      } else {
-        stopAutoBet();
-      }
+      toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
       return false;
     }
 
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
 
-    const outcome = rollMultiplier();
-    const didWin = outcome >= targetMultiplier;
-    const payout = didWin ? parseFloat((betAmount * targetMultiplier).toFixed(2)) : 0;
+    const eventData = {
+      bet: betAmount,
+      higherThan: targetMultiplier,
+    };
 
-    setTimeout(() => {
-      setBalance((prev) => prev + payout);
-      const roundResult = {
-        multiplier: outcome,
-        didWin,
-        payout,
-        wager: betAmount,
-      };
-      setResult(roundResult);
-      setPreviousResult(outcome);
-      setGamePhase(GamePhase.RESULT);
-      setHistory((prev) => {
-        const entry = {
-          id: createId(),
-          multiplier: outcome,
-          didWin,
-        };
-        return [entry, ...prev].slice(0, MAX_HISTORY);
-      });
+    socket.emit(SOCKET_EVENTS.LIMBO_START_MANUAL, eventData, (response) => {
+      if (response?.status && response?.data) {
+        console.log(response, "limbo manual");
+        const { crashPoint, rewardAmount, rewardMultiplier } = response.data;
 
-      // Handle auto mode logic
-      if (isAutoMode) {
-        handleAutoModeResult(didWin, payout);
+        setTimeout(() => {
+          const didWin = rewardAmount > 0;
+          setBalance((prev) => prev + rewardAmount);
+
+          const roundResult = {
+            multiplier: crashPoint,
+            didWin,
+            payout: rewardAmount,
+            wager: betAmount,
+          };
+
+          setResult(roundResult);
+          setPreviousResult(crashPoint);
+          setGamePhase(GamePhase.RESULT);
+
+          setHistory((prev) => {
+            const entry = {
+              id: createId(),
+              multiplier: crashPoint,
+              didWin,
+            };
+            return [entry, ...prev].slice(0, MAX_HISTORY);
+          });
+        }, 900);
+      } else {
+        setBalance((prev) => prev + betAmount);
+        setGamePhase(GamePhase.BET);
+        toast.error(response?.message || "Game failed");
       }
-    }, 900);
+    });
 
     return true;
-  }, [balance, betAmount, targetMultiplier, handleAutoModeResult, stopAutoBet]);
+  }, [socket, betAmount, balance, targetMultiplier]);
 
-  // Store placeBet in ref to avoid circular dependency
-  useEffect(() => {
-    handlePlaceBetRef.current = placeBet;
-  }, [placeBet]);
-
+  // Start auto betting
   const startAutoBet = useCallback(() => {
     if (isAutoModeActiveRef.current) {
-      // Already running, do nothing
+      stopAutoBet();
+      return;
+    }
+
+    if (!socket) {
+      toast.error("Socket connection not available");
       return;
     }
 
@@ -281,39 +265,196 @@ const Limbo = () => {
       toast.error("Enter a valid wager.");
       return;
     }
+
     if (betAmount > balance) {
       toast.error("Insufficient balance.");
       return;
     }
 
-    isAutoModeActiveRef.current = true;
-    setIsAutoBetting(true);
-    autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount; // 0 means infinity
-    setProfitA(0);
-    setLossA(0);
-    placeBet(true); // Start the first bet
-  }, [autoBetCount, betAmount, balance, placeBet]);
+    if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
+      toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
+      return;
+    }
+
+    const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+    const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+    const autoGameData = {
+      bet: betAmount,
+      higherThan: targetMultiplier,
+      rounds: autoBetCount === 0 ? 999999 : autoBetCount,
+      onWinAction,
+      onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+      onLossAction,
+      onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+    };
+
+    if (stopProfitA > 0) {
+      autoGameData.stopOnProfit = stopProfitA;
+    }
+    if (stopLossA > 0) {
+      autoGameData.stopOnLoss = stopLossA;
+    }
+
+    socket.emit(SOCKET_EVENTS.LIMBO_START_AUTO, autoGameData, (response) => {
+      if (response?.status && response?.data?.autoGameId) {
+        currentAutoGameIdRef.current = response.data.autoGameId;
+        isAutoModeActiveRef.current = true;
+        setIsAutoBetting(true);
+        autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+        setProfitA(0);
+        setLossA(0);
+        console.log("Auto game started:", response.data.autoGameId);
+      } else {
+        toast.error(response?.message || "Failed to start auto game");
+      }
+    });
+  }, [
+    socket,
+    betAmount,
+    balance,
+    targetMultiplier,
+    autoBetCount,
+    onWinP,
+    onLossP,
+    stopProfitA,
+    stopLossA,
+    stopAutoBet,
+  ]);
+
+  // Listen for auto game updates
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleAutoGameUpdate = (data) => {
+      console.log("Auto game update:", data);
+
+      if (!isAutoModeActiveRef.current || data.autoGameId !== currentAutoGameIdRef.current) {
+        return;
+      }
+
+      const { status, currentBetAmount, remainingRounds, game, gameData } = data;
+
+      if (currentBetAmount) {
+        setBetAmount(currentBetAmount);
+      }
+
+      if (typeof remainingRounds === "number") {
+        autoRoundsRef.current = remainingRounds;
+        setAutoBetCount(remainingRounds);
+      }
+
+      const activeGameData = game || gameData;
+      if (activeGameData) {
+        const { crashPoint, rewardAmount, gameResult } = activeGameData;
+        const didWin = gameResult === GAME_RESULT.CASHED_OUT;
+
+        const betToDeduct = currentBetAmount || betAmount;
+        setBalance((prev) => prev - betToDeduct);
+
+        setGamePhase(GamePhase.RUNNING);
+
+        setTimeout(() => {
+          if (rewardAmount > 0) {
+            setBalance((prev) => prev + rewardAmount);
+          }
+
+          const roundResult = {
+            multiplier: crashPoint,
+            didWin,
+            payout: rewardAmount,
+            wager: betToDeduct,
+          };
+
+          setResult(roundResult);
+          setPreviousResult(crashPoint);
+          setGamePhase(GamePhase.RESULT);
+
+          setHistory((prev) => {
+            const entry = {
+              id: createId(),
+              multiplier: crashPoint,
+              didWin,
+            };
+            return [entry, ...prev].slice(0, MAX_HISTORY);
+          });
+
+          if (didWin) {
+            setProfitA((prev) => prev + (rewardAmount - betToDeduct));
+          } else {
+            setLossA((prev) => prev + betToDeduct);
+          }
+
+          // Emit round complete event to trigger next round
+          if (isAutoModeActiveRef.current && currentAutoGameIdRef.current) {
+            setTimeout(() => {
+              socket.emit(
+                SOCKET_EVENTS.LIMBO_AUTO_GAME_ROUND_COMPLETE,
+                { autoGameId: currentAutoGameIdRef.current },
+                (response) => {
+                  console.log("Round complete response:", response);
+                }
+              );
+            }, 1000); // Wait 1 second after result is shown before triggering next round
+          }
+        }, 900);
+      }
+
+      if (
+        status === AUTO_GAME_STATUS.FINISHED ||
+        status === AUTO_GAME_STATUS.STOPPED ||
+        status === AUTO_GAME_STATUS.WALLET_RAN_OUT
+      ) {
+        setTimeout(() => {
+          stopAutoBet();
+
+          if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
+            toast.error("Insufficient balance to continue auto betting");
+          } else if (status === AUTO_GAME_STATUS.FINISHED) {
+            toast.success("Auto betting completed");
+          }
+        }, 1500);
+      }
+    };
+
+    socket.on(SOCKET_EVENTS.LIMBO_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+
+    return () => {
+      socket.off(SOCKET_EVENTS.LIMBO_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+    };
+  }, [socket, stopAutoBet, betAmount]);
 
   const resetGame = useCallback(() => {
     if (isAutoModeActiveRef.current) {
-      // In auto mode, just trigger next bet
-      placeBet(true);
-    } else {
-      setGamePhase(GamePhase.BET);
-      setResult(null);
-      // Don't reset previousResult - keep it so animation continues from last position
-      placeBet();
+      return;
     }
-  }, [placeBet]);
 
-  // Cleanup on unmount
+    setGamePhase(GamePhase.BET);
+    setResult(null);
+    setTimeout(() => {
+      handleManualBet();
+    }, 100);
+  }, [handleManualBet]);
+
+  useEffect(() => {
+    if (activeTab === "manual" && isAutoModeActiveRef.current) {
+      stopAutoBet();
+    }
+  }, [activeTab, stopAutoBet]);
+
   useEffect(() => {
     return () => {
       if (autoBetTimerRef.current) {
         clearTimeout(autoBetTimerRef.current);
       }
+      if (isAutoModeActiveRef.current && socket && currentAutoGameIdRef.current) {
+        socket.emit(SOCKET_EVENTS.LIMBO_AUTO_GAME_STOPPED, {
+          autoGameId: currentAutoGameIdRef.current,
+        });
+      }
+      isAutoModeActiveRef.current = false;
     };
-  }, []);
+  }, [socket]);
 
   const statusDescription = useMemo(() => {
     if (gamePhase === GamePhase.RUNNING) return "Round in progress. Multiplier climbing...";
@@ -333,7 +474,7 @@ const Limbo = () => {
               onTabChange={(tab) => {
                 setActiveTab(tab);
                 if (tab === "manual" && isAutoModeActiveRef.current) {
-                  stopAutoBet(); // Stop auto bet if switching to manual
+                  stopAutoBet();
                 }
               }}
               betAmount={betAmount}
@@ -344,7 +485,15 @@ const Limbo = () => {
               onWinChanceChange={handleWinChanceChange}
               profitOnWin={profitOnWin}
               maxWin={1000000}
-              onBet={activeTab === "auto" ? (isAutoBetting ? stopAutoBet : startAutoBet) : (gamePhase === GamePhase.RESULT ? resetGame : placeBet)}
+              onBet={
+                activeTab === "auto"
+                  ? isAutoBetting
+                    ? stopAutoBet
+                    : startAutoBet
+                  : gamePhase === GamePhase.RESULT
+                    ? resetGame
+                    : handleManualBet
+              }
               disabled={gamePhase === GamePhase.RUNNING}
               autoBetCount={autoBetCount}
               onAutoBetCountChange={setAutoBetCount}
@@ -377,58 +526,6 @@ const Limbo = () => {
         </div>
       </div>
       <GameHeaderBar></GameHeaderBar>
-      {/* <div className={styles.resultBanner}>
-        <div className={styles.resultMeta}>
-          <span>Status</span>
-          <strong
-            className={classNames(
-              gamePhase === GamePhase.RUNNING
-                ? styles.statusRunning
-                : gamePhase === GamePhase.RESULT
-                  ? styles.statusResult
-                  : styles.statusReady
-            )}
-          >
-            {gamePhase.toUpperCase()}
-          </strong>
-        </div>
-
-        <div className={styles.resultMeta}>
-          <span>Outcome</span>
-          <strong className={result?.didWin ? styles.resultPositive : styles.resultNegative}>
-            {result
-              ? `${result.multiplier.toFixed(2)}× (${
-                  result.didWin ? `+${(result.payout - result.wager).toFixed(2)}` : `-${result.wager.toFixed(2)}`
-                })`
-              : "—"}
-          </strong>
-        </div>
-
-        <div className={styles.resultMeta}>
-          <span>Target</span>
-          <strong>{targetMultiplier.toFixed(2)}×</strong>
-        </div>
-
-        <p className={styles.fairNotice}>{statusDescription}</p>
-      </div>
-
-      <div className={styles.infoGrid}>
-        <div className={styles.infoCard}>
-          <span className={styles.infoCardTitle}>House edge</span>
-          <strong className={styles.summaryValue}>1%</strong>
-          <p className={styles.infoDescription}>An original Limbo experience with transparent odds and instant rounds.</p>
-        </div>
-        <div className={styles.infoCard}>
-          <span className={styles.infoCardTitle}>How to play</span>
-          <p className={styles.infoDescription}>
-            Set a multiplier, place your bet, and watch the crash point climb. Hit your target before it busts to win.
-          </p>
-        </div>
-        <div className={styles.infoCard}>
-          <span className={styles.infoCardTitle}>Responsible play</span>
-          <p className={styles.infoDescription}>Keep bets within your budget and tweak multipliers to match your risk profile.</p>
-        </div>
-      </div> */}
     </section>
   );
 };

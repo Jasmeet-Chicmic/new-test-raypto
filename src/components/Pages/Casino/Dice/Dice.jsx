@@ -21,6 +21,7 @@ const SOCKET_EVENTS = {
   DICE_START_AUTO: "diceStartAuto",
   DICE_AUTO_GAME_STOPPED: "diceAutoGameStopped",
   DICE_AUTO_GAME_UPDATED: "diceAutoGameUpdated",
+  DICE_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
 };
 
 // Action constants
@@ -234,7 +235,7 @@ const Dice = () => {
       bet: betAmount,
       higherThan: direction === "over" ? rangeValue : null,
       // lowerThan: direction === "under" ? rangeValue : null,
-      rounds: autoBetCount , // Use large number for infinity
+      rounds: autoBetCount, // Use large number for infinity
       onWinAction,
       onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
       onLossAction,
@@ -388,7 +389,18 @@ const Dice = () => {
     recordedRoundRef.current = result.roundId;
     setGameHistory((prev) => [...prev, historyEntry].slice(-20));
     previousResultRef.current = result.value;
-  }, [result]);
+
+    // Emit autoGameRoundComplete if in auto mode
+    if (isAutoModeActiveRef.current && currentAutoGameIdRef.current && socket) {
+      console.log("autoGameRoundComplete emit");
+      
+      socket.emit(SOCKET_EVENTS.DICE_AUTO_GAME_ROUND_COMPLETE, {
+        autoGameId: currentAutoGameIdRef.current,
+      }, (response) => {
+        console.log("autoGameRoundComplete response:", response);
+      });
+    }
+  }, [result, socket]);
 
   const handleAnimationStateChange = useCallback((animating) => {
     setIsAnimating(animating);
@@ -426,7 +438,7 @@ const Dice = () => {
 
   const profitOnWin = useMemo(() => {
     if (betAmount <= 0) return 0;
-    
+
     // Use the new dice reward calculation
     const higherThan = direction === "over" ? rangeValue : (100 - rangeValue);
     return calculateProfitOnWin(betAmount, higherThan);

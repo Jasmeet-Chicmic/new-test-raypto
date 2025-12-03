@@ -55,6 +55,7 @@ export const SOCKET_EVENTS = {
   MINES_GAME_CASHED_OUT: "minesGameCashedOut",
   MINES_START_AUTO: "minesStartAuto",
   MINES_AUTO_GAME_STOPPED: "minesAutoGameStopped",
+  MINES_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
   
   // Listen events
   MINES_GAME_FINISHED: "minesGameFinished",

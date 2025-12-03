@@ -2952,3 +2952,6 @@ input[type=number]::-webkit-outer-spin-button {
     max-width: 50%;
     max-height: 50%;
 }
+.current-row {
+    background: rgba(4, 67, 49, 0.8) !important;
+}
