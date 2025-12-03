@@ -209,25 +209,36 @@ const Tower = () => {
     // Handle tile selection
     const handleTileSelect = useCallback((row, col) => {
         // Auto mode path selection
-        if (activeTab === "auto" && !isAutoBetting) {
-            // Only allow selection on the current auto selection row
-            if (row !== autoSelectionRow) {
-                toast.error("Please select tiles from bottom to top in order");
-                return;
-            }
-
+        if (activeTab === "auto" ) {
             setAutoSelectedCells(prev => {
                 const newSelection = { ...prev };
                 // If clicking same cell, deselect it
                 if (newSelection[row] === col) {
                     delete newSelection[row];
-                    // Don't move to next row if deselecting
+                    // Update autoSelectionRow to the lowest unselected row
+                    // Find the lowest row that doesn't have a selection
+                    let lowestUnselectedRow = MAX_ROWS - 1;
+                    for (let r = MAX_ROWS - 1; r >= 0; r--) {
+                        if (!newSelection[r]) {
+                            lowestUnselectedRow = r;
+                            break;
+                        }
+                    }
+                    setAutoSelectionRow(lowestUnselectedRow);
                 } else {
                     // Select new cell (replaces existing selection in this row)
                     newSelection[row] = col;
-                    // Move to next row up
-                    if (row > 0) {
-                        setAutoSelectionRow(row - 1);
+                    // Update autoSelectionRow to the lowest unselected row
+                    let lowestUnselectedRow = -1;
+                    for (let r = MAX_ROWS - 1; r >= 0; r--) {
+                        if (!newSelection[r]) {
+                            lowestUnselectedRow = r;
+                            break;
+                        }
+                    }
+                    // If all rows are selected, keep current row
+                    if (lowestUnselectedRow !== -1) {
+                        setAutoSelectionRow(lowestUnselectedRow);
                     }
                 }
                 return newSelection;
@@ -570,14 +581,36 @@ const Tower = () => {
     }, [activeTab, autoSelectedCells, isAutoBetting]);
 
     useEffect(() => {
-        if (activeTab === "manual" && isAutoModeActiveRef.current) {
-            stopAutoBet();
-        }
-        // Reset auto selection row when switching to auto tab
-        if (activeTab === "auto" && !isAutoBetting) {
+        // Reset game when switching between manual and auto modes
+        const resetGameState = () => {
+            setGamePhase(GamePhase.BET);
+            setGameResult(null);
+            setCurrentRow(MAX_ROWS - 1);
+            setCurrentMultiplier(1);
+            setCurrentGameId(null);
+            initializeGrid();
+        };
+
+        if (activeTab === "manual") {
+            // Switching to manual mode
+            if (isAutoModeActiveRef.current) {
+                stopAutoBet();
+            }
+            // Reset game state
+            resetGameState();
+            // Clear auto selections
+            setAutoSelectedCells({});
             setAutoSelectionRow(MAX_ROWS - 1);
+        } else if (activeTab === "auto") {
+            // Switching to auto mode
+            if (!isAutoBetting) {
+                // Reset game state
+                resetGameState();
+                // Reset auto selection row
+                setAutoSelectionRow(MAX_ROWS - 1);
+            }
         }
-    }, [activeTab, stopAutoBet, isAutoBetting]);
+    }, [activeTab, stopAutoBet, isAutoBetting, initializeGrid]);
 
     useEffect(() => {
         return () => {
