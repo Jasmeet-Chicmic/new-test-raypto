@@ -1,14 +1,14 @@
 .board {
-  background: linear-gradient(135deg, rgba(16, 17, 22, 0.95), rgba(19, 21, 25, 0.95));
-  border-radius: 20px;
-  border: 1px solid rgba(74, 175, 39, 0.25);
-  padding: 28px;
-  padding-top: 70px;
-  min-height: 360px;
+  /* background: linear-gradient(135deg, rgba(16, 17, 22, 0.95), rgba(19, 21, 25, 0.95)); */
+  /* border-radius: 20px; */
+  /* border: 1px solid rgba(74, 175, 39, 0.25); */
+  /* padding: 28px; */
+  /* padding-top: 70px; */
+  /* min-height: 360px; */
   display: flex;
   flex-direction: column;
   gap: 24px;
-  position: relative;
+  /* position: relative; */
 }
 
 .multiplierDisplay {
@@ -39,7 +39,7 @@
 
 .target {
   font-size: 0.95rem;
-  color: #9ab596;
+  color: #97B588;
 }
 
 .statusRow {
@@ -59,24 +59,25 @@
 }
 
 .statusPending {
-  background: rgba(255, 255, 255, 0.08);
-  color: #d8e7d4;
+  background: rgba(64, 124, 56, 0.2);
+  color: #97B588;
 }
 
 .statusWin {
-  background: rgba(107, 230, 60, 0.12);
-  color: #6be63c;
-  border-color: rgba(107, 230, 60, 0.45);
+  /* background: linear-gradient(90deg,#232C21 0%,#2A4127 49.52%,#2D4D2A 79.28%,#2C4434 100%); */
+  background: rgba(64, 124, 56, 0.2);
+  color: #97B588;
+  border-color: rgba(107, 230, 60, 0.4);
 }
 
 .statusLose {
-  background: rgba(242, 107, 107, 0.1);
+  background: rgba(64, 124, 56, 0.2);
   color: #f26b6b;
   border-color: rgba(242, 107, 107, 0.4);
 }
 
 .historyContainer {
-  background: rgba(17, 17, 22, 0.9);
+  background: rgba(64, 124, 56, 0.2);
   border-radius: 16px;
   border: 1px solid rgba(74, 175, 39, 0.2);
   padding: 18px;
@@ -150,13 +151,15 @@
 }
 
 .inputContainer {
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  height: 42px;
   display: flex;
   align-items: center;
-  background: rgba(15, 33, 46, 0.8);
-  border-radius: 6px;
-  padding: 0 12px;
-  min-height: 42px;
-  border: 1px solid rgba(122, 199, 83, 0.2);
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #97B588;
 }
 
 .input {
@@ -164,11 +167,11 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
   padding: 0;
   min-width: 0;
+  color: #97B588;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .input:disabled {
@@ -208,14 +211,14 @@
 }
 
 .arrowButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  color: #97B588;
-  cursor: pointer;
-  padding: 2px;
+  line-height: 20px;
+  font-size: 10px;
+  color: #7AC753;
+  background: rgba(64, 124, 56, 0.52) !important;
+  border-radius: 6px;
+  padding: 5px 10px;
+  max-height: 25px;
+  margin: 0px 0px 0 0;
   transition: color 0.2s ease;
 }
 
@@ -267,5 +270,4 @@
 .input::placeholder {
   color: rgba(255, 255, 255, 0.3);
   opacity: 1;
-}
-
+} 
