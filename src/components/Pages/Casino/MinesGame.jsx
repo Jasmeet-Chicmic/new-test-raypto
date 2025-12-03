@@ -171,6 +171,7 @@ const MinesGame = () => {
       manualRevealTimerRef.current = null;
     }
     manualRevealQueueRef.current = [];
+
     setIsRevealingAll(false);
   }, []);
 
@@ -178,6 +179,15 @@ const MinesGame = () => {
     if (manualRevealQueueRef.current.length === 0) {
       manualRevealTimerRef.current = null;
       setIsRevealingAll(false);
+
+      // Emit autoGameRoundComplete if in auto mode
+      if (autoGameIdRef.current && socket) {
+        socket.emit(SOCKET_EVENTS.MINES_AUTO_GAME_ROUND_COMPLETE, {
+          autoGameId: autoGameIdRef.current,
+        }, (response) => {
+          console.log("autoGameRoundComplete response:", response);
+        });
+      }
       return;
     }
     const next = manualRevealQueueRef.current.shift();
@@ -195,7 +205,7 @@ const MinesGame = () => {
     triggerRevealAnimation(next.point, revealType);
     playSound(revealType);
     manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
-  }, [playSound, triggerRevealAnimation]); const startManualRevealSequence = useCallback(
+  }, [playSound, triggerRevealAnimation, socket]); const startManualRevealSequence = useCallback(
     (finalBoard, currentAreas) => {
       clearManualRevealSequence();
       const currentPoints = new Set(currentAreas.map((area) => area.point));
@@ -215,6 +225,8 @@ const MinesGame = () => {
         });
       } else {
         // Reveal one by one (default behavior)
+
+
         setIsRevealingAll(true);
         setMineAreas([...currentAreas]);
         manualRevealQueueRef.current = remainingTiles;
@@ -1267,7 +1279,7 @@ const MinesGame = () => {
       ? status === GAME_STATUS.LIVE
         ? false
         : betAmount <= 0 || loading || autoAreas.length === 0
-      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading)|| isRevealingAll;
+      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll;
 
     const label =
       status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "Cashout") : isAuto ? "Start AutoBet" : "Bet";
