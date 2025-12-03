@@ -15,6 +15,11 @@ export const StyledPageLayout = styled.div`
       isChatBoxOpen ? (isChatBoxCollapsed ? "248px" : "253px") : "0"};
   }
 
+  @media screen and (min-width:1025px) and (max-width:1440px) {
+      padding-left: 72px !important;
+      padding-right: 0 !important;
+  }
+
   .background-overlay {
     position: fixed;
     z-index: 99;
@@ -46,3 +51,4 @@ export const SportsContentLayout = styled.div`
   // padding: ${({ isTabletScreen }) => isTabletScreen ? "16px 16px 24px" : "24px 24px 48px"};
   // background: #1a1d29;
 `;
+

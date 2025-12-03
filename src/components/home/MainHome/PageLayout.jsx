@@ -89,6 +89,7 @@ const PageLayout = ({ children }) => {
       isSidebarOpen={isSidebarOpen}
       isChatBoxOpen={isChatBoxOpen}
       isChatBoxCollapsed={isChatBoxCollapsed}
+      className="page-layout"
     >
       {isOnSportsPage ? <SportsHeader /> : null}
       <>{children}</>
