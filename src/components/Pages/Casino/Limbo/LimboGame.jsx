@@ -112,8 +112,8 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
   };
 
   return (
-    <div className={styles.board}>
-      <div className={styles.historyWrapper}>
+    <div className={`${styles.board} ee`}>
+      <div className={`${styles.historyWrapper} bb`}>
         <HistoryPanel
           history={history}
           maxItems={12}

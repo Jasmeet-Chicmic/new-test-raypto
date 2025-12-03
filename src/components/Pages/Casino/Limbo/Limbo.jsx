@@ -467,8 +467,8 @@ const Limbo = () => {
   return (
     <section className={styles.page}>
       <div className={styles.layout}>
-        <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-          <div className="limbo-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+        <div className="flex gap-8 w-full">
+          <div className="limbo-bet-box w-full p-6 flex-shrink-0 game-settings">
             <LimboBetPanel
               activeTab={activeTab}
               onTabChange={(tab) => {
@@ -513,6 +513,7 @@ const Limbo = () => {
 
           <div className="limbo-gameplay flex flex-col items-start w-full playgame-container relative">
             <LimboGame
+              className="w-full"
               targetMultiplier={targetMultiplier}
               resultValue={result?.multiplier ?? null}
               gamePhase={gamePhase}
