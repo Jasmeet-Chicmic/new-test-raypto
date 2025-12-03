@@ -1,0 +1,665 @@
+import React, { useCallback, useMemo, useState, useRef, useEffect } from "react";
+import { toast } from "react-toastify";
+import classNames from "../../../../utils/classNames";
+import TowerGame from "./TowerGame";
+import TowerBetPanel from "./TowerBetPanel";
+import styles from "./Tower.module.css";
+import { GameHeaderBar } from "../Mines/components";
+import useSocket from "../../../../context/SocketContext";
+
+const STARTING_BALANCE = 1000;
+const DEFAULT_BET = 10;
+const MAX_ROWS = 9;
+
+// Difficulty settings (backend uses numbers)
+const DIFFICULTY = {
+    EASY: 1,
+    NORMAL: 2,
+    HARD: 3,
+};
+
+const DIFFICULTY_COLUMNS = {
+    [DIFFICULTY.EASY]: 4,
+    [DIFFICULTY.NORMAL]: 3,
+    [DIFFICULTY.HARD]: 2,
+};
+
+const DIFFICULTY_NAMES = {
+    [DIFFICULTY.EASY]: "easy",
+    [DIFFICULTY.NORMAL]: "normal",
+    [DIFFICULTY.HARD]: "hard",
+};
+
+// Socket event names (Dragon Tower API)
+const SOCKET_EVENTS = {
+    DRAGON_TOWER_START_MANUAL: "dragonTowerStartManual",
+    DRAGON_TOWER_START_AUTO: "dragonTowerStartAuto",
+    DRAGON_TOWER_AUTO_GAME_STOPPED: "dragonTowerAutoGameStopped",
+    DRAGON_TOWER_AUTO_GAME_UPDATED: "dragonTowerAutoGameUpdated",
+    DRAGON_TOWER_FLIP_CELL: "dragonTowerFlipCell",
+    DRAGON_TOWER_CASHOUT: "dragonTowerGameCashedOut",
+    DRAGON_TOWER_GAME_FINISHED: "dragonTowerGameFinished",
+};
+
+// Action constants
+const ON_WIN_ACTIONS = {
+    RESET: 1,
+    INCREASE: 2,
+};
+
+const ON_LOSS_ACTIONS = {
+    RESET: 1,
+    INCREASE: 2,
+};
+
+const AUTO_GAME_STATUS = {
+    PENDING: 1,
+    IN_PROGRESS: 2,
+    FINISHED: 3,
+    STOPPED: 4,
+    WALLET_RAN_OUT: 5,
+};
+
+const GAME_RESULT = {
+    LOSS: 1,
+    CASHED_OUT: 2,
+};
+
+const GamePhase = {
+    BET: "bet",
+    PLAYING: "playing",
+    RESULT: "result",
+};
+
+const createId = () => {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+};
+
+const Tower = () => {
+    const { socket } = useSocket();
+
+    const [balance, setBalance] = useState(STARTING_BALANCE);
+    const [betAmount, setBetAmount] = useState(DEFAULT_BET);
+    const [difficulty, setDifficulty] = useState(DIFFICULTY.NORMAL);
+    const [gamePhase, setGamePhase] = useState(GamePhase.BET);
+    const [currentRow, setCurrentRow] = useState(MAX_ROWS - 1); // Start from bottom
+    const [grid, setGrid] = useState([]);
+    const [currentMultiplier, setCurrentMultiplier] = useState(1);
+    const [gameResult, setGameResult] = useState(null);
+    const [activeTab, setActiveTab] = useState("manual");
+    const [currentGameId, setCurrentGameId] = useState(null);
+    const [autoSelectedCells, setAutoSelectedCells] = useState({}); // { row: col } for auto mode path
+    const [autoSelectionRow, setAutoSelectionRow] = useState(MAX_ROWS - 1); // Current row being selected in auto mode
+
+    // Auto mode state
+    const [autoBetCount, setAutoBetCount] = useState(0);
+    const [stopProfitA, setStopProfitA] = useState(0);
+    const [stopLossA, setStopLossA] = useState(0);
+    const [onWinP, setOnWinP] = useState(0);
+    const [onLossP, setOnLossP] = useState(0);
+    const [profitA, setProfitA] = useState(0);
+    const [lossA, setLossA] = useState(0);
+    const [currency, setCurrency] = useState("BTC");
+    const [isAutoBetting, setIsAutoBetting] = useState(false);
+    const autoBetTimerRef = useRef(null);
+    const autoRoundsRef = useRef(0);
+    const isAutoModeActiveRef = useRef(false);
+    const currentAutoGameIdRef = useRef(null);
+
+    // Initialize grid based on difficulty
+    const initializeGrid = useCallback(() => {
+        const numCols = DIFFICULTY_COLUMNS[difficulty];
+        const newGrid = Array(MAX_ROWS).fill(null).map(() =>
+            Array(numCols).fill(null).map(() => ({
+                selected: false,
+                hasSkull: false,
+                revealed: false,
+            }))
+        );
+        setGrid(newGrid);
+        setAutoSelectedCells({}); // Reset auto selection on difficulty change
+    }, [difficulty]);
+
+    useEffect(() => {
+        initializeGrid();
+    }, [initializeGrid]);
+
+    const stopAutoBet = useCallback(() => {
+        if (!socket || !currentAutoGameIdRef.current) {
+            isAutoModeActiveRef.current = false;
+            setIsAutoBetting(false);
+            if (autoBetTimerRef.current) {
+                clearTimeout(autoBetTimerRef.current);
+                autoBetTimerRef.current = null;
+            }
+            setProfitA(0);
+            setLossA(0);
+            autoRoundsRef.current = 0;
+            currentAutoGameIdRef.current = null;
+            return;
+        }
+
+        socket.emit(
+            SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_STOPPED,
+            { autoGameId: currentAutoGameIdRef.current },
+            (response) => {
+                if (response?.status) {
+                    console.log("Auto game stopped successfully");
+                }
+            }
+        );
+
+        isAutoModeActiveRef.current = false;
+        setIsAutoBetting(false);
+        if (autoBetTimerRef.current) {
+            clearTimeout(autoBetTimerRef.current);
+            autoBetTimerRef.current = null;
+        }
+        setProfitA(0);
+        setLossA(0);
+        autoRoundsRef.current = 0;
+        currentAutoGameIdRef.current = null;
+    }, [socket]);
+
+    // Handle manual game start
+    const handleManualBet = useCallback(() => {
+        if (!socket) {
+            toast.error("Socket connection not available");
+            return false;
+        }
+
+        if (!betAmount || betAmount <= 0) {
+            toast.error("Enter a valid wager.");
+            return false;
+        }
+
+        if (betAmount > balance) {
+            toast.error("Insufficient balance.");
+            return false;
+        }
+
+        setGamePhase(GamePhase.PLAYING);
+        setBalance((prev) => prev - betAmount);
+        setCurrentRow(MAX_ROWS - 1);
+        setCurrentMultiplier(1);
+        initializeGrid();
+
+        const eventData = {
+            bet: betAmount,
+            difficulty,
+        };
+
+        socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_MANUAL, eventData, (response) => {
+            if (response?.status && response?.data) {
+                console.log(response, "dragon tower manual");
+                setCurrentGameId(response.data.gameId);
+            } else {
+                setBalance((prev) => prev + betAmount);
+                setGamePhase(GamePhase.BET);
+                toast.error(response?.message || "Game failed");
+            }
+        });
+
+        return true;
+    }, [socket, betAmount, balance, difficulty, initializeGrid]);
+
+    // Handle tile selection
+    const handleTileSelect = useCallback((row, col) => {
+        // Auto mode path selection
+        if (activeTab === "auto" && !isAutoBetting) {
+            // Only allow selection on the current auto selection row
+            if (row !== autoSelectionRow) {
+                toast.error("Please select tiles from bottom to top in order");
+                return;
+            }
+
+            setAutoSelectedCells(prev => {
+                const newSelection = { ...prev };
+                // If clicking same cell, deselect it
+                if (newSelection[row] === col) {
+                    delete newSelection[row];
+                    // Don't move to next row if deselecting
+                } else {
+                    // Select new cell (replaces existing selection in this row)
+                    newSelection[row] = col;
+                    // Move to next row up
+                    if (row > 0) {
+                        setAutoSelectionRow(row - 1);
+                    }
+                }
+                return newSelection;
+            });
+            return;
+        }
+
+        if (!socket || !currentGameId || gamePhase !== GamePhase.PLAYING || row !== currentRow) {
+            return;
+        }
+
+        const numCols = DIFFICULTY_COLUMNS[difficulty];
+        // Invert row so bottom row (8) = 0, top row (0) = 8
+        // This makes cellIndex start from bottom-left
+        const invertedRow = (MAX_ROWS - 1) - row;
+        const cellIndex = invertedRow * numCols + col;
+        console.log("row", row, "col", col, "invertedRow", invertedRow, "cellIndex", cellIndex);
+
+        socket.emit(
+            SOCKET_EVENTS.DRAGON_TOWER_FLIP_CELL,
+            { gameId: currentGameId, cellIndex },
+            (response) => {
+                console.log("Cell flip response:", response);
+
+                if (response?.status && response?.data) {
+                    const { isSafe } = response.data;
+
+                    // Update grid to show the flipped tile
+                    setGrid((prevGrid) => {
+                        const newGrid = [...prevGrid];
+                        newGrid[row] = newGrid[row].map((cell, index) => ({
+                            ...cell,
+                            selected: index === col,
+                            revealed: index === col,
+                            hasSkull: index === col && !isSafe,
+                        }));
+                        return newGrid;
+                    });
+
+                    if (isSafe) {
+                        // Safe tile - move to next row
+                        if (row === 0) {
+                            // Reached the top - wait for dragonTowerGameFinished for reward
+                            console.log("Reached the top!");
+                        } else {
+                            // Move to next row
+                            setTimeout(() => {
+                                setCurrentRow(row - 1);
+                            }, 300);
+                        }
+                    } else {
+                        // Hit skull - dragonTowerGameFinished will handle the full reveal
+                        console.log("Hit skull - waiting for game finished event");
+                    }
+                } else {
+                    toast.error(response?.message || "Selection failed");
+                }
+            }
+        );
+    }, [socket, currentGameId, gamePhase, currentRow, difficulty]);
+
+    // Handle cashout
+    const handleCashout = useCallback(() => {
+        if (!socket || !currentGameId || gamePhase !== GamePhase.PLAYING) {
+            return;
+        }
+
+        socket.emit(
+            SOCKET_EVENTS.DRAGON_TOWER_CASHOUT,
+            { gameId: currentGameId },
+            (response) => {
+                if (response?.status) {
+                    console.log("Cashout initiated:", response);
+                    // Wait for dragonTowerGameFinished event for the actual result
+                } else {
+                    toast.error(response?.message || "Cashout failed");
+                }
+            }
+        );
+    }, [socket, currentGameId, gamePhase]);
+
+    // Start auto betting
+    const startAutoBet = useCallback(() => {
+        if (isAutoModeActiveRef.current) {
+            stopAutoBet();
+            return;
+        }
+
+        if (!socket) {
+            toast.error("Socket connection not available");
+            return;
+        }
+
+        if (!betAmount || betAmount <= 0) {
+            toast.error("Enter a valid wager.");
+            return;
+        }
+
+        if (betAmount > balance) {
+            toast.error("Insufficient balance.");
+            return;
+        }
+
+        const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+        const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+        // Validate auto path selection
+        const selectedRows = Object.keys(autoSelectedCells).map(Number);
+        if (selectedRows.length === 0) {
+            toast.error("Please select at least one tile for auto betting path");
+            return;
+        }
+
+        // Create flippedCells array from selected cells
+        // Sort rows from bottom (MAX_ROWS-1) to top (0)
+        const sortedRows = selectedRows.sort((a, b) => b - a);
+        const flippedCellsPattern = sortedRows.map(row => autoSelectedCells[row]);
+
+        const autoGameData = {
+            bet: betAmount,
+            difficulty,
+            rounds: autoBetCount === 0 ? 999999 : autoBetCount,
+            onWinAction,
+            onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+            onLossAction,
+            onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+            flippedCells: flippedCellsPattern,
+        };
+
+        if (stopProfitA > 0) {
+            autoGameData.stopOnProfit = stopProfitA;
+        }
+        if (stopLossA > 0) {
+            autoGameData.stopOnLoss = stopLossA;
+        }
+
+        socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_AUTO, autoGameData, (response) => {
+            if (response?.status && response?.data?.autoGameId) {
+                currentAutoGameIdRef.current = response.data.autoGameId;
+                isAutoModeActiveRef.current = true;
+                setIsAutoBetting(true);
+                autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+                setProfitA(0);
+                setLossA(0);
+                console.log("Auto game started:", response.data.autoGameId);
+            } else {
+                toast.error(response?.message || "Failed to start auto game");
+            }
+        });
+    }, [
+        socket,
+        betAmount,
+        balance,
+        difficulty,
+        autoBetCount,
+        onWinP,
+        onLossP,
+        stopProfitA,
+        stopLossA,
+        stopAutoBet,
+        autoSelectedCells,
+    ]);
+
+    // Listen for auto game updates
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleAutoGameUpdate = (data) => {
+            console.log("Auto game update:", data);
+
+            if (!isAutoModeActiveRef.current || data.autoGameId !== currentAutoGameIdRef.current) {
+                return;
+            }
+
+            const { status, currentBetAmount, remainingRounds, gameData } = data;
+
+            if (currentBetAmount) {
+                setBetAmount(currentBetAmount);
+            }
+
+            if (typeof remainingRounds === "number") {
+                autoRoundsRef.current = remainingRounds;
+                setAutoBetCount(remainingRounds);
+            }
+
+            if (gameData) {
+                const { rewardAmount, gameResult: result, rowsCompleted } = gameData;
+                const didWin = result === GAME_RESULT.CASHED_OUT;
+
+                const betToDeduct = currentBetAmount || betAmount;
+                setBalance((prev) => prev - betToDeduct);
+
+                setGamePhase(GamePhase.PLAYING);
+
+                setTimeout(() => {
+                    if (rewardAmount > 0) {
+                        setBalance((prev) => prev + rewardAmount);
+                    }
+
+                    setGamePhase(GamePhase.RESULT);
+                    setGameResult({ won: didWin, amount: rewardAmount, rows: rowsCompleted });
+
+                    if (didWin) {
+                        setProfitA((prev) => prev + (rewardAmount - betToDeduct));
+                    } else {
+                        setLossA((prev) => prev + betToDeduct);
+                    }
+
+                    // Auto mode continues automatically via backend
+                }, 900);
+            }
+
+            if (
+                status === AUTO_GAME_STATUS.FINISHED ||
+                status === AUTO_GAME_STATUS.STOPPED ||
+                status === AUTO_GAME_STATUS.WALLET_RAN_OUT
+            ) {
+                setTimeout(() => {
+                    stopAutoBet();
+
+                    if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
+                        toast.error("Insufficient balance to continue auto betting");
+                    } else if (status === AUTO_GAME_STATUS.FINISHED) {
+                        toast.success("Auto betting completed");
+                    }
+                }, 1500);
+            }
+        };
+
+        socket.on(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+
+        return () => {
+            socket.off(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_UPDATED, handleAutoGameUpdate);
+        };
+    }, [socket, stopAutoBet, betAmount]);
+
+    // Listen for game finished event (manual mode)
+    useEffect(() => {
+        if (!socket) return;
+
+        const handleGameFinished = (data) => {
+            console.log("Game finished:", data);
+            if (data.gameId !== currentGameId) return;
+
+            const { cells, flippedCells, rewardAmount, rewardMultiplier } = data;
+            const numCols = DIFFICULTY_COLUMNS[difficulty];
+
+            // Update grid to reveal ALL cells
+            setGrid((prevGrid) => {
+                const newGrid = [...prevGrid];
+
+                // cells array: 1 = safe, 2 = skull
+                // cellIndex starts from bottom-left (0) going right then up
+                cells.forEach((cellValue, cellIndex) => {
+                    // Convert cellIndex to grid position
+                    const invertedRow = Math.floor(cellIndex / numCols);
+                    const col = cellIndex % numCols;
+                    // Convert back to grid row (top-to-bottom)
+                    const row = (MAX_ROWS - 1) - invertedRow;
+
+                    // Check if this cell was flipped by the player
+                    const wasFlipped = flippedCells.includes(col);
+
+                    if (newGrid[row] && newGrid[row][col]) {
+                        newGrid[row][col] = {
+                            ...newGrid[row][col],
+                            revealed: true, // Reveal ALL cells when game ends
+                            hasSkull: cellValue === 2,
+                            selected: wasFlipped, // Mark only flipped cells as selected
+                        };
+                    }
+                });
+
+                return newGrid;
+            });
+
+            setCurrentMultiplier(rewardMultiplier);
+
+            // Determine if player won or lost
+            const didWin = rewardAmount > 0;
+
+            setTimeout(() => {
+                if (didWin) {
+                    setBalance((prev) => prev + rewardAmount);
+                    setGamePhase(GamePhase.RESULT);
+                    setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier });
+                    toast.success(`You won! ${rewardAmount.toFixed(2)}`);
+                } else {
+                    setGamePhase(GamePhase.RESULT);
+                    setGameResult({ won: false, amount: 0, multiplier: rewardMultiplier });
+                    toast.error("You hit a skull!");
+                }
+            }, 500);
+        };
+
+        socket.on(SOCKET_EVENTS.DRAGON_TOWER_GAME_FINISHED, handleGameFinished);
+
+        return () => {
+            socket.off(SOCKET_EVENTS.DRAGON_TOWER_GAME_FINISHED, handleGameFinished);
+        };
+    }, [socket, currentGameId, difficulty]);
+
+
+    const resetGame = useCallback(() => {
+        if (isAutoModeActiveRef.current) {
+            return;
+        }
+
+        setGamePhase(GamePhase.BET);
+        setGameResult(null);
+        setCurrentRow(MAX_ROWS - 1);
+        setCurrentMultiplier(1);
+        setCurrentGameId(null);
+        initializeGrid();
+        // Don't reset autoSelectedCells here so user preserves their path
+    }, [initializeGrid]);
+
+    // Update grid to show auto selections
+    useEffect(() => {
+        if (activeTab === "auto" && !isAutoBetting) {
+            setGrid(prevGrid => {
+                const newGrid = [...prevGrid];
+                for (let row = 0; row < MAX_ROWS; row++) {
+                    for (let col = 0; col < newGrid[row].length; col++) {
+                        // Mark as selected if it's in autoSelectedCells
+                        const isSelected = autoSelectedCells[row] === col;
+                        if (newGrid[row][col].selected !== isSelected) {
+                            newGrid[row][col] = {
+                                ...newGrid[row][col],
+                                selected: isSelected,
+                                revealed: isSelected, // Show as revealed/selected
+                                hasSkull: false // Reset skull state for path planning
+                            };
+                        }
+                    }
+                }
+                return newGrid;
+            });
+        }
+    }, [activeTab, autoSelectedCells, isAutoBetting]);
+
+    useEffect(() => {
+        if (activeTab === "manual" && isAutoModeActiveRef.current) {
+            stopAutoBet();
+        }
+        // Reset auto selection row when switching to auto tab
+        if (activeTab === "auto" && !isAutoBetting) {
+            setAutoSelectionRow(MAX_ROWS - 1);
+        }
+    }, [activeTab, stopAutoBet, isAutoBetting]);
+
+    useEffect(() => {
+        return () => {
+            if (autoBetTimerRef.current) {
+                clearTimeout(autoBetTimerRef.current);
+            }
+            if (isAutoModeActiveRef.current && socket && currentAutoGameIdRef.current) {
+                socket.emit(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_STOPPED, {
+                    autoGameId: currentAutoGameIdRef.current,
+                });
+            }
+            isAutoModeActiveRef.current = false;
+        };
+    }, [socket]);
+
+    const canCashout = currentRow < MAX_ROWS - 1 && gamePhase === GamePhase.PLAYING;
+
+    return (
+        <section className={styles.page}>
+            <div className={styles.layout}>
+                <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
+                    <div className="tower-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+                        <TowerBetPanel
+                            activeTab={activeTab}
+                            onTabChange={(tab) => {
+                                setActiveTab(tab);
+                                if (tab === "manual" && isAutoModeActiveRef.current) {
+                                    stopAutoBet();
+                                }
+                            }}
+                            betAmount={betAmount}
+                            onBetAmountChange={setBetAmount}
+                            difficulty={difficulty}
+                            onDifficultyChange={setDifficulty}
+                            currentMultiplier={currentMultiplier}
+                            onBet={
+                                activeTab === "auto"
+                                    ? isAutoBetting
+                                        ? stopAutoBet
+                                        : startAutoBet
+                                    : gamePhase === GamePhase.RESULT
+                                        ? resetGame
+                                        : handleManualBet
+                            }
+                            onCashout={handleCashout}
+                            canCashout={canCashout}
+                            disabled={gamePhase === GamePhase.PLAYING && activeTab === "manual"}
+                            autoBetCount={autoBetCount}
+                            onAutoBetCountChange={setAutoBetCount}
+                            onWinP={onWinP}
+                            onOnWinPChange={setOnWinP}
+                            onLossP={onLossP}
+                            onOnLossPChange={setOnLossP}
+                            stopProfitA={stopProfitA}
+                            onStopProfitAChange={setStopProfitA}
+                            stopLossA={stopLossA}
+                            onStopLossAChange={setStopLossA}
+                            currency={currency}
+                            onCurrencyChange={setCurrency}
+                            isAutoBetting={isAutoBetting}
+                            gamePhase={gamePhase}
+                        />
+                    </div>
+
+                    <div className="tower-gameplay flex flex-col items-start w-full playgame-container relative">
+                        <TowerGame
+                            grid={grid}
+                            currentRow={currentRow}
+                            gamePhase={gamePhase}
+                            onTileSelect={handleTileSelect}
+                            currentMultiplier={currentMultiplier}
+                            gameResult={gameResult}
+                            difficulty={difficulty}
+                            isAutoModeSelection={activeTab === "auto" && !isAutoBetting}
+                            autoSelectionRow={autoSelectionRow}
+                        />
+                    </div>
+                </div>
+            </div>
+            <GameHeaderBar></GameHeaderBar>
+        </section>
+    );
+};
+
+export default Tower;
