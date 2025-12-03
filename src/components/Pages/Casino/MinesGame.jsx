@@ -1247,13 +1247,19 @@ const MinesGame = () => {
 
     </div>
   );
+const isActionDisabled = ({ isAuto, betAmount, loading, status, autoAreas }) => {
+  const hasValidBet = betAmount > 0;
+  const isLive = status === GAME_STATUS.LIVE;
+
+  if (isAuto) {
+    return !isLive || !hasValidBet || loading || autoAreas.length === 0;
+  }
+
+  return !hasValidBet || (loading && !isLive);
+}
 
   const renderActionButton = () => {
-    const disabledAction = isAuto
-      ? status === GAME_STATUS.LIVE
-        ? false
-        : betAmount <= 0 || loading || autoAreas.length === 0
-      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading);
+    const disabledAction = isActionDisabled({ isAuto, betAmount, loading, status, autoAreas });
     const label =
       status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "Cashout") : isAuto ? "Start AutoBet" : "Bet";
 
