@@ -139,6 +139,7 @@ const MinesGame = () => {
   const manualRevealQueueRef = useRef([]);
   const manualRevealTimerRef = useRef(null);
   const [revealState, setRevealState] = useState(null);
+  const [isRevealingAll, setIsRevealingAll] = useState(false);
 
   const profitAndOdds = useMemo(
     () => calculateMinesGame(mineCount, mineAreas.length, betAmount),
@@ -170,11 +171,13 @@ const MinesGame = () => {
       manualRevealTimerRef.current = null;
     }
     manualRevealQueueRef.current = [];
+    setIsRevealingAll(false);
   }, []);
 
   const runManualRevealQueue = useCallback(() => {
     if (manualRevealQueueRef.current.length === 0) {
       manualRevealTimerRef.current = null;
+      setIsRevealingAll(false);
       return;
     }
     const next = manualRevealQueueRef.current.shift();
@@ -212,6 +215,7 @@ const MinesGame = () => {
         });
       } else {
         // Reveal one by one (default behavior)
+        setIsRevealingAll(true);
         setMineAreas([...currentAreas]);
         manualRevealQueueRef.current = remainingTiles;
         runManualRevealQueue();
@@ -1247,19 +1251,24 @@ const MinesGame = () => {
 
     </div>
   );
-const isActionDisabled = ({ isAuto, betAmount, loading, status, autoAreas }) => {
-  const hasValidBet = betAmount > 0;
-  const isLive = status === GAME_STATUS.LIVE;
+  const isActionDisabled = ({ isAuto, betAmount, loading, status, autoAreas, isRevealingAll }) => {
+    const hasValidBet = betAmount > 0;
+    const isLive = status === GAME_STATUS.LIVE;
 
-  if (isAuto) {
-    return !isLive || !hasValidBet || loading || autoAreas.length === 0;
+    if (isAuto) {
+      return !isLive || !hasValidBet || loading || autoAreas.length === 0;
+    }
+
+    return !hasValidBet || (loading && !isLive) || isRevealingAll;
   }
 
-  return !hasValidBet || (loading && !isLive);
-}
-
   const renderActionButton = () => {
-    const disabledAction = isActionDisabled({ isAuto, betAmount, loading, status, autoAreas });
+    const disabledAction = isAuto
+      ? status === GAME_STATUS.LIVE
+        ? false
+        : betAmount <= 0 || loading || autoAreas.length === 0
+      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading)|| isRevealingAll;
+
     const label =
       status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "Cashout") : isAuto ? "Start AutoBet" : "Bet";
 
@@ -1423,100 +1432,100 @@ const isActionDisabled = ({ isAuto, betAmount, loading, status, autoAreas }) => 
 
   return (
     <>
-    <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
+      <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
-      <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
-        <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
-          {!isMobile && (
-            <aside className="xl:w-[363px] max-w-[363px] p-6 flex-shrink-0 game-settings">
-              <GameBetPanel
-                className="game-bet-panel"
-                activeTab={isAuto ? "auto" : "manual"}
-                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                manualContent={renderManualControls()}
-                autoContent={renderAutoControls()}
-                disabled={disabled}
-              />
-            </aside>
-          )}
+        <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
+          <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6"} w-full`}>
+            {!isMobile && (
+              <aside className="xl:w-[363px] max-w-[363px] p-6 flex-shrink-0 game-settings">
+                <GameBetPanel
+                  className="game-bet-panel"
+                  activeTab={isAuto ? "auto" : "manual"}
+                  onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                  manualContent={renderManualControls()}
+                  autoContent={renderAutoControls()}
+                  disabled={disabled}
+                />
+              </aside>
+            )}
 
-          <div className="flex items-start w-full playgame-container relative">
-            <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
-              <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
-                {Array.from({ length: TOTAL_TILES }).map((_, index) => {
-                  const mine = mineAreas.find((m) => m.point === index);
-                  const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
-                  const handler = isAuto ? selectArea : placeBet;
-                  const isRevealing = revealState?.point === index;
-                  return (
-                    <div
-                      key={index}
-                      className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
-                    >
-                      <MineButton
-                        point={index}
-                        mine={mine}
-                        isAuto={auto}
-                        onClick={handler}
-                        isRevealing={isRevealing}
-                        revealType={revealState?.type}
-                      />
-                    </div>
-                  );
-                })}
+            <div className="flex items-start w-full playgame-container relative">
+              <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
+                <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
+                  {Array.from({ length: TOTAL_TILES }).map((_, index) => {
+                    const mine = mineAreas.find((m) => m.point === index);
+                    const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
+                    const handler = isAuto ? selectArea : placeBet;
+                    const isRevealing = revealState?.point === index;
+                    return (
+                      <div
+                        key={index}
+                        className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
+                      >
+                        <MineButton
+                          point={index}
+                          mine={mine}
+                          isAuto={auto}
+                          onClick={handler}
+                          isRevealing={isRevealing}
+                          revealType={revealState?.type}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+                <MineModal
+                  visible={resultVisible}
+                  data={{
+                    odds: result.odds,
+                    profit: result.profit,
+                    icon: currencyIconElement,
+                  }}
+                />
               </div>
-              <MineModal
-                visible={resultVisible}
-                data={{
-                  odds: result.odds,
-                  profit: result.profit,
-                  icon: currencyIconElement,
-                }}
-              />
             </div>
+
+
+
+            {isMobile && (
+              <div className="w-full p-8 bet-block">
+                <GameBetPanel
+                  activeTab={isAuto ? "auto" : "manual"}
+                  onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                  manualContent={renderManualControls()}
+                  autoContent={renderAutoControls()}
+                  disabled={disabled}
+                />
+              </div>
+            )}
           </div>
-
-
-
-          {isMobile && (
-            <div className="w-full p-8 bet-block">
-              <GameBetPanel
-                activeTab={isAuto ? "auto" : "manual"}
-                onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                manualContent={renderManualControls()}
-                autoContent={renderAutoControls()}
-                disabled={disabled}
-              />
-            </div>
-          )}
         </div>
+
+
+
+        <GameHeaderBar
+          className="game-header-bar"
+          onInfoClick={handleInfoClick}
+          onFullscreenClick={handleFullscreenClick}
+          onStatsClick={handleStatsClick}
+          onSettingsClick={handleSettingsClick}
+        />
+
+
+      </MinesWrapper>
+      {/* Game Statistics Accordion */}
+      <div className="max-w-[1200px]">
+        <GameStatsAccordion
+          gameName={MINES_GAME_STATE_CONFIG.gameName}
+          gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
+          maxWin={MINES_GAME_STATE_CONFIG.maxWin}
+          maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
+          gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
+          tabs={MINES_GAME_STATE_CONFIG.tabs}
+          data={MINES_GAME_STATE_CONFIG.data}
+          description={MINES_GAME_STATE_CONFIG.description}
+        />
       </div>
-
-      
-
-      <GameHeaderBar
-        className="game-header-bar"
-        onInfoClick={handleInfoClick}
-        onFullscreenClick={handleFullscreenClick}
-        onStatsClick={handleStatsClick}
-        onSettingsClick={handleSettingsClick}
-      />
-
-      
-    </MinesWrapper>
-    {/* Game Statistics Accordion */}
-    <div className="max-w-[1200px]">
-      <GameStatsAccordion
-        gameName={MINES_GAME_STATE_CONFIG.gameName}
-        gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
-        maxWin={MINES_GAME_STATE_CONFIG.maxWin}
-        maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
-        gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
-        tabs={MINES_GAME_STATE_CONFIG.tabs}
-        data={MINES_GAME_STATE_CONFIG.data}
-        description={MINES_GAME_STATE_CONFIG.description}
-      />
-    </div>
     </>
 
 
