@@ -16,6 +16,7 @@ const SOCKET_EVENTS = {
   KENO_START_AUTO: "kenoStartAuto",
   KENO_AUTO_GAME_STOPPED: "kenoAutoGameStopped",
   KENO_AUTO_GAME_UPDATED: "kenoAutoGameUpdated",
+  KENO_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
 };
 
 // Difficulty mapping
@@ -478,6 +479,15 @@ const KenoGame = () => {
               setProfitA((prev) => prev + (rewardAmount - currentBetAmount));
             } else {
               setLossA((prev) => prev + currentBetAmount);
+            }
+
+            // Emit autoGameRoundComplete if in auto mode
+            if (isAutoModeActiveRef.current && autoGameId && socket) {
+              socket.emit(SOCKET_EVENTS.KENO_AUTO_GAME_ROUND_COMPLETE, {
+                autoGameId: autoGameId,
+              }, (response) => {
+                console.log("autoGameRoundComplete response:", response);
+              });
             }
           }
         }, 750);
