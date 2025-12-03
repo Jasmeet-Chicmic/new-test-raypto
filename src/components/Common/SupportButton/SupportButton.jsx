@@ -15,6 +15,7 @@ const SupportButton = () => {
     console.log("clicked");
   }}>
       <StyledSupportButton
+        className="support-button"
         style={{
           right: isOnSportsPage
             ? "348px"
