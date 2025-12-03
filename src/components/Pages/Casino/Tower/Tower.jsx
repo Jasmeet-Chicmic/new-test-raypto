@@ -36,6 +36,7 @@ const SOCKET_EVENTS = {
     DRAGON_TOWER_START_AUTO: "dragonTowerStartAuto",
     DRAGON_TOWER_AUTO_GAME_STOPPED: "dragonTowerAutoGameStopped",
     DRAGON_TOWER_AUTO_GAME_UPDATED: "dragonTowerAutoGameUpdated",
+    DRAGON_TOWER_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
     DRAGON_TOWER_FLIP_CELL: "dragonTowerFlipCell",
     DRAGON_TOWER_CASHOUT: "dragonTowerGameCashedOut",
     DRAGON_TOWER_GAME_FINISHED: "dragonTowerGameFinished",
@@ -212,34 +213,27 @@ const Tower = () => {
         if (activeTab === "auto" ) {
             setAutoSelectedCells(prev => {
                 const newSelection = { ...prev };
-                // If clicking same cell, deselect it
-                if (newSelection[row] === col) {
-                    delete newSelection[row];
-                    // Update autoSelectionRow to the lowest unselected row
-                    // Find the lowest row that doesn't have a selection
-                    let lowestUnselectedRow = MAX_ROWS - 1;
+                const selectionHasRow = (targetRow) =>
+                    Object.prototype.hasOwnProperty.call(newSelection, targetRow);
+                const findLowestUnselectedRow = () => {
                     for (let r = MAX_ROWS - 1; r >= 0; r--) {
-                        if (!newSelection[r]) {
-                            lowestUnselectedRow = r;
-                            break;
+                        if (!selectionHasRow(r)) {
+                            return r;
                         }
                     }
-                    setAutoSelectionRow(lowestUnselectedRow);
+                    return null;
+                };
+
+                // If clicking same cell, deselect it
+                if (selectionHasRow(row) && newSelection[row] === col) {
+                    delete newSelection[row];
+                    const nextRow = findLowestUnselectedRow();
+                    setAutoSelectionRow(nextRow ?? row);
                 } else {
                     // Select new cell (replaces existing selection in this row)
                     newSelection[row] = col;
-                    // Update autoSelectionRow to the lowest unselected row
-                    let lowestUnselectedRow = -1;
-                    for (let r = MAX_ROWS - 1; r >= 0; r--) {
-                        if (!newSelection[r]) {
-                            lowestUnselectedRow = r;
-                            break;
-                        }
-                    }
-                    // If all rows are selected, keep current row
-                    if (lowestUnselectedRow !== -1) {
-                        setAutoSelectionRow(lowestUnselectedRow);
-                    }
+                    const nextRow = findLowestUnselectedRow();
+                    setAutoSelectionRow(nextRow ?? row);
                 }
                 return newSelection;
             });
@@ -298,7 +292,7 @@ const Tower = () => {
                 }
             }
         );
-    }, [socket, currentGameId, gamePhase, currentRow, difficulty]);
+    }, [socket, currentGameId, gamePhase, currentRow, difficulty, activeTab]);
 
     // Handle cashout
     const handleCashout = useCallback(() => {
@@ -352,10 +346,16 @@ const Tower = () => {
             return;
         }
 
-        // Create flippedCells array from selected cells
-        // Sort rows from bottom (MAX_ROWS-1) to top (0)
-        const sortedRows = selectedRows.sort((a, b) => b - a);
-        const flippedCellsPattern = sortedRows.map(row => autoSelectedCells[row]);
+        const numCols = DIFFICULTY_COLUMNS[difficulty];
+        const flippedCellsPattern = [];
+        for (let row = MAX_ROWS - 1; row >= 0; row--) {
+            if (Object.prototype.hasOwnProperty.call(autoSelectedCells, row)) {
+                const col = autoSelectedCells[row];
+                const invertedRow = (MAX_ROWS - 1) - row;
+                const cellIndex = invertedRow * numCols + col;
+                flippedCellsPattern.push(cellIndex);
+            }
+        }
 
         const autoGameData = {
             bet: betAmount,
@@ -425,12 +425,44 @@ const Tower = () => {
             }
 
             if (gameData) {
-                const { rewardAmount, gameResult: result, rowsCompleted } = gameData;
+                const {
+                    rewardAmount,
+                    rewardMultiplier,
+                    gameResult: result,
+                    cells,
+                    flippedCells,
+                } = gameData;
                 const didWin = result === GAME_RESULT.CASHED_OUT;
 
                 const betToDeduct = currentBetAmount || betAmount;
                 setBalance((prev) => prev - betToDeduct);
 
+                // Reveal full grid for this auto round
+                const numCols = DIFFICULTY_COLUMNS[difficulty];
+                setGrid((prevGrid) => {
+                    const newGrid = [...prevGrid];
+
+                    cells.forEach((cellValue, cellIndex) => {
+                        const invertedRow = Math.floor(cellIndex / numCols);
+                        const col = cellIndex % numCols;
+                        const row = (MAX_ROWS - 1) - invertedRow;
+
+                        const wasFlipped = flippedCells.includes(cellIndex);
+
+                        if (newGrid[row] && newGrid[row][col]) {
+                            newGrid[row][col] = {
+                                ...newGrid[row][col],
+                                revealed: true,
+                                hasSkull: cellValue === 2,
+                                selected: wasFlipped,
+                            };
+                        }
+                    });
+
+                    return newGrid;
+                });
+
+                setCurrentMultiplier(rewardMultiplier);
                 setGamePhase(GamePhase.PLAYING);
 
                 setTimeout(() => {
@@ -439,7 +471,7 @@ const Tower = () => {
                     }
 
                     setGamePhase(GamePhase.RESULT);
-                    setGameResult({ won: didWin, amount: rewardAmount, rows: rowsCompleted });
+                    setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
 
                     if (didWin) {
                         setProfitA((prev) => prev + (rewardAmount - betToDeduct));
@@ -447,7 +479,18 @@ const Tower = () => {
                         setLossA((prev) => prev + betToDeduct);
                     }
 
-                    // Auto mode continues automatically via backend
+                    // Tell backend this auto round's animations are complete
+                    if (socket && currentAutoGameIdRef.current) {
+                        socket.emit(
+                            SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_ROUND_COMPLETE,
+                            { autoGameId: currentAutoGameIdRef.current },
+                            (response) => {
+                                if (!response?.status) {
+                                    console.warn("autoGameRoundComplete failed", response);
+                                }
+                            }
+                        );
+                    }
                 }, 900);
             }
 
@@ -500,7 +543,7 @@ const Tower = () => {
                     const row = (MAX_ROWS - 1) - invertedRow;
 
                     // Check if this cell was flipped by the player
-                    const wasFlipped = flippedCells.includes(col);
+                    const wasFlipped = flippedCells.includes(cellIndex);
 
                     if (newGrid[row] && newGrid[row][col]) {
                         newGrid[row][col] = {

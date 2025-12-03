@@ -53,9 +53,9 @@ const TowerGame = ({
         const isDisabled = isAutoModeSelection ? !isAutoEnabledRow : (row < currentRow || gamePhase !== "playing");
 
         const handleClick = () => {
-            console.log("row", row, "col", col);
-
+            
             if (isClickable) {
+              
                 onTileSelect(row, col);
             }
         };
