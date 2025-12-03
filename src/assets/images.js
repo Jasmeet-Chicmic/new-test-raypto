@@ -98,6 +98,7 @@ import DiceCover from "./images/games/dice-cover.png"
 import KenoCover from "./images/games/keno-cover.png"
 import MinesCover from "./images/games/mines-cover.png"
 import WheelCover from "./images/games/wheel-cover.png"
+import LimboCover from "./images/games/limbo-cover.png"
 
 
 // Currency Icons
@@ -166,6 +167,7 @@ import Star_Outline from "./icons/star-outline.svg"
 const IMAGES = {
     Banner6,
     Star_Outline,
+    LimboCover,
     Banner7,
     Banner1_1,
     BCH_ACTIVE,
