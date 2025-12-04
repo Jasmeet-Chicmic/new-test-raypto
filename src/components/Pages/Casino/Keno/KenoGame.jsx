@@ -23,9 +23,9 @@ const SOCKET_EVENTS = {
 
 // Difficulty mapping
 const DIFFICULTY_MAP = {
-  easy: 0,
-  medium: 1,
-  hard: 2,
+  easy: 1,
+  medium: 2,
+  hard: 3,
 };
 
 // Action constants
@@ -55,16 +55,16 @@ const DRAW_COUNT = 10;
 
 const createCells = () =>
   Array.from({ length: TOTAL_SPOTS }, (_, index) => {
-    const value = index + 1;
+    const value = index; // 0–39 instead of 1–40
     return {
       value,
-      row: Math.ceil(value / COLS),
+      row: Math.floor(index / COLS) + 1,
       col: (index % COLS) + 1,
     };
   });
 
 const shuffleNumbers = () => {
-  const numbers = Array.from({ length: TOTAL_SPOTS }, (_, index) => index + 1);
+  const numbers = Array.from({ length: TOTAL_SPOTS }, (_, index) => index); // 0–39
   for (let i = numbers.length - 1; i > 0; i -= 1) {
     const randIndex = Math.floor(Math.random() * (i + 1));
     [numbers[i], numbers[randIndex]] = [numbers[randIndex], numbers[i]];
@@ -156,6 +156,7 @@ const KenoGame = () => {
     if (isDrawing) return;
     clearDrawing();
     const numToSelect = Math.floor(Math.random() * 6) + 5;
+    
     const shuffled = shuffleNumbers();
     const randomPicks = shuffled.slice(0, numToSelect).sort((a, b) => a - b);
     setSelectedNumbers(randomPicks);
@@ -165,7 +166,8 @@ const KenoGame = () => {
   const handleCellClick = useCallback(
     (value) => {
       if (isDrawing) return;
-
+      console.log("value", value);
+      
       setSelectedNumbers((prev) => {
         const alreadySelected = prev.includes(value);
         if (!alreadySelected && prev.length >= MAX_SELECTIONS) {
@@ -642,7 +644,7 @@ const KenoGame = () => {
                               className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
                               onClick={() => handleCellClick(cell.value)}
                             >
-                              <span className={`${styles.cellText} custom - celltext`}>{cell.value}</span>
+                              <span className={`${styles.cellText} custom - celltext`}>{cell.value +1}</span>
                             </div>
                           );
                         })}
@@ -699,7 +701,7 @@ const KenoGame = () => {
                                   }}
                                 >
                                   <div className="insidedrawnNumber drawn-inner">
-                                    {num}
+                                    {num+1}
                                   </div>
                                 </motion.div>
                               );
