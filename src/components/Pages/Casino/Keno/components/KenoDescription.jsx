@@ -1,89 +1,9 @@
 import React from "react";
 import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
-
-const Container = styled.div`
-  color: #b1bad3;
-  font-family: "Inter", sans-serif;
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  h1, h2, h3 {
-    color: #fff;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  h2 { font-size: 1.5rem; margin-top: 2.5rem; }
-  h3 { font-size: 1.2rem; margin-top: 1.5rem; }
-
-  p {
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    font-size: 14px;
-    color: #b1bad3;
-  }
-
-  a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    &:hover { text-decoration: underline; }
-  }
-
-  .header-section {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 40px;
-    
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-  }
-
-  .game-image {
-    flex: 0 0 200px;
-    width: 200px;
-    height: 260px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #1a2c38;
-    
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .header-content {
-    flex: 1;
-  }
-
-  .tags {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    background: #2f4553;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-  }
-`;
-
 const KenoDescription = () => {
     return (
-        <Container>
+        <Container className="games-description">
             <div className="header-section">
                 <div className="game-image">
                     <img src={IMAGES.KenoCover || "https://via.placeholder.com/200x260?text=Keno"} alt="Keno" />
