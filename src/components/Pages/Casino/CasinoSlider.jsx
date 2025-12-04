@@ -1,7 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import styled from "styled-components";
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
 import useIsMobile from "../../../hooks/useIsMobile";
@@ -27,6 +27,14 @@ import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.png";
 
 import IMAGES from "../../../assets/images";
 import { useAppSelector } from "../../../store/hooks";
+
+// Preload images to prevent reloading on view switch
+const preloadImages = (imageUrls) => {
+  imageUrls.forEach((url) => {
+    const img = new Image();
+    img.src = url;
+  });
+};
 
 const SliderWrapper = styled.section`
   width: 100%;
@@ -423,7 +431,7 @@ const promoSlidesForMobile = [
   },
 ]
 
-const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
+const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
   const gridRef = useRef(null);
 
   useEffect(() => {
@@ -526,7 +534,8 @@ const PromoSlide = ({ cards, isMobile = false, swiperRef }) => {
 
     </>
   );
-};
+}
+)
 
 const CasinoSlider = () => {
   const isChatBoxOpen = useAppSelector((state) => state.ui.isChatBoxOpen);
