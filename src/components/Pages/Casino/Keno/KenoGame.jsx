@@ -10,7 +10,8 @@ import GameHeaderBar from "../Mines/components/GameHeaderBar";
 import KenoBetPanel from "./KenoBetPanel";
 import useSocket from "../../../../context/SocketContext";
 import { kenoFairnessContent } from "./fairnessContent";
-
+import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
+import { KENO_GAME_STATE_CONFIG } from "./constants";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -759,6 +760,18 @@ const KenoGame = () => {
           </div>
         </section >
         <GameHeaderBar fairnessContent={kenoFairnessContent} />
+      </div>
+      <div className="max-w-[1200px]">
+        <GameStatsAccordion
+          gameName={KENO_GAME_STATE_CONFIG.gameName}
+          gameSubtitle={KENO_GAME_STATE_CONFIG.gameSubtitle}
+          maxWin={KENO_GAME_STATE_CONFIG.maxWin}
+          maxWinUser={KENO_GAME_STATE_CONFIG.maxWinUser}
+          gameIcon={KENO_GAME_STATE_CONFIG.gameIcon}
+          tabs={KENO_GAME_STATE_CONFIG.tabs}
+          data={KENO_GAME_STATE_CONFIG.data}
+          description={KENO_GAME_STATE_CONFIG.description}
+        />
       </div>
     </>
   );
