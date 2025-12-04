@@ -6,6 +6,8 @@ import TowerBetPanel from "./TowerBetPanel";
 import styles from "./Tower.module.css";
 import { GameHeaderBar } from "../Mines/components";
 import useSocket from "../../../../context/SocketContext";
+import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
+import { TOWER_GAME_STATE_CONFIG } from "./constants";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -210,7 +212,7 @@ const Tower = () => {
     // Handle tile selection
     const handleTileSelect = useCallback((row, col) => {
         // Auto mode path selection
-        if (activeTab === "auto" ) {
+        if (activeTab === "auto") {
             setAutoSelectedCells(prev => {
                 const newSelection = { ...prev };
                 const selectionHasRow = (targetRow) =>
@@ -672,69 +674,84 @@ const Tower = () => {
     const canCashout = currentRow < MAX_ROWS - 1 && gamePhase === GamePhase.PLAYING;
 
     return (
-        <section className={styles.page}>
-            <div className={styles.layout}>
-                <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-                    <div className="tower-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
-                        <TowerBetPanel
-                            activeTab={activeTab}
-                            onTabChange={(tab) => {
-                                setActiveTab(tab);
-                                if (tab === "manual" && isAutoModeActiveRef.current) {
-                                    stopAutoBet();
+        <>
+            <section className={styles.page}>
+                <div className={styles.layout}>
+                    <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
+                        <div className="tower-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+                            <TowerBetPanel
+                                activeTab={activeTab}
+                                onTabChange={(tab) => {
+                                    setActiveTab(tab);
+                                    if (tab === "manual" && isAutoModeActiveRef.current) {
+                                        stopAutoBet();
+                                    }
+                                }}
+                                betAmount={betAmount}
+                                onBetAmountChange={setBetAmount}
+                                difficulty={difficulty}
+                                onDifficultyChange={setDifficulty}
+                                currentMultiplier={currentMultiplier}
+                                onBet={
+                                    activeTab === "auto"
+                                        ? isAutoBetting
+                                            ? stopAutoBet
+                                            : startAutoBet
+                                        : gamePhase === GamePhase.RESULT
+                                            ? resetGame
+                                            : handleManualBet
                                 }
-                            }}
-                            betAmount={betAmount}
-                            onBetAmountChange={setBetAmount}
-                            difficulty={difficulty}
-                            onDifficultyChange={setDifficulty}
-                            currentMultiplier={currentMultiplier}
-                            onBet={
-                                activeTab === "auto"
-                                    ? isAutoBetting
-                                        ? stopAutoBet
-                                        : startAutoBet
-                                    : gamePhase === GamePhase.RESULT
-                                        ? resetGame
-                                        : handleManualBet
-                            }
-                            onCashout={handleCashout}
-                            canCashout={canCashout}
-                            disabled={gamePhase === GamePhase.PLAYING && activeTab === "manual"}
-                            autoBetCount={autoBetCount}
-                            onAutoBetCountChange={setAutoBetCount}
-                            onWinP={onWinP}
-                            onOnWinPChange={setOnWinP}
-                            onLossP={onLossP}
-                            onOnLossPChange={setOnLossP}
-                            stopProfitA={stopProfitA}
-                            onStopProfitAChange={setStopProfitA}
-                            stopLossA={stopLossA}
-                            onStopLossAChange={setStopLossA}
-                            currency={currency}
-                            onCurrencyChange={setCurrency}
-                            isAutoBetting={isAutoBetting}
-                            gamePhase={gamePhase}
-                        />
-                    </div>
+                                onCashout={handleCashout}
+                                canCashout={canCashout}
+                                disabled={gamePhase === GamePhase.PLAYING && activeTab === "manual"}
+                                autoBetCount={autoBetCount}
+                                onAutoBetCountChange={setAutoBetCount}
+                                onWinP={onWinP}
+                                onOnWinPChange={setOnWinP}
+                                onLossP={onLossP}
+                                onOnLossPChange={setOnLossP}
+                                stopProfitA={stopProfitA}
+                                onStopProfitAChange={setStopProfitA}
+                                stopLossA={stopLossA}
+                                onStopLossAChange={setStopLossA}
+                                currency={currency}
+                                onCurrencyChange={setCurrency}
+                                isAutoBetting={isAutoBetting}
+                                gamePhase={gamePhase}
+                            />
+                        </div>
 
-                    <div className="tower-gameplay flex flex-col items-start w-full playgame-container relative">
-                        <TowerGame
-                            grid={grid}
-                            currentRow={currentRow}
-                            gamePhase={gamePhase}
-                            onTileSelect={handleTileSelect}
-                            currentMultiplier={currentMultiplier}
-                            gameResult={gameResult}
-                            difficulty={difficulty}
-                            isAutoModeSelection={activeTab === "auto" && !isAutoBetting}
-                            autoSelectionRow={autoSelectionRow}
-                        />
+                        <div className="tower-gameplay flex flex-col items-start w-full playgame-container relative">
+                            <TowerGame
+                                grid={grid}
+                                currentRow={currentRow}
+                                gamePhase={gamePhase}
+                                onTileSelect={handleTileSelect}
+                                currentMultiplier={currentMultiplier}
+                                gameResult={gameResult}
+                                difficulty={difficulty}
+                                isAutoModeSelection={activeTab === "auto" && !isAutoBetting}
+                                autoSelectionRow={autoSelectionRow}
+                            />
+                        </div>
                     </div>
                 </div>
+                <GameHeaderBar></GameHeaderBar>
+            </section>
+
+            <div className="max-w-[1200px]">
+                <GameStatsAccordion
+                    gameName={TOWER_GAME_STATE_CONFIG.gameName}
+                    gameSubtitle={TOWER_GAME_STATE_CONFIG.gameSubtitle}
+                    maxWin={TOWER_GAME_STATE_CONFIG.maxWin}
+                    maxWinUser={TOWER_GAME_STATE_CONFIG.maxWinUser}
+                    gameIcon={TOWER_GAME_STATE_CONFIG.gameIcon}
+                    tabs={TOWER_GAME_STATE_CONFIG.tabs}
+                    data={TOWER_GAME_STATE_CONFIG.data}
+                    description={TOWER_GAME_STATE_CONFIG.description}
+                />
             </div>
-            <GameHeaderBar></GameHeaderBar>
-        </section>
+        </>
     );
 };
 
