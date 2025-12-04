@@ -7,7 +7,8 @@ import styles from "./Limbo.module.css";
 import { GameHeaderBar } from "../Mines/components";
 import useSocket from "../../../../context/SocketContext";
 import { limboFairnessContent } from "./fairnessContent";
-
+import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
+import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
 const DEFAULT_TARGET = 2;
@@ -466,69 +467,83 @@ const Limbo = () => {
   }, [gamePhase, result]);
 
   return (
-    <section className={`${styles.page} mines-wrapper rounded-[6px] my-8 max-w-[400px] lg:max-w-none mx-auto md:max-w-none w-full`}>
-      <div className={`${styles.layout} max-w-[400px] mx-auto lg:max-w-none w-full justify-center game-area game-outer`}>
-        <div className="flex gap-6 w-full flex-col-reverse lg:flex-row mx-auto p-6 md:p-8">
-          <div className="limbo-bet-box xl:w-[363px] p-6 flex-shrink-0 game-settings">
-            <LimboBetPanel
-              activeTab={activeTab}
-              onTabChange={(tab) => {
-                setActiveTab(tab);
-                if (tab === "manual" && isAutoModeActiveRef.current) {
-                  stopAutoBet();
+    <>
+      <section className={`${styles.page} mines-wrapper rounded-[6px] my-8 max-w-[400px] lg:max-w-none mx-auto md:max-w-none w-full`}>
+        <div className={`${styles.layout} max-w-[400px] mx-auto lg:max-w-none w-full justify-center game-area game-outer`}>
+          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row mx-auto p-6 md:p-8">
+            <div className="limbo-bet-box xl:w-[363px] p-6 flex-shrink-0 game-settings">
+              <LimboBetPanel
+                activeTab={activeTab}
+                onTabChange={(tab) => {
+                  setActiveTab(tab);
+                  if (tab === "manual" && isAutoModeActiveRef.current) {
+                    stopAutoBet();
+                  }
+                }}
+                betAmount={betAmount}
+                onBetAmountChange={setBetAmount}
+                targetMultiplier={targetMultiplier}
+                onTargetMultiplierChange={handleTargetMultiplierChange}
+                winChance={winChance}
+                onWinChanceChange={handleWinChanceChange}
+                profitOnWin={profitOnWin}
+                maxWin={1000000}
+                onBet={
+                  activeTab === "auto"
+                    ? isAutoBetting
+                      ? stopAutoBet
+                      : startAutoBet
+                    : gamePhase === GamePhase.RESULT
+                      ? resetGame
+                      : handleManualBet
                 }
-              }}
-              betAmount={betAmount}
-              onBetAmountChange={setBetAmount}
-              targetMultiplier={targetMultiplier}
-              onTargetMultiplierChange={handleTargetMultiplierChange}
-              winChance={winChance}
-              onWinChanceChange={handleWinChanceChange}
-              profitOnWin={profitOnWin}
-              maxWin={1000000}
-              onBet={
-                activeTab === "auto"
-                  ? isAutoBetting
-                    ? stopAutoBet
-                    : startAutoBet
-                  : gamePhase === GamePhase.RESULT
-                    ? resetGame
-                    : handleManualBet
-              }
-              disabled={gamePhase === GamePhase.RUNNING}
-              autoBetCount={autoBetCount}
-              onAutoBetCountChange={setAutoBetCount}
-              onWinP={onWinP}
-              onOnWinPChange={setOnWinP}
-              onLossP={onLossP}
-              onOnLossPChange={setOnLossP}
-              stopProfitA={stopProfitA}
-              onStopProfitAChange={setStopProfitA}
-              stopLossA={stopLossA}
-              onStopLossAChange={setStopLossA}
-              currency={currency}
-              onCurrencyChange={setCurrency}
-              isAutoBetting={isAutoBetting}
-            />
-          </div>
+                disabled={gamePhase === GamePhase.RUNNING}
+                autoBetCount={autoBetCount}
+                onAutoBetCountChange={setAutoBetCount}
+                onWinP={onWinP}
+                onOnWinPChange={setOnWinP}
+                onLossP={onLossP}
+                onOnLossPChange={setOnLossP}
+                stopProfitA={stopProfitA}
+                onStopProfitAChange={setStopProfitA}
+                stopLossA={stopLossA}
+                onStopLossAChange={setStopLossA}
+                currency={currency}
+                onCurrencyChange={setCurrency}
+                isAutoBetting={isAutoBetting}
+              />
+            </div>
 
-          <div className="limbo-gameplay flex items-start w-full playgame-container relative">
-            <LimboGame
-              className="limbo-game-board w-full h-full"
-              targetMultiplier={targetMultiplier}
-              resultValue={result?.multiplier ?? null}
-              gamePhase={gamePhase}
-              history={history}
-              previousResult={previousResult}
-              onTargetMultiplierChange={handleTargetMultiplierChange}
-              winChance={winChance}
-              disabled={gamePhase === GamePhase.RUNNING}
-            />
+            <div className="limbo-gameplay flex items-start w-full playgame-container relative">
+              <LimboGame
+                className="limbo-game-board w-full h-full"
+                targetMultiplier={targetMultiplier}
+                resultValue={result?.multiplier ?? null}
+                gamePhase={gamePhase}
+                history={history}
+                previousResult={previousResult}
+                onTargetMultiplierChange={handleTargetMultiplierChange}
+                winChance={winChance}
+                disabled={gamePhase === GamePhase.RUNNING}
+              />
+            </div>
           </div>
         </div>
+        <GameHeaderBar fairnessContent={limboFairnessContent} />
+      </section>
+      <div className="max-w-[1200px]">
+        <GameStatsAccordion
+          gameName={LIMBO_GAME_STATE_CONFIG.gameName}
+          gameSubtitle={LIMBO_GAME_STATE_CONFIG.gameSubtitle}
+          maxWin={LIMBO_GAME_STATE_CONFIG.maxWin}
+          maxWinUser={LIMBO_GAME_STATE_CONFIG.maxWinUser}
+          gameIcon={LIMBO_GAME_STATE_CONFIG.gameIcon}
+          tabs={LIMBO_GAME_STATE_CONFIG.tabs}
+          data={LIMBO_GAME_STATE_CONFIG.data}
+          description={LIMBO_GAME_STATE_CONFIG.description}
+        />
       </div>
-      <GameHeaderBar fairnessContent={limboFairnessContent} />
-    </section>
+    </>
   );
 };
 
