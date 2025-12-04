@@ -21,6 +21,7 @@ const casinoImages = [
   { src: IMAGES_ALIAS.DiceCover, route: ROUTES.DICE, disabled: false, playingCount: 89 },
   // { src: IMAGES_ALIAS.CrashBanner, route: ROUTES.LIMBO, disabled: false, playingCount: 64 },
   { src: IMAGES_ALIAS.KenoCover, route: ROUTES.KENO, disabled: false, playingCount: 89 },
+  { src: IMAGES_ALIAS.LimboCover, route: ROUTES.LIMBO, playingCount: 64, disabled: false },
   { src: IMAGES_ALIAS.WheelCover, route: ROUTES.WHEEL, disabled: true, playingCount: 0 },
   { src: IMAGES_ALIAS.CoinFlipCover, route: ROUTES.COIN_FLIP, disabled: true, playingCount: 0 },
 ];
@@ -36,7 +37,7 @@ const CasinoSection = ({
   route = "",
 }) => {
   const { containerRef, scrollLeft, scrollRight } = useSlider();
-  
+
   // Memoize the games list to prevent creating new array on every render
   const gamesList = useMemo(() => {
     if (casinoGames.length) {
@@ -44,7 +45,7 @@ const CasinoSection = ({
     }
     return [...casinoImages, ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED), ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED), ...casinoImages.slice(NUMBER_OF_CASINO_GAMES_ENABLED)];
   }, [casinoGames]);
- 
+
   // Memoize CardsComponent to prevent recreating on every render
   const CardsComponent = useMemo(() => {
     return gamesList.map((game, index) => {
@@ -54,9 +55,9 @@ const CasinoSection = ({
       const disabled = typeof game === "object" && game !== null ? game.disabled : false;
       const playingCount = typeof game === "object" && game !== null ? game.playingCount : 0;
       return (
-        <HoverableImgMainHome 
-          key={`${gameRoute}-${index}`} 
-          src={gameSrc} 
+        <HoverableImgMainHome
+          key={`${gameRoute}-${index}`}
+          src={gameSrc}
           alt={`casino-${index}`}
           route={disabled ? "" : gameRoute}
           disabled={disabled}

@@ -22,54 +22,73 @@ const statusCopy = {
   result: "Round complete",
 };
 
-const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled }) => {
+const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled, targetMultiplierError, isAutoBetting }) => {
   const [displayValue, setDisplayValue] = useState(previousResult || 1);
   const [targetMultiplierInput, setTargetMultiplierInput] = useState(String(targetMultiplier));
   const [winChanceInput, setWinChanceInput] = useState(winChance ? String(winChance.toFixed(8)) : '');
-  const [showTargetTooltip, setShowTargetTooltip] = useState(false);
   const [showWinChanceTooltip, setShowWinChanceTooltip] = useState(false);
   const frameRef = useRef(null);
 
   useEffect(() => {
+    // Cancel any existing animation
     if (frameRef.current) {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
     }
 
+    // During running phase, keep the previous result displayed
     if (gamePhase === "running") {
       setDisplayValue(previousResult || 1);
       return undefined;
     }
 
+    // Only animate when we have a result
     if (gamePhase !== "result" || typeof resultValue !== "number") {
       return undefined;
     }
 
-    const startValue = previousResult || 1;
+    // Animation from previous value to new result value
+    const startValue = displayValue; // Use current display value as start
     const targetValue = Math.max(resultValue, 1);
-    const duration = Math.min(1600, Math.max(600, targetValue * 90));
-    const startedAt = performance.now();
 
-    const animate = (now) => {
-      const progress = Math.min((now - startedAt) / duration, 1);
+    // Don't animate if values are the same
+    if (Math.abs(startValue - targetValue) < 0.01) {
+      setDisplayValue(targetValue);
+      return undefined;
+    }
+
+    const duration = 500; // Fixed duration for smoother animation
+    const startTime = performance.now();
+
+    const animate = (currentTime) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Ease-out cubic for smooth deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
-      const value = startValue + (targetValue - startValue) * eased;
-      setDisplayValue(parseFloat(value.toFixed(2)));
+
+      // Calculate current value
+      const currentValue = startValue + (targetValue - startValue) * eased;
+      setDisplayValue(parseFloat(currentValue.toFixed(2)));
+
+      // Continue animation if not complete
       if (progress < 1) {
         frameRef.current = requestAnimationFrame(animate);
       } else {
         frameRef.current = null;
+        setDisplayValue(targetValue); // Ensure we end at exact target
       }
     };
 
     frameRef.current = requestAnimationFrame(animate);
+
     return () => {
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
     };
-  }, [gamePhase, resultValue, previousResult]);
+  }, [gamePhase, resultValue]);
 
   useEffect(
     () => () => {
@@ -137,14 +156,8 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
             <div className={`${styles.inputField} w-full`}>
               <label className={styles.inputLabel}>
                 Target Multiplier
-                {showTargetTooltip && (
-                  <div className={styles.tooltip}>
-                    <span>Minimum is "1.01"</span>
-                    <div className={styles.tooltipArrow}></div>
-                  </div>
-                )}
               </label>
-              <div className={styles.inputContainer}>
+              <div className={`${styles.inputContainer} ${targetMultiplierError ? 'border-2 border-red-500' : ''}`}>
                 <input
                   type="number"
                   min={MIN_MULTIPLIER}
@@ -154,14 +167,15 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                   placeholder={String(MIN_MULTIPLIER)}
                   onChange={(event) => {
                     const value = event.target.value;
-                    setTargetMultiplierInput(value);
-                    
+
+                    // If empty, set to "0"
                     if (value === '' || value === '.') {
-                      setShowTargetTooltip(true);
+                      setTargetMultiplierInput('0');
+                      onTargetMultiplierChange && onTargetMultiplierChange(0);
                       return;
                     }
-                    
-                    setShowTargetTooltip(false);
+
+                    setTargetMultiplierInput(value);
                     const numValue = Number(value);
                     if (!isNaN(numValue) && numValue > 0) {
                       // Update target multiplier - this will trigger winChance recalculation
@@ -169,40 +183,33 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                       // Win chance will be updated via useEffect when winChance prop changes
                     }
                   }}
-                  onFocus={() => {
-                    if (targetMultiplierInput === '' || targetMultiplierInput === String(MIN_MULTIPLIER)) {
-                      setShowTargetTooltip(true);
-                    }
-                  }}
                   onBlur={(event) => {
-                    setShowTargetTooltip(false);
                     const value = event.target.value;
                     if (value === '' || value === '.' || isNaN(Number(value)) || Number(value) <= 0) {
-                      setTargetMultiplierInput(String(MIN_MULTIPLIER));
-                      onTargetMultiplierChange && onTargetMultiplierChange(MIN_MULTIPLIER);
+                      setTargetMultiplierInput('0');
+                      onTargetMultiplierChange && onTargetMultiplierChange(0);
                     } else {
                       const numValue = Number(value);
                       onTargetMultiplierChange && onTargetMultiplierChange(numValue);
                     }
                   }}
-                  disabled={disabled}
+                  disabled={disabled || isAutoBetting}
                   className={styles.input}
                 />
                 <button
                   type="button"
                   onClick={() => {
-                    if (!disabled) {
-                      setTargetMultiplierInput('');
-                      setShowTargetTooltip(true);
-                      onTargetMultiplierChange && onTargetMultiplierChange(MIN_MULTIPLIER);
+                    if (!disabled && !isAutoBetting) {
+                      setTargetMultiplierInput('0');
+                      onTargetMultiplierChange && onTargetMultiplierChange(0);
                     }
                   }}
-                  disabled={disabled}
+                  disabled={disabled || isAutoBetting}
                   className={styles.clearButton}
                   title="Clear"
                 >
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
               </div>
@@ -230,12 +237,12 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                   onChange={(event) => {
                     const value = event.target.value;
                     setWinChanceInput(value);
-                    
+
                     if (value === '' || value === '.') {
                       setShowWinChanceTooltip(true);
                       return;
                     }
-                    
+
                     setShowWinChanceTooltip(false);
                     const numValue = Number(value);
                     if (!isNaN(numValue) && numValue > 0) {
@@ -263,11 +270,11 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                       onWinChanceChange && onWinChanceChange(numValue);
                     }
                   }}
-                  disabled={disabled}
+                  disabled={disabled || isAutoBetting}
                   className={styles.input}
                 />
                 <div className={styles.winChanceControls}>
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => {
                       if (!disabled && winChance) {
@@ -281,7 +288,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                     title="Increase"
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M6 3V9M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M6 3V9M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                     </svg>
                   </button>
                   <button
@@ -298,9 +305,9 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                     title="Decrease"
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M3 6H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                     </svg>
-                  </button>
+                  </button> */}
                   <span className={styles.percentSymbol}>%</span>
                 </div>
               </div>
@@ -328,6 +335,8 @@ LimboGame.propTypes = {
   winChance: PropTypes.number,
   onWinChanceChange: PropTypes.func,
   disabled: PropTypes.bool,
+  targetMultiplierError: PropTypes.string,
+  isAutoBetting: PropTypes.bool,
 };
 
 export default LimboGame;
