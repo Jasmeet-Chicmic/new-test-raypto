@@ -152,8 +152,21 @@ const LimboBetPanel = ({
               disabled={disabled}
               type="number"
               min={0}
-              value={stopProfitA}
-              onChange={(event) => onStopProfitAChange(Number(event.target.value))}
+              value={stopProfitA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  onStopProfitAChange(0);
+                } else {
+                  onStopProfitAChange(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  onStopProfitAChange(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
             />
           </div>
@@ -177,8 +190,21 @@ const LimboBetPanel = ({
               disabled={disabled}
               type="number"
               min={0}
-              value={stopLossA}
-              onChange={(event) => onStopLossAChange(Number(event.target.value))}
+              value={stopLossA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  onStopLossAChange(0);
+                } else {
+                  onStopLossAChange(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  onStopLossAChange(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
             />
           </div>
@@ -206,7 +232,7 @@ const LimboBetPanel = ({
             <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
             <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin.toFixed(2)}</p>
           </div>
-          
+
           <div className="bet-custom-input">
             <div className="profit-display w-full bg-transparent border-none outline-none flex items-center gap-2">
               <CoinIcon />
@@ -251,9 +277,9 @@ const LimboBetPanel = ({
         {renderStopLossAmount()}
       </div>
       <div className="bet-button-bx w-full">
-        <PrimaryButton 
-          className="basic-green-button w-full" 
-          onClick={onBet} 
+        <PrimaryButton
+          className="basic-green-button w-full"
+          onClick={onBet}
           disabled={(!isAutoBetting && disabled) || betAmount <= 0}
         >
           {isAutoBetting ? "Stop Autobet" : "Start Autobet"}

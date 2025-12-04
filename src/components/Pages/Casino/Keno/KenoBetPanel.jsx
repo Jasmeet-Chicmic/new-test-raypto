@@ -238,8 +238,21 @@ const KenoBetPanel = ({
               disabled={disabled}
               type="number"
               min={0}
-              value={stopProfitA}
-              onChange={(event) => onStopProfitAChange(Number(event.target.value))}
+              value={stopProfitA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  onStopProfitAChange(0);
+                } else {
+                  onStopProfitAChange(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  onStopProfitAChange(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
             />
           </div>
@@ -263,8 +276,21 @@ const KenoBetPanel = ({
               disabled={disabled}
               type="number"
               min={0}
-              value={stopLossA}
-              onChange={(event) => onStopLossAChange(Number(event.target.value))}
+              value={stopLossA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  onStopLossAChange(0);
+                } else {
+                  onStopLossAChange(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  onStopLossAChange(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
             />
           </div>
