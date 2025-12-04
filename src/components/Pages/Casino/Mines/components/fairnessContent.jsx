@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import IMAGES from "../../../../../assets/images";
 
 const SeedsContainer = styled.div`
   .input-group {
@@ -9,43 +10,61 @@ const SeedsContainer = styled.div`
   .input-label {
     display: block;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.6);
+    color: #7AC753;
+    font-weight: 500;
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
 
   .input-wrapper {
     position: relative;
     display: flex;
     align-items: center;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(122, 199, 83, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #667066;
     border-radius: 6px;
-    padding: 10px 12px;
+    color: #7AC753;
+    padding: 5px;
   }
 
   .input-field {
     flex: 1;
+    padding: 5px 10px;
     background: transparent;
     border: none;
-    color: #fff;
-    font-size: 13px;
+    color: #97B588;
+    font-size: 14px;
     outline: none;
-    font-family: monospace;
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      color: #97B588;
+    }
   }
 
   .copy-btn {
-    background: rgba(122, 199, 83, 0.2);
-    border: 1px solid rgba(122, 199, 83, 0.4);
-    border-radius: 4px;
-    padding: 4px 8px;
-    margin-left: 8px;
     cursor: pointer;
     transition: all 0.2s;
     
     &:hover {
-      background: rgba(122, 199, 83, 0.3);
+      filter : invert(1) saturate(100%) contrast(100%) brightness(100%);
+    }
+  }
+    .rotate-text{
+        font-size: 16px !important;
+    }
+
+  .change-btn{
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 5px rgba(132, 23, 201, 0.25), inset 0px 1.6259px 3.2518px #C9FFB1, inset 0px -3.2518px 0px #48AE25;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 20px;
+    color: #ffffff;
+    text-shadow: 0px 2px 4px rgba(132, 23, 201, 0.25);
+    transition: all 0.2s;
+    
+    &:hover {
+      filter : invert(1) saturate(100%) contrast(100%) brightness(100%);
     }
   }
 
@@ -86,37 +105,46 @@ const VerifyContainer = styled.div`
   .input-label {
     display: block;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.6);
+    color: #7AC753;
+    font-weight: 500;
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
 
   .input-wrapper {
     position: relative;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(122, 199, 83, 0.3);
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #667066;
     border-radius: 6px;
-    padding: 10px 12px;
+    color: #7AC753;
+    padding: 5px;
   }
 
   .input-field, .select-field {
-    width: 100%;
+    flex: 1;
+    padding: 5px 10px;
     background: transparent;
     border: none;
-    color: #fff;
-    font-size: 13px;
+    color: #97B588;
+    font-size: 14px;
     outline: none;
-    font-family: monospace;
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      color: #97B588;
+    }
+    &::placeholder {
+        color: #97B588;
+    }
   }
-
-  .select-field {
+    .select-field {
     cursor: pointer;
     option {
       background: #1a1d2e;
       color: #fff;
     }
-  }
+  }  
 
   .nonce-controls {
     display: flex;
@@ -142,20 +170,16 @@ const VerifyContainer = styled.div`
     }
   }
 
-  .verify-btn {
-    background: #7AC753;
-    color: #000;
-    border: none;
-    border-radius: 6px;
-    padding: 12px 24px;
+  .verify-btn { 
     font-weight: 600;
     cursor: pointer;
-    margin-top: 16px;
     width: 100%;
+    font-size: 16px;
+    color: #97B588;
     transition: all 0.2s;
     
     &:hover {
-      background: #8BD764;
+    //   background: #8BD764;
     }
   }
 
@@ -164,6 +188,11 @@ const VerifyContainer = styled.div`
     color: rgba(255, 255, 255, 0.6);
     font-size: 13px;
     margin-top: 16px;
+  }
+  .rotate-seedbx{
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #667066;
+    border-radius: 6px;
   }
 `;
 
@@ -178,7 +207,7 @@ const SeedsTab = () => {
     };
 
     return (
-        <SeedsContainer>
+        <SeedsContainer className="seed-container">
             <div className="input-group">
                 <label className="input-label">Active Client Seed</label>
                 <div className="input-wrapper">
@@ -189,7 +218,7 @@ const SeedsTab = () => {
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeClientSeed)}>
-                        📋
+                        <img src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -204,7 +233,7 @@ const SeedsTab = () => {
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeServerSeed)}>
-                        📋
+                        <img src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -221,42 +250,44 @@ const SeedsTab = () => {
                 </div>
             </div>
 
-            <div className="input-group">
-                <label className="input-label">Rotate Seed Pair</label>
-                <label className="input-label" style={{ fontSize: '11px', marginTop: '4px' }}>New Client Seed:</label>
-                <div className="input-wrapper">
-                    <input
-                        type="text"
-                        className="input-field"
-                        value={newClientSeed}
-                        readOnly
-                    />
-                    <button className="copy-btn">
-                        🔄
-                    </button>
+            <div className="rotate-seedbx bg-[rgba(0,0,0,0.2)] border border-[#667066] rounded-[6px] p-4">
+                <div className="input-group">
+                    <label className="input-label rotate-text">Rotate Seed Pair</label>
+                    <label className="input-label" style={{ fontSize: '11px', marginTop: '4px' }}>New Client Seed:</label>
+                    <div className="input-wrapper">
+                        <input
+                            type="text"
+                            className="input-field"
+                            value={newClientSeed}
+                            readOnly
+                        />
+                        <button className="change-btn">
+                            Change
+                        </button>
+                    </div>
+                </div>
+
+                <div className="input-group">
+                    <label className="input-label" style={{ fontSize: '11px' }}>New Client Seed (Hashed)</label>
+                    <div className="input-wrapper">
+                        <input
+                            type="text"
+                            className="input-field"
+                            value="528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc"
+                            readOnly
+                        />
+                        <button className="copy-btn" onClick={() => copyToClipboard("528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc")}>
+                            <img src={IMAGES.CopyIcon} alt="copy" />
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div className="input-group">
-                <label className="input-label" style={{ fontSize: '11px' }}>New Client Seed (Hashed)</label>
-                <div className="input-wrapper">
-                    <input
-                        type="text"
-                        className="input-field"
-                        value="528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc"
-                        readOnly
-                    />
-                    <button className="copy-btn" onClick={() => copyToClipboard("528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc")}>
-                        📋
-                    </button>
-                </div>
-            </div>
-
-            <button className="rotate-btn" disabled>
+            {/* <button className="rotate-btn" disabled>
                 Change
-            </button>
+            </button> */}
 
-            <p className="info-text">
+            <p className="info-text flex justify-center items-center text-center text-[13px] text-[#97B588]">
                 You need to finish the following games before you can rotate your seeed pair: Video Poker
             </p>
         </SeedsContainer>

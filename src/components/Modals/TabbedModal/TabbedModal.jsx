@@ -22,7 +22,7 @@ const TabbedModal = ({ isOpen, onClose, tabs, defaultTab = 0 }) => {
               Fairness
             </div>
             <div className='absolute right-4 top-2'>
-              <img src={IMAGES.CloseIcon} alt='close' onClick={onClose} />
+              <img src={IMAGES.CloseIcon} alt='close' className="cursor-pointer" onClick={onClose} />
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ const TabbedModal = ({ isOpen, onClose, tabs, defaultTab = 0 }) => {
             {tabs.map((tab, index) => (
               <button
                 key={index}
-                className={`tab-button ${activeTab === index ? "active" : ""}`}
+                className={`tab-button focus:outline-none ${activeTab === index ? "active" : ""}`}
                 onClick={() => setActiveTab(index)}
               >
                 {tab.label}
