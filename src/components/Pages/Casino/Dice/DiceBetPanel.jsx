@@ -255,7 +255,7 @@ const DiceBetPanel = ({
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Profit</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Profit</p>
         </div>
         <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""} rounded-full`}>
           <div className="bet-custom-input w-full gap-2">
@@ -293,7 +293,7 @@ const DiceBetPanel = ({
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>Stop on Loss</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Loss</p>
         </div>
         <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""}`}>
           <div className="bet-custom-input w-full gap-2">
