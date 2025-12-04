@@ -44,6 +44,7 @@ const DiceGame = ({
   previousResult,
   onAnimationStateChange,
   isAutoBetting,
+  rollValueError,
 }) => {
   const sliderDisabled = gamePhase === GamePhase.RUNNING || isAutoBetting;
   const [animatedResult, setAnimatedResult] = useState(null);
@@ -154,7 +155,7 @@ const DiceGame = ({
 
   return (
     <>
-    <div className="dice-game-play w-full">
+      <div className="dice-game-play w-full">
         <div className="dice-gameplay w-full min-h-[600px] flex justify-end flex-col gap-4 mt-auto">
           <div className="p-8 w-full">
             <div className="number-slider">
@@ -182,7 +183,7 @@ const DiceGame = ({
                   <span>50</span>
                   <span>75</span>
                   <span>100</span>
-                   
+
                 </div>
               </div>
             </div>
@@ -196,9 +197,11 @@ const DiceGame = ({
                   </div>
                   <div className="w-1/2 d-flex gap-3">
                     <span className="game-input-label">
-                      Roll {roll} ({rangeValue.toFixed(1)})
+                      Roll {roll} (
+    {Number.isFinite(rangeValue) ? rangeValue.toFixed(1) : ""}
+  )
                     </span>
-                    <div className="input-field-bg flex justify-between items-center">
+                    <div className={`input-field-bg flex justify-between items-center ${rollValueError ? 'border-2 border-red-500' : ''}`}>
                       <input
                         className={styles.numberField}
                         type="number"
@@ -261,10 +264,10 @@ const DiceGame = ({
                   </div>
                 </div>
               </div>
-              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </div>
     </>
   );
 };
@@ -280,6 +283,7 @@ DiceGame.propTypes = {
   onAnimationComplete: PropTypes.func,
   previousResult: PropTypes.number,
   onAnimationStateChange: PropTypes.func,
+  rollValueError: PropTypes.string,
 };
 
 export default DiceGame;

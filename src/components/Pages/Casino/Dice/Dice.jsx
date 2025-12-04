@@ -68,6 +68,7 @@ const Dice = () => {
   const lastSliderSoundRef = useRef(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const previousResultRef = useRef(null);
+  const [rollValueError, setRollValueError] = useState("");
 
   // Auto mode state
   const [autoBetCount, setAutoBetCount] = useState(0);
@@ -90,9 +91,18 @@ const Dice = () => {
   }, [direction, rangeValue]);
 
   const handleRangeChange = useCallback((value) => {
-    const nextValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
-    setRangeValue(nextValue);
+    // Allow user to enter any value, don't clamp it
+    setRangeValue(value);
     setGamePhase((prev) => (prev === GamePhase.RESULT ? GamePhase.BET : prev));
+
+    // Validate roll value for error state
+    if (value < DICE_LIMITS.MIN_THRESHOLD) {
+      setRollValueError(`Roll value must be at least ${DICE_LIMITS.MIN_THRESHOLD}`);
+    } else if (value > DICE_LIMITS.MAX_THRESHOLD) {
+      setRollValueError(`Roll value must be at most ${DICE_LIMITS.MAX_THRESHOLD}`);
+    } else {
+      setRollValueError("");
+    }
 
     // Throttle slider sound to prevent audio spam (play at most once every 100ms)
     const now = Date.now();
@@ -465,7 +475,7 @@ const Dice = () => {
                       ? resetGame
                       : handleManualRoll
                 }
-                disabled={gamePhase === GamePhase.RUNNING || isAnimating || isAutoBetting}
+                disabled={gamePhase === GamePhase.RUNNING || isAnimating || isAutoBetting || !!rollValueError}
                 autoBetCount={autoBetCount}
                 onAutoBetCountChange={setAutoBetCount}
                 onWinP={onWinP}
@@ -500,6 +510,7 @@ const Dice = () => {
                 previousResult={previousResultRef.current}
                 onAnimationStateChange={handleAnimationStateChange}
                 isAutoBetting={isAutoBetting}
+                rollValueError={rollValueError}
               />
               <div className="rotate-bg"></div>
             </div>
