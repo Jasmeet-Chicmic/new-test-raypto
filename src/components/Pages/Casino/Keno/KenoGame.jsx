@@ -50,7 +50,7 @@ const AUTO_GAME_STATUS = {
 const ROWS = 4;
 const COLS = 10;
 const TOTAL_SPOTS = ROWS * COLS;
-const MAX_SELECTIONS = 15;
+const MAX_SELECTIONS = 10;
 const DRAW_COUNT = 10;
 
 const createCells = () =>
@@ -156,7 +156,7 @@ const KenoGame = () => {
     if (isDrawing) return;
     clearDrawing();
     const numToSelect = Math.floor(Math.random() * 6) + 5;
-    
+
     const shuffled = shuffleNumbers();
     const randomPicks = shuffled.slice(0, numToSelect).sort((a, b) => a - b);
     setSelectedNumbers(randomPicks);
@@ -167,7 +167,7 @@ const KenoGame = () => {
     (value) => {
       if (isDrawing) return;
       console.log("value", value);
-      
+
       setSelectedNumbers((prev) => {
         const alreadySelected = prev.includes(value);
         if (!alreadySelected && prev.length >= MAX_SELECTIONS) {
@@ -644,7 +644,7 @@ const KenoGame = () => {
                               className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
                               onClick={() => handleCellClick(cell.value)}
                             >
-                              <span className={`${styles.cellText} custom - celltext`}>{cell.value +1}</span>
+                              <span className={`${styles.cellText} custom - celltext`}>{cell.value + 1}</span>
                             </div>
                           );
                         })}
@@ -701,7 +701,7 @@ const KenoGame = () => {
                                   }}
                                 >
                                   <div className="insidedrawnNumber drawn-inner">
-                                    {num+1}
+                                    {num + 1}
                                   </div>
                                 </motion.div>
                               );
@@ -715,7 +715,7 @@ const KenoGame = () => {
                   <div className="kero-cashout w-full lg:p-8 p-4">
                     <div className={styles.payoutDisplay}>
                       <div className={styles.payoutRow}>
-                        {[0, 1, 2, 3, 4].map((hits) => {
+                        {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
                           const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
                           const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
                           return (
@@ -726,11 +726,25 @@ const KenoGame = () => {
                         })}
                       </div>
                       <div className="px-4 py-2 hitbg">
-                        {[0, 1, 2, 3, 4].map((hits) => (
-                          <div key={hits} className={styles.hitCard}>
-                            <span>{hits}x</span>
-                          </div>
-                        ))}
+                        {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
+                          // Calculate how many selected numbers match drawn numbers
+                          const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
+                          const isActive = matchCount === hits;
+
+                          return (
+                            <div
+                              key={hits}
+                              className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
+                              style={{
+                                opacity: isActive ? 1 : 0.5,
+                                transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                                transition: 'all 0.3s ease'
+                              }}
+                            >
+                              <span>{hits}x</span>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
