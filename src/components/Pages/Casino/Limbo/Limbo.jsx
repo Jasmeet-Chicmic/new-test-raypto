@@ -87,6 +87,7 @@ const Limbo = () => {
   const [history, setHistory] = useState([]);
   const [activeTab, setActiveTab] = useState("manual");
   const [previousResult, setPreviousResult] = useState(null);
+  const [targetMultiplierError, setTargetMultiplierError] = useState("");
 
   // Auto mode state
   const [autoBetCount, setAutoBetCount] = useState(0);
@@ -119,12 +120,18 @@ const Limbo = () => {
 
   const handleTargetMultiplierChange = useCallback((value) => {
     const numValue = Number(value);
-    if (isNaN(numValue) || numValue <= 0) {
-      setTargetMultiplier(MIN_MULTIPLIER);
-      return;
+
+    // Allow user to enter any value, don't clamp it
+    setTargetMultiplier(numValue);
+
+    // Validate for error state
+    if (isNaN(numValue) || numValue < MIN_MULTIPLIER) {
+      setTargetMultiplierError(`Target multiplier must be at least ${MIN_MULTIPLIER}`);
+    } else if (numValue > MAX_MULTIPLIER) {
+      setTargetMultiplierError(`Target multiplier must be at most ${MAX_MULTIPLIER}`);
+    } else {
+      setTargetMultiplierError("");
     }
-    const clamped = clamp(numValue, MIN_MULTIPLIER, MAX_MULTIPLIER);
-    setTargetMultiplier(clamped);
   }, []);
 
   const handleWinChanceChange = useCallback((value) => {
@@ -393,7 +400,7 @@ const Limbo = () => {
                 SOCKET_EVENTS.LIMBO_AUTO_GAME_ROUND_COMPLETE,
                 { autoGameId: currentAutoGameIdRef.current },
                 (response) => {
-                  console.log("Round complete response:", response);
+
                 }
               );
             }, 1000); // Wait 1 second after result is shown before triggering next round
@@ -495,7 +502,7 @@ const Limbo = () => {
                     ? resetGame
                     : handleManualBet
               }
-              disabled={gamePhase === GamePhase.RUNNING}
+              disabled={gamePhase === GamePhase.RUNNING || !!targetMultiplierError}
               autoBetCount={autoBetCount}
               onAutoBetCountChange={setAutoBetCount}
               onWinP={onWinP}
@@ -523,6 +530,7 @@ const Limbo = () => {
               onTargetMultiplierChange={handleTargetMultiplierChange}
               winChance={winChance}
               disabled={gamePhase === GamePhase.RUNNING}
+              targetMultiplierError={targetMultiplierError}
             />
           </div>
         </div>
