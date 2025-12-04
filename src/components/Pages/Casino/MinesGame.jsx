@@ -208,6 +208,8 @@ const MinesGame = () => {
     manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
   }, [playSound, triggerRevealAnimation, socket]); const startManualRevealSequence = useCallback(
     (finalBoard, currentAreas) => {
+      console.log("start aniamtion");
+
       clearManualRevealSequence();
       const currentPoints = new Set(currentAreas.map((area) => area.point));
       const remainingTiles = finalBoard.filter((tile) => !currentPoints.has(tile.point));
@@ -744,11 +746,8 @@ const MinesGame = () => {
             };
           });
 
-          // Reveal all remaining boxes sequentially
-          setTimeout(() => {
-            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
-            startManualRevealSequence(finalBoard, revealedAreas);
-          }, 500);
+          // Note: The reveal sequence is handled by the handleMinesGameFinished socket event
+          // No need to call startManualRevealSequence here to avoid duplicate animations
 
           // Reset game status
           statusRef.current = GAME_STATUS.READY;
@@ -763,7 +762,7 @@ const MinesGame = () => {
       // Fallback to client-side logic if socket not available
       endRoundWithWin(mineAreas);
     }
-  }, [endRoundWithWin, mineAreas, socket, status, playSound, startManualRevealSequence]);
+  }, [endRoundWithWin, mineAreas, socket, status, playSound]);
 
   const randomBet = useCallback(() => {
     if (status !== GAME_STATUS.LIVE) return;
