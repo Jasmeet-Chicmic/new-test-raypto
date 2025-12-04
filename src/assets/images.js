@@ -163,9 +163,11 @@ import Stat from "./images/games/header/stat.svg"
 import Fullscreen from "./images/games/header/fullscreen.svg"
 
 import Star_Outline from "./icons/star-outline.svg"
+import CopyIcon from "./icons/copy-icon.svg"
 
 const IMAGES = {
     Banner6,
+    CopyIcon,
     Star_Outline,
     LimboCover,
     Banner7,
