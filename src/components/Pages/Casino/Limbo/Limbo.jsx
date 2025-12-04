@@ -11,6 +11,11 @@ import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAcco
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
 import { TOAST_CONFIG } from "../../../../constants/constants";
+import useGameSound from "../../../../hooks/useGameSound";
+
+import clickSound from "../../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../../assets/sounds/keno/bell.wav";
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
 const DEFAULT_TARGET = 2;
@@ -82,6 +87,13 @@ const calculateTargetMultiplier = (winChance) => {
 const Limbo = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
+
+  // Initialize game sounds
+  const { playSound } = useGameSound({
+    bet: clickSound,
+    win: dingSound,
+    lose: bellSound,
+  });
 
   const [balance, setBalance] = useState(STARTING_BALANCE);
   const [betAmount, setBetAmount] = useState(DEFAULT_BET);
@@ -222,6 +234,7 @@ const Limbo = () => {
 
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
+    playSound("bet");
 
     const eventData = {
       bet: betAmount,
@@ -246,6 +259,7 @@ const Limbo = () => {
           setResult(roundResult);
           setPreviousResult(crashPoint);
           setGamePhase(GamePhase.RESULT);
+          playSound(didWin ? "win" : "lose");
 
           setHistory((prev) => {
             const entry = {
@@ -264,7 +278,7 @@ const Limbo = () => {
     });
 
     return true;
-  }, [socket, betAmount, balance, targetMultiplier]);
+  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn]);
 
   // Start auto betting
   const startAutoBet = useCallback(() => {
@@ -392,6 +406,7 @@ const Limbo = () => {
           setResult(roundResult);
           setPreviousResult(crashPoint);
           setGamePhase(GamePhase.RESULT);
+          playSound(didWin ? "win" : "lose");
 
           setHistory((prev) => {
             const entry = {
@@ -445,7 +460,7 @@ const Limbo = () => {
     return () => {
       socket.off(SOCKET_EVENTS.LIMBO_AUTO_GAME_UPDATED, handleAutoGameUpdate);
     };
-  }, [socket, stopAutoBet, betAmount]);
+  }, [socket, stopAutoBet, betAmount, playSound]);
 
   const resetGame = useCallback(() => {
     if (isAutoModeActiveRef.current) {
