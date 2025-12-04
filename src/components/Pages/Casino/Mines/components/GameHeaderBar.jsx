@@ -126,6 +126,7 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
         isOpen={isFairnessModalOpen}
         onClose={() => setIsFairnessModalOpen(false)}
         tabs={fairnessContent || []}
+        className="fairness-modal"
       />
 
       <div className="actions-section">
