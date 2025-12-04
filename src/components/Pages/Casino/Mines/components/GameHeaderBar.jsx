@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
@@ -54,6 +54,7 @@ const StyledGameHeaderBar = styled.div`
     display: flex;
     align-items: center;
     gap: 12px;
+    position: relative;
 
     .action-button {
       width: 36px;
@@ -76,6 +77,10 @@ const StyledGameHeaderBar = styled.div`
 
       &:active {
         transform: translateY(0);
+      }
+
+      &.active {
+        background: rgba(122, 199, 83, 0.2);
       }
 
       img, svg {
@@ -105,8 +110,139 @@ const StyledGameHeaderBar = styled.div`
   }
 `;
 
-const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick, fairnessContent }) => {
+const SettingsDropdown = styled.div`
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #1a1d29;
+  border: 1px solid rgba(122, 199, 83, 0.2);
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 180px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  animation: slideDown 0.2s ease;
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    right: 10px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid rgba(122, 199, 83, 0.2);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    right: 11px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid #1a1d29;
+  }
+
+  .settings-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #e0e0e0;
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover {
+      background: rgba(122, 199, 83, 0.1);
+      color: #7AC753;
+    }
+
+    .option-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7AC753;
+      font-size: 16px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .option-label {
+      flex: 1;
+    }
+  }
+`;
+
+const GameHeaderBar = ({
+  onInfoClick,
+  onFullscreenClick,
+  onStatsClick,
+  onSettingsClick,
+  fairnessContent,
+  // Settings dropdown callbacks
+  onInstantBetClick,
+  onAnimationsClick,
+  onMaxBetClick,
+  onGameInfoClick,
+  onHotkeysClick,
+}) => {
   const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const settingsRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (settingsRef.current && !settingsRef.current.contains(event.target)) {
+        setIsSettingsOpen(false);
+      }
+    };
+
+    if (isSettingsOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isSettingsOpen]);
+
+  const handleSettingsClick = () => {
+    setIsSettingsOpen(!isSettingsOpen);
+    if (onSettingsClick) {
+      onSettingsClick();
+    }
+  };
+
+  const handleOptionClick = (callback, optionName) => {
+    console.log(`${optionName} clicked`);
+    if (callback) {
+      callback();
+    }
+    setIsSettingsOpen(false);
+  };
 
   return (
     <StyledGameHeaderBar className="game-headerbar mt-0">
@@ -129,7 +265,7 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
         className="fairness-modal"
       />
 
-      <div className="actions-section">
+      <div className="actions-section" ref={settingsRef}>
         {/* <button
                     className="action-button"
                     onClick={onInfoClick}
@@ -160,14 +296,82 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
         {/* </button> */}
 
         <button
-          className="action-button"
-          onClick={onSettingsClick}
+          className={`action-button ${isSettingsOpen ? 'active' : ''}`}
+          onClick={handleSettingsClick}
           title="Settings"
           aria-label="Settings"
         >
           {/* Settings Icon */}
           <img src={IMAGES.Settings} alt="settings" />
         </button>
+
+        {/* Settings Dropdown */}
+        {isSettingsOpen && (
+          <SettingsDropdown>
+            <div
+              className="settings-option"
+              onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
+            >
+              <div className="option-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <span className="option-label">Instant Bet</span>
+            </div>
+
+            <div
+              className="settings-option"
+              onClick={() => handleOptionClick(onAnimationsClick, 'Animations')}
+            >
+              <div className="option-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                </svg>
+              </div>
+              <span className="option-label">Animations</span>
+            </div>
+
+            <div
+              className="settings-option"
+              onClick={() => handleOptionClick(onMaxBetClick, 'Max Bet')}
+            >
+              <div className="option-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <span className="option-label">Max Bet</span>
+            </div>
+
+            <div
+              className="settings-option"
+              onClick={() => handleOptionClick(onGameInfoClick, 'Game Info')}
+            >
+              <div className="option-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M9 9h6M9 13h6M9 17h4" />
+                </svg>
+              </div>
+              <span className="option-label">Game Info</span>
+            </div>
+
+            <div
+              className="settings-option"
+              onClick={() => handleOptionClick(onHotkeysClick, 'Hotkeys')}
+            >
+              <div className="option-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M10 16h4" />
+                </svg>
+              </div>
+              <span className="option-label">Hotkeys</span>
+            </div>
+          </SettingsDropdown>
+        )}
       </div>
     </StyledGameHeaderBar>
   );
