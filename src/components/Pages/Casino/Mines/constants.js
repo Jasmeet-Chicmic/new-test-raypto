@@ -57,7 +57,7 @@ export const SOCKET_EVENTS = {
   MINES_START_AUTO: "minesStartAuto",
   MINES_AUTO_GAME_STOPPED: "minesAutoGameStopped",
   MINES_AUTO_GAME_ROUND_COMPLETE: "autoGameRoundComplete",
-  
+
   // Listen events
   MINES_GAME_FINISHED: "minesGameFinished",
   MINES_AUTO_GAME_UPDATED: "minesAutoGameUpdated",
@@ -127,3 +127,5 @@ export const MINES_GAME_STATE_CONFIG = {
 
   description: MinesDescription,
 };
+
+
