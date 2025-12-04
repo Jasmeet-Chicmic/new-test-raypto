@@ -18,11 +18,12 @@ const StyledTable = styled.table`
   width: 100%;
   border-collapse: separate;
   border-spacing: 0px 4px;
-  font-family: "Inter", sans-serif;
 
   thead tr {
     border-radius: 6px;
-    background: #243229 !important;
+    // background: #243229 !important;
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 6px;
   }
 
   th {
@@ -32,7 +33,9 @@ const StyledTable = styled.table`
     font-weight: 500;
     text-transform: uppercase;
     color: #7ac753;
-    background: #243229;
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 6px;
+    // background: #243229;
     /* Removed fixed width to allow dynamic sizing */
     
     &:first-child {
@@ -52,6 +55,7 @@ const StyledTable = styled.table`
   td {
     padding: 12px;
     min-height: 28px;
+    background: rgba(22, 21, 23, 0.5);
     font-variant-numeric: tabular-nums;
     color: #97B588;
     /* Removed fixed text-align to allow dynamic alignment */

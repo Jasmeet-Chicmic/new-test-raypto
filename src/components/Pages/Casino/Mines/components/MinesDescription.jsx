@@ -100,25 +100,28 @@ const MinesDescription = () => {
                 Loyal players can join our <a href="#">VIP Club</a> for <a href="#">exclusive rewards</a>, rakeback, reload offers, and more.
             </p>
 
-            <GameInfoTable
-                title="Mines Game Information"
-                columns={[
-                    { key: 'label', isHeader: true },
-                    { key: 'value', isHeader: false },
-                ]}
-                data={[
-                    { label: "Game Type", value: "Minesweeper-style game" },
-                    { label: "RTP", value: "99%" },
-                    { label: "House Edge", value: "1%" },
-                    { label: "Volatility", value: "Adjustable via Volatility Switch" },
-                    { label: "Grid Size", value: "5x5 tiles" },
-                    { label: "Number of Mines", value: "1 to 24" },
-                    { label: "Multiplier", value: "Climbs with each revealed gem" },
-                    { label: "Cash Out", value: "Available at any time" },
-                    { label: "Provably Fair", value: "Yes" },
-                    { label: "Demo Mode", value: "Not available" },
-                ]}
-            />
+            <div className="game-info-table-outer">
+                <GameInfoTable
+                    className="game-info-table"
+                    title="Mines Game Information"
+                    columns={[
+                        { key: 'label', isHeader: true },
+                        { key: 'value', isHeader: false },
+                    ]}
+                    data={[
+                        { label: "Game Type", value: "Minesweeper-style game" },
+                        { label: "RTP", value: "99%" },
+                        { label: "House Edge", value: "1%" },
+                        { label: "Volatility", value: "Adjustable via Volatility Switch" },
+                        { label: "Grid Size", value: "5x5 tiles" },
+                        { label: "Number of Mines", value: "1 to 24" },
+                        { label: "Multiplier", value: "Climbs with each revealed gem" },
+                        { label: "Cash Out", value: "Available at any time" },
+                        { label: "Provably Fair", value: "Yes" },
+                        { label: "Demo Mode", value: "Not available" },
+                    ]}
+                />
+            </div>
         </Container>
     );
 };
