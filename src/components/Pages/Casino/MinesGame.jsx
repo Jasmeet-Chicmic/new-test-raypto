@@ -525,7 +525,7 @@ const MinesGame = () => {
   const createBet = useCallback(() => {
     // Check if user is logged in
     if (!isLoggedIn) {
-      toast.error("Please login first");
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }
 
@@ -1070,7 +1070,7 @@ const MinesGame = () => {
   const autoBet = useCallback(() => {
     // Check if user is logged in
     if (!isLoggedIn) {
-      toast.error("Please login first");
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }
 
