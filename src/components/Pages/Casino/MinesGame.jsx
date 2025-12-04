@@ -40,6 +40,7 @@ import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
 import GameStatsAccordion from "../../Common/GameStatsAccordion";
+import { useAppSelector } from "../../../store/hooks";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -97,6 +98,7 @@ const MinesWrapper = styled.section`
 const MinesGame = () => {
   const isMobile = useIsMobile();
   const { socket } = useSocket();
+  const { isLoggedIn } = useAppSelector((state) => state.ui);
 
   // Initialize game sounds
   const { playSound } = useGameSound({
@@ -521,6 +523,12 @@ const MinesGame = () => {
   }, [betAmount]);
 
   const createBet = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+      return;
+    }
+
     if (loading || status === GAME_STATUS.LIVE) return;
     if (!ensureBetAmount()) return;
     resetGame();
@@ -1060,6 +1068,12 @@ const MinesGame = () => {
   ]);
 
   const autoBet = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+      return;
+    }
+
     if (loading || status === GAME_STATUS.LIVE) return;
     if (!ensureBetAmount()) return;
     if (autoBetCount === 0 && autoRoundsRef.current === 0) {

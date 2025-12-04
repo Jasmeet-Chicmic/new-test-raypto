@@ -15,6 +15,8 @@ import bellSound from "../../../../assets/sounds/keno/bell.wav";
 import useSocket from "../../../../context/SocketContext";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { DICE_GAME_STATE_CONFIG } from "./constants";
+import { useAppSelector } from "../../../../store/hooks";
+import { TOAST_CONFIG } from "../../../../constants/constants";
 
 const STARTING_BALANCE = 1000;
 
@@ -48,6 +50,7 @@ const AUTO_GAME_STATUS = {
 
 const Dice = () => {
   const { socket } = useSocket();
+  const { isLoggedIn } = useAppSelector((state) => state.ui);
 
   // Initialize game sounds
   const { playSound } = useGameSound({
@@ -159,6 +162,12 @@ const Dice = () => {
 
   // Handle manual game roll
   const handleManualRoll = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+      return false;
+    }
+
     if (!socket) {
       toast.error("Socket connection not available");
       return false;
@@ -216,10 +225,16 @@ const Dice = () => {
     });
 
     return true;
-  }, [socket, betAmount, balance, direction, rangeValue, playSound]);
+  }, [socket, betAmount, balance, direction, rangeValue, playSound, isLoggedIn]);
 
   // Start auto betting
   const startAutoBet = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+      return;
+    }
+
     if (isAutoModeActiveRef.current) {
       stopAutoBet();
       return;
@@ -459,70 +474,70 @@ const Dice = () => {
 
   return (
     <>
-    <section className={styles.page}>
-      <div className="mines-wrapper rounded-[6px] my-8">
-        <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
-          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-            <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
-              <DiceBetPanel
-                activeTab={activeTab}
-                onTabChange={setActiveTab}
-                betAmount={betAmount}
-                onBetAmountChange={setBetAmount}
-                profitOnWin={profitOnWin}
-                maxWin={1000000}
-                onBet={
-                  activeTab === "auto"
-                    ? startAutoBet
-                    : gamePhase === GamePhase.RESULT
-                      ? resetGame
-                      : handleManualRoll
-                }
-                disabled={gamePhase === GamePhase.RUNNING || isAnimating || isAutoBetting || !!rollValueError}
-                autoBetCount={autoBetCount}
-                onAutoBetCountChange={setAutoBetCount}
-                onWinP={onWinP}
-                onOnWinPChange={setOnWinP}
-                onLossP={onLossP}
-                onOnLossPChange={setOnLossP}
-                stopProfitA={stopProfitA}
-                onStopProfitAChange={setStopProfitA}
-                stopLossA={stopLossA}
-                onStopLossAChange={setStopLossA}
-                currency={currency}
-                onCurrencyChange={setCurrency}
-                isAutoBetting={isAutoBetting}
-              />
-            </div>
-            <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
-              <DiceHistoryPanel history={gameHistory} maxItems={8} />
-              <div className="your-rolled">
-                <p className="uppercase font-extrabold text-2xl text-white/10">
-                  You Rolled
-                </p>
+      <section className={styles.page}>
+        <div className="mines-wrapper rounded-[6px] my-8">
+          <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
+              <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+                <DiceBetPanel
+                  activeTab={activeTab}
+                  onTabChange={setActiveTab}
+                  betAmount={betAmount}
+                  onBetAmountChange={setBetAmount}
+                  profitOnWin={profitOnWin}
+                  maxWin={1000000}
+                  onBet={
+                    activeTab === "auto"
+                      ? startAutoBet
+                      : gamePhase === GamePhase.RESULT
+                        ? resetGame
+                        : handleManualRoll
+                  }
+                  disabled={gamePhase === GamePhase.RUNNING || isAnimating || isAutoBetting || !!rollValueError}
+                  autoBetCount={autoBetCount}
+                  onAutoBetCountChange={setAutoBetCount}
+                  onWinP={onWinP}
+                  onOnWinPChange={setOnWinP}
+                  onLossP={onLossP}
+                  onOnLossPChange={setOnLossP}
+                  stopProfitA={stopProfitA}
+                  onStopProfitAChange={setStopProfitA}
+                  stopLossA={stopLossA}
+                  onStopLossAChange={setStopLossA}
+                  currency={currency}
+                  onCurrencyChange={setCurrency}
+                  isAutoBetting={isAutoBetting}
+                />
               </div>
-              <DiceGame
-                multiplier={multiplier}
-                rangeValue={rangeValue}
-                onRangeChange={handleRangeChange}
-                roll={direction}
-                switchDirection={switchDirection}
-                resultValue={result?.value ?? null}
-                gamePhase={gamePhase}
-                onAnimationComplete={handleAnimationComplete}
-                previousResult={previousResultRef.current}
-                onAnimationStateChange={handleAnimationStateChange}
-                isAutoBetting={isAutoBetting}
-                rollValueError={rollValueError}
-              />
-              <div className="rotate-bg"></div>
+              <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden">
+                <DiceHistoryPanel history={gameHistory} maxItems={8} />
+                <div className="your-rolled">
+                  <p className="uppercase font-extrabold text-2xl text-white/10">
+                    You Rolled
+                  </p>
+                </div>
+                <DiceGame
+                  multiplier={multiplier}
+                  rangeValue={rangeValue}
+                  onRangeChange={handleRangeChange}
+                  roll={direction}
+                  switchDirection={switchDirection}
+                  resultValue={result?.value ?? null}
+                  gamePhase={gamePhase}
+                  onAnimationComplete={handleAnimationComplete}
+                  previousResult={previousResultRef.current}
+                  onAnimationStateChange={handleAnimationStateChange}
+                  isAutoBetting={isAutoBetting}
+                  rollValueError={rollValueError}
+                />
+                <div className="rotate-bg"></div>
+              </div>
             </div>
           </div>
+          <GameHeaderBar fairnessContent={diceFairnessContent} />
         </div>
-        <GameHeaderBar fairnessContent={diceFairnessContent} />
-      </div>
-    </section>
-     <div className="max-w-[1200px]">
+      </section>
+      <div className="max-w-[1200px]">
         <GameStatsAccordion
           gameName={DICE_GAME_STATE_CONFIG.gameName}
           gameSubtitle={DICE_GAME_STATE_CONFIG.gameSubtitle}
