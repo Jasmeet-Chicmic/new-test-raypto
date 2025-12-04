@@ -1,7 +1,7 @@
 import React from "react";
-import { OverviewTab, SeedsTab, VerifyTab } from "../../../../../Common/FairnessCommonTabs";
+import { OverviewTab, SeedsTab, VerifyTab  } from "../../../../Common/FairnessCommonTabs";
 
-
+OverviewTab
 // Example fairness content for Mines game
 // This can be passed to GameHeaderBar as fairnessContent prop
 export const minesFairnessContent = [
