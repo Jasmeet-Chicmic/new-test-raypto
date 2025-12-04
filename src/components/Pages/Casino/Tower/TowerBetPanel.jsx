@@ -335,7 +335,7 @@ const TowerBetPanel = ({
             manualContent={manualContent}
             autoContent={autoContent}
             disabled={disabled}
-            showAuto={false}
+            showAuto={true}
         />
     );
 };

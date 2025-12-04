@@ -6,6 +6,7 @@ import LimboBetPanel from "./LimboBetPanel";
 import styles from "./Limbo.module.css";
 import { GameHeaderBar } from "../Mines/components";
 import useSocket from "../../../../context/SocketContext";
+import { limboFairnessContent } from "./fairnessContent";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -526,7 +527,7 @@ const Limbo = () => {
           </div>
         </div>
       </div>
-      <GameHeaderBar></GameHeaderBar>
+      <GameHeaderBar fairnessContent={limboFairnessContent} />
     </section>
   );
 };

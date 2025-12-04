@@ -7,6 +7,7 @@ import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
 import useGameSound from "../../../../hooks/useGameSound";
+import { diceFairnessContent } from "./fairnessContent";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
@@ -393,7 +394,7 @@ const Dice = () => {
     // Emit autoGameRoundComplete if in auto mode
     if (isAutoModeActiveRef.current && currentAutoGameIdRef.current && socket) {
       console.log("autoGameRoundComplete emit");
-      
+
       socket.emit(SOCKET_EVENTS.DICE_AUTO_GAME_ROUND_COMPLETE, {
         autoGameId: currentAutoGameIdRef.current,
       }, (response) => {
@@ -504,7 +505,7 @@ const Dice = () => {
             </div>
           </div>
         </div>
-        <GameHeaderBar></GameHeaderBar>
+        <GameHeaderBar fairnessContent={diceFairnessContent} />
       </div>
     </section>
   );
