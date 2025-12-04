@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
+import TabbedModal from "../../../../Modals/TabbedModal";
 
 const StyledGameHeaderBar = styled.div`
   // width: 100%;
@@ -29,6 +30,23 @@ const StyledGameHeaderBar = styled.div`
       color: #7AC753;
       letter-spacing: 1px;
       text-transform: uppercase;
+    }
+  }
+
+  .fairness {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+    color: #7AC753;
+
+    &:hover {
+      background: rgba(122, 199, 83, 0.1);
+    }
+
+    img {
+      width: 20px;
+      height: 20px;
+      filter: brightness(0) saturate(100%) invert(76%) sepia(27%) saturate(737%) hue-rotate(42deg) brightness(94%) contrast(89%);
     }
   }
 
@@ -87,19 +105,31 @@ const StyledGameHeaderBar = styled.div`
   }
 `;
 
-const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick }) => {
-    return (
-        <StyledGameHeaderBar className="game-headerbar mt-0">
-            {/* <div className="logo-section">
+const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSettingsClick, fairnessContent }) => {
+  const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
+
+  return (
+    <StyledGameHeaderBar className="game-headerbar mt-0">
+      {/* <div className="logo-section">
                 <img src={IMAGES.fullLogo} alt="logo"/>
             </div> */}
-            <div className="fairness flex gap-2 py-2 px-3">
-              <img src={IMAGES.MyBets} alt="logo"/>
-              Fairness
-            </div>
+      <div
+        className="fairness flex gap-2 py-2 px-3"
+        onClick={() => setIsFairnessModalOpen(true)}
+      >
+        <img src={IMAGES.MyBets} alt="logo" />
+        Fairness
+      </div>
 
-            <div className="actions-section">
-                {/* <button
+      {/* Fairness Modal */}
+      <TabbedModal
+        isOpen={isFairnessModalOpen}
+        onClose={() => setIsFairnessModalOpen(false)}
+        tabs={fairnessContent || []}
+      />
+
+      <div className="actions-section">
+        {/* <button
                     className="action-button"
                     onClick={onInfoClick}
                     title="Game Info"
@@ -108,38 +138,38 @@ const GameHeaderBar = ({ onInfoClick, onFullscreenClick, onStatsClick, onSetting
                     <img src={IMAGES.exclamationIcon} alt="info" />
                 </button> */}
 
-                <button
-                    className="action-button"
-                    onClick={onFullscreenClick}
-                    title="Fullscreen"
-                    aria-label="Toggle Fullscreen"
-                >
-                    {/* Fullscreen Icon */}
-                   <img src={IMAGES.Fullscreen} alt="fullscreen" />
-                </button>
+        <button
+          className="action-button"
+          onClick={onFullscreenClick}
+          title="Fullscreen"
+          aria-label="Toggle Fullscreen"
+        >
+          {/* Fullscreen Icon */}
+          <img src={IMAGES.Fullscreen} alt="fullscreen" />
+        </button>
 
-                {/* <button
+        {/* <button
                     className="action-button"
                     onClick={onStatsClick}
                     title="Statistics"
                     aria-label="View Statistics"
                 > */}
-                    {/* Stats/Chart Icon */}
-                    {/* <img src={IMAGES.Stat} alt="stats" /> */}
-                {/* </button> */}
+        {/* Stats/Chart Icon */}
+        {/* <img src={IMAGES.Stat} alt="stats" /> */}
+        {/* </button> */}
 
-                <button
-                    className="action-button"
-                    onClick={onSettingsClick}
-                    title="Settings"
-                    aria-label="Settings"
-                >
-                    {/* Settings Icon */}
-                    <img src={IMAGES.Settings} alt="settings" />
-                </button>
-            </div>
-        </StyledGameHeaderBar>
-    );
+        <button
+          className="action-button"
+          onClick={onSettingsClick}
+          title="Settings"
+          aria-label="Settings"
+        >
+          {/* Settings Icon */}
+          <img src={IMAGES.Settings} alt="settings" />
+        </button>
+      </div>
+    </StyledGameHeaderBar>
+  );
 };
 
 export default GameHeaderBar;

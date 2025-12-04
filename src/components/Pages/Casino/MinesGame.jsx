@@ -19,6 +19,7 @@ import {
   SwitchTab,
   GameHeaderBar,
 } from "./Mines/components";
+import { minesFairnessContent } from "./Mines/components/fairnessContent";
 import {
   GAME_STATUS,
   MINE_OBJECT,
@@ -1521,6 +1522,7 @@ const MinesGame = () => {
           onFullscreenClick={handleFullscreenClick}
           onStatsClick={handleStatsClick}
           onSettingsClick={handleSettingsClick}
+          fairnessContent={minesFairnessContent}
         />
 
 

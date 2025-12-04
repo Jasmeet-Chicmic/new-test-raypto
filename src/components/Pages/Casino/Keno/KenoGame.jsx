@@ -9,6 +9,7 @@ import bellSound from "@/assets/sounds/keno/bell.wav";
 import GameHeaderBar from "../Mines/components/GameHeaderBar";
 import KenoBetPanel from "./KenoBetPanel";
 import useSocket from "../../../../context/SocketContext";
+import { kenoFairnessContent } from "./fairnessContent";
 
 
 // Socket event names
@@ -647,66 +648,66 @@ const KenoGame = () => {
                         })}
                       </div>
                     </div>
-                  <div className="kero-sidebox">
-  {/* Drawn Numbers Display */}
-  <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
-    <div className={styles.drawnNumbersTrack}>
-      <AnimatePresence initial={false}>
-        {drawnNumbers.map((num, index) => {
-          const isLatest = index === drawnNumbers.length - 1;
-          const isSelected = selectedNumbers.includes(num);
-          return (
-            <motion.div
-              key={`${num}-${index}`}
-              className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
-              initial={{ 
-                y: -120, 
-                scale: 1,
-                opacity: 0 
-              }}
-              animate={{
-                y: [
-                  -120,  // Start position (way up)
-                  0,     // First impact
-                  -25,   // Big bounce
-                  0,     // Second impact
-                  -10,   // Small bounce
-                  0,     // Final settle
-                ],
-                scale: [
-                 
-                  1,     // Normal size
-                ],
-                opacity: [0, 1, 1, 1, 1, 1],
-              }}
-              exit={{ 
-                y: 100, 
-                opacity: 0, 
-                scale: 1,
-                transition: { duration: 0.3 }
-              }}
-              transition={{
-                duration: 0.5,
-                times: [0, 0.5, 0.65, 0.75, 0.88, 1],
-                ease: [0.34, 1.56, 0.64, 1], // Custom bounce easing
-              }}
-              layout
-              layoutTransition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 25,
-              }}
-            >
-              <div className="insidedrawnNumber drawn-inner">
-                {num}
-              </div>
-            </motion.div>
-          );
-        })}
-      </AnimatePresence>
-    </div>
-  </div>
-</div>
+                    <div className="kero-sidebox">
+                      {/* Drawn Numbers Display */}
+                      <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
+                        <div className={styles.drawnNumbersTrack}>
+                          <AnimatePresence initial={false}>
+                            {drawnNumbers.map((num, index) => {
+                              const isLatest = index === drawnNumbers.length - 1;
+                              const isSelected = selectedNumbers.includes(num);
+                              return (
+                                <motion.div
+                                  key={`${num}-${index}`}
+                                  className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
+                                  initial={{
+                                    y: -120,
+                                    scale: 1,
+                                    opacity: 0
+                                  }}
+                                  animate={{
+                                    y: [
+                                      -120,  // Start position (way up)
+                                      0,     // First impact
+                                      -25,   // Big bounce
+                                      0,     // Second impact
+                                      -10,   // Small bounce
+                                      0,     // Final settle
+                                    ],
+                                    scale: [
+
+                                      1,     // Normal size
+                                    ],
+                                    opacity: [0, 1, 1, 1, 1, 1],
+                                  }}
+                                  exit={{
+                                    y: 100,
+                                    opacity: 0,
+                                    scale: 1,
+                                    transition: { duration: 0.3 }
+                                  }}
+                                  transition={{
+                                    duration: 0.5,
+                                    times: [0, 0.5, 0.65, 0.75, 0.88, 1],
+                                    ease: [0.34, 1.56, 0.64, 1], // Custom bounce easing
+                                  }}
+                                  layout
+                                  layoutTransition={{
+                                    type: "spring",
+                                    stiffness: 400,
+                                    damping: 25,
+                                  }}
+                                >
+                                  <div className="insidedrawnNumber drawn-inner">
+                                    {num}
+                                  </div>
+                                </motion.div>
+                              );
+                            })}
+                          </AnimatePresence>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="kero-cashout w-full lg:p-8 p-4">
@@ -737,7 +738,7 @@ const KenoGame = () => {
             </div>
           </div>
         </section >
-        <GameHeaderBar />
+        <GameHeaderBar fairnessContent={kenoFairnessContent} />
       </div>
     </>
   );
