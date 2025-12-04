@@ -82,8 +82,8 @@ const ArrowIcon = styled.div`
 `;
 
 const AccordionContent = styled.div`
-  max-height: ${(props) => (props.$isOpen ? "800px" : "0")};
-  overflow: hidden;
+  // max-height: ${(props) => (props.$isOpen ? "800px" : "0")};
+  // overflow: hidden;
   transition: max-height 0.3s ease-in-out;
 `;
 
@@ -181,10 +181,10 @@ const RankBadge = styled.div`
   width: 32px;
   height: 32px;
   background: ${(props) => {
-      if (props.$rank === 1) return "rgba(122, 199, 83, 0.5)";
-      if (props.$rank === 2) return "rgba(122, 199, 83, 0.5)";
-      if (props.$rank === 3) return "rgba(122, 199, 83, 0.5)";
-      return "rgba(122, 199, 83, 0.5)";
+    if (props.$rank === 1) return "rgba(122, 199, 83, 0.5)";
+    if (props.$rank === 2) return "rgba(122, 199, 83, 0.5)";
+    if (props.$rank === 3) return "rgba(122, 199, 83, 0.5)";
+    return "rgba(122, 199, 83, 0.5)";
   }};
   border-radius: 6px;
   font-weight: 600;
@@ -275,141 +275,148 @@ const DescriptionText = styled.p`
 `;
 
 const GameStatsAccordion = ({
-    gameName = "Game",
-    gameSubtitle = "Raypto Originals",
-    maxWin = "9,900.00x",
-    maxWinUser = "Viplove156",
-    gameIcon = "🎮",
-    tabs = ["Big Wins", "Lucky Wins", "Challenges", "Description"],
-    data = {},
-    description = {},
+  gameName = "Game",
+  gameSubtitle = "Raypto Originals",
+  maxWin = "9,900.00x",
+  maxWinUser = "Viplove156",
+  gameIcon = "🎮",
+  tabs = ["Big Wins", "Lucky Wins", "Challenges", "Description"],
+  data = {},
+  description = {},
 }) => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState(tabs[0]);
 
-    const renderTableData = () => {
-        const currentData = data[activeTab] || [];
+  const renderTableData = () => {
+    const currentData = data[activeTab] || [];
 
-        if (currentData.length === 0) {
-            return (
-                <tr>
-                    <td colSpan="6" style={{ textAlign: "center", padding: "40px", color: "#9FB87F" }}>
-                        No data available
-                    </td>
-                </tr>
-            );
-        }
+    if (currentData.length === 0) {
+      return (
+        <tr>
+          <td colSpan="6" style={{ textAlign: "center", padding: "40px", color: "#9FB87F" }}>
+            No data available
+          </td>
+        </tr>
+      );
+    }
 
-        return currentData.map((row, index) => (
-            <tr key={index}>
-                <td>
-                    <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
-                </td>
-                <td>
-                    <UserCell>
-                        <HiddenIcon>👤</HiddenIcon>
-                        {row.user}
-                    </UserCell>
-                </td>
-                <td style={{ color: "#97B588" }}>{row.date}</td>
-                <td>
-                    <AmountWithIcon>
-                        {row.bet}
-                        <CurrencyIcon>₮</CurrencyIcon>
-                    </AmountWithIcon>
-                </td>
-                <td>{row.multiplier}</td>
-                <td>
-                    <AmountWithIcon>
-                        {row.payout}
-                        <CurrencyIcon>₮</CurrencyIcon>
-                    </AmountWithIcon>
-                </td>
-            </tr>
-        ));
-    };
+    return currentData.map((row, index) => (
+      <tr key={index}>
+        <td>
+          <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
+        </td>
+        <td>
+          <UserCell>
+            <HiddenIcon>👤</HiddenIcon>
+            {row.user}
+          </UserCell>
+        </td>
+        <td style={{ color: "#97B588" }}>{row.date}</td>
+        <td>
+          <AmountWithIcon>
+            {row.bet}
+            <CurrencyIcon>₮</CurrencyIcon>
+          </AmountWithIcon>
+        </td>
+        <td>{row.multiplier}</td>
+        <td>
+          <AmountWithIcon>
+            {row.payout}
+            <CurrencyIcon>₮</CurrencyIcon>
+          </AmountWithIcon>
+        </td>
+      </tr>
+    ));
+  };
 
-    const renderContent = () => {
-        if (activeTab === "Description") {
-            return (
-                <DescriptionContainer>
-                    <DescriptionHeader>
-                        <div className="game game-preview">
-                          <img src={gameIcon} className="image-card" />
-                        </div>
-                        <GameInfo>
-                            <GameTags>
-                                {description.tags?.map((tag, index) => (
-                                    <Tag key={index}>{tag}</Tag>
-                                ))}
-                            </GameTags>
-                            {description.title && <h2 className="text-2xl text-[#7AC753] uppercase font-bold mb-2">{description.title}</h2>}
-                            {description.paragraphs?.map((paragraph, index) => (
-                              <DescriptionText key={index}>{paragraph}</DescriptionText>
-                            ))}
-                        </GameInfo>
-                    </DescriptionHeader>
-                </DescriptionContainer>
-            );
-        }
+  const renderContent = () => {
+    if (activeTab === "Description") {
+      // Check if description is a React component (function)
+      if (typeof description === 'function') {
+        const DescriptionComponent = description;
+        return <DescriptionComponent />;
+      }
 
-        return (
-            <TableContainer>
-                <Table>
-                    <TableHeader>
-                        <tr>
-                            <th>Rank</th>
-                            <th>User</th>
-                            <th>Date</th>
-                            <th>Bet</th>
-                            <th>Multiplier</th>
-                            <th>Payout</th>
-                        </tr>
-                    </TableHeader>
-                    <TableBody>{renderTableData()}</TableBody>
-                </Table>
-            </TableContainer>
-        );
-    };
+      // Fallback for object-based description (legacy support)
+      return (
+        <DescriptionContainer>
+          <DescriptionHeader>
+            <div className="game game-preview">
+              <img src={gameIcon} className="image-card" />
+            </div>
+            <GameInfo>
+              <GameTags>
+                {description.tags?.map((tag, index) => (
+                  <Tag key={index}>{tag}</Tag>
+                ))}
+              </GameTags>
+              {description.title && <h2 className="text-2xl text-[#7AC753] uppercase font-bold mb-2">{description.title}</h2>}
+              {description.paragraphs?.map((paragraph, index) => (
+                <DescriptionText key={index}>{paragraph}</DescriptionText>
+              ))}
+            </GameInfo>
+          </DescriptionHeader>
+        </DescriptionContainer>
+      );
+    }
 
     return (
-        <AccordionContainer>
-            <AccordionHeader onClick={() => setIsOpen(!isOpen)}>
-                <HeaderLeft>
-                    <GameTitle className="flex gap-2 items-center">
-                        <div className="logo-section">
-                            <img src={IMAGES.fullLogo} alt="logo"/>
-                        </div>
-                        {/* {gameName} */}
-                        <GameSubtitle>{gameSubtitle}</GameSubtitle>
-                    </GameTitle>
-                    <StarIcon>
-                      <img src={IMAGES.Star_Outline} alt="star" />
-                    </StarIcon>
-                </HeaderLeft>
-                <HeaderRight>
-                    {/* <MaxWinBadge>
+      <TableContainer>
+        <Table>
+          <TableHeader>
+            <tr>
+              <th>Rank</th>
+              <th>User</th>
+              <th>Date</th>
+              <th>Bet</th>
+              <th>Multiplier</th>
+              <th>Payout</th>
+            </tr>
+          </TableHeader>
+          <TableBody>{renderTableData()}</TableBody>
+        </Table>
+      </TableContainer>
+    );
+  };
+
+  return (
+    <AccordionContainer>
+      <AccordionHeader onClick={() => setIsOpen(!isOpen)}>
+        <HeaderLeft>
+          <GameTitle className="flex gap-2 items-center">
+            <div className="logo-section">
+              <img src={IMAGES.fullLogo} alt="logo" />
+            </div>
+            {/* {gameName} */}
+            <GameSubtitle>{gameSubtitle}</GameSubtitle>
+          </GameTitle>
+          <StarIcon>
+            <img src={IMAGES.Star_Outline} alt="star" />
+          </StarIcon>
+        </HeaderLeft>
+        <HeaderRight>
+          {/* <MaxWinBadge>
                         <TrophyIcon>🏆</TrophyIcon>
                         {maxWin} {maxWinUser}
                     </MaxWinBadge> */}
-                    <ArrowIcon $isOpen={isOpen}>
-                        {isOpen ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
-                    </ArrowIcon>
-                </HeaderRight>
-            </AccordionHeader>
+          <ArrowIcon $isOpen={isOpen}>
+            {isOpen ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
+          </ArrowIcon>
+        </HeaderRight>
+      </AccordionHeader>
 
-            <AccordionContent $isOpen={isOpen}>
-                <TabsContainer>
-                    {tabs.map((tab) => (
-                        <Tab key={tab} $active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-                            {tab}
-                        </Tab>
-                    ))}
-                </TabsContainer>
-                {renderContent()}
-            </AccordionContent>
-        </AccordionContainer>
-    );
+      <AccordionContent $isOpen={isOpen}>
+        <TabsContainer>
+          {tabs.map((tab) => (
+            <Tab key={tab} $active={activeTab === tab} onClick={() => setActiveTab(tab)}>
+              {tab}
+            </Tab>
+          ))}
+        </TabsContainer>
+        {renderContent()}
+      </AccordionContent>
+    </AccordionContainer>
+  );
 };
 
 export default GameStatsAccordion;

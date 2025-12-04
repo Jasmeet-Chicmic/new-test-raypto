@@ -8,3 +8,4 @@ export { default as SecondaryButton } from "./SecondaryButton";
 export { default as ProfitAmount } from "./ProfitAmount";
 export { default as SwitchTab } from "./SwitchTab";
 export { default as GameHeaderBar } from "./GameHeaderBar";
+export { default as MinesDescription } from "./MinesDescription";
