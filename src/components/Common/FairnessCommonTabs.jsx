@@ -196,12 +196,45 @@ const VerifyContainer = styled.div`
   }
 `;
 
-export const SeedsTab = () => {
-    const [activeClientSeed] = useState("cb28cabe2d9bfd9f");
-    const [activeServerSeed] = useState("528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc");
-    const [totalBets] = useState("10");
-    const [newClientSeed] = useState("MzMzNjApAa");
+export const OverviewTab = ({ title, paragraphs = [], highlightContent, features = [], showLearnMore = true }) => {
+    return (
+        <div>
+            <h3>{title}</h3>
+            {paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+            ))}
+            {highlightContent && (
+                <div className="highlight-box">
+                    {highlightContent}
+                </div>
+            )}
+            {features.length > 0 && (
+                <div className="highlight-box">
+                    <p><strong>Game Features:</strong></p>
+                    <ul style={{ paddingLeft: "20px", marginTop: "8px" }}>
+                        {features.map((feature, index) => (
+                            <li key={index}>{feature}</li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {showLearnMore && (
+                <a href="#" className="learn-more-btn">
+                    Learn More
+                </a>
+            )}
+        </div>
+    );
+};
 
+export const SeedsTab = ({
+    activeClientSeed = "cb28cabe2d9bfd9f",
+    activeServerSeed = "528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc",
+    totalBets = "10",
+    newClientSeed = "MzMzNjApAa",
+    newServerSeedHashed = "528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc",
+    infoMessage = "You need to finish the following games before you can rotate your seeed pair: Video Poker"
+}) => {
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
     };
@@ -273,10 +306,10 @@ export const SeedsTab = () => {
                         <input
                             type="text"
                             className="input-field"
-                            value="528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc"
+                            value={newServerSeedHashed}
                             readOnly
                         />
-                        <button className="copy-btn" onClick={() => copyToClipboard("528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc")}>
+                        <button className="copy-btn" onClick={() => copyToClipboard(newServerSeedHashed)}>
                             <img src={IMAGES.CopyIcon} alt="copy" />
                         </button>
                     </div>
@@ -288,21 +321,28 @@ export const SeedsTab = () => {
             </button> */}
 
             <p className="info-text flex justify-center items-center text-center text-[13px] text-[#97B588]">
-                You need to finish the following games before you can rotate your seeed pair: Video Poker
+                {infoMessage}
             </p>
         </SeedsContainer>
     );
 };
 
-export const VerifyTab = ({ defaultGame = "Mines", gameSpecificFields = null }) => {
+export const VerifyTab = ({
+    defaultGame = "Mines",
+    gameSpecificFields = null,
+    initialClientSeed = "",
+    initialServerSeed = "",
+    initialNonce = "0",
+    infoMessage = "More inputs are required to verify result"
+}) => {
     const [game, setGame] = useState(defaultGame);
-    const [clientSeed, setClientSeed] = useState("");
-    const [serverSeed, setServerSeed] = useState("");
-    const [nonce, setNonce] = useState("0");
+    const [clientSeed, setClientSeed] = useState(initialClientSeed);
+    const [serverSeed, setServerSeed] = useState(initialServerSeed);
+    const [nonce, setNonce] = useState(initialNonce);
 
     return (
         <VerifyContainer>
-            <p className="info-message">More inputs are required to verify result</p>
+            <p className="info-message">{infoMessage}</p>
 
             <div className="input-group">
                 <label className="input-label">Game</label>
