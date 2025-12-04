@@ -141,7 +141,7 @@ const TowerGame = ({
                         ))}
                     </div>
 
-                    {gameResult && (
+                    {/* {gameResult && (
                         <div className={styles.resultOverlay}>
                             <div className={styles.resultContent}>
                                 <h3 className={gameResult.won ? styles.resultWin : styles.resultLoss}>
@@ -154,7 +154,7 @@ const TowerGame = ({
                                 )}
                             </div>
                         </div>
-                    )}
+                    )} */}
                 </div>
             </div>
 
