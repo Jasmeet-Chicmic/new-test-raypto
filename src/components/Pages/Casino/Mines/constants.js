@@ -1,4 +1,5 @@
 import IMAGES from "../../../../assets/images";
+import MinesDescription from "./components/MinesDescription";
 
 export const TOTAL_TILES = 25;
 
@@ -124,15 +125,5 @@ export const MINES_GAME_STATE_CONFIG = {
     Challenges: [],
   },
 
-  description: {
-    tags: ["Edge: 1.00%", "Mines", "Provably Fair", "Raypto Originals"],
-    title:"Mines",
-    paragraphs: [
-      "Mines is a flagship Raypto Original casino game that combines fast-paced gameplay with straightforward betting mechanics, allowing players to wager Bitcoin and other supported cryptocurrencies with ease.",
-      "Enhance your gambling experience through an extensive range of customizable settings designed for both manual single-round play and automated betting modes.",
-      "With a wide selection of configuration options available, Mines is built to suit every style of crypto casino player — from beginners exploring strategies to seasoned bettors chasing big wins.",
-      "Unlike classic dice games like Craps or Sic Bo, Mines on Raypto.com offers a virtual blend of luck and strategy that’s incredibly simple to understand and instantly engaging.",
-      "As one of the most exciting mining-themed betting games online, Mines delivers unlimited possibilities, providing players with versatile betting tools to manage their bankroll, develop mine-based strategies, and level up their gameplay."
-    ],
-  },
+  description: MinesDescription,
 };
