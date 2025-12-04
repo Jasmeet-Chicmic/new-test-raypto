@@ -12,6 +12,8 @@ import useSocket from "../../../../context/SocketContext";
 import { kenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
+import { useAppSelector } from "../../../../store/hooks";
+import { TOAST_CONFIG } from "../../../../constants/constants";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -75,6 +77,7 @@ const shuffleNumbers = () => {
 
 const KenoGame = () => {
   const { socket } = useSocket();
+  const { isLoggedIn } = useAppSelector((state) => state.ui);
   const cells = useMemo(() => createCells(), []);
   const [selectedNumbers, setSelectedNumbers] = useState([]);
   const [drawnNumbers, setDrawnNumbers] = useState([]);
@@ -269,6 +272,12 @@ const KenoGame = () => {
 
 
   const startAutoBet = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error("Please login first");
+      return;
+    }
+
     if (isAutoModeActiveRef.current) {
       stopAutoBet();
       return;
@@ -340,6 +349,12 @@ const KenoGame = () => {
 
 
   const startManualGame = useCallback(() => {
+    // Check if user is logged in
+    if (!isLoggedIn) {
+      toast.error("Please login first");
+      return;
+    }
+
     if (!socket) {
       toast.error("Socket connection not available");
       return;
