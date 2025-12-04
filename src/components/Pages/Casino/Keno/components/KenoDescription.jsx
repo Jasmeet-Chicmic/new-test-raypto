@@ -1,89 +1,9 @@
 import React from "react";
 import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
-
-const Container = styled.div`
-  color: #b1bad3;
-  font-family: "Inter", sans-serif;
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  h1, h2, h3 {
-    color: #fff;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  h2 { font-size: 1.5rem; margin-top: 2.5rem; }
-  h3 { font-size: 1.2rem; margin-top: 1.5rem; }
-
-  p {
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    font-size: 14px;
-    color: #b1bad3;
-  }
-
-  a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    &:hover { text-decoration: underline; }
-  }
-
-  .header-section {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 40px;
-    
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-  }
-
-  .game-image {
-    flex: 0 0 200px;
-    width: 200px;
-    height: 260px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #1a2c38;
-    
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .header-content {
-    flex: 1;
-  }
-
-  .tags {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    background: #2f4553;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-  }
-`;
-
 const KenoDescription = () => {
     return (
-        <Container>
+        <Container className="games-description">
             <div className="header-section">
                 <div className="game-image">
                     <img src={IMAGES.KenoCover || "https://via.placeholder.com/200x260?text=Keno"} alt="Keno" className="game-image" />
@@ -254,3 +174,111 @@ const KenoDescription = () => {
 };
 
 export default KenoDescription;
+
+const Container = styled.div`
+  font-family: "Inter", sans-serif;
+  color: #97B588;
+  line-height: 1.6;
+  padding: 0;
+
+  .header-section {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+
+  .game-image {
+    flex-shrink: 0;
+    
+    img {
+      width: 200px;
+      height: 260px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+      
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  .header-content {
+    flex: 1;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    background: rgba(122, 199, 83, 0.1);
+    color: #7ac753;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid rgba(122, 199, 83, 0.2);
+  }
+
+  h2 {
+    color: #fff;
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    color: #fff;
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    font-size: 15px;
+    color: #97B588;
+  }
+
+  a {
+    color: #7ac753;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #8fd965;
+      text-decoration: underline;
+    }
+  }
+
+  ul, ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    color: #97B588;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  strong {
+    color: #fff;
+    font-weight: 600;
+  }
+`;
+
