@@ -248,7 +248,7 @@ const TowerBetPanel = ({
         <div className="mt-0 flex flex-col">
             <div className="bet-bxout p-4">
                 <div className="flex justify-between mb-3">
-                    <p className={`text-[15px] ${disabled ? "text-[#879097]" : "text-[#7AC753] font-semibold"}`}>
+                    <p className={`text-[15px] text-[#7AC753] font-semibold`}>
                         Stop on Loss
                     </p>
                 </div>
