@@ -86,7 +86,7 @@ const KenoDescription = () => {
         <Container>
             <div className="header-section">
                 <div className="game-image">
-                    <img src={IMAGES.KenoCover || "https://via.placeholder.com/200x260?text=Keno"} alt="Keno" />
+                    <img src={IMAGES.KenoCover || "https://via.placeholder.com/200x260?text=Keno"} alt="Keno" className="game-image" />
                 </div>
                 <div className="header-content">
                     <div className="tags">

@@ -101,14 +101,16 @@ const Tab = styled.button`
   border: none;
   border-radius: 6px;
   box-shadow:${(props) => (props.$active ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25 !important" : "none")};
-  padding: 10px 20px;
+  padding: 8px 20px;
   color: ${(props) => (props.$active ? "#ffffff" : "#7ac753")};
-  font-size: 14px;
+  font-size: 16px;
   text-transform: uppercase;
   font-weight: 700;
   cursor: pointer;
   text-shadow:0px 0px 10px rgba(0,0,0,0.5);
   transition: all 0.2s;
+  max-height: 36px;
+  line-height: 1;
 
   &:hover {
     background: rgba(255, 255, 255, 0.02);

@@ -5,125 +5,6 @@ import IMAGES from "../../../../../assets/images";
 import GameInfoTable from "../../../../Common/GameInfoTable/GameInfoTable";
 
 const Container = styled.div`
-  color: #b1bad3;
-  font-family: "Inter", sans-serif;
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  h1, h2, h3 {
-    color: #fff;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  h2 { font-size: 1.5rem; margin-top: 2.5rem; }
-  h3 { font-size: 1.2rem; margin-top: 1.5rem; }
-
-  p {
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    font-size: 14px;
-    color: #b1bad3;
-  }
-
-  a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    &:hover { text-decoration: underline; }
-  }
-
-  .header-section {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 40px;
-    
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-  }
-
-  .game-image {
-    flex: 0 0 200px;
-    width: 200px;
-    height: 260px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #1a2c38;
-    
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .header-content {
-    flex: 1;
-  }
-
-  .tags {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    background: #2f4553;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-  }
-
-  .discover-more {
-    margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 15px;
-
-    .game-card {
-      background: #213743;
-      border-radius: 8px;
-      padding: 0;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      overflow: hidden;
-      height: 100%;
-
-      &:hover {
-        transform: translateY(-5px);
-        background: #2a4655;
-      }
-
-      .img-container {
-        width: 100%;
-        aspect-ratio: 1;
-        overflow: hidden;
-        
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-      }
-
-      span {
-        display: block;
-        color: #fff;
-        font-weight: 600;
-        padding: 12px 8px;
-        font-size: 0.9rem;
-      }
-    }
-  }
 `;
 
 const MinesDescription = () => {
@@ -135,7 +16,7 @@ const MinesDescription = () => {
     const displayGames = discoverGames.slice(0, 18);
 
     return (
-        <Container>
+        <Container className="games-description">
             <div className="header-section">
                 <div className="game-image">
                     <img src={IMAGES.MinesCover || "https://via.placeholder.com/200x260?text=Mines"} alt="Mines" />
@@ -221,25 +102,28 @@ const MinesDescription = () => {
                 Loyal players can join our <a href="#">VIP Club</a> for <a href="#">exclusive rewards</a>, rakeback, reload offers, and more.
             </p>
 
-            <GameInfoTable
-                title="Mines Game Information"
-                columns={[
-                    { key: 'label', isHeader: true },
-                    { key: 'value', isHeader: false },
-                ]}
-                data={[
-                    { label: "Game Type", value: "Minesweeper-style game" },
-                    { label: "RTP", value: "99%" },
-                    { label: "House Edge", value: "1%" },
-                    { label: "Volatility", value: "Adjustable via Volatility Switch" },
-                    { label: "Grid Size", value: "5x5 tiles" },
-                    { label: "Number of Mines", value: "1 to 24" },
-                    { label: "Multiplier", value: "Climbs with each revealed gem" },
-                    { label: "Cash Out", value: "Available at any time" },
-                    { label: "Provably Fair", value: "Yes" },
-                    { label: "Demo Mode", value: "Not available" },
-                ]}
-            />
+            <div className="game-info-table-outer">
+                <GameInfoTable
+                    className="game-info-table"
+                    title="Mines Game Information"
+                    columns={[
+                        { key: 'label', isHeader: true },
+                        { key: 'value', isHeader: false },
+                    ]}
+                    data={[
+                        { label: "Game Type", value: "Minesweeper-style game" },
+                        { label: "RTP", value: "99%" },
+                        { label: "House Edge", value: "1%" },
+                        { label: "Volatility", value: "Adjustable via Volatility Switch" },
+                        { label: "Grid Size", value: "5x5 tiles" },
+                        { label: "Number of Mines", value: "1 to 24" },
+                        { label: "Multiplier", value: "Climbs with each revealed gem" },
+                        { label: "Cash Out", value: "Available at any time" },
+                        { label: "Provably Fair", value: "Yes" },
+                        { label: "Demo Mode", value: "Not available" },
+                    ]}
+                />
+            </div>
         </Container>
     );
 };
