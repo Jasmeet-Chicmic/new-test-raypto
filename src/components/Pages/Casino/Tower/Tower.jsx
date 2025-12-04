@@ -8,6 +8,9 @@ import { GameHeaderBar } from "../Mines/components";
 import useSocket from "../../../../context/SocketContext";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { TOWER_GAME_STATE_CONFIG } from "./constants";
+import GameResultModal from "../../../Common/GameResultModal";
+import CurrencyIcon from "../Mines/components/CurrencyIcon";
+import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -96,6 +99,7 @@ const Tower = () => {
     const [currentGameId, setCurrentGameId] = useState(null);
     const [autoSelectedCells, setAutoSelectedCells] = useState({}); // { row: col } for auto mode path
     const [autoSelectionRow, setAutoSelectionRow] = useState(MAX_ROWS - 1); // Current row being selected in auto mode
+    const [resultVisible, setResultVisible] = useState(false);
 
     // Auto mode state
     const [autoBetCount, setAutoBetCount] = useState(0);
@@ -111,6 +115,16 @@ const Tower = () => {
     const autoRoundsRef = useRef(0);
     const isAutoModeActiveRef = useRef(false);
     const currentAutoGameIdRef = useRef(null);
+
+    // Currency icon for result modal
+    const selectedCurrency = useMemo(
+        () => CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0],
+        [currency]
+    );
+    const currencyIconElement = useMemo(
+        () => <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />,
+        [selectedCurrency]
+    );
 
     // Initialize grid based on difficulty
     const initializeGrid = useCallback(() => {
@@ -188,6 +202,7 @@ const Tower = () => {
         setBalance((prev) => prev - betAmount);
         setCurrentRow(MAX_ROWS - 1);
         setCurrentMultiplier(1);
+        setResultVisible(false); // Hide modal when starting new game
         initializeGrid();
 
         const eventData = {
@@ -385,6 +400,7 @@ const Tower = () => {
                 autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
                 setProfitA(0);
                 setLossA(0);
+                setResultVisible(false); // Hide modal when starting auto game
                 console.log("Auto game started:", response.data.autoGameId);
             } else {
                 toast.error(response?.message || "Failed to start auto game");
@@ -474,6 +490,10 @@ const Tower = () => {
 
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
+
+                    if (didWin) {
+                        setResultVisible(true);
+                    }
 
                     if (didWin) {
                         setProfitA((prev) => prev + (rewardAmount - betToDeduct));
@@ -570,6 +590,7 @@ const Tower = () => {
                     setBalance((prev) => prev + rewardAmount);
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier });
+                    setResultVisible(true);
                     toast.success(`You won! ${rewardAmount.toFixed(2)}`);
                 } else {
                     setGamePhase(GamePhase.RESULT);
@@ -594,6 +615,7 @@ const Tower = () => {
 
         setGamePhase(GamePhase.BET);
         setGameResult(null);
+        setResultVisible(false);
         setCurrentRow(MAX_ROWS - 1);
         setCurrentMultiplier(1);
         setCurrentGameId(null);
@@ -732,6 +754,14 @@ const Tower = () => {
                                 difficulty={difficulty}
                                 isAutoModeSelection={activeTab === "auto" && !isAutoBetting}
                                 autoSelectionRow={autoSelectionRow}
+                            />
+                            <GameResultModal
+                                visible={resultVisible && gameResult?.won}
+                                data={{
+                                    multiplier: gameResult?.multiplier || 0,
+                                    profit: gameResult?.amount || 0,
+                                    icon: currencyIconElement,
+                                }}
                             />
                         </div>
                     </div>

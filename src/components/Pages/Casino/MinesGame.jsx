@@ -12,13 +12,13 @@ import {
   BetNumberInput,
   MineButton,
   MineCustomInput,
-  MineModal,
   PrimaryButton,
   ProfitAmount,
   SecondaryButton,
   SwitchTab,
   GameHeaderBar,
 } from "./Mines/components";
+import GameResultModal from "../../Common/GameResultModal";
 import { minesFairnessContent } from "./Mines/components/fairnessContent";
 import {
   GAME_STATUS,
@@ -1535,7 +1535,7 @@ const MinesGame = () => {
                     );
                   })}
                 </div>
-                <MineModal
+                <GameResultModal
                   visible={resultVisible}
                   data={{
                     odds: result.odds,
