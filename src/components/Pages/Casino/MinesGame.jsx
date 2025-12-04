@@ -1081,6 +1081,8 @@ const MinesGame = () => {
         onLossAction: onLossAction,
         onLossIncreasePercentage: onLossP,
         flippedCells: flippedCells,
+        stopOnProfit: stopProfitA,
+        stopOnLoss: stopLossA,
       }, (response) => {
         console.log("minesStartAuto response:", response);
 
@@ -1342,8 +1344,21 @@ const MinesGame = () => {
               disabled={disabled}
               type="number"
               min={0}
-              value={stopProfitA}
-              onChange={(event) => setStopProfitA(Number(event.target.value))}
+              value={stopProfitA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  setStopProfitA(0);
+                } else {
+                  setStopProfitA(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  setStopProfitA(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
             />
           </div>
@@ -1370,8 +1385,21 @@ const MinesGame = () => {
               disabled={disabled}
               type="number"
               min={0}
-              value={stopLossA}
-              onChange={(event) => setStopLossA(Number(event.target.value))}
+              value={stopLossA || ""}
+              onChange={(event) => {
+                const val = event.target.value;
+                if (val === "" || val === null) {
+                  setStopLossA(0);
+                } else {
+                  setStopLossA(Number(val));
+                }
+              }}
+              onBlur={(event) => {
+                if (event.target.value === "") {
+                  setStopLossA(0);
+                }
+              }}
+              placeholder="0"
               className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-full text-sm focus:outline-none`}
             />
           </div>
