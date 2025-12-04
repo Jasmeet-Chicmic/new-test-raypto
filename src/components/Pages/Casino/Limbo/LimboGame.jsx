@@ -22,7 +22,7 @@ const statusCopy = {
   result: "Round complete",
 };
 
-const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled, targetMultiplierError }) => {
+const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled, targetMultiplierError, isAutoBetting }) => {
   const [displayValue, setDisplayValue] = useState(previousResult || 1);
   const [targetMultiplierInput, setTargetMultiplierInput] = useState(String(targetMultiplier));
   const [winChanceInput, setWinChanceInput] = useState(winChance ? String(winChance.toFixed(8)) : '');
@@ -193,18 +193,18 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                       onTargetMultiplierChange && onTargetMultiplierChange(numValue);
                     }
                   }}
-                  disabled={disabled}
+                  disabled={disabled || isAutoBetting}
                   className={styles.input}
                 />
                 <button
                   type="button"
                   onClick={() => {
-                    if (!disabled) {
+                    if (!disabled && !isAutoBetting) {
                       setTargetMultiplierInput('0');
                       onTargetMultiplierChange && onTargetMultiplierChange(0);
                     }
                   }}
-                  disabled={disabled}
+                  disabled={disabled || isAutoBetting}
                   className={styles.clearButton}
                   title="Clear"
                 >
@@ -270,7 +270,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                       onWinChanceChange && onWinChanceChange(numValue);
                     }
                   }}
-                  disabled={true}
+                  disabled={disabled || isAutoBetting}
                   className={styles.input}
                 />
                 <div className={styles.winChanceControls}>
@@ -336,6 +336,7 @@ LimboGame.propTypes = {
   onWinChanceChange: PropTypes.func,
   disabled: PropTypes.bool,
   targetMultiplierError: PropTypes.string,
+  isAutoBetting: PropTypes.bool,
 };
 
 export default LimboGame;

@@ -334,7 +334,7 @@ const Limbo = () => {
     if (!socket) return;
 
     const handleAutoGameUpdate = (data) => {
-      console.log("Auto game update:", data);
+
 
       if (!isAutoModeActiveRef.current || data.autoGameId !== currentAutoGameIdRef.current) {
         return;
@@ -528,8 +528,10 @@ const Limbo = () => {
               previousResult={previousResult}
               onTargetMultiplierChange={handleTargetMultiplierChange}
               winChance={winChance}
+              onWinChanceChange={handleWinChanceChange}
               disabled={gamePhase === GamePhase.RUNNING}
               targetMultiplierError={targetMultiplierError}
+              isAutoBetting={isAutoBetting}
             />
           </div>
         </div>

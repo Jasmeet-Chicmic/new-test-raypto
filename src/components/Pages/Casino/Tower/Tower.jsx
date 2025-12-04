@@ -407,7 +407,7 @@ const Tower = () => {
         if (!socket) return;
 
         const handleAutoGameUpdate = (data) => {
-            console.log("Auto game update:", data);
+
 
             if (!isAutoModeActiveRef.current || data.autoGameId !== currentAutoGameIdRef.current) {
                 return;
