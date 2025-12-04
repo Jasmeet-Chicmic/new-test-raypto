@@ -114,6 +114,12 @@ export const StyledTabbedModal = styled.div`
           margin-bottom: 0;
         }
       }
+      li{
+        font-size: 16px;
+        color: rgba(151, 181, 136, 1);
+        list-style: disc;
+        margin-bottom: 0px;
+      }
     }
 
     .learn-more-btn {
