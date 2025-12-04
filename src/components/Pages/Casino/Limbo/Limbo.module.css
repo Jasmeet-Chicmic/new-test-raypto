@@ -1,26 +1,26 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  /* gap: 20px; */
   width: 100%;
   color: #ffffff;
 }
 
 .layout {
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 20px;
+  /* display: grid; */
+  /* grid-template-columns: 360px 1fr; */
+  /* gap: 20px; */
   width: 100%;
 }
 
 .panel {
-  border-radius: 20px;
-  background: #131519;
-  border: 1px solid rgba(74, 175, 39, 0.25);
-  padding: 24px;
+  /* border-radius: 20px; */
+  /* background: #131519; */
+  /* border: 1px solid rgba(74, 175, 39, 0.25); */
+  /* padding: 24px; */
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  /* gap: 20px; */
 }
 
 .panelHeader {
@@ -34,10 +34,10 @@
 }
 
 .summaryCard {
-  background: #111116;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 18px;
+  /* background: #111116; */
+  /* border-radius: 16px; */
+  /* border: 1px solid rgba(255, 255, 255, 0.08); */
+  /* padding: 18px; */
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -206,4 +206,3 @@
     grid-template-columns: 1fr;
   }
 }
-
