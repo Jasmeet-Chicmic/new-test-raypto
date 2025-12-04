@@ -30,45 +30,65 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
   const frameRef = useRef(null);
 
   useEffect(() => {
+    // Cancel any existing animation
     if (frameRef.current) {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
     }
 
+    // During running phase, keep the previous result displayed
     if (gamePhase === "running") {
       setDisplayValue(previousResult || 1);
       return undefined;
     }
 
+    // Only animate when we have a result
     if (gamePhase !== "result" || typeof resultValue !== "number") {
       return undefined;
     }
 
-    const startValue = previousResult || 1;
+    // Animation from previous value to new result value
+    const startValue = displayValue; // Use current display value as start
     const targetValue = Math.max(resultValue, 1);
-    const duration = Math.min(1600, Math.max(600, targetValue * 90));
-    const startedAt = performance.now();
 
-    const animate = (now) => {
-      const progress = Math.min((now - startedAt) / duration, 1);
+    // Don't animate if values are the same
+    if (Math.abs(startValue - targetValue) < 0.01) {
+      setDisplayValue(targetValue);
+      return undefined;
+    }
+
+    const duration = 500; // Fixed duration for smoother animation
+    const startTime = performance.now();
+
+    const animate = (currentTime) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Ease-out cubic for smooth deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
-      const value = startValue + (targetValue - startValue) * eased;
-      setDisplayValue(parseFloat(value.toFixed(2)));
+
+      // Calculate current value
+      const currentValue = startValue + (targetValue - startValue) * eased;
+      setDisplayValue(parseFloat(currentValue.toFixed(2)));
+
+      // Continue animation if not complete
       if (progress < 1) {
         frameRef.current = requestAnimationFrame(animate);
       } else {
         frameRef.current = null;
+        setDisplayValue(targetValue); // Ensure we end at exact target
       }
     };
 
     frameRef.current = requestAnimationFrame(animate);
+
     return () => {
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
         frameRef.current = null;
       }
     };
-  }, [gamePhase, resultValue, previousResult]);
+  }, [gamePhase, resultValue]);
 
   useEffect(
     () => () => {

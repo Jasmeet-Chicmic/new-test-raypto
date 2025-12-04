@@ -220,7 +220,6 @@ const Limbo = () => {
 
     socket.emit(SOCKET_EVENTS.LIMBO_START_MANUAL, eventData, (response) => {
       if (response?.status && response?.data) {
-        console.log(response, "limbo manual");
         const { crashPoint, rewardAmount, rewardMultiplier } = response.data;
 
         setTimeout(() => {
