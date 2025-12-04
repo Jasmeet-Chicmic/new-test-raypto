@@ -208,6 +208,8 @@ const MinesGame = () => {
     manualRevealTimerRef.current = setTimeout(runManualRevealQueue, MANUAL_REVEAL_DELAY);
   }, [playSound, triggerRevealAnimation, socket]); const startManualRevealSequence = useCallback(
     (finalBoard, currentAreas) => {
+      console.log("start aniamtion");
+
       clearManualRevealSequence();
       const currentPoints = new Set(currentAreas.map((area) => area.point));
       const remainingTiles = finalBoard.filter((tile) => !currentPoints.has(tile.point));
@@ -431,6 +433,11 @@ const MinesGame = () => {
       // Handle auto game status (final round or stopped)
       if (autoStatus === AUTO_GAME_STATUS.STOPPED || autoStatus === AUTO_GAME_STATUS.FINISHED || autoStatus === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
         console.log("🏁 Auto game ending with status:", autoStatus);
+
+        // Show completion message
+        if (autoStatus === AUTO_GAME_STATUS.FINISHED) {
+          toast.success("Auto betting completed");
+        }
 
         // If there's gameData, reveal all remaining boxes
         if (gameData) {
@@ -739,11 +746,8 @@ const MinesGame = () => {
             };
           });
 
-          // Reveal all remaining boxes sequentially
-          setTimeout(() => {
-            const finalBoard = mergeWithBombs(bombsSet, revealedAreas, { revealBombs: true, revealAllSafe: true });
-            startManualRevealSequence(finalBoard, revealedAreas);
-          }, 500);
+          // Note: The reveal sequence is handled by the handleMinesGameFinished socket event
+          // No need to call startManualRevealSequence here to avoid duplicate animations
 
           // Reset game status
           statusRef.current = GAME_STATUS.READY;
@@ -758,7 +762,7 @@ const MinesGame = () => {
       // Fallback to client-side logic if socket not available
       endRoundWithWin(mineAreas);
     }
-  }, [endRoundWithWin, mineAreas, socket, status, playSound, startManualRevealSequence]);
+  }, [endRoundWithWin, mineAreas, socket, status, playSound]);
 
   const randomBet = useCallback(() => {
     if (status !== GAME_STATUS.LIVE) return;
@@ -1202,13 +1206,15 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-xs ${disabled ? "text-[#879097]" : "font-semibold text-[15px] leading-[18px] flex items-center text-[#7AC753]"}`}>Gem/Bomb Count</p>
+          <p className={`text-xs ${disabled ? "text-[#879097]" : "font-semibold text-[15px] leading-[18px] flex items-center text-[#7AC753]"}`}>Bomb Count</p>
         </div>
         <div
           className={`flex items-center ${disabled ? "bg-transparent" : "bet-custom-input"
             } rounded-full`}
         >
-          <img src={IMAGES.MineDiamond}></img>
+          <div className="mine-bomb">
+            <img src={IMAGES.MineBomb}></img>
+          </div>
           <div className="px-4 w-[10px] font-semibold text-[15px] leading-[18px] flex items-center text-white">{mineCount}</div>
           <div className="range-slider w-full">
             <input
@@ -1222,9 +1228,9 @@ const MinesGame = () => {
             />
           </div>
           <div className="px-4 font-semibold text-[15px] leading-[18px] flex items-center text-white">24</div>
-          <div className="mine-bomb">
-            <img src={IMAGES.MineBomb}></img>
-          </div>
+
+          {/* <img src={IMAGES.MineDiamond}></img> */}
+
         </div>
       </div>
     </div>
