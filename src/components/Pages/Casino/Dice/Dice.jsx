@@ -13,6 +13,8 @@ import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
 import bellSound from "../../../../assets/sounds/keno/bell.wav";
 import useSocket from "../../../../context/SocketContext";
+import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
+import { DICE_GAME_STATE_CONFIG } from "./constants";
 
 const STARTING_BALANCE = 1000;
 
@@ -446,6 +448,7 @@ const Dice = () => {
   }, [betAmount, direction, rangeValue]);
 
   return (
+    <>
     <section className={styles.page}>
       <div className="mines-wrapper rounded-[6px] my-8">
         <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer">
@@ -508,6 +511,19 @@ const Dice = () => {
         <GameHeaderBar fairnessContent={diceFairnessContent} />
       </div>
     </section>
+     <div className="max-w-[1200px]">
+        <GameStatsAccordion
+          gameName={DICE_GAME_STATE_CONFIG.gameName}
+          gameSubtitle={DICE_GAME_STATE_CONFIG.gameSubtitle}
+          maxWin={DICE_GAME_STATE_CONFIG.maxWin}
+          maxWinUser={DICE_GAME_STATE_CONFIG.maxWinUser}
+          gameIcon={DICE_GAME_STATE_CONFIG.gameIcon}
+          tabs={DICE_GAME_STATE_CONFIG.tabs}
+          data={DICE_GAME_STATE_CONFIG.data}
+          description={DICE_GAME_STATE_CONFIG.description}
+        />
+      </div>
+    </>
   );
 };
 

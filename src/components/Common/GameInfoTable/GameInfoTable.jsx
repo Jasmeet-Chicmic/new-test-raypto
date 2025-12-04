@@ -78,7 +78,7 @@ const GameInfoTable = ({
             {title && <h2>{title}</h2>}
             <StyledTable>
                 {/* Check if first row should be header */}
-                {data.length > 0 && columns.some(col => col.isHeader) && (
+                {/* {data.length > 0 && columns.some(col => col.isHeader) && (
                     <thead>
                         <tr>
                             {columns.map((col, colIndex) => (
@@ -91,7 +91,7 @@ const GameInfoTable = ({
                             ))}
                         </tr>
                     </thead>
-                )}
+                )} */}
                 <tbody>
                     {data.map((row, rowIndex) => (
                         <tr key={rowIndex}>
