@@ -174,11 +174,15 @@ const KenoGame = () => {
           updateMessage("Too many numbers selected. Select up to 15 numbers.");
           return prev;
         }
+
+        // Play click sound when selecting/deselecting a number
+        playSound(pickAudioRef);
+
         const next = alreadySelected ? prev.filter((num) => num !== value) : [...prev, value];
         return next.sort((a, b) => a - b);
       });
     },
-    [isDrawing, updateMessage]
+    [isDrawing, updateMessage, playSound]
   );
 
 
