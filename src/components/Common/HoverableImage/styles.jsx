@@ -66,7 +66,7 @@ export const StyledHoverableImage = styled.div`
     height: 100%;
     border-radius: 8px;
     object-fit: cover;
-    cursor: pointer;
+    cursor: pointer; 
   }
 `;
 
@@ -92,6 +92,9 @@ export const StyledHoverableImgMainHome = styled.div`
     max-width: none;
     object-fit: cover;
     cursor: pointer;
+    // max-width: 100% !important;
+    width: 100%;
+    min-width: 140px;
   }
 `;
 
