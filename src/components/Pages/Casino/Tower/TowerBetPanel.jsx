@@ -5,6 +5,7 @@ import AmountInput from "../../../Common/Inputs/AmountInput";
 import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -15,53 +16,6 @@ const StyledBetContent = styled.div`
     display: flex;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .difficulty-section {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    .difficulty-label {
-      font-size: 13px;
-      color: #97B588;
-      font-weight: 600;
-    }
-
-    .difficulty-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-
-      button {
-        padding: 10px;
-        background: rgba(15, 17, 26, 0.8);
-        border: 1px solid rgba(122, 199, 83, 0.3);
-        border-radius: 6px;
-        color: #97B588;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        text-transform: capitalize;
-
-        &.active {
-          background: rgba(122, 199, 83, 0.2);
-          border-color: #7AC753;
-          color: #7AC753;
-        }
-
-        &:hover:not(:disabled) {
-          background: rgba(122, 199, 83, 0.15);
-          border-color: rgba(122, 199, 83, 0.5);
-        }
-
-        &:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-      }
-    }
   }
 
   .multiplier-section {
@@ -169,28 +123,28 @@ const TowerBetPanel = ({
                     />
                 </div>
 
-                <div className="difficulty-section">
-                    <span className="difficulty-label">Difficulty</span>
-                    <div className="difficulty-buttons">
-                        {difficulties.map((diff) => (
-                            <button
-                                key={diff.value}
-                                onClick={() => onDifficultyChange(diff.value)}
-                                disabled={disabled || gamePhase !== "bet"}
-                                className={difficulty === diff.value ? "active" : ""}
-                            >
-                                {diff.label}
-                            </button>
-                        ))}
+                <div className="mt-0 flex flex-col difficulty-section">
+                    <div className="bet-bxout p-4">
+                        <div className="flex justify-between gap-3 mb-3">
+                            <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
+                        </div>
+
+                        <CustomSelectDropdown
+                            options={difficulties}
+                            value={difficulty}
+                            onChange={onDifficultyChange}
+                            disabled={disabled || gamePhase !== "bet"}
+                        />
+
                     </div>
                 </div>
 
-                <div className="multiplier-section">
+                {/* <div className="multiplier-section">
                     <div className="multiplier-display">
                         <span className="multiplier-label">Current Multiplier</span>
                         <span className="multiplier-value">{currentMultiplier.toFixed(2)}×</span>
                     </div>
-                </div>
+                </div> */}
 
                 <div className="bet-button-bx w-full flex flex-col gap-2">
                     {canCashout && (
@@ -204,7 +158,7 @@ const TowerBetPanel = ({
                         onClick={onBet}
                         disabled={(disabled && !canCashout) || betAmount <= 0}
                     >
-                        {gamePhase === "result" ? "Play Again" : "Place Bet"}
+                        {gamePhase === "result" ? "Reset" : "Place Bet"}
                     </PrimaryButton>
                 </div>
 
@@ -286,19 +240,18 @@ const TowerBetPanel = ({
                         />
                     </div>
 
-                    <div className="difficulty-section">
-                        <span className="difficulty-label">Difficulty</span>
-                        <div className="difficulty-buttons">
-                            {difficulties.map((diff) => (
-                                <button
-                                    key={diff.value}
-                                    onClick={() => onDifficultyChange(diff.value)}
-                                    disabled={disabled}
-                                    className={difficulty === diff.value ? "active" : ""}
-                                >
-                                    {diff.label}
-                                </button>
-                            ))}
+                    <div className="mt-0 flex flex-col difficulty-section">
+                        <div className="bet-bxout p-4">
+                            <div className="flex justify-between gap-3 mb-3">
+                                <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
+                            </div>
+
+                            <CustomSelectDropdown
+                                options={difficulties}
+                                value={difficulty}
+                                onChange={onDifficultyChange}
+                                disabled={disabled}
+                            />
                         </div>
                     </div>
 

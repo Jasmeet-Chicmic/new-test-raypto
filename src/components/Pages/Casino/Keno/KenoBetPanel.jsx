@@ -7,6 +7,7 @@ import SecondaryButton from "../../../Common/Buttons/SecondaryButton";
 import { BetNumberInput, MineCustomInput } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -223,6 +224,14 @@ const KenoBetPanel = ({
 }) => {
   const selectedCurrency = CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0];
   const currencyIconElement = <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />;
+
+  // Difficulty options for the dropdown
+  const difficultyOptions = [
+    { value: "easy", label: "Easy" },
+    { value: "medium", label: "Medium" },
+    { value: "hard", label: "Hard" },
+  ];
+
   const renderStopProfitAmount = () => (
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
@@ -316,13 +325,12 @@ const KenoBetPanel = ({
             <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
           </div>
 
-          <div className="game-custom-select">
-            <select className="w-full" value={difficulty} onChange={(e) => onDifficultyChange(e.target.value)} disabled={disabled}>
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
-            </select>
-          </div>
+          <CustomSelectDropdown
+            options={difficultyOptions}
+            value={difficulty}
+            onChange={onDifficultyChange}
+            disabled={disabled}
+          />
 
         </div>
       </div>
@@ -378,13 +386,12 @@ const KenoBetPanel = ({
               <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
             </div>
 
-            <div className="game-custom-select">
-              <select className="w-full" value={difficulty} onChange={(e) => onDifficultyChange(e.target.value)} disabled={disabled}>
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-              </select>
-            </div>
+            <CustomSelectDropdown
+              options={difficultyOptions}
+              value={difficulty}
+              onChange={onDifficultyChange}
+              disabled={disabled}
+            />
           </div>
         </div>
 
