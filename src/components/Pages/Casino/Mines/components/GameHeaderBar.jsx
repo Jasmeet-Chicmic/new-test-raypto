@@ -114,14 +114,26 @@ const SettingsDropdown = styled.div`
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  background: #1a1d29;
-  border: 1px solid rgba(122, 199, 83, 0.2);
   border-radius: 8px;
   padding: 8px 0;
   min-width: 180px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   z-index: 1000;
   animation: slideDown 0.2s ease;
+  // background: #1a1d29;
+  // border: 1px solid rgba(122, 199, 83, 0.2);
+  // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+// background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+// border: 1px solid #355421;
+// box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+// backdrop-filter: blur(35px);
+// border-radius: 10px;
+
+background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+border-radius: 8px;
+border: 1px solid #355421;
+border-top: none;
+
 
   @keyframes slideDown {
     from {
@@ -143,7 +155,7 @@ const SettingsDropdown = styled.div`
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid rgba(122, 199, 83, 0.2);
+    border-bottom: 8px solid rgb(47 82 43);
   }
 
   &::after {
@@ -155,7 +167,7 @@ const SettingsDropdown = styled.div`
     height: 0;
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
-    border-bottom: 7px solid #1a1d29;
+    border-bottom: 7px solid rgb(47 82 43);
   }
 
   .settings-option {

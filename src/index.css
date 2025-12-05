@@ -2280,6 +2280,8 @@ body:has(.notifications-panel)::after{
 
 .mine-button-bx.w-full p {
   text-align: center;
+  color: #ffffff;
+  font-weight: 500;
 }
 
 .mine-buttons .mine-button-bx button {
