@@ -769,7 +769,7 @@ const Tower = () => {
                 <GameHeaderBar></GameHeaderBar>
             </section>
 
-            <div className="max-w-[1200px]">
+            <div className="max-w-[1200px] relative -z-0">
                 <GameStatsAccordion
                     gameName={TOWER_GAME_STATE_CONFIG.gameName}
                     gameSubtitle={TOWER_GAME_STATE_CONFIG.gameSubtitle}

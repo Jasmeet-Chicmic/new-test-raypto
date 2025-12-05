@@ -297,6 +297,7 @@
   flex: 1;
   gap: 8px;
   width: 100%;
+  padding: 0 1rem;
   align-items: center;
 }
 
@@ -338,13 +339,26 @@
   font-size: 14px;
   font-weight: 600;
 }
-.hitCard:hover,.hitCard:active {
+.hitCard:hover{
   background: rgba(64, 124, 56, 0.52) !important;
   border-radius: 5.2573px;
   cursor: pointer;
-  opacity: 1;
+  transform: scale(1) !important;
+  opacity: 1 !important;
 }
-.hitCard:hover,.hitCard:active span{
+.hitCard:hover{
+  color: #7AC753;
+}
+
+
+.hitbg .active-hit {
+  background: rgba(64, 124, 56, 0.52) !important;
+  border-radius: 5.2573px;
+  cursor: pointer;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+.hitbg .active-hit span{
   color: #7AC753;
 }
 

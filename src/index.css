@@ -2155,6 +2155,8 @@ body:has(.notifications-panel)::after{
       rgba(123, 130, 122, 0.05) 100%);
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
+  z-index: 1;
+  position: relative;
 }
 
 .playgame-container {
@@ -3180,4 +3182,36 @@ input[type="number"]::-webkit-outer-spin-button {
   background: url(Gemini_Generated_Image_626ccn626ccn626c.png);
   box-shadow: 0px 0px 8px 2px rgba(114, 255, 0, 0.6), 0px 4px 10px rgba(0, 0, 0, 0.25);
   border-radius: 6px;
+}
+.hitCard {  
+  border-radius: 8px;
+  padding: 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #97B588;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hitCard:hover{
+  background: rgba(64, 124, 56, 0.52) !important;
+  border-radius: 5.2573px;
+  cursor: pointer;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+.hitCard:hover{
+  color: #7AC753;
+}
+.hitbg .active-hit {
+  background: rgba(64, 124, 56, 0.52) !important;
+  border-radius: 5.2573px;
+  cursor: pointer;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+.hitbg .active-hit span{
+  color: #7AC753;
 }
