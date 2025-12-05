@@ -94,6 +94,15 @@ const TabsContainer = styled.div`
   // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(22, 21, 23, 0.5);
   border-radius: 6px;
+  @media screen and (max-width: 768px) {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 `;
 
 const Tab = styled.button`
@@ -111,11 +120,15 @@ const Tab = styled.button`
   transition: all 0.2s;
   max-height: 36px;
   line-height: 1;
+  white-space: nowrap;
 
   &:hover {
     background: rgba(255, 255, 255, 0.02);
     // color: #ffffff;
   }
+    @media screen and (max-width: 768px) {
+      font-size: 12px;
+    }
 `;
 
 const TableContainer = styled.div`
@@ -147,6 +160,11 @@ const TableHeader = styled.thead`
     &:last-child {
       text-align: right;
       padding: 12px;
+    }
+
+    @media screen and (max-width: 768px) {
+      font-size: 12px;
+      white-space: nowrap;
     }
     
   }
@@ -398,7 +416,7 @@ const GameStatsAccordion = ({
           <TableHeader>
             <tr>
               <th>
-                <div className="table-headcell-left"> 
+                <div className="table-headcell-left">
                   Rank
                 </div>
               </th>
@@ -411,7 +429,7 @@ const GameStatsAccordion = ({
                 <div className="table-headcell-left">
                   Date
                 </div>
-              </th> 
+              </th>
               <th>
                 <div className="table-headcell-right">
                   Bet Amount
