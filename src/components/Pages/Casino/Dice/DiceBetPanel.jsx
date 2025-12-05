@@ -5,6 +5,7 @@ import AmountInput from "../../../Common/Inputs/AmountInput";
 import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -244,9 +245,7 @@ const DiceBetPanel = ({
             Bet
           </PrimaryButton>
         </div>
-        <div className="mine-button-bx w-full">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
-        </div>
+        <MaxWinDisplay amount={1000000} />
       </StyledBetContent>
     </div>
   );
@@ -362,9 +361,7 @@ const DiceBetPanel = ({
             {isAutoBetting ? "Stop Autobet" : "Start Autobet"}
           </PrimaryButton>
         </div>
-        <div className="mine-button-bx w-full">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
-        </div>
+        <MaxWinDisplay amount={1000000} />
       </div>
     </StyledBetContent>
   );

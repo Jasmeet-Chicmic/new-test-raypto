@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, memo } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./Tower.module.css";
@@ -30,65 +30,89 @@ const calculateRowMultiplier = (row, difficulty) => {
     return Math.pow(baseMultiplier, rowsCompleted + 1);
 };
 
+// Memoized Tile component to prevent unnecessary re-renders
+const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection, autoSelectionRow, onTileSelect }) => {
+    const isCurrentRow = row === currentRow;
+    const isAutoEnabledRow = isAutoModeSelection && row === autoSelectionRow;
+    const isClickable = (isCurrentRow && gamePhase === "playing" && !cell.revealed) || isAutoEnabledRow;
+    // In auto mode, only disable rows that aren't the enabled row
+    // In manual mode, disable rows below current or when not playing
+    const isDisabled = isAutoModeSelection ? !isAutoEnabledRow : (row < currentRow || gamePhase !== "playing");
+
+    // Check if this is a pre-bet selection in auto mode (selected but not revealed yet)
+    // In auto mode, cells are marked as selected when user clicks them for path planning
+    // They should only be "revealed" when the actual game results come back
+    const isAutoPreSelection = isAutoModeSelection && cell.selected && !cell.revealed;
+
+    const handleClick = () => {
+        if (isClickable) {
+            onTileSelect(row, col);
+        }
+    };
+
+    return (
+        <button
+            onClick={handleClick}
+            disabled={!isClickable}
+            className={`${classNames(
+                styles.tile,
+                {
+                    [styles.tileActive]: (isCurrentRow && gamePhase === "playing") || isAutoEnabledRow,
+                    [styles.tileAutoSelected]: isAutoPreSelection, // Orange for pre-bet selections
+                    [styles.tileSafe]: cell.revealed && !cell.hasSkull, // Green with checkmark only when revealed
+                    [styles.tileSkull]: cell.revealed && cell.hasSkull, // Red with skull only when revealed
+                    [styles.tileDisabled]: isDisabled,
+                    [styles.tileClickable]: isClickable,
+                }
+            )} ${isClickable ? "current-row" : ""}`
+
+            }
+        >
+            {/* Only show icons when cell is actually revealed with game results */}
+            {cell.revealed && (
+                <div className={styles.tileContent}>
+                    {cell.hasSkull ? (
+                        <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
+                    ) : (
+                        <div className={`${isAutoModeSelection || cell.selected ? "w-full h-full bg-yellow-500" : ""}`}>
+                            {!isAutoModeSelection && <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />}
+                        </div>
+                    )}
+                </div>
+            )}
+        </button>
+    );
+});
+
+Tile.displayName = 'Tile';
+
+Tile.propTypes = {
+    row: PropTypes.number.isRequired,
+    col: PropTypes.number.isRequired,
+    cell: PropTypes.shape({
+        selected: PropTypes.bool,
+        hasSkull: PropTypes.bool,
+        revealed: PropTypes.bool,
+    }).isRequired,
+    currentRow: PropTypes.number.isRequired,
+    gamePhase: PropTypes.string.isRequired,
+    isAutoModeSelection: PropTypes.bool.isRequired,
+    autoSelectionRow: PropTypes.number,
+    onTileSelect: PropTypes.func.isRequired,
+};
+
 const TowerGame = ({
     grid,
     currentRow,
     gamePhase,
     onTileSelect,
-    currentMultiplier,
-    gameResult,
+
 
     difficulty,
     isAutoModeSelection = false,
     autoSelectionRow = null,
 }) => {
     const columns = DIFFICULTY_COLUMNS[difficulty];
-
-    const Tile = ({ row, col, cell }) => {
-        const isCurrentRow = row === currentRow;
-        const isAutoEnabledRow = isAutoModeSelection && row === autoSelectionRow;
-        const isClickable = (isCurrentRow && gamePhase === "playing" && !cell.revealed) || isAutoEnabledRow;
-        // In auto mode, only disable rows that aren't the enabled row
-        // In manual mode, disable rows below current or when not playing
-        const isDisabled = isAutoModeSelection ? !isAutoEnabledRow : (row < currentRow || gamePhase !== "playing");
-
-        const handleClick = () => {
-            
-            if (isClickable) {
-              
-                onTileSelect(row, col);
-            }
-        };
-
-        return (
-            <button
-                onClick={handleClick}
-                disabled={!isClickable}
-                className={`${classNames(
-                    styles.tile,
-                    {
-                        [styles.tileActive]: (isCurrentRow && gamePhase === "playing") || isAutoEnabledRow,
-                        [styles.tileSafe]: (isAutoModeSelection && cell.selected) || (cell.revealed && !cell.hasSkull),
-                        [styles.tileSkull]: cell.revealed && cell.hasSkull,
-                        [styles.tileDisabled]: isDisabled,
-                        [styles.tileClickable]: isClickable,
-                    }
-                )} ${isClickable ? "current-row" : ""}`
-
-                }
-            >
-                {cell.revealed && (
-                    <div className={styles.tileContent}>
-                        {cell.hasSkull ? (
-                            <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
-                        ) : (
-                            <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />
-                        )}
-                    </div>
-                )}
-            </button>
-        );
-    };
 
     const MultiplierDisplay = ({ row }) => {
         const multiplier = calculateRowMultiplier(row, difficulty);
@@ -110,13 +134,13 @@ const TowerGame = ({
 
     return (
         <div className={styles.gameContainer}>
-            <div className={styles.gameHeader}>
+            {/* <div className={styles.gameHeader}>
                 <h2 className={styles.gameTitle}>Tower</h2>
                 <div className={styles.currentMultiplier}>
                     <span className={styles.multiplierText}>Current Multiplier:</span>
                     <span className={styles.multiplierAmount}>{currentMultiplier.toFixed(2)}×</span>
                 </div>
-            </div>
+            </div> */}
 
             <div className={styles.gameBoard}>
                 {/* <div className={styles.multiplierPanel}>
@@ -135,6 +159,11 @@ const TowerGame = ({
                                         row={rowIndex}
                                         col={colIndex}
                                         cell={cell}
+                                        currentRow={currentRow}
+                                        gamePhase={gamePhase}
+                                        isAutoModeSelection={isAutoModeSelection}
+                                        autoSelectionRow={autoSelectionRow}
+                                        onTileSelect={onTileSelect}
                                     />
                                 ))}
                             </div>
@@ -187,4 +216,5 @@ TowerGame.propTypes = {
     autoSelectionRow: PropTypes.number,
 };
 
-export default TowerGame;
+// Use default memo without custom comparison to allow proper re-renders
+export default memo(TowerGame);

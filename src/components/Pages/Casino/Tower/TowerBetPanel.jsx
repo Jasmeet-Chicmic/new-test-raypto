@@ -6,6 +6,7 @@ import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/compone
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
+import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -147,26 +148,16 @@ const TowerBetPanel = ({
                 </div> */}
 
                 <div className="bet-button-bx w-full flex flex-col gap-2">
-                    {canCashout && (
-                        <button className="cashout-button" onClick={onCashout}>
-                            Cashout
-                        </button>
-                    )}
-
                     <PrimaryButton
                         className="basic-green-button w-full"
-                        onClick={onBet}
-                        disabled={(disabled && !canCashout) || betAmount <= 0}
+                        onClick={canCashout ? onCashout : onBet}
+                        disabled={!canCashout && (disabled || betAmount <= 0)}
                     >
-                        {gamePhase === "result" ? "Reset" : "Place Bet"}
+                        {canCashout ? "Cashout" : gamePhase === "result" ? "Reset" : "Place Bet"}
                     </PrimaryButton>
                 </div>
 
-                <div className="mine-button-bx w-full">
-                    <p className="font-semibold">
-                        Max Win: <span className="text-[#7AC753]">$1,000,000</span>
-                    </p>
-                </div>
+                <MaxWinDisplay amount={1000000} />
             </StyledBetContent>
         </div>
     );
@@ -272,11 +263,7 @@ const TowerBetPanel = ({
                     </PrimaryButton>
                 </div>
 
-                <div className="mine-button-bx w-full">
-                    <p className="font-semibold">
-                        Max Win: <span className="text-[#7AC753]">$1,000,000</span>
-                    </p>
-                </div>
+                <MaxWinDisplay amount={1000000} />
             </div>
         </StyledBetContent>
     );

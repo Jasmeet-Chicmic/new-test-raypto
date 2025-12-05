@@ -198,7 +198,7 @@ const Tower = () => {
             return false;
         }
 
-        setGamePhase(GamePhase.PLAYING);
+        // Deduct balance and prepare game, but don't set to PLAYING yet
         setBalance((prev) => prev - betAmount);
         setCurrentRow(MAX_ROWS - 1);
         setCurrentMultiplier(1);
@@ -214,7 +214,10 @@ const Tower = () => {
             if (response?.status && response?.data) {
                 console.log(response, "dragon tower manual");
                 setCurrentGameId(response.data.gameId);
+                // Only set to PLAYING after we have the gameId
+                setGamePhase(GamePhase.PLAYING);
             } else {
+                // Refund balance and reset on error
                 setBalance((prev) => prev + betAmount);
                 setGamePhase(GamePhase.BET);
                 toast.error(response?.message || "Game failed");
@@ -252,15 +255,21 @@ const Tower = () => {
                     const nextRow = findLowestUnselectedRow();
                     setAutoSelectionRow(nextRow ?? row);
                 }
+                console.log("new selection", newSelection);
+
                 return newSelection;
             });
             return;
         }
 
+
+
+
         if (!socket || !currentGameId || gamePhase !== GamePhase.PLAYING || row !== currentRow) {
+
             return;
         }
-
+        console.log("beforerow2", row, "col", col, "currentRow", currentRow);
         const numCols = DIFFICULTY_COLUMNS[difficulty];
         // Invert row so bottom row (8) = 0, top row (0) = 8
         // This makes cellIndex start from bottom-left
