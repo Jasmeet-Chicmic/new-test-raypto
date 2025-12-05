@@ -3228,8 +3228,12 @@ input[type="number"]::-webkit-outer-spin-button {
     justify-content: flex-end;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
   input, textarea, select {
     font-size: 16px !important;
+  }
+  .hitbg {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
