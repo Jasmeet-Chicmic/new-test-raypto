@@ -2569,8 +2569,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .hitbg {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
   gap: 8px;
   background: rgba(22, 21, 23, 0.5);
   border-radius: 5.2573px;
@@ -3038,6 +3037,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .games-description h2 {
+  color: #7AC753;
   font-size: 1.5rem;
   margin-top: 1.5rem;
   margin-bottom: 0rem;

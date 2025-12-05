@@ -60,7 +60,7 @@ const VipProgress = ({
           </div>
 
           <div className="flex-1 flex-col gap-2 w-full">
-            <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#9fb89f]">
+            <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-wide text-[#9fb89f]">
               <span className="flex items-center gap-2 ">
                 <img src={IMAGES.starIcon} alt="current tier" className="w-4 h-4" />
                 {currentTier}
