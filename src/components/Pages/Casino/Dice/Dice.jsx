@@ -537,7 +537,7 @@ const Dice = () => {
           <GameHeaderBar fairnessContent={diceFairnessContent} />
         </div>
       </section>
-      <div className="max-w-[1200px]">
+      <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={DICE_GAME_STATE_CONFIG.gameName}
           gameSubtitle={DICE_GAME_STATE_CONFIG.gameSubtitle}

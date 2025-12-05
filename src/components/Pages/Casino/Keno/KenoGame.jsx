@@ -776,7 +776,7 @@ const KenoGame = () => {
         </section >
         <GameHeaderBar fairnessContent={kenoFairnessContent} />
       </div>
-      <div className="max-w-[1200px]">
+      <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={KENO_GAME_STATE_CONFIG.gameName}
           gameSubtitle={KENO_GAME_STATE_CONFIG.gameSubtitle}
