@@ -147,18 +147,12 @@ const TowerBetPanel = ({
                 </div> */}
 
                 <div className="bet-button-bx w-full flex flex-col gap-2">
-                    {canCashout && (
-                        <button className="cashout-button" onClick={onCashout}>
-                            Cashout
-                        </button>
-                    )}
-
                     <PrimaryButton
                         className="basic-green-button w-full"
-                        onClick={onBet}
-                        disabled={(disabled && !canCashout) || betAmount <= 0}
+                        onClick={canCashout ? onCashout : onBet}
+                        disabled={!canCashout && (disabled || betAmount <= 0)}
                     >
-                        {gamePhase === "result" ? "Reset" : "Place Bet"}
+                        {canCashout ? "Cashout" : gamePhase === "result" ? "Reset" : "Place Bet"}
                     </PrimaryButton>
                 </div>
 
