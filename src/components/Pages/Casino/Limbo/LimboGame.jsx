@@ -141,8 +141,8 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
           containerClassName={styles.historyContainerTop}
         />
       </div>
-      <div className="mainbx w-full h-full flex flex-col justify-between mt-10 gap-8 lg:gap-0">
-        <div className={styles.multiplierDisplay}>
+      <div className="mainbx w-full h-full flex flex-col justify-between mt-16 lg:mt-0 gap-8 lg:gap-0">
+        <div className={`${styles.multiplierDisplay} mt-0 h-full justify-center`}>
           <span className={classNames(styles.value, valueTone)}>{displayValue.toFixed(2)}×</span>
           <span className={styles.target}>Target cashout: {targetMultiplier.toFixed(2)}×</span>
 
