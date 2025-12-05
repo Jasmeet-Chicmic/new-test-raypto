@@ -693,9 +693,9 @@ const KenoGame = () => {
         <section className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
           {renderPayoutTable()}
           <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-            <div className="w-full max-w-[400px] mx-auto justify-center lg:max-w-none md:p-0">
-              <div className={`${styles.gameLayout} flex-col-reverse lg:flex-row`}>
-                <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
+            <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
+              <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
+                <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings h-full">
                   <KenoBetPanel
                     activeTab={activeTab}
                     onTabChange={(tab) => {
@@ -729,7 +729,7 @@ const KenoGame = () => {
                   />
                 </div>
 
-                <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
+                <div className="dice-gameplay h-full flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
                   {showResultModal && gameResultData && (
                     <GameResultModal
 
@@ -741,7 +741,7 @@ const KenoGame = () => {
                       }}
                     />
                   )}
-                  <div className="flex flex-col items-start justify-center lg:flex-row w-full gap-8">
+                  <div className="flex flex-col items-center justify-center lg:flex-row w-full gap-8 h-full">
                     <div className="kero-game w-full">
                       <div className={styles.kenoGrid}>
                         {cells.map((cell) => {
@@ -822,7 +822,7 @@ const KenoGame = () => {
                     </div>
                   </div>
 
-                  <div className="kero-cashout w-full lg:p-8 p-4">
+                  <div className="kero-cashout w-full lg:p-4 p-3">
                     <div className={styles.payoutDisplay}>
                       <div className={styles.payoutRow}>
                         {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {

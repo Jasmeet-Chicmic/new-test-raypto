@@ -114,7 +114,7 @@ const Tab = styled.button`
 
   &:hover {
     background: rgba(255, 255, 255, 0.02);
-    color: #ffffff;
+    // color: #ffffff;
   }
 `;
 
@@ -148,6 +148,7 @@ const TableHeader = styled.thead`
       text-align: right;
       padding: 12px;
     }
+    
   }
 `;
 
@@ -321,28 +322,40 @@ const GameStatsAccordion = ({
     return currentData.map((row, index) => (
       <tr key={index}>
         <td>
-          <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
+          <div className="table-headcell-left">
+            <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
+          </div>
         </td>
         <td>
-          <UserCell>
-            {row.user}
-          </UserCell>
+          <div className="table-headcell-left">
+            <UserCell>
+              {row.user}
+            </UserCell>
+          </div>
         </td>
-        <td style={{ color: "#97B588" }}>{row.date}</td>
         <td>
-          <AmountWithIcon>
-            
-            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-            ${row.bet}
-          </AmountWithIcon>
+          <div className="table-headcell-left">
+            {row.date}
+          </div>
         </td>
-        <td>{row.multiplier}</td>
         <td>
-          <AmountWithIcon>
-            
-            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-            ${row.payout}
-          </AmountWithIcon>
+          <div className="table-headcell-right">
+            <AmountWithIcon>
+              <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+              ${row.bet}
+            </AmountWithIcon>
+          </div>
+        </td>
+        <td>
+          <div className="table-headcell-right">{row.multiplier}</div>
+        </td>
+        <td>
+          <div className="table-headcell-right">
+            <AmountWithIcon>
+              <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+              ${row.payout}
+            </AmountWithIcon>
+          </div>
         </td>
       </tr>
     ));
@@ -380,16 +393,40 @@ const GameStatsAccordion = ({
     }
 
     return (
-      <TableContainer>
+      <TableContainer className="table-bx">
         <Table>
           <TableHeader>
             <tr>
-              <th>Rank</th>
-              <th>User</th>
-              <th>Date</th>
-              <th>Bet Amount</th>
-              <th>Multiplier</th>
-              <th>Payout</th>
+              <th>
+                <div className="table-headcell-left"> 
+                  Rank
+                </div>
+              </th>
+              <th>
+                <div className="table-headcell-left">
+                  User
+                </div>
+              </th>
+              <th>
+                <div className="table-headcell-left">
+                  Date
+                </div>
+              </th> 
+              <th>
+                <div className="table-headcell-right">
+                  Bet Amount
+                </div>
+              </th>
+              <th>
+                <div className="table-headcell-right">
+                  Multiplier
+                </div>
+              </th>
+              <th>
+                <div className="table-headcell-right">
+                  Payout
+                </div>
+              </th>
             </tr>
           </TableHeader>
           <TableBody>{renderTableData()}</TableBody>
