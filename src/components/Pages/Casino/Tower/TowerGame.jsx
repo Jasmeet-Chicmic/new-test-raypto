@@ -39,6 +39,11 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
     // In manual mode, disable rows below current or when not playing
     const isDisabled = isAutoModeSelection ? !isAutoEnabledRow : (row < currentRow || gamePhase !== "playing");
 
+    // Check if this is a pre-bet selection in auto mode (selected but not revealed yet)
+    // In auto mode, cells are marked as selected when user clicks them for path planning
+    // They should only be "revealed" when the actual game results come back
+    const isAutoPreSelection = isAutoModeSelection && cell.selected && !cell.revealed;
+
     const handleClick = () => {
         if (isClickable) {
             onTileSelect(row, col);
@@ -53,8 +58,9 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
                 styles.tile,
                 {
                     [styles.tileActive]: (isCurrentRow && gamePhase === "playing") || isAutoEnabledRow,
-                    [styles.tileSafe]: (isAutoModeSelection && cell.selected) || (cell.revealed && !cell.hasSkull),
-                    [styles.tileSkull]: cell.revealed && cell.hasSkull,
+                    [styles.tileAutoSelected]: isAutoPreSelection, // Orange for pre-bet selections
+                    [styles.tileSafe]: cell.revealed && !cell.hasSkull, // Green with checkmark only when revealed
+                    [styles.tileSkull]: cell.revealed && cell.hasSkull, // Red with skull only when revealed
                     [styles.tileDisabled]: isDisabled,
                     [styles.tileClickable]: isClickable,
                 }
@@ -62,12 +68,15 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
 
             }
         >
+            {/* Only show icons when cell is actually revealed with game results */}
             {cell.revealed && (
                 <div className={styles.tileContent}>
                     {cell.hasSkull ? (
                         <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
                     ) : (
-                        <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />
+                        <div className={`${isAutoModeSelection || cell.selected ? "w-full h-full bg-yellow-500" : ""}`}>
+                            {!isAutoModeSelection && <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />}
+                        </div>
                     )}
                 </div>
             )}

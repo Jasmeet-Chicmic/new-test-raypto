@@ -255,6 +255,8 @@ const Tower = () => {
                     const nextRow = findLowestUnselectedRow();
                     setAutoSelectionRow(nextRow ?? row);
                 }
+                console.log("new selection", newSelection);
+
                 return newSelection;
             });
             return;

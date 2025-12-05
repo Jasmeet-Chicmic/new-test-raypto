@@ -190,14 +190,14 @@
 }
 
 .tileAutoSelected {
-  background: linear-gradient(135deg, #1a3a5a 0%, #2a4a6a 100%);
-  border-color: #4a9eff;
-  box-shadow: 0 0 15px rgba(74, 158, 255, 0.4);
+  background: linear-gradient(135deg, #8B4513 0%, #CD853F 100%);
+  border-color: #FFA500;
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
 }
 
 .tileAutoSelected:hover {
-  border-color: #6ab0ff;
-  box-shadow: 0 0 20px rgba(74, 158, 255, 0.6);
+  border-color: #FFB84D;
+  box-shadow: 0 0 20px rgba(255, 165, 0, 0.6);
 }
 
 .tileContent {
