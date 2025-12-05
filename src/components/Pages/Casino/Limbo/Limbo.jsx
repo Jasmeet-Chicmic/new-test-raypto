@@ -570,7 +570,7 @@ const Limbo = () => {
         </div>
         <GameHeaderBar fairnessContent={limboFairnessContent} />
       </section>
-      <div className="max-w-[1200px]">
+      <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={LIMBO_GAME_STATE_CONFIG.gameName}
           gameSubtitle={LIMBO_GAME_STATE_CONFIG.gameSubtitle}

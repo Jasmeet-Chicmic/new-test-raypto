@@ -1579,7 +1579,7 @@ const MinesGame = () => {
 
       </MinesWrapper>
       {/* Game Statistics Accordion */}
-      <div className="max-w-[1200px]">
+      <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={MINES_GAME_STATE_CONFIG.gameName}
           gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
