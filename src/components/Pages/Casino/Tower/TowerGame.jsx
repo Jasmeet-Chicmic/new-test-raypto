@@ -97,8 +97,7 @@ const TowerGame = ({
     currentRow,
     gamePhase,
     onTileSelect,
-    currentMultiplier,
-    gameResult,
+
 
     difficulty,
     isAutoModeSelection = false,
@@ -126,13 +125,13 @@ const TowerGame = ({
 
     return (
         <div className={styles.gameContainer}>
-            <div className={styles.gameHeader}>
+            {/* <div className={styles.gameHeader}>
                 <h2 className={styles.gameTitle}>Tower</h2>
                 <div className={styles.currentMultiplier}>
                     <span className={styles.multiplierText}>Current Multiplier:</span>
                     <span className={styles.multiplierAmount}>{currentMultiplier.toFixed(2)}×</span>
                 </div>
-            </div>
+            </div> */}
 
             <div className={styles.gameBoard}>
                 {/* <div className={styles.multiplierPanel}>
