@@ -1,0 +1,42 @@
+/* CustomSelectDropdown styles - matches game-custom-select from index.css */
+.game-custom-select {
+  width: 100%;
+}
+
+.game-custom-select select {
+  background: rgba(22, 21, 23, 0.5);
+  border: none;
+  border-radius: 6px;
+  height: 42px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #97b588;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397b588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+.game-custom-select select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-custom-select select:hover:not(:disabled) {
+  background: rgba(22, 21, 23, 0.7);
+}
+
+.game-custom-select select option {
+  font-size: 15px;
+  color: #97b588;
+  background: #0f111a;
+  padding: 10px;
+}
