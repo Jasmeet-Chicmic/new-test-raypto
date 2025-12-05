@@ -14,6 +14,9 @@ import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAcco
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
 import { TOAST_CONFIG } from "../../../../constants/constants";
+import GameResultModal from "../../../Common/GameResultModal";
+import IMAGES from "../../../../assets/images";
+import CurrencyIcon from "../Mines/components/CurrencyIcon";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -48,6 +51,11 @@ const AUTO_GAME_STATUS = {
   FINISHED: 3,
   STOPPED: 4,
   WALLET_RAN_OUT: 5,
+};
+
+const GAME_RESULT = {
+  LOSS: 1,
+  CASHED_OUT: 2,
 };
 
 const ROWS = 4;
@@ -100,6 +108,9 @@ const KenoGame = () => {
   const [lossA, setLossA] = useState(0);
   const [currency, setCurrency] = useState("BTC");
   const [autoGameId, setAutoGameId] = useState(null);
+  const [showResultModal, setShowResultModal] = useState(false);
+  const [gameResultData, setGameResultData] = useState(null);
+  const pendingResultRef = useRef(null); // Store pending result to show after animation
 
   const drawIntervalRef = useRef(null);
   const awardIntervalRef = useRef(null);
@@ -153,6 +164,7 @@ const KenoGame = () => {
     if (isDrawing) return;
     clearDrawing();
     setSelectedNumbers([]);
+    setShowResultModal(false);
     updateMessage("Selections cleared. Pick up to 15 numbers.");
   }, [clearDrawing, isDrawing, updateMessage]);
 
@@ -297,6 +309,7 @@ const KenoGame = () => {
       toast.error("Please select at least one number.");
       return;
     }
+    setShowResultModal(false);
 
     // Prepare auto game data
     const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
@@ -371,7 +384,7 @@ const KenoGame = () => {
       toast.error("Please select at least one number.");
       return;
     }
-
+    setShowResultModal(false);
     clearDrawing();
     setIsDrawing(true);
     updateMessage("Drawing Numbers...");
@@ -413,6 +426,13 @@ const KenoGame = () => {
             updateMessage("Game Over. Push Play to Draw Again.");
             const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
             awardCredit(selectedNumbers.length, matchCount);
+
+            // Show result modal if there's a pending win result
+            if (pendingResultRef.current) {
+              setGameResultData(pendingResultRef.current);
+              setShowResultModal(true);
+              pendingResultRef.current = null;
+            }
           }
         }, 750);
       } else {
@@ -469,6 +489,7 @@ const KenoGame = () => {
 
         // Set game to drawing state
         clearDrawing();
+        setShowResultModal(false);
         setIsDrawing(true);
         updateMessage("Drawing Numbers...");
 
@@ -505,8 +526,16 @@ const KenoGame = () => {
               setLossA((prev) => prev + currentBetAmount);
             }
 
+            // Show result modal if there's a pending win result
+            if (pendingResultRef.current) {
+              setGameResultData(pendingResultRef.current);
+              setShowResultModal(true);
+              pendingResultRef.current = null;
+            }
+
             // Emit autoGameRoundComplete if in auto mode
             if (isAutoModeActiveRef.current && autoGameId && socket) {
+
               socket.emit(SOCKET_EVENTS.KENO_AUTO_GAME_ROUND_COMPLETE, {
                 autoGameId: autoGameId,
               }, (response) => {
@@ -541,6 +570,35 @@ const KenoGame = () => {
       socket.off(SOCKET_EVENTS.KENO_AUTO_GAME_UPDATED, handleAutoGameUpdate);
     };
   }, [socket, autoGameId, selectedNumbers, clearDrawing, updateMessage, playSound, awardCredit, stopAutoBet]);
+
+  // Listen for userGameFinished event (for manual mode wins)
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleUserGameFinished = (data) => {
+      console.log("userGameFinished event:", data);
+
+      const { gameResult, rewardAmount, rewardMultiplier } = data;
+
+      // Only show modal if game was won (CASHED_OUT)
+      if (gameResult === GAME_RESULT.CASHED_OUT) {
+        console.log("Game won! Storing result data for modal...");
+
+        // Store the result data to be shown after animation completes
+        pendingResultRef.current = {
+          won: true,
+          odds: rewardAmount,
+          profit: rewardMultiplier,
+        };
+      }
+    };
+
+    socket.on("userGameFinished", handleUserGameFinished);
+
+    return () => {
+      socket.off("userGameFinished", handleUserGameFinished);
+    };
+  }, [socket]);
 
 
 
@@ -610,7 +668,11 @@ const KenoGame = () => {
 
   return (
     <>
+      {/* Game Result Modal */}
+
+
       <div className="kemo-game mines-wrapper rounded-[6px] my-8 w-full">
+
         <section className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
           {renderPayoutTable()}
           <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
@@ -651,6 +713,17 @@ const KenoGame = () => {
                 </div>
 
                 <div className="dice-gameplay flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
+                  {showResultModal && gameResultData && (
+                    <GameResultModal
+
+                      visible={showResultModal}
+                      data={{
+                        odds: gameResultData.odds,
+                        profit: gameResultData.profit,
+                        icon: <CurrencyIcon src={IMAGES.bitcoincurrency} className="h-5 w-5" />,
+                      }}
+                    />
+                  )}
                   <div className="flex flex-col items-start justify-center lg:flex-row w-full gap-8">
                     <div className="kero-game w-full">
                       <div className={styles.kenoGrid}>
