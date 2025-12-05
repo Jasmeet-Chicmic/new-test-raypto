@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
 import AmountInput from "../../../Common/Inputs/AmountInput";
-import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/components";
-import CurrencyIcon from "../Mines/components/CurrencyIcon";
-import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import PrimaryButton from "../../../Common/Buttons/PrimaryButton";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
+import { GAME_STRINGS } from "../../../../constants/constants";
+import { BetNumberInput, MineCustomInput } from "../Mines/components";
+import CurrencyIcon from "../Mines/components/CurrencyIcon";
+import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -153,7 +155,7 @@ const TowerBetPanel = ({
                         onClick={canCashout ? onCashout : onBet}
                         disabled={!canCashout && (disabled || betAmount <= 0)}
                     >
-                        {canCashout ? "Cashout" : gamePhase === "result" ? "Reset" : "Place Bet"}
+                        {canCashout ? GAME_STRINGS.BUTTONS.CASHOUT : gamePhase === "result" ? GAME_STRINGS.BUTTONS.RESET : GAME_STRINGS.BUTTONS.BET}
                     </PrimaryButton>
                 </div>
 
@@ -253,13 +255,13 @@ const TowerBetPanel = ({
                     {renderStopLossAmount()}
                 </div>
 
-                <div className="bet-button-bx w-full">
+                <div className="bet-button-bx w-full flex flex-col gap-2">
                     <PrimaryButton
                         className="basic-green-button w-full"
                         onClick={onBet}
-                        disabled={(!isAutoBetting && disabled) || betAmount <= 0}
+                        disabled={disabled || betAmount <= 0}
                     >
-                        {isAutoBetting ? "Stop Autobet" : "Start Autobet"}
+                        {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
                     </PrimaryButton>
                 </div>
 
