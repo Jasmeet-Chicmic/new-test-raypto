@@ -36,6 +36,7 @@ import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/hel
 import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
+import { GAME_STRINGS } from "../../../constants/constants";
 import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
@@ -1305,7 +1306,9 @@ const MinesGame = () => {
       : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll;
 
     const label =
-      status === GAME_STATUS.LIVE ? (isAuto ? "Stop Autobet" : "Cashout") : isAuto ? "Start AutoBet" : "Bet";
+      status === GAME_STATUS.LIVE
+        ? (isAuto ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.CASHOUT)
+        : isAuto ? GAME_STRINGS.BUTTONS.START_AUTOBET : GAME_STRINGS.BUTTONS.BET;
 
     const handleClick = () => {
       if (!isAuto) {

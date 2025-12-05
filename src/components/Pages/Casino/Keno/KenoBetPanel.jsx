@@ -9,6 +9,7 @@ import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
+import { GAME_STRINGS } from "../../../../constants/constants";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -358,7 +359,7 @@ const KenoBetPanel = ({
         disabled={disabled || betAmount <= 0}
         className="basic-green-button w-full"
       >
-        Bet
+        {GAME_STRINGS.BUTTONS.BET}
       </PrimaryButton>
 
       <MaxWinDisplay amount={maxWin} />
@@ -422,7 +423,7 @@ const KenoBetPanel = ({
         disabled={(!isAutoBetting && disabled) || betAmount <= 0}
         className="basic-green-button w-full"
       >
-        {isAutoBetting ? "Stop Autobet" : "Start Autobet"}
+        {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
       </PrimaryButton>
 
       <MaxWinDisplay amount={maxWin} />

@@ -6,6 +6,7 @@ import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/compone
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
+import { GAME_STRINGS } from "../../../../constants/constants";
 
 const CoinIcon = () => (
   <svg className="coin-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
@@ -247,7 +248,7 @@ const LimboBetPanel = ({
 
       <div className="bet-button-bx w-full">
         <PrimaryButton className="basic-green-button w-full" onClick={onBet} disabled={disabled || betAmount <= 0}>
-          Bet
+          {GAME_STRINGS.BUTTONS.BET}
         </PrimaryButton>
       </div>
       <MaxWinDisplay amount={maxWin} />
@@ -281,7 +282,7 @@ const LimboBetPanel = ({
           onClick={onBet}
           disabled={(!isAutoBetting && disabled) || betAmount <= 0}
         >
-          {isAutoBetting ? "Stop Autobet" : "Start Autobet"}
+          {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
         </PrimaryButton>
       </div>
       <MaxWinDisplay amount={maxWin} className="mt-3" />
