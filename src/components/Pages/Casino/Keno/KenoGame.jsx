@@ -737,7 +737,7 @@ const KenoGame = () => {
                       <div className={styles.payoutRow}>
                         {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
                           const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
-                          const multiplier = betAmount > 0 ? (payout / betAmount).toFixed(2) : "0.00";
+                          const multiplier = betAmount > 0 ? (payout / betAmount) : "0.00";
                           return (
                             <div key={hits} className={styles.payoutCard}>
                               <div className={styles.payoutValue}>{multiplier}x</div>
