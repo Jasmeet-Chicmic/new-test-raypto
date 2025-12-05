@@ -171,7 +171,7 @@ const VerifyContainer = styled.div`
   }
 
   .verify-btn { 
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     width: 100%;
     font-size: 16px;

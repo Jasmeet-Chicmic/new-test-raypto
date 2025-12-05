@@ -4,7 +4,7 @@ import IMAGES from "../../../../../assets/images";
 
 const LimboDescription = () => {
     return (
-        <Container className="games-description">
+        <Container className="games-description !p-8">
             <div className="header-section">
                 <div className="game-image">
                     <img src={IMAGES.LimboCover || "https://via.placeholder.com/200x260?text=Limbo"} alt="Limbo" className="game-image" />
@@ -145,112 +145,4 @@ const LimboDescription = () => {
 export default LimboDescription;
 
 const Container = styled.div`
-  font-family: "Inter", sans-serif;
-  color: #97B588;
-  line-height: 1.6;
-  padding: 0;
-
-  .header-section {
-    display: flex;
-    gap: 24px;
-    margin-bottom: 32px;
-    align-items: flex-start;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-  }
-
-  .game-image {
-    flex-shrink: 0;
-    
-    img {
-      width: 200px;
-      height: 260px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    @media (max-width: 768px) {
-      width: 100%;
-      
-      img {
-        width: 100%;
-        height: auto;
-      }
-    }
-  }
-
-  .header-content {
-    flex: 1;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .tag {
-    background: rgba(122, 199, 83, 0.1);
-    color: #7ac753;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 500;
-    border: 1px solid rgba(122, 199, 83, 0.2);
-  }
-
-  h2 {
-    color: #fff;
-    margin-bottom: 1rem;
-    margin-top: 2.5rem;
-    font-weight: 600;
-    font-size: 1.5rem;
-  }
-
-  h3 {
-    color: #fff;
-    margin-bottom: 0.75rem;
-    margin-top: 1.5rem;
-    font-weight: 600;
-    font-size: 1.2rem;
-  }
-
-  p {
-    margin-bottom: 1rem;
-    font-size: 15px;
-    color: #97B588;
-  }
-
-  a {
-    color: #7ac753;
-    text-decoration: none;
-    transition: color 0.2s;
-
-    &:hover {
-      color: #8fd965;
-      text-decoration: underline;
-    }
-  }
-
-  ul, ol {
-    margin-bottom: 1rem;
-    padding-left: 1.5rem;
-    color: #97B588;
-  }
-
-  li {
-    margin-bottom: 0.5rem;
-  }
-
-  strong {
-    color: #fff;
-    font-weight: 600;
-  }
-
-  .game-info-table-outer {
-    margin-top: 2rem;
-  }
 `;
