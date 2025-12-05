@@ -212,9 +212,10 @@ const AmountWithIcon = styled.div`
   justify-content: flex-end;
 `;
 
-const CurrencyIcon = styled.span`
-  color: #7ac753;
-  font-size: 16px;
+const CurrencyIcon = styled.img`
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 `;
 
 const DescriptionContainer = styled.div`
@@ -289,6 +290,21 @@ const GameStatsAccordion = ({
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(tabs[0]);
 
+  // Array of available currency icons
+  const currencyIcons = [
+    IMAGES.bitcoincurrency,
+    IMAGES.bnbcurrency,
+    IMAGES.dogecurrency,
+    IMAGES.ethcurrency,
+    IMAGES.solcurrency,
+    IMAGES.trxcurrency,
+  ];
+
+  // Function to get a random currency icon
+  const getRandomCurrencyIcon = () => {
+    return currencyIcons[Math.floor(Math.random() * currencyIcons.length)];
+  };
+
   const renderTableData = () => {
     const currentData = data[activeTab] || [];
 
@@ -309,22 +325,23 @@ const GameStatsAccordion = ({
         </td>
         <td>
           <UserCell>
-            <HiddenIcon>👤</HiddenIcon>
             {row.user}
           </UserCell>
         </td>
         <td style={{ color: "#97B588" }}>{row.date}</td>
         <td>
           <AmountWithIcon>
-            {row.bet}
-            <CurrencyIcon>₮</CurrencyIcon>
+            
+            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+            ${row.bet}
           </AmountWithIcon>
         </td>
         <td>{row.multiplier}</td>
         <td>
           <AmountWithIcon>
-            {row.payout}
-            <CurrencyIcon>₮</CurrencyIcon>
+            
+            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+            ${row.payout}
           </AmountWithIcon>
         </td>
       </tr>
@@ -370,7 +387,7 @@ const GameStatsAccordion = ({
               <th>Rank</th>
               <th>User</th>
               <th>Date</th>
-              <th>Bet</th>
+              <th>Bet Amount</th>
               <th>Multiplier</th>
               <th>Payout</th>
             </tr>
