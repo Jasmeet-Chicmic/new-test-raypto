@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "react-toastify";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./KenoGame.module.css";
-import { PAYOUT_COLUMNS, PAYOUT_ROWS, PAYTABLE } from "./paytable";
+import { PAYOUT_COLUMNS, PAYOUT_ROWS, calculateKenoRewardMultiplier, KENO_DIFFICULTY } from "./paytable";
 import clickSound from "@/assets/sounds/keno/click.wav";
 import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
@@ -29,9 +29,9 @@ const SOCKET_EVENTS = {
 
 // Difficulty mapping
 const DIFFICULTY_MAP = {
-  easy: 1,
-  medium: 2,
-  hard: 3,
+  easy: 2,
+  medium: 3,
+  hard: 4,
 };
 
 // Action constants
@@ -214,8 +214,16 @@ const KenoGame = () => {
         return;
       }
 
-      const payoutRow = PAYTABLE[selectedCount];
-      const payout = payoutRow ? payoutRow[matchCount] : undefined;
+      // Map difficulty string to KENO_DIFFICULTY constant
+      const difficultyMap = {
+        easy: KENO_DIFFICULTY.EASY,
+        medium: KENO_DIFFICULTY.MEDIUM,
+        hard: KENO_DIFFICULTY.HARD,
+      };
+      const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
+
+      // Calculate payout using the multiplier function
+      const payout = calculateKenoRewardMultiplier(matchCount, difficultyLevel);
       if (!payout) {
         updateMessage("Game Over. Push Play to Draw Again.");
         return;
@@ -652,7 +660,16 @@ const KenoGame = () => {
                 <td className={styles.stickyColumn}>{row}</td>
                 {PAYOUT_COLUMNS.map((column) => (
                   <td key={`row - ${row} - column - ${column}`}>
-                    {PAYTABLE[row]?.hasOwnProperty(column) ? PAYTABLE[row][column] : ""}
+                    {(() => {
+                      const difficultyMap = {
+                        easy: KENO_DIFFICULTY.EASY,
+                        medium: KENO_DIFFICULTY.MEDIUM,
+                        hard: KENO_DIFFICULTY.HARD,
+                      };
+                      const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
+                      const multiplier = calculateKenoRewardMultiplier(column, difficultyLevel);
+                      return multiplier > 0 && column <= row ? multiplier.toFixed(2) : "";
+                    })()}
                   </td>
                 ))}
               </tr>
@@ -809,11 +826,17 @@ const KenoGame = () => {
                     <div className={styles.payoutDisplay}>
                       <div className={styles.payoutRow}>
                         {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
-                          const payout = PAYTABLE[selectedNumbers.length]?.[hits] || 0;
-                          const multiplier = betAmount > 0 ? (payout / betAmount) : "0.00";
+                          const difficultyMap = {
+                            easy: KENO_DIFFICULTY.EASY,
+                            medium: KENO_DIFFICULTY.MEDIUM,
+                            hard: KENO_DIFFICULTY.HARD,
+                          };
+                          const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
+                          const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
+                          const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
                           return (
                             <div key={hits} className={styles.payoutCard}>
-                              <div className={styles.payoutValue}>{multiplier}x</div>
+                              <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
                             </div>
                           );
                         })}
