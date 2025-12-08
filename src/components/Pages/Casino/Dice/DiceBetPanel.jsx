@@ -329,7 +329,7 @@ const DiceBetPanel = ({
 
   const autoContent = (
     <StyledBetContent className="flex flex-col gap-3">
-      <div className="auto-bets gap-3">
+      <div className="auto-bets flex flex-col gap-3 w-full">
 
         <div className="max-h-[400px] flex flex-col gap-3 overflow-y-auto mb-3">
 
