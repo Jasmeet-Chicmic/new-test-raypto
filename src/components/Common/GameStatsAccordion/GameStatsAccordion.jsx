@@ -298,7 +298,7 @@ const DescriptionText = styled.p`
 
 const GameStatsAccordion = ({
   gameName = "Game",
-  gameSubtitle = "Raypto Originals",
+  gameSubtitle = "Originals",
   maxWin = "9,900.00x",
   maxWinUser = "Viplove156",
   gameIcon = "🎮",
@@ -456,7 +456,7 @@ const GameStatsAccordion = ({
   return (
     <AccordionContainer>
       <AccordionHeader onClick={() => setIsOpen(!isOpen)}>
-        <HeaderLeft>
+        <HeaderLeft className="raypto-originals">
           <GameTitle className="flex gap-2 items-center">
             <div className="logo-section">
               <img src={IMAGES.fullLogo} alt="logo" />
