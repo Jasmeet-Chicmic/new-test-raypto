@@ -1,7 +1,7 @@
 import React from "react";
 import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
-import { setLoggedIn, setOpenDropdown,setChatBoxOpen } from "../../../store/slices/uiSlice";
+import { setLoggedIn, setOpenDropdown, setChatBoxOpen } from "../../../store/slices/uiSlice";
 import { ACCOUNT_DROPDOWN_OPTIONS } from "../../../assets/MockData/mockData";
 import IMAGES from "../../../assets/images";
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { clearAuthToken } from "../../../store/slices/authSlice";
 import { useLogoutMutation } from "../../../store/api/authApi";
 import { truncateAddress } from "../../../utils/formatters";
+import { ROUTES } from "../../../constants/routes";
 
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
@@ -33,6 +34,7 @@ const AccountDropdown = ({ placement = "top" }) => {
           dispatch(setLoggedIn(false));
           dispatch(setChatBoxOpen(false));
           dispatch(clearAuthToken());
+          navigate(ROUTES.HOME);
           handleClose();
         });
     }
