@@ -3168,3 +3168,8 @@ table tbody tr td.player .tablecol-value{
 table tbody tr td.player{
   padding-left: 0;
 }
+.tower-gameplay{
+  border-radius: 12px;
+  background: url(../src/assets/images/dragon-bg.png) no-repeat center center;
+  background-size: cover;
+}
