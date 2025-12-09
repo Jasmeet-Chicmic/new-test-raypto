@@ -712,8 +712,8 @@ const Tower = () => {
 
     return (
         <>
-            <section className={styles.page}>
-                <div className={styles.layout}>
+            <section className={`${styles.page} mines-wrapper rounded-[6px] my-8`} >
+                <div className={`${styles.layout} tower-game w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none py-8`}>
                     <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
                         <div className="tower-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings">
                             <TowerBetPanel
