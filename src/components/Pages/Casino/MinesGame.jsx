@@ -1499,7 +1499,7 @@ const MinesGame = () => {
       <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
 
         <div className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8 game-outer lg:max-w-none">
-          <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6 max-w-[400px] mx-auto flex-col lg:flex-row"} w-full`}>
+          <div className={`${isMobile ? "flex flex-col items-center gap-6" : "flex gap-6 max-w-[400px] lg:max-w-none mx-auto flex-col lg:flex-row"} w-full`}>
             {!isMobile && (
               <aside className="xl:w-[363px] lg:max-w-[363px] p-6 flex-shrink-0 game-settings">
                 <GameBetPanel
@@ -1513,7 +1513,7 @@ const MinesGame = () => {
               </aside>
             )}
 
-            <div className="flex items-start w-full playgame-container max-w-[400px] mx-auto relative">
+            <div className="flex items-start w-full playgame-container max-w-[400px] lg:max-w-none mx-auto relative">
               <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
                 <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
                   {Array.from({ length: TOTAL_TILES }).map((_, index) => {
