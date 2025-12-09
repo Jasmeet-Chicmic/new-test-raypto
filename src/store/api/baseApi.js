@@ -35,7 +35,7 @@ const baseQueryWithInterceptor = async (args, api, extraOptions) => {
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithInterceptor,
-  tagTypes: ["Example"],
+  tagTypes: ["Example", "BetsHistory"],
   endpoints: () => ({}),
 });
 
