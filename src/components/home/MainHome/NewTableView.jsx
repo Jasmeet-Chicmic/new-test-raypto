@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 //assets
 import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
@@ -34,18 +34,18 @@ const NewTableView = () => {
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);
 
-  // Pagination state
-  const [currentPage, setCurrentPage] = useState(1); // 0-indexed
+  // Pagination state (0-indexed to match react-headless-pagination)
+  const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 10;
 
   useEffect(() => {
     setActiveOption(filterOptions[0]);
   }, [filterOptions]);
 
-  const handleOptionChange = (option) => {
+  const handleOptionChange = useCallback((option) => {
     setActiveOption(option);
     setCurrentPage(0); // Reset to first page when filter changes
-  };
+  }, []);
 
   // Map filter option to API type
   const getHistoryType = () => {
@@ -60,7 +60,7 @@ const NewTableView = () => {
     limit: itemsPerPage,
     sortKey: 'createdAt',
     sortDirection: -1,
-    page: currentPage,
+    page: currentPage, // 0-indexed page number
   });
 
   const betsData = apiData?.data?.data || [];
@@ -186,7 +186,7 @@ const NewTableView = () => {
             data={betsData}
             rowKey={(row, index) => row._id || `${index}`}
             noDataText="No bets found"
-            enableScrollAnimation={false}
+            enableScrollAnimation={true}
             animationInterval={1000}
           />
 
@@ -194,11 +194,7 @@ const NewTableView = () => {
             <CustomPagination
               totalPages={totalPages}
               page={currentPage}
-              handlePageChange={(page) => {
-                console.log("current page", page);
-
-                setCurrentPage(page)
-              }}
+              handlePageChange={setCurrentPage}
               pageRefIndicator={true}
             />
           )}

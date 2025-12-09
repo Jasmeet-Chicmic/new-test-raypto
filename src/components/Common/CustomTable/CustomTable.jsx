@@ -47,30 +47,30 @@ export default function CustomTable({
     }, [initialData]);
 
     // Scroll animation effect
-    // useEffect(() => {
-    //     if (!enableScrollAnimation || !data.length) return;
+    useEffect(() => {
+        if (!enableScrollAnimation || !data.length) return;
 
-    //     const intervalId = setInterval(() => {
-    //         setData((prevData) => {
-    //             if (!prevData.length) return prevData;
-    //             const updatedData = [...prevData];
-    //             const lastItem = updatedData.pop();
-    //             updatedData.unshift(lastItem);
+        const intervalId = setInterval(() => {
+            setData((prevData) => {
+                if (!prevData.length) return prevData;
+                const updatedData = [...prevData];
+                const lastItem = updatedData.pop();
+                updatedData.unshift(lastItem);
 
-    //             // Notify parent of data change
-    //             if (onDataChange) {
-    //                 onDataChange(updatedData);
-    //             }
+                // Notify parent of data change
+                if (onDataChange) {
+                    onDataChange(updatedData);
+                }
 
-    //             return updatedData;
-    //         });
-    //         setAnimationKey((prevKey) => prevKey + 1);
-    //     }, animationInterval);
+                return updatedData;
+            });
+            setAnimationKey((prevKey) => prevKey + 1);
+        }, animationInterval);
 
-    //     return () => {
-    //         clearInterval(intervalId);
-    //     };
-    // }, [enableScrollAnimation, animationInterval, data.length, onDataChange]);
+        return () => {
+            clearInterval(intervalId);
+        };
+    }, [enableScrollAnimation, animationInterval, data.length, onDataChange]);
 
     const handleSortChange = (sortKey) => {
         handleSort?.(
