@@ -1586,7 +1586,7 @@ const MinesGame = () => {
           maxWin={MINES_GAME_STATE_CONFIG.maxWin}
           maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
-          tabs={MINES_GAME_STATE_CONFIG.tabs}
+ 
           data={MINES_GAME_STATE_CONFIG.data}
           description={MINES_GAME_STATE_CONFIG.description}
         />

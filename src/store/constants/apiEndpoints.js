@@ -36,5 +36,10 @@ export const API_ENDPOINTS = {
     MESSAGES: {
       url: `${API_VERSION}/chat`,
     },
-  }
+  },
+  GAMES: {
+    BETS_HISTORY: {
+      url: `${API_VERSION}/games/bets-history`,
+    },
+  },
 };
