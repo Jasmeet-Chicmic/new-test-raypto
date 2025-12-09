@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import styled from "styled-components";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import IMAGES from "../../../assets/images";
+import CustomTable from "../CustomTable";
 
 const AccordionContainer = styled.div`
   // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
@@ -132,67 +133,7 @@ const Tab = styled.button`
 `;
 
 const TableContainer = styled.div`
-  padding: 0 20px 20px;
   overflow-x: auto;
-`;
-
-const Table = styled.table`
-  width: 100%;
-  border-spacing: 0px 4px;
-  border-collapse: separate;
-`;
-
-const TableHeader = styled.thead`
-  tr {
-    // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    background: #243229 !important;
-  }
-
-  th {
-    padding: 12px;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 500; 
-    text-transform: uppercase;
-    font-size: 15px !important;
-    color: #7ac753;
-    &:last-child {
-      text-align: right;
-      padding: 12px;
-    }
-
-    @media screen and (max-width: 768px) {
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    
-  }
-`;
-
-const TableBody = styled.tbody`
-  tr {
-    transition: background 0.2s;
-    background: rgba(22, 21, 23, 0.5);
-    border-radius: 6px;
-
-    &:hover {
-      // background: rgba(255, 255, 255, 0.03);
-    }
-  }
-
-  td {
-    padding: 4px 12px;
-    min-height: 28px;
-    font-variant-numeric: tabular-nums;
-    color: #97B588;
-    &:first-child {
-      border-radius: 6px 0 0 6px;
-    }
-    &:last-child {
-      border-radius: 0 6px 6px 0px;
-    }
-  }
 `;
 
 const RankBadge = styled.div`
@@ -302,7 +243,7 @@ const GameStatsAccordion = ({
   maxWin = "9,900.00x",
   maxWinUser = "Viplove156",
   gameIcon = "🎮",
-  tabs = ["Big Wins", "Lucky Wins", "Challenges", "Description"],
+  tabs = ["Big Wins", "Description"],
   data = {},
   description = {},
 }) => {
@@ -324,60 +265,77 @@ const GameStatsAccordion = ({
     return currencyIcons[Math.floor(Math.random() * currencyIcons.length)];
   };
 
-  const renderTableData = () => {
-    const currentData = data[activeTab] || [];
-
-    if (currentData.length === 0) {
-      return (
-        <tr>
-          <td colSpan="6" style={{ textAlign: "center", padding: "40px", color: "#9FB87F" }}>
-            No data available
-          </td>
-        </tr>
-      );
-    }
-
-    return currentData.map((row, index) => (
-      <tr key={index}>
-        <td>
-          <div className="table-headcell-left">
-            <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
-          </div>
-        </td>
-        <td>
-          <div className="table-headcell-left">
-            <UserCell>
-              {row.user}
-            </UserCell>
-          </div>
-        </td>
-        <td>
-          <div className="table-headcell-left">
-            {row.date}
-          </div>
-        </td>
-        <td>
-          <div className="table-headcell-right">
-            <AmountWithIcon>
-              <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-              ${row.bet}
-            </AmountWithIcon>
-          </div>
-        </td>
-        <td>
-          <div className="table-headcell-right">{row.multiplier}</div>
-        </td>
-        <td>
-          <div className="table-headcell-right">
-            <AmountWithIcon>
-              <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-              ${row.payout}
-            </AmountWithIcon>
-          </div>
-        </td>
-      </tr>
-    ));
-  };
+  // Define columns configuration for CustomTable
+  const columns = useMemo(() => [
+    {
+      header: 'Rank',
+      accessor: 'rank',
+      className: 'th-collection',
+      tdClassName: 'game',
+      render: (row) => (
+        <div className="table-headcell-left">
+          <RankBadge $rank={row.rank}>{row.rank}</RankBadge>
+        </div>
+      ),
+    },
+    {
+      header: 'User',
+      accessor: 'user',
+      className: 'th-collection',
+      tdClassName: 'player',
+      render: (row) => (
+        <div className="table-headcell-left">
+          <UserCell>{row.user}</UserCell>
+        </div>
+      ),
+    },
+    {
+      header: 'Date',
+      accessor: 'date',
+      className: 'th-collection',
+      tdClassName: 'player',
+      render: (row) => (
+        <div className="table-headcell-left">{row.date}</div>
+      ),
+    },
+    {
+      header: 'Bet Amount',
+      accessor: 'bet',
+      className: 'th-borrow',
+      tdClassName: 'table-value',
+      render: (row) => (
+        <div className="table-headcell-right">
+          <AmountWithIcon>
+            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+            ${row.bet}
+          </AmountWithIcon>
+        </div>
+      ),
+    },
+    {
+      header: 'Multiplier',
+      accessor: 'multiplier',
+      className: 'th-borrow',
+      tdClassName: 'table-value',
+      render: (row) => (
+        <div className="table-headcell-right">{row.multiplier}</div>
+      ),
+    },
+    {
+      header: 'Payout',
+      accessor: 'payout',
+      className: 'th-borrow',
+      tdClassName: 'table-value',
+      render: (row) => (
+        <div className="table-headcell-right">
+          <AmountWithIcon>
+            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
+            ${row.payout}
+          </AmountWithIcon>
+        </div>
+      ),
+    },
+  ], []);
 
   const renderContent = () => {
     if (activeTab === "Description") {
@@ -410,46 +368,18 @@ const GameStatsAccordion = ({
       );
     }
 
+    const currentData = data[activeTab] || [];
+
     return (
-      <TableContainer className="table-bx">
-        <Table>
-          <TableHeader>
-            <tr>
-              <th>
-                <div className="table-headcell-left">
-                  Rank
-                </div>
-              </th>
-              <th>
-                <div className="table-headcell-left">
-                  User
-                </div>
-              </th>
-              <th>
-                <div className="table-headcell-left">
-                  Date
-                </div>
-              </th>
-              <th>
-                <div className="table-headcell-right">
-                  Bet Amount
-                </div>
-              </th>
-              <th>
-                <div className="table-headcell-right">
-                  Multiplier
-                </div>
-              </th>
-              <th>
-                <div className="table-headcell-right">
-                  Payout
-                </div>
-              </th>
-            </tr>
-          </TableHeader>
-          <TableBody>{renderTableData()}</TableBody>
-        </Table>
-      </TableContainer>
+      // <TableContainer className="table-bx">
+        <CustomTable
+          columns={columns}
+          data={currentData}
+          rowKey={(row, index) => `${activeTab}-${index}`}
+          noDataText="No data available"
+          enableScrollAnimation={false}
+        />
+      // </TableContainer>
     );
   };
 

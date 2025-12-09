@@ -879,7 +879,7 @@ const KenoGame = () => {
           maxWin={KENO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={KENO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={KENO_GAME_STATE_CONFIG.gameIcon}
-          tabs={KENO_GAME_STATE_CONFIG.tabs}
+          
           data={KENO_GAME_STATE_CONFIG.data}
           description={KENO_GAME_STATE_CONFIG.description}
         />
