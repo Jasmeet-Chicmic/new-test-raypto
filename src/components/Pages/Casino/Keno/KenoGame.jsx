@@ -841,7 +841,7 @@ const KenoGame = () => {
                           );
                         })}
                       </div>
-                      <div className="px-4 py-2 hitbg">
+                      <div className="hitbg">
                         {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
                           // Calculate how many selected numbers match drawn numbers
                           const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
