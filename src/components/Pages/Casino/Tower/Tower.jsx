@@ -212,7 +212,7 @@ const Tower = () => {
 
         socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_MANUAL, eventData, (response) => {
             if (response?.status && response?.data) {
-                console.log(response, "dragon tower manual");
+
                 setCurrentGameId(response.data.gameId);
                 // Only set to PLAYING after we have the gameId
                 setGamePhase(GamePhase.PLAYING);
@@ -255,7 +255,7 @@ const Tower = () => {
                     const nextRow = findLowestUnselectedRow();
                     setAutoSelectionRow(nextRow ?? row);
                 }
-                console.log("new selection", newSelection);
+
 
                 return newSelection;
             });
@@ -269,19 +269,19 @@ const Tower = () => {
 
             return;
         }
-        console.log("beforerow2", row, "col", col, "currentRow", currentRow);
+
         const numCols = DIFFICULTY_COLUMNS[difficulty];
         // Invert row so bottom row (8) = 0, top row (0) = 8
         // This makes cellIndex start from bottom-left
         const invertedRow = (MAX_ROWS - 1) - row;
         const cellIndex = invertedRow * numCols + col;
-        console.log("row", row, "col", col, "invertedRow", invertedRow, "cellIndex", cellIndex);
+
 
         socket.emit(
             SOCKET_EVENTS.DRAGON_TOWER_FLIP_CELL,
             { gameId: currentGameId, cellIndex },
             (response) => {
-                console.log("Cell flip response:", response);
+
 
                 if (response?.status && response?.data) {
                     const { isSafe } = response.data;
@@ -289,12 +289,17 @@ const Tower = () => {
                     // Update grid to show the flipped tile
                     setGrid((prevGrid) => {
                         const newGrid = [...prevGrid];
-                        newGrid[row] = newGrid[row].map((cell, index) => ({
-                            ...cell,
-                            selected: index === col,
-                            revealed: index === col,
-                            hasSkull: index === col && !isSafe,
-                        }));
+                        newGrid[row] = newGrid[row].map((cell, index) => {
+                            if (index === col) {
+                                return {
+                                    ...cell,
+                                    selected: true,
+                                    revealed: true,
+                                    hasSkull: !isSafe,
+                                };
+                            }
+                            return cell;
+                        });
                         return newGrid;
                     });
 
@@ -303,6 +308,7 @@ const Tower = () => {
                         if (row === 0) {
                             // Reached the top - wait for dragonTowerGameFinished for reward
                             console.log("Reached the top!");
+
                         } else {
                             // Move to next row
                             setTimeout(() => {
@@ -614,7 +620,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_GAME_FINISHED, handleGameFinished);
         };
-    }, [socket, currentGameId, difficulty]);
+    }, [socket, currentGameId, difficulty, grid]);
 
 
     const resetGame = useCallback(() => {
