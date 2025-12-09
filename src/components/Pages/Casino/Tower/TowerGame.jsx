@@ -31,7 +31,7 @@ const calculateRowMultiplier = (row, difficulty) => {
 };
 
 // Memoized Tile component to prevent unnecessary re-renders
-const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection, autoSelectionRow, onTileSelect }) => {
+const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection, autoSelectionRow, autoSelectedCells, onTileSelect }) => {
     const isCurrentRow = row === currentRow;
     const isAutoEnabledRow = isAutoModeSelection && row === autoSelectionRow;
     const isClickable = (isCurrentRow && gamePhase === "playing" && !cell.revealed) || isAutoEnabledRow;
@@ -44,6 +44,8 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
     // They should only be "revealed" when the actual game results come back
     const isAutoPreSelection = isAutoModeSelection && cell.selected && !cell.revealed;
 
+    // Check if this cell is in the user's selected path (for auto mode)
+    const isInSelectedPath = autoSelectedCells && autoSelectedCells[row] === col;
     const handleClick = () => {
         if (isClickable) {
             onTileSelect(row, col);
@@ -72,9 +74,11 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
             {cell.revealed && (
                 <div className={styles.tileContent}>
                     {cell.hasSkull ? (
-                        <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
+                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : ""}`}>
+                            <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
+                        </div>
                     ) : (
-                        <div className={`${isAutoModeSelection || cell.selected ? "w-full h-full bg-yellow-500" : ""}`}>
+                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : ""}`}>
                             {!isAutoModeSelection && <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />}
                         </div>
                     )}
@@ -98,6 +102,7 @@ Tile.propTypes = {
     gamePhase: PropTypes.string.isRequired,
     isAutoModeSelection: PropTypes.bool.isRequired,
     autoSelectionRow: PropTypes.number,
+    autoSelectedCells: PropTypes.object,
     onTileSelect: PropTypes.func.isRequired,
 };
 
@@ -106,11 +111,10 @@ const TowerGame = ({
     currentRow,
     gamePhase,
     onTileSelect,
-
-
     difficulty,
     isAutoModeSelection = false,
     autoSelectionRow = null,
+    autoSelectedCells = {},
 }) => {
     const columns = DIFFICULTY_COLUMNS[difficulty];
 
@@ -163,6 +167,7 @@ const TowerGame = ({
                                         gamePhase={gamePhase}
                                         isAutoModeSelection={isAutoModeSelection}
                                         autoSelectionRow={autoSelectionRow}
+                                        autoSelectedCells={autoSelectedCells}
                                         onTileSelect={onTileSelect}
                                     />
                                 ))}
@@ -214,6 +219,7 @@ TowerGame.propTypes = {
     difficulty: PropTypes.oneOf([1, 2, 3]).isRequired,
     isAutoModeSelection: PropTypes.bool,
     autoSelectionRow: PropTypes.number,
+    autoSelectedCells: PropTypes.object,
 };
 
 // Use default memo without custom comparison to allow proper re-renders
