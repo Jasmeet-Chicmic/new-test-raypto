@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from '../constants/apiEndpoints';
 import { baseApi } from './baseApi';
 
 export const GAME_HISTORY_TYPE = {
@@ -23,7 +24,7 @@ export const gamesApi = baseApi.injectEndpoints({
         }
         
         return {
-          url: `/v1/games/bets-history?${params.toString()}`,
+          url: `${API_ENDPOINTS.GAMES.BETS_HISTORY.url}?${params.toString()}`,
           method: 'GET',
         };
       },
