@@ -504,10 +504,10 @@ const Limbo = () => {
 
   return (
     <>
-      <section className={`${styles.page} mines-wrapper rounded-[6px] my-8 max-w-[400px] lg:max-w-none mx-auto md:max-w-none w-full`}>
-        <div className={`${styles.layout} w-full justify-center game-area game-outer`}>
-          <div className="max-w-[400px] lg:max-w-none flex gap-6 w-full flex-col-reverse lg:flex-row mx-auto p-6 md:p-8">
-            <div className="limbo-bet-box xl:w-[363px] p-6 flex-shrink-0 game-settings">
+      <section className={`${styles.page} mines-wrapper rounded-[6px] my-8 w-full`}>
+        <div className={`${styles.layout} w-full justify-center game-area game-outer `}>
+          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row mx-auto p-6 md:p-8 max-w-[400px] lg:max-w-none md:max-w-none">
+            <div className="limbo-bet-box lg:w-[363px] p-6 flex-shrink-0 game-settings">
               <LimboBetPanel
                 activeTab={activeTab}
                 onTabChange={(tab) => {
