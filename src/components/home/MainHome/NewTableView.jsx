@@ -136,11 +136,8 @@ const NewTableView = () => {
               <div className="game-icon">
                 <img src={IMAGES.slotIcon} alt="Fruit Party" />
               </div>
-            </a>
-            <a
-              href="/game/pragmaticexternal:FruitParty1"
-              style={{ color: "rgb(255, 255, 255)" }}
-            >
+
+
               {row.name}
             </a>
           </>
@@ -233,7 +230,7 @@ const NewTableView = () => {
         data={data}
         rowKey={(row, index) => `${index}`}
         noDataText="No bets found"
-        enableScrollAnimation={false}
+        enableScrollAnimation={true}
         animationInterval={1000}
       />
 

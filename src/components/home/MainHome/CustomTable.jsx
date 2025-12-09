@@ -145,7 +145,7 @@ export default function CustomTable({
                                                 key={`${rowIndex}-${String(col.accessor)}-${colIndex}`}
                                                 className={col.tdClassName || col.className || ''}
                                             >
-                                                <div>{renderCellValue(row, col)}</div>
+                                                <div className="tablecol-value">{renderCellValue(row, col)}</div>
                                             </td>
                                         ))}
                                     </tr>
