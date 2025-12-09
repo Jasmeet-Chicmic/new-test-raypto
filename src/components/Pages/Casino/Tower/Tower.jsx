@@ -792,7 +792,7 @@ const Tower = () => {
                     maxWin={TOWER_GAME_STATE_CONFIG.maxWin}
                     maxWinUser={TOWER_GAME_STATE_CONFIG.maxWinUser}
                     gameIcon={TOWER_GAME_STATE_CONFIG.gameIcon}
-                    tabs={TOWER_GAME_STATE_CONFIG.tabs}
+                   
                     data={TOWER_GAME_STATE_CONFIG.data}
                     description={TOWER_GAME_STATE_CONFIG.description}
                 />

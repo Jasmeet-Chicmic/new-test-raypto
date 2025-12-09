@@ -577,7 +577,7 @@ const Limbo = () => {
           maxWin={LIMBO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={LIMBO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={LIMBO_GAME_STATE_CONFIG.gameIcon}
-          tabs={LIMBO_GAME_STATE_CONFIG.tabs}
+          
           data={LIMBO_GAME_STATE_CONFIG.data}
           description={LIMBO_GAME_STATE_CONFIG.description}
         />

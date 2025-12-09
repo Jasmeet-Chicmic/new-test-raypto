@@ -544,7 +544,7 @@ const Dice = () => {
           maxWin={DICE_GAME_STATE_CONFIG.maxWin}
           maxWinUser={DICE_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={DICE_GAME_STATE_CONFIG.gameIcon}
-          tabs={DICE_GAME_STATE_CONFIG.tabs}
+         
           data={DICE_GAME_STATE_CONFIG.data}
           description={DICE_GAME_STATE_CONFIG.description}
         />
