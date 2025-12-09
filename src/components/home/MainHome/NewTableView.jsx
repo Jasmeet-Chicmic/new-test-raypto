@@ -8,7 +8,8 @@ import { useAppSelector } from "../../../store/hooks";
 import IMAGES from "../../../assets/images";
 import NumberDropdown from "../../Common/NumberDropdown/NumberDropdown";
 import useIsMobile from "../../../hooks/useIsMobile";
-import CustomTable from "./CustomTable";
+import CustomTable from "../../Common/CustomTable";
+import CustomPagination from "../../Common/CustomPagination";
 
 const baseGameInfoData = [
   {
@@ -101,6 +102,15 @@ const NewTableView = () => {
   const [visibleCount, setVisibleCount] = useState(6);
   const [data, setData] = useState(gameInfoData.slice(0, visibleCount));
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(0); // 0-indexed
+  const itemsPerPage = 10;
+  const totalPages = Math.ceil(data.length / itemsPerPage);
+
+  // Calculate paginated data
+  const startIndex = currentPage * itemsPerPage;
+  const paginatedData = data.slice(startIndex, startIndex + itemsPerPage);
+
   useEffect(() => {
     setData((prevData) => {
       const expandedData = [...prevData];
@@ -109,6 +119,8 @@ const NewTableView = () => {
       }
       return expandedData.slice(0, visibleCount);
     });
+    // Reset to first page when data changes
+    setCurrentPage(0);
   }, [visibleCount]);
 
   const handleVisibleCountChange = (value) => {
@@ -227,11 +239,18 @@ const NewTableView = () => {
 
       <CustomTable
         columns={columns}
-        data={data}
+        data={paginatedData}
         rowKey={(row, index) => `${index}`}
         noDataText="No bets found"
         enableScrollAnimation={true}
         animationInterval={1000}
+      />
+
+      <CustomPagination
+        totalPages={totalPages}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
+        pageRefIndicator={true}
       />
 
       {/* end */}
