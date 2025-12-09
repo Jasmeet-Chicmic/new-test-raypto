@@ -483,12 +483,25 @@
     width: 100%;
     height: 60px;
     flex-direction: row;
+    align-items: center;
+    border-radius: 0px; 
+  }
+  .drawnNumbersPanel::before{
+    border-radius: 0px; 
   }
 
   .drawnNumbersTrack {
     flex-direction: row-reverse;
     overflow-x: auto;
     overflow-y: hidden;
+    border-radius: 0px;
+    align-items: center;
+  }
+  .drawnNumber{
+    align-items: center;
+  }
+  .drawnNumber:first-child{
+    margin-bottom: 0;
   }
 }
 
