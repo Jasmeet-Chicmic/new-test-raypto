@@ -763,6 +763,7 @@ const Tower = () => {
                                 difficulty={difficulty}
                                 isAutoModeSelection={activeTab === "auto" && !isAutoBetting}
                                 autoSelectionRow={autoSelectionRow}
+                                autoSelectedCells={autoSelectedCells}
                             />
                             <GameResultModal
                                 visible={resultVisible && gameResult?.won}
