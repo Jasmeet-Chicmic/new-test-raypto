@@ -289,12 +289,17 @@ const Tower = () => {
                     // Update grid to show the flipped tile
                     setGrid((prevGrid) => {
                         const newGrid = [...prevGrid];
-                        newGrid[row] = newGrid[row].map((cell, index) => ({
-                            ...cell,
-                            selected: index === col,
-                            revealed: index === col,
-                            hasSkull: index === col && !isSafe,
-                        }));
+                        newGrid[row] = newGrid[row].map((cell, index) => {
+                            if (index === col) {
+                                return {
+                                    ...cell,
+                                    selected: true,
+                                    revealed: true,
+                                    hasSkull: !isSafe,
+                                };
+                            }
+                            return cell;
+                        });
                         return newGrid;
                     });
 
@@ -583,7 +588,7 @@ const Tower = () => {
                             hasSkull: cellValue === 2,
                             selected: wasFlipped, // Mark only flipped cells as selected
                         };
-                    }
+                    } 
                 });
 
                 return newGrid;
@@ -614,7 +619,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_GAME_FINISHED, handleGameFinished);
         };
-    }, [socket, currentGameId, difficulty]);
+    }, [socket, currentGameId, difficulty, grid]);
 
 
     const resetGame = useCallback(() => {
