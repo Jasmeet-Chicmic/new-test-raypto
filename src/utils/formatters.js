@@ -119,3 +119,40 @@ export const formatCurrency = (amount, options = {}) => {
 
   return `${symbol}${formatted}`;
 };
+
+/**
+ * Format input value to limit decimal places to a maximum of 4
+ * Handles empty strings, leading zeros, and decimal precision
+ * 
+ * @param {string|number} val - The input value to format
+ * @returns {string} Formatted value with max 4 decimal places
+ * 
+ * @example
+ * formatInputValue("1.123456") // "1.1234"
+ * formatInputValue("") // "0"
+ * formatInputValue("01.5") // "1.5"
+ * formatInputValue(1.123456) // "1.1234"
+ */
+export const formatInputValue = (val) => {
+  let newValue = val.toString();
+  
+  // Handle empty string
+  if (newValue === "") {
+    return "0";
+  }
+  
+  // Remove leading zeros (except for "0." pattern)
+  if (newValue.length > 1 && newValue.startsWith("0") && newValue[1] !== ".") {
+    newValue = newValue.substring(1);
+  }
+  
+  // Limit to 4 decimal places
+  if (newValue.includes(".")) {
+    const [integerPart, decimalPart] = newValue.split(".");
+    if (decimalPart && decimalPart.length > 4) {
+      newValue = `${integerPart}.${decimalPart.substring(0, 4)}`;
+    }
+  }
+  
+  return newValue;
+};

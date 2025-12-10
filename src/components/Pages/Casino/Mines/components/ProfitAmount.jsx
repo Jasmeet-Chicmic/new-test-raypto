@@ -1,10 +1,11 @@
 import React from "react";
+import { formatInputValue } from "../../../../../utils/formatters";
 
 const ProfitAmount = ({ disabled, multiplier, profit, icon }) => (
   <div className="mt-0 flex flex-col">
     <div className="bet-bxout p-4">
       <div className="flex justify-between mb-3">
-        <p className={`text-[15px] text-[#7AC753] ${disabled ? "text-[#7AC753]" : ""}  font-semibold`}>Total profit ({multiplier})x</p>
+        <p className={`text-[15px] text-[#7AC753] ${disabled ? "text-[#7AC753]" : ""}  font-semibold`}>Total profit ({formatInputValue(multiplier)})x</p>
       </div>
     
     
@@ -18,7 +19,7 @@ const ProfitAmount = ({ disabled, multiplier, profit, icon }) => (
         <input
           disabled={disabled}
           type="number"
-          value={profit}
+          value={formatInputValue(profit)}
           className={`${disabled ? "bg-[#172c38]" : "bg-[#0f212e]"} text-white w-[90%] text-sm focus:outline-none`}
         />
       </div>
