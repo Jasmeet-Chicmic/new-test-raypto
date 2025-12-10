@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
+import { formatInputValue } from "../../../utils/formatters";
 
 const AmountInput = ({
   onChange,
@@ -25,7 +26,7 @@ const AmountInput = ({
 
   useEffect(() => {
     if (Number(inputValue) !== value) {
-      setInputValue(value.toString());
+      setInputValue(formatInputValue(value));
     }
   }, [value]);
 
@@ -35,12 +36,7 @@ const AmountInput = ({
   );
 
   const handleInputChange = (val) => {
-    let newValue = val;
-    if (newValue === "") {
-      newValue = "0";
-    } else if (newValue.length > 1 && newValue.startsWith("0") && newValue[1] !== ".") {
-      newValue = newValue.substring(1);
-    }
+    const newValue = formatInputValue(val);
     setInputValue(newValue);
     onChange(Number(newValue));
   };

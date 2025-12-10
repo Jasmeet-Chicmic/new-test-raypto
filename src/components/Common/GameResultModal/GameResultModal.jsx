@@ -8,7 +8,7 @@ const GameResultModal = ({ visible, data }) => {
     const Icon = data?.icon || null;
     const multiplier = data?.multiplier || data?.odds || 0;
     const profit = data?.profit || data?.amount || 0;
-    const formattedProfit = formatCompactNumber(profit, 8);
+    const formattedProfit = formatCompactNumber(profit,2);
 
     return (
         <div className="absolute left-0 top-0 w-full h-full m-auto z-50">
