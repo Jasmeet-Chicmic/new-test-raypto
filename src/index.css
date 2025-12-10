@@ -3173,3 +3173,12 @@ table tbody tr td.player{
   background: url(../src/assets/images/dragon-bg.png) no-repeat center center;
   background-size: cover;
 }
+
+.tower-gameplay .current-row{
+  /* background: rgba(4, 67, 49, 0.8) !important; */
+  background: linear-gradient(270.86deg,
+      rgba(32, 19, 82, 0.65) -34.88%,
+      rgba(47, 82, 43, 0.65) 11.84%,
+      rgba(32, 36, 31, 0.65) 116.59%,
+      rgba(75, 15, 117, 0.65) 158.08%) !important;
+}

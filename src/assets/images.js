@@ -165,8 +165,13 @@ import Fullscreen from "./images/games/header/fullscreen.svg"
 import Star_Outline from "./icons/star-outline.svg"
 import CopyIcon from "./icons/copy-icon.svg"
 
+import dragonegg from "./icons/egg.svg"
+import dragon from "./icons/dragon.svg"
+
 const IMAGES = {
+    dragon,
     Banner6,
+    dragonegg,
     CopyIcon,
     Star_Outline,
     LimboCover,

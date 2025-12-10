@@ -72,13 +72,13 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
         >
             {/* Only show icons when cell is actually revealed with game results */}
             {cell.revealed && (
-                <div className={styles.tileContent}>
+                <div className={`${styles.tileContent} dsfsdfsd`}>
                     {cell.hasSkull ? (
                         <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : ""}`}>
                             <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
                         </div>
                     ) : (
-                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : ""}`}>
+                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : "bg-red-600"}`}>
                             {!isAutoModeSelection && <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />}
                         </div>
                     )}
