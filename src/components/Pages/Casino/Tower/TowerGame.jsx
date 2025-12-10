@@ -67,7 +67,7 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
                     [styles.tileDisabled]: isDisabled,
                     [styles.tileClickable]: isClickable,
                 }
-            )} ${isClickable ? "current-row" : ""} ${cell.selected && !isAutoModeSelection ? "cell-selected" : "cell-not-selected"} ${cell.hasSkull?"skull-revealed":""}`
+            )} ${isClickable ? "current-row" : ""} ${cell.selected && !isAutoModeSelection || isInSelectedPath ? "cell-selected" : "cell-not-selected"} ${cell.hasSkull?"skull-revealed":""}`
 
             }
         >
@@ -75,11 +75,11 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
             {cell.revealed && (
                 <div className={`${styles.tileContent} tower-box`}>
                     {cell.hasSkull ? (
-                        <div className={`${isInSelectedPath ? "w-full h-full" : "dragon"}`}>
+                        <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragon"}`}>
                             <img src={IMAGES.dragon} alt="Skull" className={styles.skullIcon} />
                         </div>
                     ) : (
-                        <div className={`${isInSelectedPath ? "w-full h-full" : "dragonegg"}`}>
+                        <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragonegg"}`}>
                             {!isAutoModeSelection && <img src={IMAGES.dragonegg} alt="Safe" className={styles.dragonegg} />}
                         </div>
                     )}

@@ -3175,8 +3175,9 @@ table tbody tr td.player{
 }
 
 .tower-gameplay .current-row{
-  /* background: rgba(4, 67, 49, 0.8) !important; */
-  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%) !important;
+  background: rgba(4, 67, 49, 0.8) !important;
+  /* background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%) !important; */
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%) !important;
   border: 1px solid rgba(74, 175, 39, 0.5);
 }
 
@@ -3199,4 +3200,9 @@ table tbody tr td.player{
 }
 .cell-selected img{
   opacity: 1;
+}
+.auto-cell-selected {
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
