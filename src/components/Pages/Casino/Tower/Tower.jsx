@@ -241,7 +241,7 @@ const Tower = () => {
                             return r;
                         }
                     }
-                    return null;
+                    return -1;
                 };
 
                 // If clicking same cell, deselect it
@@ -606,11 +606,11 @@ const Tower = () => {
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier });
                     setResultVisible(true);
-                    toast.success(`You won! ${rewardAmount.toFixed(2)}`);
+
                 } else {
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: false, amount: 0, multiplier: rewardMultiplier });
-                    toast.error("You hit a skull!");
+
                 }
             }, 500);
         };
