@@ -31,6 +31,8 @@ import {
   AUTO_GAME_STATUS,
   SOCKET_EVENTS,
   MINES_GAME_STATE_CONFIG,
+MINES_GAME_CONFIG
+  
 } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg } from "./Mines/svgs";
@@ -189,7 +191,7 @@ const MinesGame = () => {
         socket.emit(SOCKET_EVENTS.MINES_AUTO_GAME_ROUND_COMPLETE, {
           autoGameId: autoGameIdRef.current,
         }, (response) => {
-          
+
         });
       }
       return;
@@ -333,7 +335,7 @@ const MinesGame = () => {
     // Listen for minesAutoGameUpdated event
     const handleAutoGameUpdated = (data) => {
       const { autoGameId: updatedAutoGameId, status: autoStatus, currentBetAmount, remainingRounds, gameData } = data;
-     
+
 
       // Only process if this is our current auto game
       if (updatedAutoGameId !== autoGameIdRef.current) return;
@@ -353,7 +355,7 @@ const MinesGame = () => {
 
       // Process game data for EVERY round (not just final round)
       if (gameData) {
-       
+
         const { id: gameId, rewardAmount, rewardMultiplier, gameResult: result, mines } = gameData;
 
         // Convert backend mines array to Set
@@ -394,7 +396,7 @@ const MinesGame = () => {
 
         // Handle game result
         if (result === GAME_RESULT.LOSS) {
-        
+
           setResult({ odds: 0, profit: 0 });
           setResultVisible(false);
 
@@ -785,9 +787,14 @@ const MinesGame = () => {
     (point) => {
       if (status === GAME_STATUS.LIVE) return;
       const autoIndex = autoAreas.findIndex((m) => m.point === point);
+     
       if (autoIndex === -1) {
+         if (autoAreas.length >= MINES_GAME_CONFIG.MAX_AUTO_SELECTION) {
+        return;
+      }
         setAutoAreas((prev) => [...prev, { point, mine: null, mined: false }]);
       } else {
+
         setAutoAreas((prev) => prev.filter((_, index) => index !== autoIndex));
       }
     },
@@ -1117,13 +1124,13 @@ const MinesGame = () => {
           setAreaFlag(false);
           return;
         }
-      
+
 
 
         // Handle response with autoGameId - check both response.autoGameId and response.data.autoGameId
         const autoGameId = response?.autoGameId || response?.data?.autoGameId;
 
-       
+
 
         if (autoGameId) {
           setAutoGameId(autoGameId);
@@ -1582,7 +1589,7 @@ const MinesGame = () => {
           maxWin={MINES_GAME_STATE_CONFIG.maxWin}
           maxWinUser={MINES_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={MINES_GAME_STATE_CONFIG.gameIcon}
- 
+
           data={MINES_GAME_STATE_CONFIG.data}
           description={MINES_GAME_STATE_CONFIG.description}
         />
