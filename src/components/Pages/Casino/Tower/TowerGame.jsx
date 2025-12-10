@@ -4,6 +4,7 @@ import classNames from "../../../../utils/classNames";
 import styles from "./Tower.module.css";
 import SkullImage from "./assets/skull.png";
 import CheckmarkImage from "./assets/checkmark.png";
+import IMAGES from "../../../../assets/images";
 
 const MAX_ROWS = 9;
 
@@ -66,20 +67,20 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
                     [styles.tileDisabled]: isDisabled,
                     [styles.tileClickable]: isClickable,
                 }
-            )} ${isClickable ? "current-row" : ""}`
+            )} ${isClickable ? "current-row" : ""} ${cell.selected && !isAutoModeSelection || isInSelectedPath ? "cell-selected" : "cell-not-selected"} ${cell.hasSkull?"skull-revealed":""}`
 
             }
         >
             {/* Only show icons when cell is actually revealed with game results */}
             {cell.revealed && (
-                <div className={`${styles.tileContent} dsfsdfsd`}>
+                <div className={`${styles.tileContent} tower-box`}>
                     {cell.hasSkull ? (
-                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : ""}`}>
-                            <img src={SkullImage} alt="Skull" className={styles.skullIcon} />
+                        <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragon"}`}>
+                            <img src={IMAGES.dragon} alt="Skull" className={styles.skullIcon} />
                         </div>
                     ) : (
-                        <div className={`${isInSelectedPath ? "w-full h-full bg-yellow-500" : "bg-red-600"}`}>
-                            {!isAutoModeSelection && <img src={CheckmarkImage} alt="Safe" className={styles.checkIcon} />}
+                        <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragonegg"}`}>
+                            {!isAutoModeSelection && <img src={IMAGES.dragonegg} alt="Safe" className={styles.dragonegg} />}
                         </div>
                     )}
                 </div>
@@ -137,7 +138,7 @@ const TowerGame = ({
     };
 
     return (
-        <div className={styles.gameContainer}>
+        <div className={`${styles.gameContainer} gameContainer`}>
             {/* <div className={styles.gameHeader}>
                 <h2 className={styles.gameTitle}>Tower</h2>
                 <div className={styles.currentMultiplier}>
@@ -146,17 +147,17 @@ const TowerGame = ({
                 </div>
             </div> */}
 
-            <div className={styles.gameBoard}>
+            <div className={`${styles.gameBoard} gameBoard`}>
                 {/* <div className={styles.multiplierPanel}>
                     {Array.from({ length: MAX_ROWS }).map((_, index) => (
                         <MultiplierDisplay key={index} row={index} />
                     ))}
                 </div> */}
 
-                <div className={styles.gridContainer}>
-                    <div className={styles.grid}>
+                <div className={`${styles.gridContainer} gridContainer py-6 md:py-8 lg:py-10`}>
+                    <div className={`${styles.grid} game-grid`}>
                         {grid.map((row, rowIndex) => (
-                            <div key={rowIndex} className={styles.row}>
+                            <div key={rowIndex} className={`${styles.row} game-row`}>
                                 {row.map((cell, colIndex) => (
                                     <Tile
                                         key={`${rowIndex}-${colIndex}`}
