@@ -3127,7 +3127,7 @@ input[type="number"]::-webkit-outer-spin-button {
     align-items: center;
 }
 table tbody tr::after {
-    background: rgba(0,0,0,0.3);
+    background: rgba(0,0,0,0.8);
     border-radius: 2px;
     content: "";
     position: absolute;
@@ -3137,10 +3137,14 @@ table tbody tr::after {
     left: 0px;
     z-index: -1;
     top: 0px;
+    
 }
-
+/* .table-bx.raypto-original-table td {
+    padding: 5px;
+} */
 table tbody tr td {
     padding: 10px;
+    max-height: 45px;
 }
 
 .tablecol-value, .tablecol-value:first-child {
@@ -3205,4 +3209,8 @@ table tbody tr td.player{
     align-items: center;
     justify-content: center;
     display: flex;
+}
+.table-bx.raypto-original-table .leaderboard-in {
+    padding-block-start: 20px;
+    padding-block-end: 30px;
 }
