@@ -1306,7 +1306,7 @@ const MinesGame = () => {
       ? status === GAME_STATUS.LIVE
         ? false
         : betAmount <= 0 || loading || autoAreas.length === 0
-      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll;
+      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll || (status===GAME_STATUS.LIVE && mineAreas.length === 0);
 
     const label =
       status === GAME_STATUS.LIVE
