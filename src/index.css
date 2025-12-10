@@ -1302,6 +1302,7 @@ body:has(.emoji-popover) #tidio-chat {
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
   padding-bottom: 40px;
+  border-radius: 30px;
 }
 
 .gamepad-btn:hover,
@@ -2301,17 +2302,23 @@ body:has(.emoji-popover) #tidio-chat {
   border-radius: 0px !important;
   background: none;
   width: calc(100% - 120px);
-  color: #97b588;
+  /* color: #97b588; */
+  color: #ffffff;
 }
 
 .bet-custom-input input[type="number"] {
   min-height: 42px;
   border-radius: 0px !important;
   background: none;
-  /* width: calc(100% - 140px); */
   font-size: 14px;
   font-weight: 600;
-  color: #97b588;
+  color: #ffffff;
+  /* width: calc(100% - 140px); */
+  /* color: #97b588; */
+}
+
+.bet-custom-input input[type="number"]::placeholder {
+  color: #ffffff;
 }
 
 .bet-custom-input input[type="number"]:disabled,
