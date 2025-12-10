@@ -22,7 +22,7 @@ export const calculateMinesGame = (mines, picks, bet) => {
 
   let probability = 0;
   if (safeCombinations > 0) {
-    probability = 0.99 * (totalCombinations / safeCombinations);
+    probability = 1.00 * (totalCombinations / safeCombinations);
   }
   probability = Math.round(probability * 100) / 100;
 

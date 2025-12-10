@@ -31,8 +31,8 @@ import {
   AUTO_GAME_STATUS,
   SOCKET_EVENTS,
   MINES_GAME_STATE_CONFIG,
-MINES_GAME_CONFIG
-  
+  MINES_GAME_CONFIG
+
 } from "./Mines/constants";
 import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/helpers";
 import { BombSvg } from "./Mines/svgs";
@@ -131,6 +131,7 @@ const MinesGame = () => {
   const [, setLossA] = useState(0);
   const [result, setResult] = useState({ odds: 0, profit: 0 });
   const [currency, setCurrency] = useState("BTC");
+  const [currentMultiplier, setCurrentMultiplier] = useState(0);
 
   // Backend game tracking
   const [gameId, setGameId] = useState(null);
@@ -148,8 +149,17 @@ const MinesGame = () => {
   const [isRevealingAll, setIsRevealingAll] = useState(false);
 
   const profitAndOdds = useMemo(
-    () => calculateMinesGame(mineCount, mineAreas.length, betAmount),
-    [mineCount, mineAreas.length, betAmount]
+    () => {
+      // Use server-provided multiplier if available, otherwise calculate client-side
+      if (currentMultiplier > 0 && mineAreas.length > 0) {
+        return {
+          probability: currentMultiplier,
+          roundedWinAmount: betAmount * currentMultiplier,
+        };
+      }
+      return calculateMinesGame(mineCount, mineAreas.length, betAmount);
+    },
+    [mineCount, mineAreas.length, betAmount, currentMultiplier]
   );
 
   const isAuto = useMemo(() => activeTab === 1, [activeTab]);
@@ -494,6 +504,7 @@ const MinesGame = () => {
       setStatus(GAME_STATUS.READY);
       setResult({ odds: 0, profit: 0 });
       setResultVisible(false);
+      setCurrentMultiplier(0);
       bombsRef.current = null;
     },
     [startManualRevealSequence]
@@ -505,6 +516,7 @@ const MinesGame = () => {
     statusRef.current = GAME_STATUS.READY;
     setStatus(GAME_STATUS.READY);
     setLoading(false);
+    setCurrentMultiplier(0);
     bombsRef.current = null;
     setRevealState(null);
     setGameId(null);
@@ -641,6 +653,7 @@ const MinesGame = () => {
           if (response && response.status === true && response.data) {
             const isSafe = response.data.isSafe;
             const isBomb = !isSafe;
+            const rewardMultiplier = response.data.rewardMultiplier || 0;
 
             const updated = [
               ...mineAreas,
@@ -657,13 +670,14 @@ const MinesGame = () => {
             playSound(isBomb ? "bomb" : "gem");
 
             if (isBomb) {
-              // Hit a bomb - let minesGameFinished handle the game end logic
-              // Just update local state for immediate feedback if needed, or do nothing
-              // We return here to avoid further processing until the event arrives
+              // Hit a bomb - reset multiplier and let minesGameFinished handle the game end logic
+              setCurrentMultiplier(0);
               return;
             }
 
-            // Safe cell - update UI and check if game should continue
+            // Safe cell - update multiplier from server and update UI
+            setCurrentMultiplier(rewardMultiplier);
+
             setMineAreas((prev) => [...prev, {
               point,
               mine: isBomb ? MINE_OBJECT.BOMB : MINE_OBJECT.GEM,
@@ -787,11 +801,11 @@ const MinesGame = () => {
     (point) => {
       if (status === GAME_STATUS.LIVE) return;
       const autoIndex = autoAreas.findIndex((m) => m.point === point);
-     
+
       if (autoIndex === -1) {
-         if (autoAreas.length >= MINES_GAME_CONFIG.MAX_AUTO_SELECTION) {
-        return;
-      }
+        if (autoAreas.length >= MINES_GAME_CONFIG.MAX_AUTO_SELECTION) {
+          return;
+        }
         setAutoAreas((prev) => [...prev, { point, mine: null, mined: false }]);
       } else {
 
@@ -1306,7 +1320,7 @@ const MinesGame = () => {
       ? status === GAME_STATUS.LIVE
         ? false
         : betAmount <= 0 || loading || autoAreas.length === 0
-      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll || (status===GAME_STATUS.LIVE && mineAreas.length === 0);
+      : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll || (status === GAME_STATUS.LIVE && mineAreas.length === 0);
 
     const label =
       status === GAME_STATUS.LIVE
