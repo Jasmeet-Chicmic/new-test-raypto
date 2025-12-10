@@ -138,7 +138,7 @@ const TowerGame = ({
     };
 
     return (
-        <div className={styles.gameContainer}>
+        <div className={`${styles.gameContainer} gameContainer`}>
             {/* <div className={styles.gameHeader}>
                 <h2 className={styles.gameTitle}>Tower</h2>
                 <div className={styles.currentMultiplier}>
@@ -147,17 +147,17 @@ const TowerGame = ({
                 </div>
             </div> */}
 
-            <div className={styles.gameBoard}>
+            <div className={`${styles.gameBoard} gameBoard`}>
                 {/* <div className={styles.multiplierPanel}>
                     {Array.from({ length: MAX_ROWS }).map((_, index) => (
                         <MultiplierDisplay key={index} row={index} />
                     ))}
                 </div> */}
 
-                <div className={styles.gridContainer}>
-                    <div className={styles.grid}>
+                <div className={`${styles.gridContainer} gridContainer py-6 md:py-8 lg:py-10`}>
+                    <div className={`${styles.grid} game-grid`}>
                         {grid.map((row, rowIndex) => (
-                            <div key={rowIndex} className={styles.row}>
+                            <div key={rowIndex} className={`${styles.row} game-row`}>
                                 {row.map((cell, colIndex) => (
                                     <Tile
                                         key={`${rowIndex}-${colIndex}`}
