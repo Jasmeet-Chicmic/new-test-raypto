@@ -121,6 +121,12 @@ export const formatCurrency = (amount, options = {}) => {
 };
 
 /**
+ * Minimum input value (4 decimal places precision)
+ * Values below this will be treated as 0
+ */
+export const MIN_INPUT_VALUE = 0.0001;
+
+/**
  * Format input value to limit decimal places to a maximum of 4
  * Handles empty strings, leading zeros, and decimal precision
  * 
@@ -132,6 +138,7 @@ export const formatCurrency = (amount, options = {}) => {
  * formatInputValue("") // "0"
  * formatInputValue("01.5") // "1.5"
  * formatInputValue(1.123456) // "1.1234"
+ * formatInputValue(0.00001) // "0"
  */
 export const formatInputValue = (val) => {
   let newValue = val.toString();
