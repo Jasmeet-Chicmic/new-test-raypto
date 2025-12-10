@@ -392,7 +392,7 @@ const Tower = () => {
         const autoGameData = {
             bet: betAmount,
             difficulty,
-            rounds: autoBetCount === 0 ? 999999 : autoBetCount,
+            rounds: autoBetCount,
             onWinAction,
             onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
             onLossAction,
@@ -792,7 +792,7 @@ const Tower = () => {
                     maxWin={TOWER_GAME_STATE_CONFIG.maxWin}
                     maxWinUser={TOWER_GAME_STATE_CONFIG.maxWinUser}
                     gameIcon={TOWER_GAME_STATE_CONFIG.gameIcon}
-                   
+
                     data={TOWER_GAME_STATE_CONFIG.data}
                     description={TOWER_GAME_STATE_CONFIG.description}
                 />

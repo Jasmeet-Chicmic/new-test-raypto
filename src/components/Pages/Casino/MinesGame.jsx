@@ -1112,7 +1112,7 @@ const MinesGame = () => {
       socket.emit(SOCKET_EVENTS.MINES_START_AUTO, {
         bet: betAmount,
         mines: mineCount,
-        rounds: autoBetCount === 0 ? 999999 : autoBetCount, // 0 means infinity, use large number
+        rounds: autoBetCount, // 0 means infinity, use large number
         onWinAction: onWinAction,
         onWinIncreasePercentage: onWinP,
         onLossAction: onLossAction,
