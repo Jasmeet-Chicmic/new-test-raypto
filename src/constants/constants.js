@@ -84,3 +84,23 @@ export const GAME_STRINGS = {
         INSUFFICIENT_BALANCE_AUTO: "Insufficient balance to continue auto betting",
     },
 };
+
+export const GAME_TYPES = {
+  MINES: 1,
+    KENO: 2,
+    DICE: 3,
+    LIMBO: 4,
+    DRAGON_TOWER: 5,
+    CASES: 6,
+    WHEEL: 7,
+    FLIP: 8,
+    ROCK_PAPER_SCISSORS: 9,
+    SLIDE: 10
+};
+
+
+export const BET_FILTERS = {
+    MY_BETS: "MY BETS",
+    ALL_BETS: "ALL BETS",
+    BIG_WINS: "BIG WINS",
+};
