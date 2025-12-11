@@ -1,11 +1,13 @@
 // @ts-nocheck
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import io from "socket.io-client"; // v2.4.0 default import
 import { API_BASE_URL, SOCKET_EVENTS } from "../constants/routes";
 import { useAppSelector } from "../store/hooks";
 
 export const SocketContext = createContext({
   socket: null,
+  joinRoom: null,
+  leaveRoom: null,
 });
 
 const useSocket = () => {
@@ -79,7 +81,37 @@ export function SocketProvider({ children }) {
     };
   }, [socket, token]);
 
-  return <SocketContext.Provider value={{ socket }}>{children}</SocketContext.Provider>;
+  /**
+   * Join a socket room
+   * @param {string} roomId - The room identifier to join
+   */
+  const joinRoom = useCallback((roomId) => {
+    if (!socket || !roomId) {
+      console.warn('[Socket] Cannot join room: socket or roomId is missing');
+      return;
+    }
+    console.log(`[Socket Room] Joining: ${roomId}`);
+    socket.emit('joinRoom', { room: roomId });
+  }, [socket]);
+
+  /**
+   * Leave a socket room
+   * @param {string} roomId - The room identifier to leave
+   */
+  const leaveRoom = useCallback((roomId) => {
+    if (!socket || !roomId) {
+      console.warn('[Socket] Cannot leave room: socket or roomId is missing');
+      return;
+    }
+    console.log(`[Socket Room] Leaving: ${roomId}`);
+    socket.emit('leaveRoom', { room: roomId });
+  }, [socket]);
+
+  return (
+    <SocketContext.Provider value={{ socket, joinRoom, leaveRoom }}>
+      {children}
+    </SocketContext.Provider>
+  );
 }
 
 export default useSocket;

@@ -104,3 +104,19 @@ export const BET_FILTERS = {
     ALL_BETS: "ALL BETS",
     BIG_WINS: "BIG WINS",
 };
+
+// Socket Events for Bet Table
+export const SOCKET_EVENTS = {
+    // Listen events
+    USER_GAME_FINISHED: "userGameFinished", // For MY BETS
+    GAME_FINISHED: "gameFinished", // For ALL BETS and BIG WINS
+    
+    // Emit events (room management)
+    JOIN_ROOM: "joinRoom",
+    LEAVE_ROOM: "leaveRoom",
+};
+
+// Socket Rooms
+export const SOCKET_ROOMS = {
+    ALL_BETS: "allBets",
+};

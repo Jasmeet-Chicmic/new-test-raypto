@@ -12,7 +12,7 @@ import CustomTable from "../../Common/CustomTable";
 import CustomPagination from "../../Common/CustomPagination";
 import { useGetBetsHistoryQuery, GAME_HISTORY_TYPE } from "../../../store/api/gamesApi";
 import useSocket from "../../../context/SocketContext";
-import { BET_FILTERS, GAME_TYPES } from "../../../constants/constants";
+import { BET_FILTERS, GAME_TYPES, SOCKET_EVENTS, SOCKET_ROOMS } from "../../../constants/constants";
 
 const currencyIcons = [
   IMAGES.ethcurrency,
@@ -29,7 +29,7 @@ const LOGGED_IN_FILTER_OPTIONS = [BET_FILTERS.MY_BETS, ...BASE_FILTER_OPTIONS];
 const NewTableView = () => {
   const { isTabletScreen, isLoggedIn } = useAppSelector((state) => state.ui);
   const isMobile = useIsMobile();
-  const { socket } = useSocket();
+  const { socket, joinRoom, leaveRoom } = useSocket();
   const filterOptions = useMemo(
     () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
     [isLoggedIn]
@@ -59,10 +59,8 @@ const NewTableView = () => {
   const handleOptionChange = useCallback((option) => {
     setActiveOption(option);
     setCurrentPage(0); // Reset to first page when filter changes
-    // Clear real-time bets when switching away from MY BETS
-    if (option !== BET_FILTERS.MY_BETS) {
-      setRealtimeBets([]);
-    }
+    // Clear real-time bets when switching tabs to ensure clean state
+    setRealtimeBets([]);
   }, []);
 
   // Map filter option to API type
@@ -87,7 +85,23 @@ const NewTableView = () => {
     }
   );
 
-  // Socket listener for real-time bet updates (MY BETS only)
+  // Socket room management - Join/Leave allBets room for ALL BETS and BIG WINS tabs
+  useEffect(() => {
+    const shouldJoin = activeOption === BET_FILTERS.ALL_BETS || activeOption === BET_FILTERS.BIG_WINS;
+
+    if (shouldJoin) {
+      joinRoom(SOCKET_ROOMS.ALL_BETS);
+    }
+
+    // Cleanup: Leave room when switching away or unmounting
+    return () => {
+      if (shouldJoin) {
+        leaveRoom(SOCKET_ROOMS.ALL_BETS);
+      }
+    };
+  }, [activeOption, joinRoom, leaveRoom]);
+
+  // Socket listener for MY BETS (userGameFinished event)
   useEffect(() => {
     if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
 
@@ -111,19 +125,57 @@ const NewTableView = () => {
       setRealtimeBets((prev) => [newBet, ...prev]);
     };
 
-    socket.on("userGameFinished", handleUserGameFinished);
+    socket.on(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
 
     return () => {
-      socket.off("userGameFinished", handleUserGameFinished);
+      socket.off(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
     };
   }, [socket, isLoggedIn, activeOption]);
 
-  // Combine real-time bets with API data for MY BETS view
+  // Socket listener for ALL BETS and BIG WINS (gameFinished event)
+  useEffect(() => {
+    if (!socket) return;
+    if (activeOption !== BET_FILTERS.ALL_BETS && activeOption !== BET_FILTERS.BIG_WINS) return;
+
+    const handleGameFinished = (payload) => {
+      console.log("gameFinished event received:", payload);
+
+      // For BIG WINS, only add if isHighWin is true
+      if (activeOption === BET_FILTERS.BIG_WINS && !payload.isHighWin) {
+        return;
+      }
+
+      // Transform socket payload to match API data structure
+      const newBet = {
+        _id: payload.gameId,
+        type: payload.type,
+        betAmount: payload.betAmount,
+        rewardAmount: payload.rewardAmount,
+        rewardMultiplier: payload.rewardMultiplier,
+        createdAt: payload.gameCreatedAt,
+        finishedAt: payload.gameFinishAt,
+        gameResult: payload.gameResult,
+        isHighWin: payload.isHighWin,
+        user: payload.user, // Include user data for ALL BETS and BIG WINS
+      };
+
+      // Add new bet to the beginning of real-time bets array
+      setRealtimeBets((prev) => [newBet, ...prev]);
+    };
+
+    socket.on(SOCKET_EVENTS.GAME_FINISHED, handleGameFinished);
+
+    return () => {
+      socket.off(SOCKET_EVENTS.GAME_FINISHED, handleGameFinished);
+    };
+  }, [socket, activeOption]);
+
+  // Combine real-time bets with API data for all filter types
   const betsData = useMemo(() => {
     const apiData_data = apiData?.data?.data || [];
 
-    // For MY BETS, prepend real-time bets to API data
-    if (activeOption === BET_FILTERS.MY_BETS && realtimeBets.length > 0) {
+    // Prepend real-time bets to API data if available
+    if (realtimeBets.length > 0) {
       // Filter out duplicates by gameId
       const apiIds = new Set(apiData_data.map(bet => bet._id));
       const uniqueRealtimeBets = realtimeBets.filter(bet => !apiIds.has(bet._id));
@@ -131,7 +183,7 @@ const NewTableView = () => {
     }
 
     return apiData_data;
-  }, [apiData, realtimeBets, activeOption]);
+  }, [apiData, realtimeBets]);
 
   const totalCount = apiData?.data?.count || 0;
   const totalPages = Math.ceil(totalCount / itemsPerPage);
