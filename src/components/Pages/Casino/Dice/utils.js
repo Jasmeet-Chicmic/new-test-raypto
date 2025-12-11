@@ -54,27 +54,26 @@ export const rollDiceValue = () => {
 
 /**
  * Calculate win chance percentage based on roll value and direction
+ * Simple linear calculation: winChance = 100 - value
  * @param {number} value - The threshold value (2 - 98)
  * @param {string} direction - "over" or "under"
  * @returns {number} Win chance as a percentage
+ * 
+ * Examples:
+ * - value = 2 → winChance = 98%
+ * - value = 50 → winChance = 50%
+ * - value = 98 → winChance = 2%
  */
 export const calculateWinChance = (value, direction) => {
-  const maxValue = DICE_LIMITS.MAX_THRESHOLD;
-  const minValue = DICE_LIMITS.MIN_THRESHOLD;
-  const clampedValue = clamp(value, minValue, maxValue);
-  const totalRange = maxValue - minValue + 1; // Total possible outcomes (97)
+  const clampedValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
   
-  // Calculate win chance as percentage
+  // Simple linear calculation: 100 - value
+  // For "over": lower value = higher win chance
+  // For "under": higher value = higher win chance
   if (direction === "over") {
-    // For "over", win if result > value
-    // Range is from (value + 1) to maxValue
-    const winningOutcomes = maxValue - clampedValue;
-    return (winningOutcomes / totalRange) * 100;
+    return 100 - clampedValue;
   } else {
-    // For "under", win if result < value
-    // Range is from minValue to (value - 1)
-    const winningOutcomes = clampedValue - minValue;
-    return (winningOutcomes / totalRange) * 100;
+    return clampedValue;
   }
 };
 

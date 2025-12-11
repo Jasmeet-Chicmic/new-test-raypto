@@ -6,6 +6,14 @@ import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
 import IMAGES from "../../../../assets/images";
 import NumberInput from "../../../Common/Inputs/NumberInput";
 
+// Win chance adjustment actions
+const WIN_CHANCE_ACTIONS = {
+  MIN: "min",
+  MAX: "max",
+  DECREASE: "decrease",
+  INCREASE: "increase",
+};
+
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
 
@@ -118,40 +126,46 @@ const DiceGame = ({
   const winChance = useMemo(() => calculateWinChance(rangeValue, roll), [rangeValue, roll]);
 
   // Handler to adjust win chance with buttons
+  // Win chance ranges from DICE_LIMITS.MIN_THRESHOLD (2%) to DICE_LIMITS.MAX_THRESHOLD (98%)
   const handleWinChanceAdjust = (action) => {
     let newWinChance;
 
     switch (action) {
-      case "min":
-        newWinChance = 0.1; // Minimum win chance
+      case WIN_CHANCE_ACTIONS.MIN:
+        newWinChance = DICE_LIMITS.MIN_THRESHOLD; // Minimum win chance (2%)
         break;
-      case "max":
-        newWinChance = 99; // Maximum win chance
+      case WIN_CHANCE_ACTIONS.MAX:
+        newWinChance = DICE_LIMITS.MAX_THRESHOLD; // Maximum win chance (98%)
         break;
-      case "decrease":
-        newWinChance = Math.max(0.1, winChance - 5);
+      case WIN_CHANCE_ACTIONS.DECREASE:
+        newWinChance = Math.max(DICE_LIMITS.MIN_THRESHOLD, winChance - 5);
         break;
-      case "increase":
-        newWinChance = Math.min(99, winChance + 5);
+      case WIN_CHANCE_ACTIONS.INCREASE:
+        newWinChance = Math.min(DICE_LIMITS.MAX_THRESHOLD, winChance + 5);
         break;
       default:
         return;
     }
 
     // Convert win chance back to range value
-    // For "over": winChance = ((99.9 - value) / 99.9) * 100
-    // Solve for value: value = 99.9 - (winChance * 99.9 / 100)
-    // For "under": winChance = (value / 99.9) * 100
-    // Solve for value: value = (winChance * 99.9 / 100)
-
+    // For "over": winChance = 100 - value, so value = 100 - winChance
+    // For "under": winChance = value
     let newValue;
     if (roll === "over") {
-      newValue = DICE_LIMITS.MAX_THRESHOLD - (newWinChance * DICE_LIMITS.MAX_THRESHOLD / 100);
+      newValue = 100 - newWinChance;
     } else {
-      newValue = (newWinChance * DICE_LIMITS.MAX_THRESHOLD / 100);
+      newValue = newWinChance;
     }
 
     onRangeChange(parseFloat(newValue.toFixed(1)));
+  };
+
+  // Handler for slider change - clamps value to valid range
+  const handleSliderChange = (event) => {
+    const rawValue = parseFloat(event.target.value);
+    // Clamp the value between DICE_LIMITS.MIN_THRESHOLD and DICE_LIMITS.MAX_THRESHOLD
+    const clampedValue = Math.min(Math.max(rawValue, DICE_LIMITS.MIN_THRESHOLD), DICE_LIMITS.MAX_THRESHOLD);
+    onRangeChange(clampedValue);
   };
 
   return (
@@ -168,12 +182,12 @@ const DiceGame = ({
                   <input
                     className={styles.slider}
                     type="range"
-                    min={DICE_LIMITS.MIN_THRESHOLD}
-                    max={DICE_LIMITS.MAX_THRESHOLD}
+                    min={0}
+                    max={100}
                     step={0.1}
                     value={rangeValue}
                     disabled={sliderDisabled}
-                    onChange={(event) => onRangeChange(parseFloat(event.target.value))}
+                    onChange={handleSliderChange}
                   />
                 </div>
               </div>
@@ -197,9 +211,7 @@ const DiceGame = ({
                   </div>
                   <div className="w-1/2 d-flex gap-3">
                     <span className="game-input-label">
-                      Roll {roll} (
-                      {Number.isFinite(rangeValue) ? rangeValue.toFixed(1) : ""}
-                      )
+                      Roll {roll}
                     </span>
                     <div className={`input-field-bg flex justify-between items-center ${rollValueError ? 'border-2 border-red-500' : ''}`}>
                       <NumberInput
@@ -229,7 +241,7 @@ const DiceGame = ({
                         <button
                           type="button"
                           className={styles.adjustButton}
-                          onClick={() => handleWinChanceAdjust("min")}
+                          onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.MIN)}
                           disabled={sliderDisabled}
                         >
                           Min
@@ -237,7 +249,7 @@ const DiceGame = ({
                         <button
                           type="button"
                           className={styles.adjustButton}
-                          onClick={() => handleWinChanceAdjust("decrease")}
+                          onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.DECREASE)}
                           disabled={sliderDisabled}
                         >
                           -5
@@ -245,7 +257,7 @@ const DiceGame = ({
                         <button
                           type="button"
                           className={styles.adjustButton}
-                          onClick={() => handleWinChanceAdjust("increase")}
+                          onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.INCREASE)}
                           disabled={sliderDisabled}
                         >
                           +5
@@ -253,7 +265,7 @@ const DiceGame = ({
                         <button
                           type="button"
                           className={styles.adjustButton}
-                          onClick={() => handleWinChanceAdjust("max")}
+                          onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.MAX)}
                           disabled={sliderDisabled}
                         >
                           Max
