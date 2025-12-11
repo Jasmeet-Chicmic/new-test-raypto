@@ -106,7 +106,7 @@ const NewTableView = () => {
     if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
 
     const handleUserGameFinished = (payload) => {
-      console.log("userGameFinished event received:", payload);
+      
 
       // Transform socket payload to match API data structure
       const newBet = {
@@ -138,7 +138,7 @@ const NewTableView = () => {
     if (activeOption !== BET_FILTERS.ALL_BETS && activeOption !== BET_FILTERS.BIG_WINS) return;
 
     const handleGameFinished = (payload) => {
-      console.log("gameFinished event received:", payload);
+      
 
       // For BIG WINS, only add if isHighWin is true
       if (activeOption === BET_FILTERS.BIG_WINS && !payload.isHighWin) {

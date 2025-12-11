@@ -504,13 +504,14 @@ const Tower = () => {
                     }
 
                     setGamePhase(GamePhase.RESULT);
-                    setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
 
-                    if (didWin) {
+                    if (didWin && isAutoBetting) {
                         setResultVisible(true);
+                        setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
+
                     }
 
-                    if (didWin) {
+                    if (didWin && isAutoBetting) {
                         setProfitA((prev) => prev + (rewardAmount - betToDeduct));
                     } else {
                         setLossA((prev) => prev + betToDeduct);
@@ -518,11 +519,15 @@ const Tower = () => {
 
                     // Tell backend this auto round's animations are complete
                     if (socket && currentAutoGameIdRef.current) {
+
                         socket.emit(
                             SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_ROUND_COMPLETE,
                             { autoGameId: currentAutoGameIdRef.current },
                             (response) => {
+                                setResultVisible(false);
+                                setGameResult(null);
                                 if (!response?.status) {
+
                                     console.warn("autoGameRoundComplete failed", response);
                                 }
                             }
@@ -553,7 +558,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_UPDATED, handleAutoGameUpdate);
         };
-    }, [socket, stopAutoBet, betAmount]);
+    }, [socket, stopAutoBet, betAmount, isAutoBetting]);
 
     // Listen for game finished event (manual mode)
     useEffect(() => {
@@ -639,28 +644,28 @@ const Tower = () => {
     }, [initializeGrid]);
 
     // Update grid to show auto selections
-    useEffect(() => {
-        if (activeTab === "auto" && !isAutoBetting) {
-            setGrid(prevGrid => {
-                const newGrid = [...prevGrid];
-                for (let row = 0; row < MAX_ROWS; row++) {
-                    for (let col = 0; col < newGrid[row].length; col++) {
-                        // Mark as selected if it's in autoSelectedCells
-                        const isSelected = autoSelectedCells[row] === col;
-                        if (newGrid[row][col].selected !== isSelected) {
-                            newGrid[row][col] = {
-                                ...newGrid[row][col],
-                                selected: isSelected,
-                                revealed: isSelected, // Show as revealed/selected
-                                hasSkull: false // Reset skull state for path planning
-                            };
-                        }
-                    }
-                }
-                return newGrid;
-            });
-        }
-    }, [activeTab, autoSelectedCells, isAutoBetting]);
+    // useEffect(() => {
+    //     if (activeTab === "auto" && !isAutoBetting) {
+    //         // setGrid(prevGrid => {
+    //         //     const newGrid = [...prevGrid];
+    //         //     for (let row = 0; row < MAX_ROWS; row++) {
+    //         //         for (let col = 0; col < newGrid[row].length; col++) {
+    //         //             // Mark as selected if it's in autoSelectedCells
+    //         //             const isSelected = autoSelectedCells[row] === col;
+    //         //             if (newGrid[row][col].selected !== isSelected) {
+    //         //                 newGrid[row][col] = {
+    //         //                     ...newGrid[row][col],
+    //         //                     selected: isSelected,
+    //         //                     revealed: isSelected, // Show as revealed/selected
+    //         //                     hasSkull: false // Reset skull state for path planning
+    //         //                 };
+    //         //             }
+    //         //         }
+    //         //     }
+    //         //     return newGrid;
+    //         // });
+    //     }
+    // }, [activeTab, autoSelectedCells, isAutoBetting]);
 
     useEffect(() => {
         // Reset game when switching between manual and auto modes
