@@ -300,26 +300,17 @@ const NewTableView = () => {
         </div>
       </div>
 
-      {isLoading ? (
-        <div className="text-center py-8">
-          <p className="text-[#97B588]">Loading bets history...</p>
-        </div>
-      ) : isError ? (
-        <div className="text-center py-8">
-          <p className="text-[#97B588]">No Data</p>
-        </div>
-      ) : (
-        <>
-          <CustomTable
-            columns={columns}
-            data={betsData}
-            rowKey={(row, index) => row._id || `${index}`}
-            noDataText="No bets found"
-            enableScrollAnimation={false}
-            animationInterval={1000}
-          />
+      <CustomTable
+        columns={columns}
+        data={isError ? [] : betsData}
+        rowKey={(row, index) => row._id || `${index}`}
+        noDataText="No bets found"
+        isLoading={isLoading}
+        enableScrollAnimation={false}
+        animationInterval={1000}
+      />
 
-          {/* {totalPages > 1 && (
+      {/* {totalPages > 1 && (
             <CustomPagination
               totalPages={totalPages}
               page={currentPage}
@@ -327,9 +318,6 @@ const NewTableView = () => {
               pageRefIndicator={true}
             />
           )} */}
-        </>
-      )}
-
       {/* end */}
     </div>
   );

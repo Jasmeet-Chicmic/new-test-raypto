@@ -90,7 +90,7 @@ export function SocketProvider({ children }) {
       console.warn('[Socket] Cannot join room: socket or roomId is missing');
       return;
     }
-    console.log(`[Socket Room] Joining: ${roomId}`);
+    // console.log(`[Socket Room] Joining: ${roomId}`);
     socket.emit('joinRoom', { room: roomId });
   }, [socket]);
 
@@ -103,7 +103,7 @@ export function SocketProvider({ children }) {
       console.warn('[Socket] Cannot leave room: socket or roomId is missing');
       return;
     }
-    console.log(`[Socket Room] Leaving: ${roomId}`);
+    // console.log(`[Socket Room] Leaving: ${roomId}`);
     socket.emit('leaveRoom', { room: roomId });
   }, [socket]);
 
