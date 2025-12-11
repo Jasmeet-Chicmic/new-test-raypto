@@ -637,15 +637,11 @@ const MinesGame = () => {
           if (Array.isArray(response) && response.length > 0) {
             const error = response[0];
             if (error.status === false || error.statusCode === 400) {
-              toast.error(error.message || "Failed to flip cell", {
-                toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
-              });
+             
               return;
             }
           } else if (response && (response.status === false || response.statusCode === 400)) {
-            toast.error(response.message || "Failed to flip cell", {
-              toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
-            });
+            
             return;
           }
 
@@ -777,7 +773,7 @@ const MinesGame = () => {
           setLoading(false);
         } else {
           // Handle error
-          toast.error(response?.message || "Failed to cash out");
+          toast.error("Failed to cash out");
         }
       });
     } else {
@@ -1112,7 +1108,7 @@ const MinesGame = () => {
       socket.emit(SOCKET_EVENTS.MINES_START_AUTO, {
         bet: betAmount,
         mines: mineCount,
-        rounds: autoBetCount === 0 ? 999999 : autoBetCount, // 0 means infinity, use large number
+        rounds: autoBetCount, // 0 means infinity, use large number
         onWinAction: onWinAction,
         onWinIncreasePercentage: onWinP,
         onLossAction: onLossAction,

@@ -12,7 +12,7 @@ export const TOAST_CONFIG = {
     }
 }
 
-export const NUMBER_OF_CASINO_GAMES_ENABLED = 4;
+export const NUMBER_OF_CASINO_GAMES_ENABLED = 5;
 
 /**
  * Game UI Text Constants
@@ -83,4 +83,52 @@ export const GAME_STRINGS = {
         // Warnings
         INSUFFICIENT_BALANCE_AUTO: "Insufficient balance to continue auto betting",
     },
+};
+
+export const GAME_TYPES = {
+  MINES: 1,
+    KENO: 2,
+    DICE: 3,
+    LIMBO: 4,
+    DRAGON_TOWER: 5,
+    CASES: 6,
+    WHEEL: 7,
+    FLIP: 8,
+    ROCK_PAPER_SCISSORS: 9,
+    SLIDE: 10
+};
+export const GAMES_NAMES = {
+    MINES: "Mines",
+    KENO: "Keno",
+    DICE: "Dice",
+    LIMBO: "Limbo",
+    DRAGON_TOWER: "Dragon Tower",
+    CASES: "Cases",
+    WHEEL: "Wheel",
+    FLIP: "Flip",
+    ROCK_PAPER_SCISSORS: "Rock Paper Scissors",
+    SLIDE: "Slide"
+};
+
+
+export const BET_FILTERS = {
+    MY_BETS: "MY BETS",
+    ALL_BETS: "ALL BETS",
+    BIG_WINS: "BIG WINS",
+};
+
+// Socket Events for Bet Table
+export const SOCKET_EVENTS = {
+    // Listen events
+    USER_GAME_FINISHED: "userGameFinished", // For MY BETS
+    GAME_FINISHED: "gameFinished", // For ALL BETS and BIG WINS
+    
+    // Emit events (room management)
+    JOIN_ROOM: "joinRoom",
+    LEAVE_ROOM: "leaveRoom",
+};
+
+// Socket Rooms
+export const SOCKET_ROOMS = {
+    ALL_BETS: "allBets",
 };

@@ -18,6 +18,7 @@ export const SortDirections = {
  * @param {T[]} props.data - Array of data rows
  * @param {(row: T, index?: number) => string | number} props.rowKey - Function to extract unique key from row
  * @param {string} [props.noDataText='No records found.'] - Text to display when no data
+ * @param {boolean} [props.isLoading=false] - Show skeleton loading state
  * @param {(sortkey: string, sortDirection: string) => void} [props.handleSort] - Sort handler callback
  * @param {(row: T, accessor: string) => boolean} [props.checkLoaderCondition] - Condition to show skeleton
  * @param {string} [props.className] - Additional CSS class for the table wrapper
@@ -31,6 +32,7 @@ export default function CustomTable({
     rowKey,
     handleSort,
     noDataText = 'No records found.',
+    isLoading = false,
     checkLoaderCondition = () => true,
     className = '',
     enableScrollAnimation = false,
@@ -136,9 +138,26 @@ export default function CustomTable({
                                 ))}
                             </tr>
                         </thead>
-                        <tbody>
-                            {data.length > 0 ? (
-                                data.map((row, rowIndex) => (
+                        {isLoading ? (
+                            <tbody>
+                                {Array.from({ length: 5 }).map((_, rowIndex) => (
+                                    <tr key={`skeleton-${rowIndex}`}>
+                                        {columns.map((col, colIndex) => (
+                                            <td
+                                                key={`skeleton-${rowIndex}-${colIndex}`}
+                                                className={col.tdClassName || col.className || ''}
+                                            >
+                                                <div className="tablecol-value">
+                                                    <Skeleton />
+                                                </div>
+                                            </td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        ) : data.length > 0 ? (
+                            <tbody>
+                                {data.map((row, rowIndex) => (
                                     <tr key={enableScrollAnimation ? `${animationKey}-${rowIndex}` : rowKey(row, rowIndex)}>
                                         {columns.map((col, colIndex) => (
                                             <td
@@ -149,17 +168,19 @@ export default function CustomTable({
                                             </td>
                                         ))}
                                     </tr>
-                                ))
-                            ) : (
+                                ))}
+                            </tbody>
+                        ) : (
+                            <tbody>
                                 <tr>
                                     <td colSpan={columns.length} style={{ textAlign: 'center' }}>
                                         <div className="no-text-outer">
-                                            <h5 className="no-text">{noDataText}</h5>
+                                            <h5 className="no-text text-[#97B588]">{noDataText}</h5>
                                         </div>
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
+                            </tbody>
+                        )}
                     </table>
                 </StyleTableView>
             </div>
