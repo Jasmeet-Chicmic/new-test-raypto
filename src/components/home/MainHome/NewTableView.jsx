@@ -295,6 +295,7 @@ const NewTableView = () => {
             hasFilterOptions={true}
             onOptionChange={handleOptionChange}
             filterOptions={filterOptions}
+            activeOption={activeOption}
           />
         </div>
       </div>
@@ -305,7 +306,7 @@ const NewTableView = () => {
         </div>
       ) : isError ? (
         <div className="text-center py-8">
-          <p className="text-red-500">Error loading bets: {error?.data?.message || 'Unknown error'}</p>
+          <p className="text-[#97B588]">No Data</p>
         </div>
       ) : (
         <>
