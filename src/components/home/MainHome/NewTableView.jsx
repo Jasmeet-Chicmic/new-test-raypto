@@ -195,7 +195,7 @@ const NewTableView = () => {
       [GAME_TYPES.MINES]: 'Mines',
       [GAME_TYPES.KENO]: 'Keno',
       [GAME_TYPES.LIMBO]: 'Limbo',
-      [GAME_TYPES.TOWER]: 'Tower',
+      [GAME_TYPES.DRAGON_TOWER]: 'Tower',
     };
     return gameNames[type] || 'Unknown Game';
   };

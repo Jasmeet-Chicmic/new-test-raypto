@@ -263,7 +263,7 @@ const cardsArray = [
   //   path: ROUTES.KENO,
   // },
   {
-    id: 3,
+    id: 2,
     name: "Dice",
     img: IMAGES_ALIAS.DiceCover,
     subcategories: ["Original"],
@@ -271,7 +271,7 @@ const cardsArray = [
     isDisabled: false,
   },
   {
-    id: 5,
+    id: 3,
     name: "Keno",
     img: IMAGES_ALIAS.KenoCover,
     subcategories: ["Original"],
@@ -280,15 +280,23 @@ const cardsArray = [
   },
   
   {
-    id: 7,
+    id: 4,
     name: "Limbo",
     img: IMAGES_ALIAS.LimboCover,
     subcategories: ["Original"],
     path: ROUTES.LIMBO,
     isDisabled: false,
   },
+    {
+    id: 5,
+    name: "Tower",
+    img: IMAGES_ALIAS.TowerCover,
+    subcategories: ["Original"],
+    path: ROUTES.TOWER,
+    isDisabled: false,
+  },
   {
-    id: 4,
+    id: 6,
     name: "Wheel",
     img: IMAGES_ALIAS.WheelCover,
     subcategories: ["Original"],
@@ -296,7 +304,7 @@ const cardsArray = [
     isDisabled: true,
   },
   {
-    id: 6,
+    id: 7,
     name: "Coin Flip",
     img: IMAGES_ALIAS.CoinFlipCover,
     subcategories: ["Original"],
