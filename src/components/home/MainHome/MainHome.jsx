@@ -60,7 +60,7 @@ const MainHome = ({ update }) => {
         />
         <CasinoSection showRecommended={false} showArrows={true} />
         <CasinoSection
-          title="Recommended Games"
+          title="Favourites Games"
           showRecommended={false}
           showArrows={true}
         />
