@@ -209,9 +209,7 @@ export const SECTIONS = [
       {
         icon: IMAGES_ALIAS.Promotions,
         text: "Promotions",
-        // number: "$5.03K",
-        // count: "64",
-        sidebarUrl: "/casino1",
+        sidebarUrl: ROUTES.PROMOTIONS,
       },
       // {
       //   icon: IMAGES_ALIAS.Vip,

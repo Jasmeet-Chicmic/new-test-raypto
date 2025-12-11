@@ -97,6 +97,18 @@ export const GAME_TYPES = {
     ROCK_PAPER_SCISSORS: 9,
     SLIDE: 10
 };
+export const GAMES_NAMES = {
+    MINES: "Mines",
+    KENO: "Keno",
+    DICE: "Dice",
+    LIMBO: "Limbo",
+    DRAGON_TOWER: "Dragon Tower",
+    CASES: "Cases",
+    WHEEL: "Wheel",
+    FLIP: "Flip",
+    ROCK_PAPER_SCISSORS: "Rock Paper Scissors",
+    SLIDE: "Slide"
+};
 
 
 export const BET_FILTERS = {
