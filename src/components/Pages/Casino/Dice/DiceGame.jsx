@@ -79,7 +79,7 @@ const DiceGame = ({
       const animate = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         const value = startValue + (target - startValue) * progress;
-        setAnimatedResult(parseFloat(value.toFixed(1)));
+        setAnimatedResult(parseFloat(value.toFixed(2)));
         if (progress < 1) {
           animationFrameRef.current = requestAnimationFrame(animate);
         } else {

@@ -98,7 +98,7 @@ export const calculateDiceRewardMultiplier = (higherThan) => {
  */
 export const calculateProfitOnWin = (betAmount, higherThan) => {
   const multiplier = calculateDiceRewardMultiplier(higherThan);
-  return betAmount * multiplier;
+  return (betAmount * multiplier).toFixed(2);
 };
 
 /**
