@@ -1,11 +1,13 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "../../../Common/Buttons/Button";
 import { StyleWalletDropdownButton, StyledWalletPanel, StyledCurrencyRow } from "./StyledWalletDropdownButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown } from "../../../../store/slices/uiSlice";
+import { setWalletBalance } from "../../../../store/slices/walletSlice";
 import IMAGES from "../../../../assets/images";
 import { useGetProfileQuery } from "../../../../store/api/userApi";
 import { formatCurrency } from "../../../../utils/formatters";
+import useWalletBalance from "../../../../hooks/useWalletBalance";
 
 // Currency configuration with icons and colors
 const CURRENCY_CONFIG = [
@@ -21,9 +23,27 @@ const WalletDropdownButton = () => {
   const dispatch = useAppDispatch();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
-  // Fetch user profile to get wallet balance
+  // Fetch user profile to get initial wallet balance
   const { data: profileData, isLoading } = useGetProfileQuery();
-  const walletAmount = profileData?.data?.walletAmount || 0;
+
+  // Use socket-based real-time wallet balance from Redux
+  const walletBalanceFromSocket = useWalletBalance();
+
+  // Use socket balance if available (non-zero), otherwise fall back to profile data
+  const walletAmount = walletBalanceFromSocket?.totalBalance > 0
+    ? walletBalanceFromSocket.totalBalance
+    : (profileData?.data?.walletAmount || 0);
+
+  // Initialize Redux wallet balance from profile data on first load
+  useEffect(() => {
+    if (profileData?.data?.walletAmount && (!walletBalanceFromSocket?.totalBalance || walletBalanceFromSocket.totalBalance === 0)) {
+      dispatch(setWalletBalance({
+        totalBalance: profileData.data.walletAmount,
+        withdrawableBalance: profileData.data.walletAmount,
+        nonWithdrawableBalance: 0,
+      }));
+    }
+  }, [profileData, dispatch, walletBalanceFromSocket?.totalBalance]);
 
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCY_CONFIG[0]);
   const [searchTerm, setSearchTerm] = useState("");

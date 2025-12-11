@@ -178,10 +178,7 @@ const Dice = () => {
       return false;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return false;
-    }
+
 
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
@@ -250,10 +247,7 @@ const Dice = () => {
       return;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return;
-    }
+   
 
     // Prepare auto game data
     const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;

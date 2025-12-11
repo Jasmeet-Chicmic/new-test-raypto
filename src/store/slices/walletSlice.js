@@ -2,6 +2,11 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   profiles: {},
+  balance: {
+    totalBalance: 0,
+    withdrawableBalance: 0,
+    nonWithdrawableBalance: 0,
+  },
 };
 
 const walletSlice = createSlice({
@@ -23,10 +28,24 @@ const walletSlice = createSlice({
         state.profiles = {};
       }
     },
+    setWalletBalance(state, action) {
+      const { totalBalance, withdrawableBalance, nonWithdrawableBalance } = action.payload || {};
+      state.balance = {
+        totalBalance: totalBalance ?? state.balance.totalBalance,
+        withdrawableBalance: withdrawableBalance ?? state.balance.withdrawableBalance,
+        nonWithdrawableBalance: nonWithdrawableBalance ?? state.balance.nonWithdrawableBalance,
+      };
+    },
+    clearWalletBalance(state) {
+      state.balance = {
+        totalBalance: 0,
+        withdrawableBalance: 0,
+        nonWithdrawableBalance: 0,
+      };
+    },
   },
 });
 
-export const { setWalletProfile, clearWalletProfile } = walletSlice.actions;
+export const { setWalletProfile, clearWalletProfile, setWalletBalance, clearWalletBalance } = walletSlice.actions;
 
 export default walletSlice.reducer;
-

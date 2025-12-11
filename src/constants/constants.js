@@ -122,6 +122,7 @@ export const SOCKET_EVENTS = {
     // Listen events
     USER_GAME_FINISHED: "userGameFinished", // For MY BETS
     GAME_FINISHED: "gameFinished", // For ALL BETS and BIG WINS
+    WALLET_UPDATED: "walletUpdated", // For real-time wallet balance updates
     
     // Emit events (room management)
     JOIN_ROOM: "joinRoom",
