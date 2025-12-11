@@ -1,4 +1,5 @@
 import { ROUTES } from "../../constants/routes";
+import IMAGES from "../images";
 
 // Promotional Games Data
 export const PROMOTIONAL_GAMES = [
@@ -6,7 +7,7 @@ export const PROMOTIONAL_GAMES = [
     id: 1,
     title: "12 Days of Wins",
     subtitle: "Raypto Originals",
-    image: "MINES_COVER",
+    image: IMAGES.MinesCover,
     date: "5:29 AM 12/03/2025",
     category: "casino",
     gameType: "mines",
@@ -25,7 +26,7 @@ export const PROMOTIONAL_GAMES = [
     id: 2,
     title: "12 Days of Wins",
     subtitle: "Raypto Originals",
-    image: "DICE_COVER",
+    image: IMAGES.DiceCover,
     date: "5:29 AM 12/03/2025",
     category: "casino",
     gameType: "dice",
@@ -43,7 +44,7 @@ export const PROMOTIONAL_GAMES = [
     id: 3,
     title: "12 Days of Wins",
     subtitle: "Raypto Originals",
-    image: "KENO_COVER",
+    image: IMAGES.KenoCover,
     date: "5:29 AM 12/03/2025",
     category: "casino",
     gameType: "keno",
@@ -61,7 +62,7 @@ export const PROMOTIONAL_GAMES = [
     id: 4,
     title: "12 Days of Wins",
     subtitle: "Raypto Originals",
-    image: "LIMBO_COVER",
+    image: IMAGES.LimboCover,
     date: "5:29 AM 12/03/2025",
     category: "casino",
     gameType: "limbo",
@@ -79,11 +80,11 @@ export const PROMOTIONAL_GAMES = [
     id: 5,
     title: "12 Days of Wins",
     subtitle: "Raypto Originals",
-    image: "MINES_COVER",
+    image:  IMAGES.TowerCover,
     date: "5:29 AM 12/03/2025",
     category: "community",
-    gameType: "mines",
-    route: ROUTES.PROMOTIONS_MINES,
+    gameType: "tower",
+    route: ROUTES.PROMOTIONS_TOWER,
     description: {
       tags: ["Community", "Tournament", "Prizes"],
       title: "COMMUNITY TOURNAMENT",

@@ -12,7 +12,7 @@ export const TOAST_CONFIG = {
     }
 }
 
-export const NUMBER_OF_CASINO_GAMES_ENABLED = 4;
+export const NUMBER_OF_CASINO_GAMES_ENABLED = 5;
 
 /**
  * Game UI Text Constants

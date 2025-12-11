@@ -55,6 +55,7 @@ const MainHome = ({ update }) => {
             { src: IMAGES.KenoCover, route: ROUTES.KENO, playingCount: 89 },
             { src: IMAGES.DiceCover, route: ROUTES.DICE, playingCount: 89 },
             { src: IMAGES.LimboCover, route: ROUTES.LIMBO, playingCount: 64 },
+            { src: IMAGES.TowerCover, route: ROUTES.TOWER, playingCount: 64 },
            
           ]}
         />

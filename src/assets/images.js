@@ -99,6 +99,7 @@ import KenoCover from "./images/games/keno-cover.png"
 import MinesCover from "./images/games/mines-cover.png"
 import WheelCover from "./images/games/wheel-cover.png"
 import LimboCover from "./images/games/limbo-cover.png"
+import TowerCover from "./images/games/tower-cover.png"
 
 
 // Currency Icons
@@ -278,6 +279,7 @@ const IMAGES = {
     KenoCover,
     MinesCover,
     WheelCover,
+    TowerCover,
     APE,
     BCH,
     BNB,

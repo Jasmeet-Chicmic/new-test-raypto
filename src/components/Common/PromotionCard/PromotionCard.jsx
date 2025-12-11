@@ -60,22 +60,12 @@ const Date = styled.p`
 
 const PromotionCard = ({ promotion, onClick }) => {
     // Map image string to actual image from IMAGES_ALIAS
-    const getImage = (imageKey) => {
-        const imageMap = {
-            MINES_COVER: IMAGES_ALIAS.MinesCover,
-            DICE_COVER: IMAGES_ALIAS.DiceCover,
-            KENO_COVER: IMAGES_ALIAS.KenoCover,
-            LIMBO_COVER: IMAGES_ALIAS.LimboCover,
-            WHEEL_COVER: IMAGES_ALIAS.WheelCover,
-            COIN_FLIP_COVER: IMAGES_ALIAS.CoinFlipCover,
-        };
-        return imageMap[imageKey] || IMAGES_ALIAS.MinesCover;
-    };
+   
 
     return (
         <CardContainer onClick={() => onClick(promotion)}>
             <ImageContainer>
-                <GameImage src={getImage(promotion.image)} alt={promotion.title} />
+                <GameImage src={promotion.image} alt={promotion.title} />
             </ImageContainer>
             <ContentContainer>
                 <Title>{promotion.title}</Title>
