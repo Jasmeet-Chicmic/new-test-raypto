@@ -4,6 +4,7 @@ import classNames from "../../../../utils/classNames";
 import styles from "./DiceGame.module.css";
 import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
 import IMAGES from "../../../../assets/images";
+import NumberInput from "../../../Common/Inputs/NumberInput";
 
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
@@ -197,15 +198,14 @@ const DiceGame = ({
                   <div className="w-1/2 d-flex gap-3">
                     <span className="game-input-label">
                       Roll {roll} (
-    {Number.isFinite(rangeValue) ? rangeValue.toFixed(1) : ""}
-  )
+                      {Number.isFinite(rangeValue) ? rangeValue.toFixed(1) : ""}
+                      )
                     </span>
                     <div className={`input-field-bg flex justify-between items-center ${rollValueError ? 'border-2 border-red-500' : ''}`}>
-                      <input
+                      <NumberInput
                         className={styles.numberField}
-                        type="number"
                         value={rangeValue}
-                        min={DICE_LIMITS.MIN_THRESHOLD}
+                        // min={DICE_LIMITS.MIN_THRESHOLD}
                         max={DICE_LIMITS.MAX_THRESHOLD}
                         step="0.1"
                         disabled={sliderDisabled}
