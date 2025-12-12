@@ -1503,7 +1503,7 @@ const MinesGame = () => {
         fairnessContent={minesFairnessContent}
         gameType={GAME_TYPES.MINES}
         customLayout={
-          <MinesWrapper className="mines-wrapper-inner">
+          <MinesWrapper className={"mines-wrapper-inner"}>
 
             <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
               {!isMobile && (
