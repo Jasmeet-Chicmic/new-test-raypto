@@ -1642,6 +1642,10 @@ body:has(.emoji-popover) #tidio-chat {
   margin: auto;
 }
 
+.remove-animation{
+  animation: none !important;
+}
+
 /* Slider Ends */
 
 /* Responsive  */
@@ -2155,7 +2159,9 @@ body:has(.emoji-popover) #tidio-chat {
   border-radius: 13px;
   transition: all 0.2s ease;
 }
-
+.mine-game-boxes button:focus-visible{
+  outline:none !important;
+}
 .game-outer {
   border: 1px solid #355421;
   border-bottom: none;
@@ -3361,4 +3367,7 @@ table tbody tr td.player {
 }
 .slider-section .leaderboard-home{
   margin-top: 30px;
+}
+.mine-game-boxes:focus-visible, .mine-game-boxes button:focus-visible{
+  outline:none !important;
 }
