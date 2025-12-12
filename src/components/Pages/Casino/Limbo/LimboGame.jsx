@@ -270,7 +270,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
                       onWinChanceChange && onWinChanceChange(numValue);
                     }
                   }}
-                  disabled={disabled || isAutoBetting}
+                  disabled={true}
                   className={styles.input}
                 />
                 <div className={styles.winChanceControls}>
