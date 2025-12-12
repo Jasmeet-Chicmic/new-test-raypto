@@ -5,36 +5,36 @@ import PromotionCard from "../../Common/PromotionCard/PromotionCard";
 import { PROMOTIONAL_GAMES } from "../../../assets/MockData/promotionalGames";
 
 const PageContainer = styled.div`
-  padding: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-
   @media (max-width: 768px) {
     padding: 16px;
   }
 `;
 
 const Header = styled.div`
-  margin-bottom: 30px;
+  margin-bottom: 00px;
 `;
 
 const Title = styled.h1`
-  font-size: 32px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 20px 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #7AC753;
+  margin: 20px 0;
 
   @media (max-width: 768px) {
-    font-size: 24px;
+    font-size: 20px;
   }
 `;
 
 const TabsContainer = styled.div`
-  display: flex;
+  display: inline-flex;
   gap: 12px;
   margin-bottom: 30px;
   overflow-x: auto;
   padding-bottom: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #667066;
+  border-radius: 6px;
+  padding: 10px;
 
   &::-webkit-scrollbar {
     height: 4px;
@@ -56,17 +56,19 @@ const Tab = styled.button`
         props.$active
             ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%)"
             : "transparent"};
-  border: ${(props) => (props.$active ? "none" : "1px solid #355421")};
+  border: ${(props) => (props.$active ? "none" : "1px solid #00000033")};
   border-radius: 6px;
   box-shadow: ${(props) =>
         props.$active
             ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25"
             : "none"};
   padding: 10px 24px;
-  color: ${(props) => (props.$active ? "#ffffff" : "#7ac753")};
-  font-size: 14px;
-  text-transform: uppercase;
+  color: ${(props) => (props.$active ? "#ffffff" : "#7AC753")};
   font-weight: 600;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  text-shadow: ${(props) => (props.$active ? "0px 2px 3px rgba(45, 114, 13, 0.6)" : "none")};
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
@@ -82,7 +84,7 @@ const Tab = styled.button`
 const GridContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 18px;
   width: 100%;
 
   @media (max-width: 1200px) {
@@ -132,36 +134,40 @@ const Promotions = () => {
     };
 
     return (
-        <PageContainer>
-            <Header>
-                <Title>Promotions</Title>
-                <TabsContainer>
-                    {TABS.map((tab) => (
-                        <Tab
-                            key={tab.id}
-                            $active={activeTab === tab.id}
-                            onClick={() => setActiveTab(tab.id)}
-                        >
-                            {tab.label}
-                        </Tab>
-                    ))}
-                </TabsContainer>
-            </Header>
+        <>
+        <div className="">
+          <PageContainer className="custom-container page-promotions">
+              <Header>
+                  <Title className="page-title">Promotions</Title>
+                  <TabsContainer className="page-tabs">
+                      {TABS.map((tab) => (
+                          <Tab
+                              key={tab.id}
+                              $active={activeTab === tab.id}
+                              onClick={() => setActiveTab(tab.id)}
+                          >
+                              {tab.label}
+                          </Tab>
+                      ))}
+                  </TabsContainer>
+              </Header>
 
-            <GridContainer>
-                {filteredPromotions.length > 0 ? (
-                    filteredPromotions.map((promotion) => (
-                        <PromotionCard
-                            key={promotion.id}
-                            promotion={promotion}
-                            onClick={handleCardClick}
-                        />
-                    ))
-                ) : (
-                    <EmptyState>No promotions available in this category.</EmptyState>
-                )}
-            </GridContainer>
-        </PageContainer>
+              <GridContainer>
+                  {filteredPromotions.length > 0 ? (
+                      filteredPromotions.map((promotion) => (
+                          <PromotionCard
+                              key={promotion.id}
+                              promotion={promotion}
+                              onClick={handleCardClick}
+                          />
+                      ))
+                  ) : (
+                      <EmptyState>No promotions available in this category.</EmptyState>
+                  )}
+              </GridContainer>
+          </PageContainer>
+        </div>
+        </>
     );
 };
 
