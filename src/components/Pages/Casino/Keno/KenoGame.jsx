@@ -824,7 +824,7 @@ const KenoGame = () => {
                       <div className={styles.payoutDisplay}>
 
                         <div className="hitbg">
-                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
+                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits,index) => {
                             // Calculate how many selected numbers match drawn numbers
                             const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
                             const isActive = matchCount === hits;
@@ -837,12 +837,12 @@ const KenoGame = () => {
                             const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
                             const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
                             return (
-                              <div key={hits}>
-                                <div key={hits} className={styles.payoutCard}>
+                              <div key={`${hits}-${index}`}>
+                                <div key={`${hits}-${multiplier}`} className={styles.payoutCard}>
                                   <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
                                 </div>
                                 <div
-                                  key={hits}
+                                  key={`${hits}-${multiplier}-${index}`}
                                   className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
                                   style={{
                                     opacity: isActive ? 1 : 0.5,

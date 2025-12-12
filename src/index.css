@@ -2861,11 +2861,11 @@ input[type="number"]::-webkit-outer-spin-button {
 
   .sidebar-content {
     width: 100%;
-    position: absolute;
+    /* position: absolute; */
   }
 
   .sidebar-closed .sidebar-content {
-    margin-top: 110px;
+    /* margin-top: 110px; */
     height: calc(100vh - 110px);
   }
 
@@ -2921,6 +2921,8 @@ input[type="number"]::-webkit-outer-spin-button {
   width: 100% !important;
   height: 100% !important;
   display: flex;
+  border: 1px solid rgba(122,199,83,0.2);
+  border-radius: 10px;
 }
 
 .minestar img {
