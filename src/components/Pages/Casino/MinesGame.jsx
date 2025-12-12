@@ -590,7 +590,7 @@ const MinesGame = () => {
       setStatus(GAME_STATUS.LIVE);
       setResultVisible(false);
     }
-  }, [ensureBetAmount, loading, mineCount, resetGame, socket, betAmount, status]);
+  }, [ensureBetAmount, loading, mineCount, resetGame, socket, betAmount, status,currency]);
 
   const endRoundWithWin = useCallback(
     (currentAreas) => {
@@ -1181,7 +1181,7 @@ const MinesGame = () => {
       setMineAreas([]);
       runAutoRound();
     }
-  }, [autoAreas, autoBetCount, betAmount, ensureBetAmount, loading, mineCount, onLossAction, onLossP, onWinAction, onWinP, runAutoRound, socket, status]);
+  }, [autoAreas, autoBetCount, betAmount, ensureBetAmount, loading, mineCount, onLossAction, onLossP, onWinAction, onWinP, runAutoRound, socket, status,currency]);
 
   useEffect(() => {
     statusRef.current = status;

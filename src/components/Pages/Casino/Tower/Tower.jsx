@@ -185,7 +185,8 @@ const Tower = () => {
     }, [socket]);
 
     // Handle manual game start
-    const handleManualBet = useCallback(() => {
+    const handleManualBet = useCallback(
+        () => {
         if (!isLoggedIn) {
             toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
             return false;
@@ -233,7 +234,7 @@ const Tower = () => {
         });
 
         return true;
-    }, [socket, betAmount, balance, difficulty, initializeGrid]);
+    }, [socket, betAmount, balance, difficulty, initializeGrid,currency]);
 
     // Handle tile selection
     const handleTileSelect = useCallback((row, col) => {
@@ -355,7 +356,8 @@ const Tower = () => {
     }, [socket, currentGameId, gamePhase]);
 
     // Start auto betting
-    const startAutoBet = useCallback(() => {
+    const startAutoBet = useCallback(
+        () => {
         if (!isLoggedIn) {
             toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
             return false;
@@ -447,6 +449,7 @@ const Tower = () => {
         stopLossA,
         stopAutoBet,
         autoSelectedCells,
+        currency
     ]);
 
     // Listen for auto game updates

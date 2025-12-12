@@ -161,7 +161,8 @@ const Dice = () => {
   }, [socket]);
 
   // Handle manual game roll
-  const handleManualRoll = useCallback(() => {
+  const handleManualRoll = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -183,7 +184,7 @@ const Dice = () => {
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
     playSound("roll");
-
+    console.log(currency,"currency changed");
     // Emit manual dice start event
     const eventData = {
       bet: betAmount,
@@ -223,10 +224,11 @@ const Dice = () => {
     });
 
     return true;
-  }, [socket, betAmount, balance, direction, rangeValue, playSound, isLoggedIn]);
+  }, [socket, betAmount, balance, direction, rangeValue, playSound, isLoggedIn,currency]);
 
   // Start auto betting
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -299,6 +301,7 @@ const Dice = () => {
     stopProfitA,
     stopLossA,
     stopAutoBet,
+    currency
   ]);
 
   // Listen for auto game updates

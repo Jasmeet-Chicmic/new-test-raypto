@@ -7,6 +7,8 @@ const initialState = {
     withdrawableBalance: 0,
     nonWithdrawableBalance: 0,
   },
+  // Multi-currency wallet balances: { [currencyId]: { totalBalance, withdrawableBalance, nonWithdrawableBalance } }
+  walletDetails: {},
 };
 
 const walletSlice = createSlice({
@@ -43,9 +45,45 @@ const walletSlice = createSlice({
         nonWithdrawableBalance: 0,
       };
     },
+    // Update specific currency balance
+    updateCurrencyBalance(state, action) {
+      const { currency, totalBalance, withdrawableBalance, nonWithdrawableBalance } = action.payload || {};
+      if (!currency) return;
+      
+      state.walletDetails[currency] = {
+        totalBalance: totalBalance ?? state.walletDetails[currency]?.totalBalance ?? 0,
+        withdrawableBalance: withdrawableBalance ?? state.walletDetails[currency]?.withdrawableBalance ?? 0,
+        nonWithdrawableBalance: nonWithdrawableBalance ?? state.walletDetails[currency]?.nonWithdrawableBalance ?? 0,
+      };
+    },
+    // Set all wallet details from profile data
+    setWalletDetails(state, action) {
+      const walletDetailsArray = action.payload || [];
+      state.walletDetails = {};
+      walletDetailsArray.forEach(detail => {
+        if (detail.currency) {
+          state.walletDetails[detail.currency] = {
+            totalBalance: detail.totalBalance ?? 0,
+            withdrawableBalance: detail.withdrawableBalance ?? detail.totalBalance ?? 0,
+            nonWithdrawableBalance: detail.nonWithdrawableBalance ?? 0,
+          };
+        }
+      });
+    },
+    clearWalletDetails(state) {
+      state.walletDetails = {};
+    },
   },
 });
 
-export const { setWalletProfile, clearWalletProfile, setWalletBalance, clearWalletBalance } = walletSlice.actions;
+export const { 
+  setWalletProfile, 
+  clearWalletProfile, 
+  setWalletBalance, 
+  clearWalletBalance,
+  updateCurrencyBalance,
+  setWalletDetails,
+  clearWalletDetails,
+} = walletSlice.actions;
 
 export default walletSlice.reducer;

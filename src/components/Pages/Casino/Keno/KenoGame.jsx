@@ -291,7 +291,8 @@ const KenoGame = () => {
 
 
 
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -367,10 +368,12 @@ const KenoGame = () => {
     stopProfitA,
     stopLossA,
     stopAutoBet,
+    currency
   ]);
 
 
-  const startManualGame = useCallback(() => {
+  const startManualGame = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -461,6 +464,7 @@ const KenoGame = () => {
     updateMessage,
     playSound,
     awardCredit,
+    currency
   ]);
 
   const handlePayoutsToggle = useCallback(() => {

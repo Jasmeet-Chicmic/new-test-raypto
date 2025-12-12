@@ -205,7 +205,8 @@ const Limbo = () => {
   }, [socket]);
 
   // Handle manual game
-  const handleManualBet = useCallback(() => {
+  const handleManualBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -279,10 +280,11 @@ const Limbo = () => {
     });
 
     return true;
-  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn]);
+  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn,currency]);
 
   // Start auto betting
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -359,6 +361,7 @@ const Limbo = () => {
     stopProfitA,
     stopLossA,
     stopAutoBet,
+    currency
   ]);
 
   // Listen for auto game updates

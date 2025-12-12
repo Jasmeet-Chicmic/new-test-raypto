@@ -78,7 +78,7 @@ const StyledDropdown = styled.div`
   }
 `;
 
-const CurrencyDropdown = ({ selectedValue, onChange }) => {
+const CurrencyDropdown = ({ selectedValue, onChange,isDisabled }) => {
   // selectedValue is now a numeric CURRENCY value
   const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES.find(c => c.value === CURRENCY.BTC) || CURRENCIES[0];
 
@@ -104,7 +104,7 @@ const CurrencyDropdown = ({ selectedValue, onChange }) => {
                 {({ active }) => (
                   <button
                     className={`dropdown-item ${active ? "active" : ""}`}
-                    onClick={() => onChange(currency.value)}
+                    onClick={() => {if(!isDisabled)onChange(currency.value)}}
                   >
                     <img src={currency.icon} alt={currency.label} />
                     <span>{currency.label}</span>
