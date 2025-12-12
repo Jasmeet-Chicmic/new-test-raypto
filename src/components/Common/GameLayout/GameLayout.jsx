@@ -64,7 +64,7 @@ const GameLayout = ({
     const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
     const handleFullscreenClick = () => {
-        setIsFullscreen(!isFullscreen);
+        // setIsFullscreen(!isFullscreen);
     };
 
     const handleGameInfoClick = () => {
@@ -101,6 +101,7 @@ const GameLayout = ({
                     fairnessContent={fairnessContent}
                     onFullscreenClick={handleFullscreenClick}
                     onGameInfoClick={handleGameInfoClick}
+                    gameType={gameType}
                 />
 
                 {/* Game Info Modal */}

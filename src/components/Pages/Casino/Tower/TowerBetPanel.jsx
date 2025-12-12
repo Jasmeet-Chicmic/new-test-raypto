@@ -125,6 +125,7 @@ const TowerBetPanel = ({
                         label="Bet Amount"
                         currency={currency}
                         onCurrencyChange={onCurrencyChange}
+                        gameType={GAME_TYPES.TOWER}
                     />
                 </div>
 
@@ -232,6 +233,7 @@ const TowerBetPanel = ({
                             label="Bet Amount"
                             currency={currency}
                             onCurrencyChange={onCurrencyChange}
+                              gameType={GAME_TYPES.TOWER}
                         />
                     </div>
 

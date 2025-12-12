@@ -1443,6 +1443,7 @@ const MinesGame = () => {
           disabled={disabled}
           currency={currency}
           onCurrencyChange={setCurrency}
+          gameType={GAME_TYPES.MINES}
         />
         {status === GAME_STATUS.READY ? renderMineCount() : renderMineStatus()}
         {status === GAME_STATUS.LIVE && (
@@ -1477,6 +1478,7 @@ const MinesGame = () => {
             disabled={disabled}
             currency={currency}
             onCurrencyChange={setCurrency}
+             gameType={GAME_TYPES.MINES}
           />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
@@ -1537,6 +1539,7 @@ const MinesGame = () => {
                             onClick={handler}
                             isRevealing={isRevealing}
                             revealType={revealState?.type}
+                            gameType={GAME_TYPES.MINES}
                           />
                         </div>
                       );
