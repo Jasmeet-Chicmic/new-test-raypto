@@ -3189,7 +3189,9 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 @media screen and (max-width: 1024px) {
-
+  .kero-sidebox {
+      width: 100%;
+  }
   input,
   textarea,
   select {
