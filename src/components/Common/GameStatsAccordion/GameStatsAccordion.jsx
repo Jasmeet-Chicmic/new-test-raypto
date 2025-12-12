@@ -366,15 +366,16 @@ const GameStatsAccordion = ({
 
     return (
       // <TableContainer className="table-bx">
-        <div className="table-bx raypto-original-table">
-          <CustomTable
-            columns={columns}
-            data={currentData}
-            rowKey={(row, index) => `${activeTab}-${index}`}
-            noDataText="No data available"
-            enableScrollAnimation={false}
-          />
-        </div>
+      <div className="table-bx raypto-original-table">
+        <CustomTable
+          columns={columns}
+          data={currentData}
+          rowKey={(row, index) => `${activeTab}-${index}`}
+          noDataText="No data available"
+          enableScrollAnimation={false}
+          className="accordian-bg"
+        />
+      </div>
       // </TableContainer>
     );
   };

@@ -16,7 +16,6 @@ import {
   ProfitAmount,
   SecondaryButton,
   SwitchTab,
-  GameHeaderBar,
 } from "./Mines/components";
 import GameResultModal from "../../Common/GameResultModal";
 import { minesFairnessContent } from "./Mines/components/fairnessContent";
@@ -44,7 +43,7 @@ import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
 import GameStatsAccordion from "../../Common/GameStatsAccordion";
 import { useAppSelector } from "../../../store/hooks";
-import GameInfoModal from "../../Common/GameInfoModal";
+import GameLayout from "../../Common/GameLayout";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -1204,29 +1203,6 @@ const MinesGame = () => {
     }
   }, [autoAreas.length]);
 
-  // Game Info Modal state
-  const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
-
-  // Game header bar handlers
-  const handleInfoClick = () => {
-    setIsGameInfoOpen(true);
-  };
-
-  const handleGameInfoClick = () => {
-    setIsGameInfoOpen(true);
-  };
-
-  const handleFullscreenClick = () => {
-
-    // if (!document.fullscreenElement) {
-    //   document.documentElement.requestFullscreen();
-    // } else {
-    //   if (document.exitFullscreen) {
-    //     document.exitFullscreen();
-    //   }
-    // }
-  };
-
   const handleStatsClick = () => {
     console.log("Stats clicked");
     // TODO: Show statistics modal
@@ -1516,96 +1492,83 @@ const MinesGame = () => {
 
   return (
     <>
-      <MinesWrapper className="mines-wrapper rounded-[6px] my-8">
+      <GameLayout
+        fairnessContent={minesFairnessContent}
+        gameType={GAME_TYPES.MINES}
+        customLayout={
+          <MinesWrapper className="mines-wrapper-inner">
+            
+              <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
+                {!isMobile && (
+                  <aside className="w-full p-6 flex-shrink-0 game-settings lg:max-w-[363px]">
+                    <GameBetPanel
+                      className="game-bet-panel"
+                      activeTab={isAuto ? "auto" : "manual"}
+                      onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                      manualContent={renderManualControls()}
+                      autoContent={renderAutoControls()}
+                      disabled={disabled}
+                    />
+                  </aside>
+                )}
 
-        <div className="w-full justify-center game-area lg:mb-0 md:mb-0 md:p-8 game-outer lg:max-w-none">
-          <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
-            {!isMobile && (
-              <aside className="w-full p-6 flex-shrink-0 game-settings lg:max-w-[363px]">
-                <GameBetPanel
-                  className="game-bet-panel"
-                  activeTab={isAuto ? "auto" : "manual"}
-                  onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                  manualContent={renderManualControls()}
-                  autoContent={renderAutoControls()}
-                  disabled={disabled}
-                />
-              </aside>
-            )}
-
-            <div className="flex items-start w-full playgame-container lg:max-w-none mx-auto relative">
-              <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
-                <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
-                  {Array.from({ length: TOTAL_TILES }).map((_, index) => {
-                    const mine = mineAreas.find((m) => m.point === index);
-                    const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
-                    const handler = isAuto ? selectArea : placeBet;
-                    const isRevealing = revealState?.point === index;
-                    return (
-                      <div
-                        key={index}
-                        className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
-                      >
-                        <MineButton
-                          point={index}
-                          mine={mine}
-                          isAuto={auto}
-                          onClick={handler}
-                          isRevealing={isRevealing}
-                          revealType={revealState?.type}
-                        />
-                      </div>
-                    );
-                  })}
+                <div className="flex items-start w-full playgame-container lg:max-w-none mx-auto relative">
+                  <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
+                    <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
+                      {Array.from({ length: TOTAL_TILES }).map((_, index) => {
+                        const mine = mineAreas.find((m) => m.point === index);
+                        const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
+                        const handler = isAuto ? selectArea : placeBet;
+                        const isRevealing = revealState?.point === index;
+                        return (
+                          <div
+                            key={index}
+                            className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
+                          >
+                            <MineButton
+                              point={index}
+                              mine={mine}
+                              isAuto={auto}
+                              onClick={handler}
+                              isRevealing={isRevealing}
+                              revealType={revealState?.type}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <GameResultModal
+                      visible={resultVisible}
+                      data={{
+                        odds: result.odds,
+                        profit: result.profit,
+                        icon: currencyIconElement,
+                      }}
+                    />
+                  </div>
                 </div>
-                <GameResultModal
-                  visible={resultVisible}
-                  data={{
-                    odds: result.odds,
-                    profit: result.profit,
-                    icon: currencyIconElement,
-                  }}
-                />
+
+
+
+                {isMobile && (
+                  <div className="w-full p-8 bet-block">
+                    <GameBetPanel
+                      activeTab={isAuto ? "auto" : "manual"}
+                      onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                      manualContent={renderManualControls()}
+                      autoContent={renderAutoControls()}
+                      disabled={disabled}
+                    />
+                  </div>
+                )}
               </div>
-            </div>
+           
 
 
 
-            {isMobile && (
-              <div className="w-full p-8 bet-block">
-                <GameBetPanel
-                  activeTab={isAuto ? "auto" : "manual"}
-                  onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                  manualContent={renderManualControls()}
-                  autoContent={renderAutoControls()}
-                  disabled={disabled}
-                />
-              </div>
-            )}
-          </div>
-        </div>
-
-
-
-        <GameHeaderBar
-          className="game-header-bar"
-          onInfoClick={handleInfoClick}
-          onFullscreenClick={handleFullscreenClick}
-          onStatsClick={handleStatsClick}
-          onSettingsClick={handleSettingsClick}
-          onGameInfoClick={handleGameInfoClick}
-          fairnessContent={minesFairnessContent}
-        />
-
-        {/* Game Info Modal */}
-        <GameInfoModal
-          isOpen={isGameInfoOpen}
-          onClose={() => setIsGameInfoOpen(false)}
-          gameType={GAME_TYPES.MINES}
-        />
-
-
-      </MinesWrapper>
+          </MinesWrapper>
+        }
+      />
       {/* Game Statistics Accordion */}
       <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion

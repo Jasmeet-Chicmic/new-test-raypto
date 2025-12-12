@@ -3153,7 +3153,7 @@ input[type="number"]::-webkit-outer-spin-button {
     align-items: center;
 }
 table tbody tr::after {
-    background: rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.3);
     border-radius: 2px;
     content: "";
     position: absolute;
@@ -3239,4 +3239,23 @@ table tbody tr td.player{
 .table-bx.raypto-original-table .leaderboard-in {
     padding-block-start: 20px;
     padding-block-end: 30px;
+}
+
+/* Fullscreen layout for games */
+.fullscreen-layout {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: #0f111a;
+  overflow-y: auto;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  min-height: 100vh;
+}
+
+.fullscreen-layout .game-outer {
+  max-width: none !important;
 }
