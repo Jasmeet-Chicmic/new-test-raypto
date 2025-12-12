@@ -176,6 +176,7 @@ const KenoGame = () => {
     const shuffled = shuffleNumbers();
     const randomPicks = shuffled.slice(0, numToSelect).sort((a, b) => a - b);
     setSelectedNumbers(randomPicks);
+    setShowResultModal(false)
     updateMessage("Randomly selected numbers.");
   }, [clearDrawing, isDrawing, updateMessage]);
 
@@ -293,71 +294,71 @@ const KenoGame = () => {
 
   const startAutoBet = useCallback(
     () => {
-    // Check if user is logged in
-    if (!isLoggedIn) {
-      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-      return;
-    }
-
-    if (isAutoModeActiveRef.current) {
-      stopAutoBet();
-      return;
-    }
-
-    if (!socket) {
-      toast.error("Socket connection not available");
-      return;
-    }
-
-    if (!betAmount || betAmount <= 0) {
-      toast.error("Enter a valid wager.");
-      return;
-    }
-
-    if (selectedNumbers.length === 0) {
-      toast.error("Please select at least one number.");
-      return;
-    }
-    setShowResultModal(false);
-
-    // Prepare auto game data
-    const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
-    const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
-
-    const autoGameData = {
-      bet: betAmount,
-      currency: currency,
-      difficulty: DIFFICULTY_MAP[difficulty],
-      chosenNumbers: selectedNumbers,
-      rounds: autoBetCount, // 0 for infinite
-      onWinAction,
-      onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
-      onLossAction,
-      onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
-    };
-
-    // Add stop conditions if set
-    if (stopProfitA > 0) {
-      autoGameData.stopOnProfit = stopProfitA;
-    }
-    if (stopLossA > 0) {
-      autoGameData.stopOnLoss = stopLossA;
-    }
-
-    socket.emit(SOCKET_EVENTS.KENO_START_AUTO, autoGameData, (response) => {
-      if (response?.status && response?.data?.autoGameId) {
-        setAutoGameId(response.data.autoGameId);
-        isAutoModeActiveRef.current = true;
-        setIsAutoBetting(true);
-        autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
-        setProfitA(0);
-        setLossA(0);
-        console.log("Auto game started:", response.data.autoGameId);
-      } else {
-        toast.error(response?.message || "Failed to start auto game");
+      // Check if user is logged in
+      if (!isLoggedIn) {
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+        return;
       }
-    });
-  }, [
+
+      if (isAutoModeActiveRef.current) {
+        stopAutoBet();
+        return;
+      }
+
+      if (!socket) {
+        toast.error("Socket connection not available");
+        return;
+      }
+
+      if (!betAmount || betAmount <= 0) {
+        toast.error("Enter a valid wager.");
+        return;
+      }
+
+      if (selectedNumbers.length === 0) {
+        toast.error("Please select at least one number.");
+        return;
+      }
+      setShowResultModal(false);
+
+      // Prepare auto game data
+      const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+      const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+      const autoGameData = {
+        bet: betAmount,
+        currency: currency,
+        difficulty: DIFFICULTY_MAP[difficulty],
+        chosenNumbers: selectedNumbers,
+        rounds: autoBetCount, // 0 for infinite
+        onWinAction,
+        onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+        onLossAction,
+        onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+      };
+
+      // Add stop conditions if set
+      if (stopProfitA > 0) {
+        autoGameData.stopOnProfit = stopProfitA;
+      }
+      if (stopLossA > 0) {
+        autoGameData.stopOnLoss = stopLossA;
+      }
+
+      socket.emit(SOCKET_EVENTS.KENO_START_AUTO, autoGameData, (response) => {
+        if (response?.status && response?.data?.autoGameId) {
+          setAutoGameId(response.data.autoGameId);
+          isAutoModeActiveRef.current = true;
+          setIsAutoBetting(true);
+          autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+          setProfitA(0);
+          setLossA(0);
+          console.log("Auto game started:", response.data.autoGameId);
+        } else {
+          toast.error(response?.message || "Failed to start auto game");
+        }
+      });
+    }, [
     socket,
     betAmount,
     selectedNumbers,
@@ -374,87 +375,87 @@ const KenoGame = () => {
 
   const startManualGame = useCallback(
     () => {
-    // Check if user is logged in
-    if (!isLoggedIn) {
-      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-      return;
-    }
-
-    if (!socket) {
-      toast.error("Socket connection not available");
-      return;
-    }
-
-    if (isDrawing) return;
-
-    if (!betAmount || betAmount <= 0) {
-      toast.error("Enter a valid wager.");
-      return;
-    }
-
-    if (selectedNumbers.length === 0) {
-      toast.error("Please select at least one number.");
-      return;
-    }
-    setShowResultModal(false);
-    clearDrawing();
-    setIsDrawing(true);
-    updateMessage("Drawing Numbers...");
-
-    // Emit manual keno start event
-    const eventData = {
-      bet: betAmount,
-      currency: currency,
-      difficulty: DIFFICULTY_MAP[difficulty],
-      chosenNumbers: selectedNumbers,
-    };
-
-    socket.emit(SOCKET_EVENTS.KENO_START_MANUAL, eventData, (response) => {
-      if (response?.status && response?.data) {
-        console.log(response, "keno manual");
-        const { draws, rewardAmount, rewardMultiplier } = response.data;
-
-        // Animate drawing numbers
-        const picks = [];
-        let counter = 0;
-
-        drawIntervalRef.current = setInterval(() => {
-          const value = draws[counter];
-          picks.push(value);
-          setDrawnNumbers((prev) => [...prev, value]);
-
-          if (selectedNumbers.includes(value)) {
-            playSound(matchAudioRef);
-          } else {
-            playSound(pickAudioRef);
-          }
-
-          counter += 1;
-          if (counter >= draws.length) {
-            clearInterval(drawIntervalRef.current);
-            drawIntervalRef.current = null;
-
-            // Finalize round
-            setIsDrawing(false);
-            updateMessage("Game Over. Push Play to Draw Again.");
-            const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
-            awardCredit(selectedNumbers.length, matchCount);
-
-            // Show result modal if there's a pending win result
-            if (pendingResultRef.current) {
-              setGameResultData(pendingResultRef.current);
-              setShowResultModal(true);
-              pendingResultRef.current = null;
-            }
-          }
-        }, 750);
-      } else {
-        // Handle error
-        setIsDrawing(false);
-        toast.error(response?.message || "Game failed");
+      // Check if user is logged in
+      if (!isLoggedIn) {
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+        return;
       }
-    });
-  }, [
+
+      if (!socket) {
+        toast.error("Socket connection not available");
+        return;
+      }
+
+      if (isDrawing) return;
+
+      if (!betAmount || betAmount <= 0) {
+        toast.error("Enter a valid wager.");
+        return;
+      }
+
+      if (selectedNumbers.length === 0) {
+        toast.error("Please select at least one number.");
+        return;
+      }
+      setShowResultModal(false);
+      clearDrawing();
+      setIsDrawing(true);
+      updateMessage("Drawing Numbers...");
+
+      // Emit manual keno start event
+      const eventData = {
+        bet: betAmount,
+        currency: currency,
+        difficulty: DIFFICULTY_MAP[difficulty],
+        chosenNumbers: selectedNumbers,
+      };
+
+      socket.emit(SOCKET_EVENTS.KENO_START_MANUAL, eventData, (response) => {
+        if (response?.status && response?.data) {
+          console.log(response, "keno manual");
+          const { draws, rewardAmount, rewardMultiplier } = response.data;
+
+          // Animate drawing numbers
+          const picks = [];
+          let counter = 0;
+
+          drawIntervalRef.current = setInterval(() => {
+            const value = draws[counter];
+            picks.push(value);
+            setDrawnNumbers((prev) => [...prev, value]);
+
+            if (selectedNumbers.includes(value)) {
+              playSound(matchAudioRef);
+            } else {
+              playSound(pickAudioRef);
+            }
+
+            counter += 1;
+            if (counter >= draws.length) {
+              clearInterval(drawIntervalRef.current);
+              drawIntervalRef.current = null;
+
+              // Finalize round
+              setIsDrawing(false);
+              updateMessage("Game Over. Push Play to Draw Again.");
+              const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
+              awardCredit(selectedNumbers.length, matchCount);
+
+              // Show result modal if there's a pending win result
+              if (pendingResultRef.current) {
+                setGameResultData(pendingResultRef.current);
+                setShowResultModal(true);
+                pendingResultRef.current = null;
+              }
+            }
+          }, 750);
+        } else {
+          // Handle error
+          setIsDrawing(false);
+          toast.error(response?.message || "Game failed");
+        }
+      });
+    }, [
     socket,
     isDrawing,
     betAmount,
@@ -751,13 +752,13 @@ const KenoGame = () => {
                     <div className="flex flex-col items-center justify-center lg:flex-row w-full gap-8 h-full">
                       <div className="kero-game w-full">
                         <div className={styles.kenoGrid}>
-                          {cells.map((cell) => {
+                          {cells.map((cell,index) => {
                             const isSelected = selectedNumbers.includes(cell.value);
                             const isDrawn = drawnNumbers.includes(cell.value);
 
                             return (
                               <div
-                                key={cell.value}
+                                key={`${cell.value}-${index}`}
                                 className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
                                 onClick={() => handleCellClick(cell.value)}
                               >
@@ -821,8 +822,12 @@ const KenoGame = () => {
 
                     <div className="kero-cashout w-full lg:p-4 p-3">
                       <div className={styles.payoutDisplay}>
-                        <div className={styles.payoutRow}>
-                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
+
+                        <div className="hitbg">
+                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits,index) => {
+                            // Calculate how many selected numbers match drawn numbers
+                            const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
+                            const isActive = matchCount === hits;
                             const difficultyMap = {
                               easy: KENO_DIFFICULTY.EASY,
                               medium: KENO_DIFFICULTY.MEDIUM,
@@ -832,29 +837,21 @@ const KenoGame = () => {
                             const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
                             const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
                             return (
-                              <div key={hits} className={styles.payoutCard}>
-                                <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                        <div className="hitbg">
-                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
-                            // Calculate how many selected numbers match drawn numbers
-                            const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
-                            const isActive = matchCount === hits;
-
-                            return (
-                              <div
-                                key={hits}
-                                className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
-                                style={{
-                                  opacity: isActive ? 1 : 0.5,
-                                  transform: isActive ? 'scale(1.1)' : 'scale(1)',
-                                  transition: 'all 0.3s ease'
-                                }}
-                              >
-                                <span>{hits}x</span>
+                              <div key={`${hits}-${index}`}>
+                                <div key={`${hits}-${multiplier}`} className={styles.payoutCard}>
+                                  <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
+                                </div>
+                                <div
+                                  key={`${hits}-${multiplier}-${index}`}
+                                  className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
+                                  style={{
+                                    opacity: isActive ? 1 : 0.5,
+                                    transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                                    transition: 'all 0.3s ease'
+                                  }}
+                                >
+                                  <span>{hits}x</span>
+                                </div>
                               </div>
                             );
                           })}
