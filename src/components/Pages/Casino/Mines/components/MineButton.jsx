@@ -38,8 +38,8 @@ const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing, gam
     if (mine.mine === MINE_OBJECT.BOMB) {
       return (
         <>
-          <div className={`animate-bounding relative mine  ${isRevealedBomb(mine) ? "bombanimation" : ""}`}>
-            {/* <img src={IMAGES.MineBomb} alt="" />  */}
+          <div className={`animate-bounding relative mine  ${isRevealedBomb(mine) ? "bombanimation" : ""} ${!gameSettings?.isAnimationsEnabled ? isRevealedBomb(mine) ? "remove-bomb-animation" : "":""}`}>
+            {/* <img src={IMAGES.ExpolitionBombSvg} alt="" />  */}
           </div>
         </>
       );

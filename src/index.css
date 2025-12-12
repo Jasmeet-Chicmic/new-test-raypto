@@ -2685,6 +2685,19 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+.remove-bomb-animation{
+  height: 60%;
+  width: 60%;
+  background: url("./assets/icons/bomb-explod.svg") center no-repeat;
+  animation: none !important;
+  background-size: cover;
+  background-position-y: calc(100% - -5px);
+}
+.mine-bombimg{
+  background: url("./assets/icons/mine.svg") center no-repeat;
+  background-size: cover;
+}
+
 /* Dice Game Animation */
 .rotate-bg {
   position: absolute;
