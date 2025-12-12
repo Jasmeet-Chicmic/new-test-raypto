@@ -9,6 +9,7 @@ export const TOAST_CONFIG = {
     TOAST_MESSAGES:{
         PLACE_BET_ERROR: "Please place a bet first",
         LOGIN_REQUIRED: "Please login first",
+        SOMETHING_WENT_WRONG: "Something went wrong, please refresh the page",
     }
 }
 
@@ -122,6 +123,7 @@ export const SOCKET_EVENTS = {
     // Listen events
     USER_GAME_FINISHED: "userGameFinished", // For MY BETS
     GAME_FINISHED: "gameFinished", // For ALL BETS and BIG WINS
+    WALLET_UPDATED: "walletUpdated", // For real-time wallet balance updates
     
     // Emit events (room management)
     JOIN_ROOM: "joinRoom",

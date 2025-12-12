@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState, useRef, useEffect } from "react"
 import { toast } from "react-toastify";
 import DiceGame from "./DiceGame";
 import styles from "./Dice.module.css";
-import { GamePhase, calculateMultiplier, clamp, DICE_LIMITS, calculateDiceRewardMultiplier, calculateProfitOnWin } from "./utils";
+import { GamePhase, DICE_LIMITS, calculateProfitOnWin, calculateMultiplierForDice } from "./utils";
 import { GameHeaderBar } from "../Mines/components";
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
@@ -92,7 +92,7 @@ const Dice = () => {
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
-    return calculateMultiplier(rangeValue, predictedRange);
+    return calculateMultiplierForDice(rangeValue, predictedRange);
   }, [direction, rangeValue]);
 
   const handleRangeChange = useCallback((value) => {
@@ -178,10 +178,7 @@ const Dice = () => {
       return false;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return false;
-    }
+
 
     setGamePhase(GamePhase.RUNNING);
     setBalance((prev) => prev - betAmount);
@@ -250,10 +247,7 @@ const Dice = () => {
       return;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return;
-    }
+
 
     // Prepare auto game data
     const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
@@ -544,7 +538,7 @@ const Dice = () => {
           maxWin={DICE_GAME_STATE_CONFIG.maxWin}
           maxWinUser={DICE_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={DICE_GAME_STATE_CONFIG.gameIcon}
-         
+
           data={DICE_GAME_STATE_CONFIG.data}
           description={DICE_GAME_STATE_CONFIG.description}
         />
