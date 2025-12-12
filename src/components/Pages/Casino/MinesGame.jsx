@@ -1505,7 +1505,7 @@ const MinesGame = () => {
         customLayout={
           <MinesWrapper className={"mines-wrapper-inner"}>
 
-            <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
+            <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-0" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
               {!isMobile && (
                 <aside className="w-full p-6 flex-shrink-0 game-settings lg:max-w-[363px]">
                   <GameBetPanel

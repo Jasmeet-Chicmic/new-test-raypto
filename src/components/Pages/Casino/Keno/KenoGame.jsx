@@ -696,11 +696,11 @@ const KenoGame = () => {
       <GameLayout
         fairnessContent={kenoFairnessContent}
         gameType={GAME_TYPES.KENO}
-        wrapperClassName="kemo-game p-8 lg:p-0"
+        wrapperClassName="kemo-game p-0 lg:p-0"
         customLayout={
           <>
             {renderPayoutTable()}
-            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-8">
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-0 lg:p-8">
               <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
                 <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
                   <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings lg:h-full">
@@ -752,7 +752,7 @@ const KenoGame = () => {
                     <div className="flex flex-col items-center justify-center lg:flex-row w-full gap-8 h-full">
                       <div className="kero-game w-full">
                         <div className={styles.kenoGrid}>
-                          {cells.map((cell,index) => {
+                          {cells.map((cell, index) => {
                             const isSelected = selectedNumbers.includes(cell.value);
                             const isDrawn = drawnNumbers.includes(cell.value);
 
@@ -824,7 +824,7 @@ const KenoGame = () => {
                       <div className={styles.payoutDisplay}>
 
                         <div className="hitbg">
-                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits,index) => {
+                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits, index) => {
                             // Calculate how many selected numbers match drawn numbers
                             const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
                             const isActive = matchCount === hits;
