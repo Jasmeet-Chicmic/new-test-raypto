@@ -67,7 +67,13 @@ import Tower from "./components/Pages/Casino/Tower/Tower";
 import ChatBox from "./components/home/ChatBox/ChatBox";
 import { setChatBoxOpen } from "./store/slices/uiSlice";
 import CasinoNavigationLayout from "./components/Pages/Casino/CasinoNavigationLayout";
-import { CASINO_NAVIGATION_ROUTES } from "./constants/routes";
+import { CASINO_NAVIGATION_ROUTES, ROUTES } from "./constants/routes";
+import Promotions from "./components/Pages/Promotions/Promotions";
+import MinesPromotion from "./components/Pages/Promotions/MinesPromotion";
+import DicePromotion from "./components/Pages/Promotions/DicePromotion";
+import KenoPromotion from "./components/Pages/Promotions/KenoPromotion";
+import LimboPromotion from "./components/Pages/Promotions/LimboPromotion";
+import TowerPromotion from "./components/Pages/Promotions/TowerPromotion";
 
 import { AppKitProvider } from "./providers/AppKitProvider";
 import { ToastContainer } from "react-toastify";
@@ -143,7 +149,6 @@ const routesContentLayout = [
   { path: "/casino16", component: Casino },
   { path: "/casino17", component: Casino },
   { path: "/casino18", component: Casino },
-
 ];
 
 const casinoNavigationRoutes = routesContentLayout
@@ -158,6 +163,17 @@ const routesAccountLayout = [
   { path: "/account/deposits/:tab", component: Deposits },
   { path: "/account/withdrawals/:tab", component: Withdrawals },
   { path: "/account/settings", component: Settings },
+];
+
+// Routes that render with only navbar and sidebar (no ContentLayout wrapper)
+const routesSimpleLayout = [
+  { path: ROUTES.PROMOTIONS, component: Promotions },
+  { path: ROUTES.PROMOTIONS_MINES, component: MinesPromotion },
+  { path: ROUTES.PROMOTIONS_DICE, component: DicePromotion },
+  { path: ROUTES.PROMOTIONS_KENO, component: KenoPromotion },
+  { path: ROUTES.PROMOTIONS_LIMBO, component: LimboPromotion },
+  { path: ROUTES.PROMOTIONS_TOWER, component: TowerPromotion },
+  // Add more routes here that should only have navbar + sidebar
 ];
 
 const ContentLayoutWrapper = ({ isTabletScreen }) => (
@@ -247,6 +263,20 @@ function App() {
                 />
               ))}
             </Routes>
+
+            {/* Routes with only navbar and sidebar (no ContentLayout) */}
+            <div>
+              <Routes>
+                {routesSimpleLayout.map((route) => (
+                  <Route
+                    key={route.path}
+                    path={route.path}
+                    element={<ContentLayout isTabletScreen={isTabletScreen}><route.component /></ContentLayout>}
+                  />
+                ))}
+              </Routes>
+            </div>
+
             {/* {!isTabletScreen && <SupportButton />} */}
             {/* <ChatBox
             className="chat-box-modal"

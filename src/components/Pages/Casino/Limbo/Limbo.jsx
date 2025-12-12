@@ -319,7 +319,7 @@ const Limbo = () => {
     const autoGameData = {
       bet: betAmount,
       higherThan: targetMultiplier,
-      rounds: autoBetCount === 0 ? 999999 : autoBetCount,
+      rounds:  autoBetCount,
       onWinAction,
       onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
       onLossAction,

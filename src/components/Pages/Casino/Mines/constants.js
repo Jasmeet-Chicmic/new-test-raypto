@@ -65,7 +65,9 @@ export const SOCKET_EVENTS = {
 };
 
 // MINES_GAME_STATE_CONFIG.ts
-
+export const MINES_GAME_CONFIG = {
+  MAX_AUTO_SELECTION : 22
+}
 export const MINES_GAME_STATE_CONFIG = {
   gameName: "Mines",
   gameSubtitle: "Raypto Originals",

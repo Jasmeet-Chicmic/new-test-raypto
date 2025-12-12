@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
+import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
 
 const AmountInput = ({
   onChange,
@@ -25,7 +26,7 @@ const AmountInput = ({
 
   useEffect(() => {
     if (Number(inputValue) !== value) {
-      setInputValue(value.toString());
+      setInputValue(formatInputValue(value));
     }
   }, [value]);
 
@@ -35,12 +36,7 @@ const AmountInput = ({
   );
 
   const handleInputChange = (val) => {
-    let newValue = val;
-    if (newValue === "") {
-      newValue = "0";
-    } else if (newValue.length > 1 && newValue.startsWith("0") && newValue[1] !== ".") {
-      newValue = newValue.substring(1);
-    }
+    const newValue = formatInputValue(val);
     setInputValue(newValue);
     onChange(Number(newValue));
   };
@@ -72,14 +68,18 @@ const AmountInput = ({
                 onChange={handleInputChange}
                 value={inputValue}
                 disabled={disabled}
-                type="number" 
+                type="number"
                 icon={<CurrencyDropdown selectedValue={currentCurrency} onChange={handleCurrencyChange} />}
               />
               <div className="flex relative multiple-bx flex-row gap-2">
                 <button
                   type="button"
                   disabled={disabled}
-                  onClick={() => onChange(value / 2)}
+                  onClick={() => {
+                    const halfValue = value / 2;
+                    // If half value is below minimum threshold, set to 0
+                    onChange(halfValue < MIN_INPUT_VALUE ? 0 : halfValue);
+                  }}
                   className={`px-2 text-text_1 focus:outline-none ${disabled ? "cursor-not-allowed" : "hover:bg-input_hover active:scale-90"
                     }`}
                 >

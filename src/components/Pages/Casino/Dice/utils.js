@@ -22,28 +22,23 @@ export const clamp = (value, min, max) => {
   return Math.min(Math.max(value, min), max);
 };
 
-const MAX_MULTIPLIER = {
-  greater: 49,
-  less: 960,
-};
-
-export const calculateMultiplier = (value, predictedRange) => {
-  const maxValue = DICE_LIMITS.MAX_THRESHOLD;
-  const minValue = DICE_LIMITS.MIN_THRESHOLD;
-  const totalPossibleOutcomes = maxValue - minValue + 1;
+/**
+ * Calculates the multiplier for the dice game.
+ * Uses the simple linear formula: (DICE.LIMIT - value + 1) * DICE.BASE_MULTIPLIER
+ * @param {number} value - The threshold value (2-98).
+ * @param {string} predictedRange - "greater" or "less" (for "less", we invert the calculation).
+ * @returns {number} The reward multiplier.
+ */
+export const calculateMultiplierForDice = (value, predictedRange) => {
   const clampedValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
-
-  const probability =
-    predictedRange === "greater"
-      ? (maxValue - clampedValue) / totalPossibleOutcomes
-      : (clampedValue - minValue) / totalPossibleOutcomes;
-
-  const baseMultiplier = 1.01;
-  let multiplier = baseMultiplier / Math.max(probability, 0.0001);
-  const maxMultiplier = MAX_MULTIPLIER[predictedRange] ?? MAX_MULTIPLIER.less;
-  multiplier = clamp(multiplier, 1.01, maxMultiplier);
-
-  return multiplier;
+  
+  if (predictedRange === "greater") {
+    // For "roll over": multiplier based on how many numbers are above the threshold
+    return (DICE.LIMIT - clampedValue + 1) * DICE.BASE_MULTIPLIER;
+  } else {
+    // For "roll under": multiplier based on how many numbers are below the threshold
+    return clampedValue * DICE.BASE_MULTIPLIER;
+  }
 };
 
 export const rollDiceValue = () => {
@@ -54,27 +49,26 @@ export const rollDiceValue = () => {
 
 /**
  * Calculate win chance percentage based on roll value and direction
+ * Simple linear calculation: winChance = 100 - value
  * @param {number} value - The threshold value (2 - 98)
  * @param {string} direction - "over" or "under"
  * @returns {number} Win chance as a percentage
+ * 
+ * Examples:
+ * - value = 2 → winChance = 98%
+ * - value = 50 → winChance = 50%
+ * - value = 98 → winChance = 2%
  */
 export const calculateWinChance = (value, direction) => {
-  const maxValue = DICE_LIMITS.MAX_THRESHOLD;
-  const minValue = DICE_LIMITS.MIN_THRESHOLD;
-  const clampedValue = clamp(value, minValue, maxValue);
-  const totalRange = maxValue - minValue + 1; // Total possible outcomes (97)
+  const clampedValue = clamp(value, DICE_LIMITS.MIN_THRESHOLD, DICE_LIMITS.MAX_THRESHOLD);
   
-  // Calculate win chance as percentage
+  // Simple linear calculation: 100 - value
+  // For "over": lower value = higher win chance
+  // For "under": higher value = higher win chance
   if (direction === "over") {
-    // For "over", win if result > value
-    // Range is from (value + 1) to maxValue
-    const winningOutcomes = maxValue - clampedValue;
-    return (winningOutcomes / totalRange) * 100;
+    return 100 - clampedValue;
   } else {
-    // For "under", win if result < value
-    // Range is from minValue to (value - 1)
-    const winningOutcomes = clampedValue - minValue;
-    return (winningOutcomes / totalRange) * 100;
+    return clampedValue;
   }
 };
 
@@ -99,7 +93,7 @@ export const calculateDiceRewardMultiplier = (higherThan) => {
  */
 export const calculateProfitOnWin = (betAmount, higherThan) => {
   const multiplier = calculateDiceRewardMultiplier(higherThan);
-  return betAmount * multiplier;
+  return (betAmount * multiplier).toFixed(2);
 };
 
 /**

@@ -11,6 +11,8 @@ import { TOWER_GAME_STATE_CONFIG } from "./constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import { TOAST_CONFIG } from "../../../../constants/constants";
+import { useAppSelector } from "../../../../store/hooks";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -86,7 +88,7 @@ const createId = () => {
 
 const Tower = () => {
     const { socket } = useSocket();
-
+    const { isLoggedIn } = useAppSelector((state) => state.ui);
     const [balance, setBalance] = useState(STARTING_BALANCE);
     const [betAmount, setBetAmount] = useState(DEFAULT_BET);
     const [difficulty, setDifficulty] = useState(DIFFICULTY.NORMAL);
@@ -183,8 +185,12 @@ const Tower = () => {
 
     // Handle manual game start
     const handleManualBet = useCallback(() => {
+        if (!isLoggedIn) {
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+            return false;
+        }
         if (!socket) {
-            toast.error("Socket connection not available");
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
             return false;
         }
 
@@ -241,7 +247,7 @@ const Tower = () => {
                             return r;
                         }
                     }
-                    return null;
+                    return -1;
                 };
 
                 // If clicking same cell, deselect it
@@ -348,13 +354,18 @@ const Tower = () => {
 
     // Start auto betting
     const startAutoBet = useCallback(() => {
+        if (!isLoggedIn) {
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+            return false;
+        }
+
         if (isAutoModeActiveRef.current) {
             stopAutoBet();
             return;
         }
 
         if (!socket) {
-            toast.error("Socket connection not available");
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
             return;
         }
 
@@ -392,7 +403,7 @@ const Tower = () => {
         const autoGameData = {
             bet: betAmount,
             difficulty,
-            rounds: autoBetCount === 0 ? 999999 : autoBetCount,
+            rounds: autoBetCount,
             onWinAction,
             onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
             onLossAction,
@@ -504,13 +515,14 @@ const Tower = () => {
                     }
 
                     setGamePhase(GamePhase.RESULT);
-                    setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
 
-                    if (didWin) {
+                    if (didWin && isAutoBetting) {
                         setResultVisible(true);
+                        setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
+
                     }
 
-                    if (didWin) {
+                    if (didWin && isAutoBetting) {
                         setProfitA((prev) => prev + (rewardAmount - betToDeduct));
                     } else {
                         setLossA((prev) => prev + betToDeduct);
@@ -518,11 +530,15 @@ const Tower = () => {
 
                     // Tell backend this auto round's animations are complete
                     if (socket && currentAutoGameIdRef.current) {
+
                         socket.emit(
                             SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_ROUND_COMPLETE,
                             { autoGameId: currentAutoGameIdRef.current },
                             (response) => {
+                                setResultVisible(false);
+                                setGameResult(null);
                                 if (!response?.status) {
+
                                     console.warn("autoGameRoundComplete failed", response);
                                 }
                             }
@@ -553,7 +569,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_UPDATED, handleAutoGameUpdate);
         };
-    }, [socket, stopAutoBet, betAmount]);
+    }, [socket, stopAutoBet, betAmount, isAutoBetting]);
 
     // Listen for game finished event (manual mode)
     useEffect(() => {
@@ -606,11 +622,11 @@ const Tower = () => {
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier });
                     setResultVisible(true);
-                    toast.success(`You won! ${rewardAmount.toFixed(2)}`);
+
                 } else {
                     setGamePhase(GamePhase.RESULT);
                     setGameResult({ won: false, amount: 0, multiplier: rewardMultiplier });
-                    toast.error("You hit a skull!");
+
                 }
             }, 500);
         };
@@ -639,28 +655,28 @@ const Tower = () => {
     }, [initializeGrid]);
 
     // Update grid to show auto selections
-    useEffect(() => {
-        if (activeTab === "auto" && !isAutoBetting) {
-            setGrid(prevGrid => {
-                const newGrid = [...prevGrid];
-                for (let row = 0; row < MAX_ROWS; row++) {
-                    for (let col = 0; col < newGrid[row].length; col++) {
-                        // Mark as selected if it's in autoSelectedCells
-                        const isSelected = autoSelectedCells[row] === col;
-                        if (newGrid[row][col].selected !== isSelected) {
-                            newGrid[row][col] = {
-                                ...newGrid[row][col],
-                                selected: isSelected,
-                                revealed: isSelected, // Show as revealed/selected
-                                hasSkull: false // Reset skull state for path planning
-                            };
-                        }
-                    }
-                }
-                return newGrid;
-            });
-        }
-    }, [activeTab, autoSelectedCells, isAutoBetting]);
+    // useEffect(() => {
+    //     if (activeTab === "auto" && !isAutoBetting) {
+    //         // setGrid(prevGrid => {
+    //         //     const newGrid = [...prevGrid];
+    //         //     for (let row = 0; row < MAX_ROWS; row++) {
+    //         //         for (let col = 0; col < newGrid[row].length; col++) {
+    //         //             // Mark as selected if it's in autoSelectedCells
+    //         //             const isSelected = autoSelectedCells[row] === col;
+    //         //             if (newGrid[row][col].selected !== isSelected) {
+    //         //                 newGrid[row][col] = {
+    //         //                     ...newGrid[row][col],
+    //         //                     selected: isSelected,
+    //         //                     revealed: isSelected, // Show as revealed/selected
+    //         //                     hasSkull: false // Reset skull state for path planning
+    //         //                 };
+    //         //             }
+    //         //         }
+    //         //     }
+    //         //     return newGrid;
+    //         // });
+    //     }
+    // }, [activeTab, autoSelectedCells, isAutoBetting]);
 
     useEffect(() => {
         // Reset game when switching between manual and auto modes
@@ -792,7 +808,7 @@ const Tower = () => {
                     maxWin={TOWER_GAME_STATE_CONFIG.maxWin}
                     maxWinUser={TOWER_GAME_STATE_CONFIG.maxWinUser}
                     gameIcon={TOWER_GAME_STATE_CONFIG.gameIcon}
-                   
+
                     data={TOWER_GAME_STATE_CONFIG.data}
                     description={TOWER_GAME_STATE_CONFIG.description}
                 />

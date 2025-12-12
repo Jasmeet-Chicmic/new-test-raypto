@@ -2,15 +2,26 @@ import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { StyledFilterButtonGroup } from "./styles";
 
-const FilterButtonGroup = ({ options, onOptionChange }) => {
-  const [activeOption, setActiveOption] = useState(options[0]);
+const FilterButtonGroup = ({ options, onOptionChange, activeOption: controlledActiveOption }) => {
+  // Use controlled activeOption if provided, otherwise use internal state
+  const [internalActiveOption, setInternalActiveOption] = useState(options[0]);
+  const activeOption = controlledActiveOption !== undefined ? controlledActiveOption : internalActiveOption;
 
   useEffect(() => {
-    onOptionChange(activeOption); // Trigger option change when activeOption changes
-  }, [activeOption, onOptionChange]);
+    // Only trigger callback if we're using internal state
+    if (controlledActiveOption === undefined) {
+      onOptionChange(internalActiveOption);
+    }
+  }, [internalActiveOption, onOptionChange, controlledActiveOption]);
 
   const handleOptionChange = (option) => {
-    setActiveOption(option);
+    if (controlledActiveOption !== undefined) {
+      // Controlled mode: just call the callback
+      onOptionChange(option);
+    } else {
+      // Uncontrolled mode: update internal state
+      setInternalActiveOption(option);
+    }
   };
 
   return (
@@ -35,6 +46,7 @@ FilterButtonGroup.propTypes = {
   activeClass: PropTypes.string.isRequired,
   inactiveClass: PropTypes.string.isRequired,
   onOptionChange: PropTypes.func.isRequired, // Callback for option change
+  activeOption: PropTypes.string, // Optional controlled active option
 };
 
 export default FilterButtonGroup;

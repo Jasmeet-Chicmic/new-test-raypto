@@ -176,7 +176,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     },
     {
       refetchOnMountOrArgChange: true,
-      skip: !selectedCountry?._id && isChatBox,
+      skip: !selectedCountry?._id && !isChatBox,
     }
   );
 
