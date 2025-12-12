@@ -1302,6 +1302,7 @@ body:has(.emoji-popover) #tidio-chat {
 
 .slider-wrapper.mainbanner.desktop-slider .swiper {
   padding-bottom: 40px;
+  border-radius: 30px;
 }
 
 .gamepad-btn:hover,
@@ -2301,17 +2302,23 @@ body:has(.emoji-popover) #tidio-chat {
   border-radius: 0px !important;
   background: none;
   width: calc(100% - 120px);
-  color: #97b588;
+  /* color: #97b588; */
+  color: #ffffff;
 }
 
 .bet-custom-input input[type="number"] {
   min-height: 42px;
   border-radius: 0px !important;
   background: none;
-  /* width: calc(100% - 140px); */
   font-size: 14px;
   font-weight: 600;
-  color: #97b588;
+  color: #ffffff;
+  /* width: calc(100% - 140px); */
+  /* color: #97b588; */
+}
+
+.bet-custom-input input[type="number"]::placeholder {
+  color: #ffffff;
 }
 
 .bet-custom-input input[type="number"]:disabled,
@@ -2576,12 +2583,31 @@ input[type="number"]::-webkit-outer-spin-button {
   backdrop-filter: blur(5px);
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid;
+  position: relative;
+  border-radius: 16px;
+  box-shadow: 0px 0px 20px 0px #41FF0066;
+  /* border: 2px solid;
   border-image-slice: 1;
   border-image-repeat: repeat;
   border-image-source: radial-gradient(100.18% 100.18% at 50% -0.18%,
       #fbff00 0%,
+      #42ff00 100%); */
+}
+.cashout::before{
+  background: radial-gradient(100.18% 100.18% at 50% -0.18%,
+      #fbff00 0%,
       #42ff00 100%);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
 }
 
 .mine {
@@ -3127,7 +3153,7 @@ input[type="number"]::-webkit-outer-spin-button {
     align-items: center;
 }
 table tbody tr::after {
-    background: rgba(0,0,0,0.3);
+    background: rgba(0,0,0,0.8);
     border-radius: 2px;
     content: "";
     position: absolute;
@@ -3137,10 +3163,14 @@ table tbody tr::after {
     left: 0px;
     z-index: -1;
     top: 0px;
+    
 }
-
+/* .table-bx.raypto-original-table td {
+    padding: 5px;
+} */
 table tbody tr td {
     padding: 10px;
+    max-height: 45px;
 }
 
 .tablecol-value, .tablecol-value:first-child {
@@ -3205,4 +3235,8 @@ table tbody tr td.player{
     align-items: center;
     justify-content: center;
     display: flex;
+}
+.table-bx.raypto-original-table .leaderboard-in {
+    padding-block-start: 20px;
+    padding-block-end: 30px;
 }

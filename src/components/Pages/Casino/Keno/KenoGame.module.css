@@ -312,7 +312,7 @@
 .payoutCard {
   background: rgba(22, 21, 23, 0.5);
   border-radius: 5.2573px;
-  padding: 8px 0;
+  padding: 8px;
   text-align: center;
   flex: 1;
   display: flex;

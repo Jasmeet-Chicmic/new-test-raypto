@@ -140,17 +140,11 @@ const RankBadge = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: ${(props) => {
-    if (props.$rank === 1) return "rgba(122, 199, 83, 0.5)";
-    if (props.$rank === 2) return "rgba(122, 199, 83, 0.5)";
-    if (props.$rank === 3) return "rgba(122, 199, 83, 0.5)";
-    return "rgba(122, 199, 83, 0.5)";
-  }};
+  // width: 32px;
+  // height: 32px;
   border-radius: 6px;
   font-weight: 600;
-  color: ${(props) => (props.$rank <= 3 ? "#ffffff" : "#ffffff")};
+  color: ${(props) => (props.$rank <= 3 ? "#96B487" : "#96B487")};
   font-size: 14px;
 `;
 
@@ -372,13 +366,15 @@ const GameStatsAccordion = ({
 
     return (
       // <TableContainer className="table-bx">
-        <CustomTable
-          columns={columns}
-          data={currentData}
-          rowKey={(row, index) => `${activeTab}-${index}`}
-          noDataText="No data available"
-          enableScrollAnimation={false}
-        />
+        <div className="table-bx raypto-original-table">
+          <CustomTable
+            columns={columns}
+            data={currentData}
+            rowKey={(row, index) => `${activeTab}-${index}`}
+            noDataText="No data available"
+            enableScrollAnimation={false}
+          />
+        </div>
       // </TableContainer>
     );
   };
