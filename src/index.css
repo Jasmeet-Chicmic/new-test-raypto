@@ -797,7 +797,7 @@ html {
 
 .leaderboard-lists thead {
   background: #243229 !important;
-  position: sticky;
+  position: sticky !important;
   top: 0;
   z-index: 99;
 }
@@ -3214,16 +3214,16 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 table tbody tr::after {
-    background: rgba(0,0,0,0.3);
-    border-radius: 2px;
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 5px;
-    left: 0px;
-    z-index: -1;
-    top: 0px;
+      /* background: rgba(0,0,0,0.3);
+      border-radius: 2px;
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      left: 0px;
+      z-index: -1;
+      top: 0px; */
     
 }
 
@@ -3248,6 +3248,14 @@ table tbody tr td:first-child {
 table tbody tr {
   position: relative;
   width: 100%;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.4);
+}
+table tbody tr td:first-child{
+  border-radius: 5px 0 0 5px;
+}
+table tbody tr td:last-child{
+  border-radius: 0 5px 5px 0;
 }
 
 .table-value .tablecol-value {

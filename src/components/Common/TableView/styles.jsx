@@ -191,6 +191,7 @@ export const StyleTableView = styled.div`
     font-size: 12px;
     font-weight: 700;
     font-style: normal;
+    height:40px;
 
     &:first-of-type {
       padding-left: 15px;
