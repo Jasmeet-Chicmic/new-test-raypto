@@ -223,10 +223,7 @@ const Limbo = () => {
       return false;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return false;
-    }
+   
 
     if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
       toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
@@ -306,10 +303,7 @@ const Limbo = () => {
       return;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return;
-    }
+    
 
     if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
       toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
@@ -574,7 +568,7 @@ const Limbo = () => {
         betPanelClassName="limbo-bet-box"
         gameAreaClassName="limbo-gameplay"
       />
-      <div className="max-w-[1200px] relative -z-0">
+      <div className="max-w-[1200px] custom-container w-full relative -z-0">
         <GameStatsAccordion
           gameName={LIMBO_GAME_STATE_CONFIG.gameName}
           gameSubtitle={LIMBO_GAME_STATE_CONFIG.gameSubtitle}

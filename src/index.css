@@ -1637,6 +1637,10 @@ body:has(.emoji-popover) #tidio-chat {
 .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn {
   margin: 0;
 }
+.fullscreen-mode{
+  max-width: 85vw;
+  margin: auto;
+}
 
 /* Slider Ends */
 
@@ -1660,7 +1664,9 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 @media screen and (max-width: 1440.98px) {
-
+  .fullscreen-mode{ 
+    max-width: 85vw;
+  }
   .chat-box-open.sidebar-open .custom-container,
   body:has(.chat-box-open.sidebar-open .custom-container) .custom-container {
     max-width: 90%;
@@ -1674,7 +1680,7 @@ body:has(.emoji-popover) #tidio-chat {
 @media screen and (max-width: 1280.98px) {
   /* .desktop-slider{
     aspect-ratio: 1280 / 500;
-  } */
+  } */ 
 
   .timerbx {
     transform: scale(0.8);
@@ -1683,6 +1689,9 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 @media screen and (max-width: 1024.98px) {
+  .fullscreen-mode {
+      max-width: 100vw;
+  }
   .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
     top: 40%;
     position: absolute;
@@ -2882,6 +2891,10 @@ input[type="number"]::-webkit-outer-spin-button {
   .sidebar-container {
     z-index: 12;
   }
+  .fullscreen-mode{
+    max-width: 90vw;
+    margin: auto;
+  }
 }
 
 .minestar {
@@ -3302,6 +3315,49 @@ table tbody tr td.player {
 .page-title{
   font-size: 1.5rem;
   font-weight: 600;
+}
+.normal-mode { 
+  max-width: 1110px;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+.game-volume {
+  appearance: none;
+  -webkit-appearance: none; 
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #46DC1A 0%, #E25100 100%);
+  border-radius: 7.75202px;
+  outline: none;
+  margin: 0;
+}
+
+.game-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+  border-radius: 50px;
+}
+
+.game-volume:disabled::-webkit-slider-thumb {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.game-volume::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: #e3f8d6;
+  cursor: pointer;
 }
 .slider-section .leaderboard-home{
   margin-top: 30px;

@@ -9,7 +9,7 @@ import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS } from "../../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -320,6 +320,7 @@ const KenoBetPanel = ({
           label="Bet Amount"
           currency={currency}
           onCurrencyChange={onCurrencyChange}
+          gameType={GAME_TYPES.KENO}
         />
       </div>
 
@@ -379,6 +380,7 @@ const KenoBetPanel = ({
             label="Bet Amount"
             currency={currency}
             onCurrencyChange={onCurrencyChange}
+            gameType={GAME_TYPES.KENO}
           />
         </div>
 

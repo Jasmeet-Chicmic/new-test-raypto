@@ -6,7 +6,7 @@ import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/compone
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS } from "../../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
 
 const CoinIcon = () => (
   <svg className="coin-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
@@ -225,6 +225,7 @@ const LimboBetPanel = ({
           label="Bet Amount"
           currency={currency}
           onCurrencyChange={onCurrencyChange}
+          gameType={GAME_TYPES.LIMBO}
         />
       </div>
 
@@ -239,7 +240,7 @@ const LimboBetPanel = ({
             <div className="profit-display w-full bg-transparent border-none outline-none flex items-center gap-2">
               <CoinIcon />
               <span className="profit-value !text-[#97B588]">
-                {profitOnWin.toFixed(12)}
+                {profitOnWin.toFixed(2)}
               </span>
             </div>
           </div>
@@ -266,6 +267,7 @@ const LimboBetPanel = ({
             label="Bet Amount"
             currency={currency}
             onCurrencyChange={onCurrencyChange}
+            gameType={GAME_TYPES.LIMBO}
           />
         </div>
 

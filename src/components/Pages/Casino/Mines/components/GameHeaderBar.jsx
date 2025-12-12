@@ -3,6 +3,8 @@ import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
 import { Tooltip } from "react-tooltip";
+import { useAppDispatch, useAppSelector } from "../../../../../store/hooks";
+import { toggleMaxBet, toggleAnimations, selectGameSettings, setVolume } from "../../../../../store/slices/gameSettingsSlice";
 
 const StyledGameHeaderBar = styled.div`
   // width: 100%;
@@ -182,7 +184,7 @@ border-top: none;
     font-size: 14px;
     font-weight: 500;
 
-    &:hover {
+    &:hover, &.active {
       background: rgba(122, 199, 83, 0.1);
       color: #7AC753;
     }
@@ -220,7 +222,14 @@ const GameHeaderBar = ({
   onMaxBetClick,
   onGameInfoClick,
   onHotkeysClick,
+  gameType, // Game type ID from GAME_TYPES constant
 }) => {
+  const dispatch = useAppDispatch();
+  // Get settings for this specific game type
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
+  const { isMaxBetEnabled, isAnimationsEnabled } = gameSettings;
+  // Get global volume setting
+  const volume = useAppSelector((state) => state.gameSettings.volume);
   const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef(null);
@@ -250,11 +259,21 @@ const GameHeaderBar = ({
   };
 
   const handleOptionClick = (callback, optionName) => {
-    console.log(`${optionName} clicked`);
-    if (callback) {
+    if (optionName === 'Max Bet') {
+      // Toggle max bet in Redux for this game type
+      dispatch(toggleMaxBet(gameType));
+    } else if (optionName === 'Animations') {
+      // Toggle animations in Redux for this game type
+      dispatch(toggleAnimations(gameType));
+    } else if (callback) {
       callback();
     }
     setIsSettingsOpen(false);
+  };
+
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    dispatch(setVolume(newVolume));
   };
 
   return (
@@ -324,6 +343,41 @@ const GameHeaderBar = ({
           {/* Settings Dropdown */}
           {isSettingsOpen && (
             <SettingsDropdown>
+              <div className="settings-option">
+                {/* Volume Slider */}
+                <div className="volume-control flex items-center justify-between gap-2 " >
+                  <div className="volume-header flex items-center gap-2 justify-between">
+                    <div className="flex items-center gap-2">
+                      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style={{ color: '#7AC753' }}>
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                      </svg>
+
+                    </div>
+
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={volume}
+                    onChange={handleVolumeChange}
+                    className="game-volume"
+                    style={{
+                      width: '100%',
+                      height: '6px',
+                      borderRadius: '3px',
+                      background: `linear-gradient(to right, #7AC753 0%, #7AC753 ${volume * 100}%,
+                      rgba(122, 199, 83, 0.2) ${volume * 100}%, rgba(122, 199, 83, 0.2) 100%)`,
+                      outline: 'none',
+                      cursor: 'pointer',
+                      WebkitAppearance: 'none',
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                  />
+                </div>
+              </div>
+
               <div
                 className="settings-option"
                 onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
@@ -337,7 +391,7 @@ const GameHeaderBar = ({
               </div>
 
               <div
-                className="settings-option"
+                className={`settings-option ${isAnimationsEnabled ? 'active' : ''}`}
                 onClick={() => handleOptionClick(onAnimationsClick, 'Animations')}
               >
                 <div className="option-icon">
@@ -346,10 +400,11 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Animations</span>
+                
               </div>
 
               <div
-                className="settings-option"
+                className={`settings-option ${isMaxBetEnabled ? 'active' : ''}`}
                 onClick={() => handleOptionClick(onMaxBetClick, 'Max Bet')}
               >
                 <div className="option-icon">
@@ -359,6 +414,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Max Bet</span>
+                
               </div>
 
               <div
@@ -374,18 +430,8 @@ const GameHeaderBar = ({
                 <span className="option-label">Game Info</span>
               </div>
 
-              <div
-                className="settings-option"
-                onClick={() => handleOptionClick(onHotkeysClick, 'Hotkeys')}
-              >
-                <div className="option-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M10 16h4" />
-                  </svg>
-                </div>
-                <span className="option-label">Hotkeys</span>
-              </div>
+
+
             </SettingsDropdown>
           )}
         </div>

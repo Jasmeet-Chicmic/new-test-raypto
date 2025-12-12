@@ -3,7 +3,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
 import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
-
+import { useAppSelector } from "../../../store/hooks";
+import { selectGameSettings } from "../../../store/slices/gameSettingsSlice";
+const MAX_FALLBACK_VALUE = 1000;
 const AmountInput = ({
   onChange,
   disabled,
@@ -13,7 +15,16 @@ const AmountInput = ({
   amount,
   currency: controlledCurrency,
   onCurrencyChange,
+  maxValue = 0,
+  gameType, // Game type ID from GAME_TYPES constant
 }) => {
+  // Read max bet enabled state from Redux for this specific game
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
+  const { isMaxBetEnabled } = gameSettings;
+
+  // Read wallet details from Redux to get balance for current currency
+  const walletDetails = useAppSelector((state) => state.wallet.walletDetails);
+
   const isCurrencyControlled = typeof controlledCurrency === "string" && controlledCurrency.length > 0;
   const [internalCurrency, setInternalCurrency] = useState(controlledCurrency || "BTC");
   const [inputValue, setInputValue] = useState(value.toString());
@@ -50,6 +61,29 @@ const AmountInput = ({
     }
   };
 
+  const handleMaxClick = () => {
+    if (disabled) return;
+
+    // Get current currency value (numeric ID)
+    const currencyId = isCurrencyControlled ? controlledCurrency : internalCurrency;
+
+    // Get balance for this currency from wallet details
+    const currencyBalance = walletDetails[currencyId]?.totalBalance || 0;
+
+    // Use the minimum of: user's balance, provided maxValue, or fallback
+    let valueToSet = 0;
+
+    if (maxValue > 0) {
+      // If maxValue is provided, use minimum of maxValue and balance
+      valueToSet = Math.min(maxValue, currencyBalance);
+    } else {
+      // If no maxValue, just use balance (or fallback if no balance)
+      valueToSet = currencyBalance 
+    }
+
+    onChange(valueToSet);
+  };
+
   return (
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
@@ -58,7 +92,16 @@ const AmountInput = ({
             {label || "Bet Amount"}
           </p>
           {/* <div className="text-ms font-bold text-[15px] leading-[18px] flex items-center text-white">${amount || 0}</div> */}
-          <div className="bet-badge-bg">Max</div>
+          {isMaxBetEnabled && (
+            <button
+              type="button"
+              onClick={handleMaxClick}
+
+              className="bet-badge-bg cursor-pointer hover:opacity-80 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Max
+            </button>
+          )}
         </div>
 
         <div className={`flex bg-input_bg w-100 text-[#161517]/50 shadow-input ${className || ""}`}>
@@ -105,4 +148,3 @@ const AmountInput = ({
 };
 
 export default AmountInput;
-

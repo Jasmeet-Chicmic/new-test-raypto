@@ -2,11 +2,14 @@ import React from "react";
 import { MINE_OBJECT } from "../constants";
 import { BombSvg, ExpolitionBombSvg, JewlSvg } from "../svgs";
 import IMAGES from "../../../../../assets/images";
+import { useAppSelector } from "../../../../../store/hooks";
+import { selectGameSettings } from "../../../../../store/slices/gameSettingsSlice";
 
 const buttonBaseClass =
   "w-full h-full rounded-lg aspect-square transition-all duration-200 flex items-center justify-center focus:outline-none";
 
-const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing }) => {
+const MineButton = ({ point, mine, isAuto, onClick, revealType, isRevealing, gameType }) => {
+   const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
   const handleClick = () => {
 
     onClick(point);
