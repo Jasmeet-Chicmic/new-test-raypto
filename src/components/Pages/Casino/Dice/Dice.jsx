@@ -16,7 +16,8 @@ import useSocket from "../../../../context/SocketContext";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { DICE_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
+import GameInfoModal from "../../../Common/GameInfoModal";
 
 const STARTING_BALANCE = 1000;
 
@@ -89,6 +90,9 @@ const Dice = () => {
   const autoRoundsRef = useRef(0);
   const isAutoModeActiveRef = useRef(false);
   const currentAutoGameIdRef = useRef(null);
+
+  // Game Info Modal state
+  const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
   const multiplier = useMemo(() => {
     const predictedRange = direction === "over" ? "greater" : "less";
@@ -528,7 +532,17 @@ const Dice = () => {
               </div>
             </div>
           </div>
-          <GameHeaderBar fairnessContent={diceFairnessContent} />
+          <GameHeaderBar
+            fairnessContent={diceFairnessContent}
+            onGameInfoClick={() => setIsGameInfoOpen(true)}
+          />
+
+          {/* Game Info Modal */}
+          <GameInfoModal
+            isOpen={isGameInfoOpen}
+            onClose={() => setIsGameInfoOpen(false)}
+            gameType={GAME_TYPES.DICE}
+          />
         </div>
       </section>
       <div className="max-w-[1200px] relative -z-0">

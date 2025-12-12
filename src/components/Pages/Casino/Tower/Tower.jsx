@@ -11,8 +11,9 @@ import { TOWER_GAME_STATE_CONFIG } from "./constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
 import { useAppSelector } from "../../../../store/hooks";
+import GameInfoModal from "../../../Common/GameInfoModal";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -117,6 +118,9 @@ const Tower = () => {
     const autoRoundsRef = useRef(0);
     const isAutoModeActiveRef = useRef(false);
     const currentAutoGameIdRef = useRef(null);
+
+    // Game Info Modal state
+    const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
     // Currency icon for result modal
     const selectedCurrency = useMemo(
@@ -798,7 +802,16 @@ const Tower = () => {
                         </div>
                     </div>
                 </div>
-                <GameHeaderBar></GameHeaderBar>
+                <GameHeaderBar
+                    onGameInfoClick={() => setIsGameInfoOpen(true)}
+                />
+
+                {/* Game Info Modal */}
+                <GameInfoModal
+                    isOpen={isGameInfoOpen}
+                    onClose={() => setIsGameInfoOpen(false)}
+                    gameType={GAME_TYPES.DRAGON_TOWER}
+                />
             </section>
 
             <div className="max-w-[1200px] relative -z-0">

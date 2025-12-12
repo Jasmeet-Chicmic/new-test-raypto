@@ -38,12 +38,13 @@ import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/hel
 import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
-import { GAME_STRINGS } from "../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES } from "../../../constants/constants";
 import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
 import GameStatsAccordion from "../../Common/GameStatsAccordion";
 import { useAppSelector } from "../../../store/hooks";
+import GameInfoModal from "../../Common/GameInfoModal";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -637,11 +638,11 @@ const MinesGame = () => {
           if (Array.isArray(response) && response.length > 0) {
             const error = response[0];
             if (error.status === false || error.statusCode === 400) {
-             
+
               return;
             }
           } else if (response && (response.status === false || response.statusCode === 400)) {
-            
+
             return;
           }
 
@@ -1203,10 +1204,16 @@ const MinesGame = () => {
     }
   }, [autoAreas.length]);
 
+  // Game Info Modal state
+  const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
+
   // Game header bar handlers
   const handleInfoClick = () => {
-    console.log("Info clicked");
-    // TODO: Show game info modal
+    setIsGameInfoOpen(true);
+  };
+
+  const handleGameInfoClick = () => {
+    setIsGameInfoOpen(true);
   };
 
   const handleFullscreenClick = () => {
@@ -1586,7 +1593,15 @@ const MinesGame = () => {
           onFullscreenClick={handleFullscreenClick}
           onStatsClick={handleStatsClick}
           onSettingsClick={handleSettingsClick}
+          onGameInfoClick={handleGameInfoClick}
           fairnessContent={minesFairnessContent}
+        />
+
+        {/* Game Info Modal */}
+        <GameInfoModal
+          isOpen={isGameInfoOpen}
+          onClose={() => setIsGameInfoOpen(false)}
+          gameType={GAME_TYPES.MINES}
         />
 
 

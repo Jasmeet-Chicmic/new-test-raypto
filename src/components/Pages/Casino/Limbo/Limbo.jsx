@@ -10,8 +10,9 @@ import { limboFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
 import useGameSound from "../../../../hooks/useGameSound";
+import GameInfoModal from "../../../Common/GameInfoModal";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
@@ -120,6 +121,9 @@ const Limbo = () => {
   const isAutoModeActiveRef = useRef(false);
   const currentAutoGameIdRef = useRef(null);
   const isUpdatingFromWinChanceRef = useRef(false);
+
+  // Game Info Modal state
+  const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
   const winChance = useMemo(() => {
     if (isUpdatingFromWinChanceRef.current) {
@@ -319,7 +323,7 @@ const Limbo = () => {
     const autoGameData = {
       bet: betAmount,
       higherThan: targetMultiplier,
-      rounds:  autoBetCount,
+      rounds: autoBetCount,
       onWinAction,
       onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
       onLossAction,
@@ -568,7 +572,17 @@ const Limbo = () => {
             </div>
           </div>
         </div>
-        <GameHeaderBar fairnessContent={limboFairnessContent} />
+        <GameHeaderBar
+          fairnessContent={limboFairnessContent}
+          onGameInfoClick={() => setIsGameInfoOpen(true)}
+        />
+
+        {/* Game Info Modal */}
+        <GameInfoModal
+          isOpen={isGameInfoOpen}
+          onClose={() => setIsGameInfoOpen(false)}
+          gameType={GAME_TYPES.LIMBO}
+        />
       </section>
       <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
@@ -577,7 +591,7 @@ const Limbo = () => {
           maxWin={LIMBO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={LIMBO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={LIMBO_GAME_STATE_CONFIG.gameIcon}
-          
+
           data={LIMBO_GAME_STATE_CONFIG.data}
           description={LIMBO_GAME_STATE_CONFIG.description}
         />

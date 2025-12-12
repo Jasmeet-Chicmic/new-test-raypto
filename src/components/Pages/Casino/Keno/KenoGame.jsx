@@ -13,10 +13,11 @@ import { kenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import IMAGES from "../../../../assets/images";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
+import GameInfoModal from "../../../Common/GameInfoModal";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -111,6 +112,9 @@ const KenoGame = () => {
   const [showResultModal, setShowResultModal] = useState(false);
   const [gameResultData, setGameResultData] = useState(null);
   const pendingResultRef = useRef(null); // Store pending result to show after animation
+
+  // Game Info Modal state
+  const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
   const drawIntervalRef = useRef(null);
   const awardIntervalRef = useRef(null);
@@ -760,10 +764,10 @@ const KenoGame = () => {
                         })}
                       </div>
                     </div>
-                       <div className="kero-sidebox">
+                    <div className="kero-sidebox">
                       {/* Drawn Numbers Display */}
                       <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
-                        <div  className={styles.drawnNumbersTrack}>
+                        <div className={styles.drawnNumbersTrack}>
                           <AnimatePresence initial={false}>
                             {drawnNumbers.map((num, index) => {
                               const isLatest = index === drawnNumbers.length - 1;
@@ -806,7 +810,7 @@ const KenoGame = () => {
                             })}
                           </AnimatePresence>
                           {/* Scroll anchor - scrollIntoView targets this element */}
-                       
+
                         </div>
                       </div>
                     </div>
@@ -860,7 +864,17 @@ const KenoGame = () => {
             </div>
           </div>
         </section >
-        <GameHeaderBar fairnessContent={kenoFairnessContent} />
+        <GameHeaderBar
+          fairnessContent={kenoFairnessContent}
+          onGameInfoClick={() => setIsGameInfoOpen(true)}
+        />
+
+        {/* Game Info Modal */}
+        <GameInfoModal
+          isOpen={isGameInfoOpen}
+          onClose={() => setIsGameInfoOpen(false)}
+          gameType={GAME_TYPES.KENO}
+        />
       </div>
       <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
@@ -869,7 +883,7 @@ const KenoGame = () => {
           maxWin={KENO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={KENO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={KENO_GAME_STATE_CONFIG.gameIcon}
-          
+
           data={KENO_GAME_STATE_CONFIG.data}
           description={KENO_GAME_STATE_CONFIG.description}
         />
