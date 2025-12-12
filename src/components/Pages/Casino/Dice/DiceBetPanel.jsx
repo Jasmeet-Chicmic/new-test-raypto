@@ -217,6 +217,8 @@ const DiceBetPanel = ({
             onChange={(value) => onBetAmountChange(Math.max(0, value))}
             disabled={disabled}
             label="Bet Amount"
+            currency={currency}
+            onCurrencyChange={onCurrencyChange}
           />
         </div>
 

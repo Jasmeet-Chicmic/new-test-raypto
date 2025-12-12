@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
+import { Tooltip } from "react-tooltip";
 
 const StyledGameHeaderBar = styled.div`
   // width: 100%;
@@ -257,28 +258,29 @@ const GameHeaderBar = ({
   };
 
   return (
-    <StyledGameHeaderBar className="game-headerbar mt-0">
-      {/* <div className="logo-section">
+    <>
+      <StyledGameHeaderBar className="game-headerbar mt-0">
+        {/* <div className="logo-section">
                 <img src={IMAGES.fullLogo} alt="logo"/>
             </div> */}
-      <div
-        className="fairness flex gap-2 py-2 px-3"
-        onClick={() => setIsFairnessModalOpen(true)}
-      >
-        <img src={IMAGES.MyBets} alt="logo" />
-        Fairness
-      </div>
+        <div
+          className="fairness flex gap-2 py-2 px-3"
+          onClick={() => setIsFairnessModalOpen(true)}
+        >
+          <img src={IMAGES.MyBets} alt="logo" />
+          Fairness
+        </div>
 
-      {/* Fairness Modal */}
-      <TabbedModal
-        isOpen={isFairnessModalOpen}
-        onClose={() => setIsFairnessModalOpen(false)}
-        tabs={fairnessContent || []}
-        className="fairness-modal"
-      />
+        {/* Fairness Modal */}
+        <TabbedModal
+          isOpen={isFairnessModalOpen}
+          onClose={() => setIsFairnessModalOpen(false)}
+          tabs={fairnessContent || []}
+          className="fairness-modal"
+        />
 
-      <div className="actions-section" ref={settingsRef}>
-        {/* <button
+        <div className="actions-section" ref={settingsRef}>
+          {/* <button
                     className="action-button"
                     onClick={onInfoClick}
                     title="Game Info"
@@ -287,105 +289,109 @@ const GameHeaderBar = ({
                     <img src={IMAGES.exclamationIcon} alt="info" />
                 </button> */}
 
-        <button
-          className="action-button"
-          onClick={onFullscreenClick}
-          title="Fullscreen"
-          aria-label="Toggle Fullscreen"
-        >
-          {/* Fullscreen Icon */}
-          <img src={IMAGES.Fullscreen} alt="fullscreen" />
-        </button>
+          <button
+            className="action-button"
+            onClick={onFullscreenClick}
+            aria-label="Toggle Fullscreen"
+            data-tooltip-id="game-header-tooltip"
+            data-tooltip-content="Fullscreen"
+          >
+            {/* Fullscreen Icon */}
+            <img src={IMAGES.Fullscreen} alt="fullscreen" />
+          </button>
 
-        {/* <button
+          {/* <button
                     className="action-button"
                     onClick={onStatsClick}
                     title="Statistics"
                     aria-label="View Statistics"
                 > */}
-        {/* Stats/Chart Icon */}
-        {/* <img src={IMAGES.Stat} alt="stats" /> */}
-        {/* </button> */}
+          {/* Stats/Chart Icon */}
+          {/* <img src={IMAGES.Stat} alt="stats" /> */}
+          {/* </button> */}
 
-        <button
-          className={`action-button ${isSettingsOpen ? 'active' : ''}`}
-          onClick={handleSettingsClick}
-          title="Settings"
-          aria-label="Settings"
-        >
-          {/* Settings Icon */}
-          <img src={IMAGES.Settings} alt="settings" />
-        </button>
+          <button
+            className={`action-button ${isSettingsOpen ? 'active' : ''}`}
+            onClick={handleSettingsClick}
+            aria-label="Settings"
+            data-tooltip-id="game-header-tooltip"
+            data-tooltip-content="Settings"
+          >
+            {/* Settings Icon */}
+            <img src={IMAGES.Settings} alt="settings" />
+          </button>
 
-        {/* Settings Dropdown */}
-        {isSettingsOpen && (
-          <SettingsDropdown>
-            <div
-              className="settings-option"
-              onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
-            >
-              <div className="option-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                </svg>
+          {/* Settings Dropdown */}
+          {isSettingsOpen && (
+            <SettingsDropdown>
+              <div
+                className="settings-option"
+                onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
+              >
+                <div className="option-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                </div>
+                <span className="option-label">Instant Bet</span>
               </div>
-              <span className="option-label">Instant Bet</span>
-            </div>
 
-            <div
-              className="settings-option"
-              onClick={() => handleOptionClick(onAnimationsClick, 'Animations')}
-            >
-              <div className="option-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
-                </svg>
+              <div
+                className="settings-option"
+                onClick={() => handleOptionClick(onAnimationsClick, 'Animations')}
+              >
+                <div className="option-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                  </svg>
+                </div>
+                <span className="option-label">Animations</span>
               </div>
-              <span className="option-label">Animations</span>
-            </div>
 
-            <div
-              className="settings-option"
-              onClick={() => handleOptionClick(onMaxBetClick, 'Max Bet')}
-            >
-              <div className="option-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 6v6l4 2" />
-                </svg>
+              <div
+                className="settings-option"
+                onClick={() => handleOptionClick(onMaxBetClick, 'Max Bet')}
+              >
+                <div className="option-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </div>
+                <span className="option-label">Max Bet</span>
               </div>
-              <span className="option-label">Max Bet</span>
-            </div>
 
-            <div
-              className="settings-option"
-              onClick={() => handleOptionClick(onGameInfoClick, 'Game Info')}
-            >
-              <div className="option-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M9 9h6M9 13h6M9 17h4" />
-                </svg>
+              <div
+                className="settings-option"
+                onClick={() => handleOptionClick(onGameInfoClick, 'Game Info')}
+              >
+                <div className="option-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M9 9h6M9 13h6M9 17h4" />
+                  </svg>
+                </div>
+                <span className="option-label">Game Info</span>
               </div>
-              <span className="option-label">Game Info</span>
-            </div>
 
-            <div
-              className="settings-option"
-              onClick={() => handleOptionClick(onHotkeysClick, 'Hotkeys')}
-            >
-              <div className="option-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M10 16h4" />
-                </svg>
+              <div
+                className="settings-option"
+                onClick={() => handleOptionClick(onHotkeysClick, 'Hotkeys')}
+              >
+                <div className="option-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M10 16h4" />
+                  </svg>
+                </div>
+                <span className="option-label">Hotkeys</span>
               </div>
-              <span className="option-label">Hotkeys</span>
-            </div>
-          </SettingsDropdown>
-        )}
-      </div>
-    </StyledGameHeaderBar>
+            </SettingsDropdown>
+          )}
+        </div>
+      </StyledGameHeaderBar>
+      <Tooltip id="game-header-tooltip" place="top" />
+    </>
   );
 };
 

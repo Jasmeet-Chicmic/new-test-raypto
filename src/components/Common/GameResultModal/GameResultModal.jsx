@@ -1,14 +1,22 @@
 import React from "react";
 import { formatCompactNumber } from "../../../utils/formatters";
+import IMAGES from "../../../assets/images";
+import { CURRENCY_INFO } from "../../../constants/constants";
 
 const GameResultModal = ({ visible, data }) => {
 
     if (!visible) return null;
 
-    const Icon = data?.icon || null;
     const multiplier = data?.multiplier || data?.odds || 0;
     const profit = data?.profit || data?.amount || 0;
-    const formattedProfit = formatCompactNumber(profit,2);
+    const formattedProfit = formatCompactNumber(profit, 2);
+
+    // Get currency icon from currency value (if provided), otherwise use passed icon
+    let currencyIcon = data?.icon;
+    if (data?.currency && CURRENCY_INFO[data.currency]) {
+        const iconKey = CURRENCY_INFO[data.currency].iconKey;
+        currencyIcon = <img src={IMAGES[iconKey]} alt="" className="h-5 w-5" />;
+    }
 
     return (
         <div className="absolute left-0 top-0 w-full h-full m-auto z-50">
@@ -19,9 +27,9 @@ const GameResultModal = ({ visible, data }) => {
                             {multiplier.toFixed(2)}×
                         </div>
                         <div className="flex items-center gap-2 border-t-2 border-[#00e701]/30 pt-1">
-                            {Icon && (
+                            {currencyIcon && (
                                 <div className="flex items-center justify-center flex-shrink-0">
-                                    {Icon}
+                                    {currencyIcon}
                                 </div>
                             )}
                             <div className="text-[#00e701] font-bold whitespace-nowrap text-[1rem]">

@@ -69,7 +69,7 @@ const AmountInput = ({
                 value={inputValue}
                 disabled={disabled}
                 type="number"
-                icon={<CurrencyDropdown selectedValue={currentCurrency} onChange={handleCurrencyChange} />}
+                icon={<CurrencyDropdown selectedValue={currentCurrency} onChange={handleCurrencyChange} isDisabled={disabled} />}
               />
               <div className="flex relative multiple-bx flex-row gap-2">
                 <button

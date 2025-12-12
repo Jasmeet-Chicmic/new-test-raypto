@@ -6,17 +6,17 @@ import { PAYOUT_COLUMNS, PAYOUT_ROWS, calculateKenoRewardMultiplier, KENO_DIFFIC
 import clickSound from "@/assets/sounds/keno/click.wav";
 import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
-import GameHeaderBar from "../Mines/components/GameHeaderBar";
 import KenoBetPanel from "./KenoBetPanel";
 import useSocket from "../../../../context/SocketContext";
 import { kenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import IMAGES from "../../../../assets/images";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
+import GameLayout from "../../../Common/GameLayout";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -106,7 +106,7 @@ const KenoGame = () => {
   const [stopLossA, setStopLossA] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState("BTC");
+  const [currency, setCurrency] = useState(CURRENCY.BTC);
   const [autoGameId, setAutoGameId] = useState(null);
   const [showResultModal, setShowResultModal] = useState(false);
   const [gameResultData, setGameResultData] = useState(null);
@@ -291,7 +291,8 @@ const KenoGame = () => {
 
 
 
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -325,6 +326,7 @@ const KenoGame = () => {
 
     const autoGameData = {
       bet: betAmount,
+      currency: currency,
       difficulty: DIFFICULTY_MAP[difficulty],
       chosenNumbers: selectedNumbers,
       rounds: autoBetCount, // 0 for infinite
@@ -366,10 +368,12 @@ const KenoGame = () => {
     stopProfitA,
     stopLossA,
     stopAutoBet,
+    currency
   ]);
 
 
-  const startManualGame = useCallback(() => {
+  const startManualGame = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -400,6 +404,7 @@ const KenoGame = () => {
     // Emit manual keno start event
     const eventData = {
       bet: betAmount,
+      currency: currency,
       difficulty: DIFFICULTY_MAP[difficulty],
       chosenNumbers: selectedNumbers,
     };
@@ -459,6 +464,7 @@ const KenoGame = () => {
     updateMessage,
     playSound,
     awardCredit,
+    currency
   ]);
 
   const handlePayoutsToggle = useCallback(() => {
@@ -597,6 +603,7 @@ const KenoGame = () => {
           won: true,
           odds: rewardAmount,
           profit: rewardMultiplier,
+          currency: data.currency,
         };
       }
     };
@@ -685,183 +692,183 @@ const KenoGame = () => {
 
   return (
     <>
-      {/* Game Result Modal */}
-
-
-      <div className="kemo-game mines-wrapper rounded-[6px] my-8 w-full p-8 lg:p-0">
-
-        <section className="max-w-[400px] mx-auto md:max-w-none w-full justify-center game-area mb-8 md:mb-0 md:p-8">
-          {renderPayoutTable()}
-          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0">
-            <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
-              <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
-                <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings lg:h-full">
-                  <KenoBetPanel
-                    activeTab={activeTab}
-                    onTabChange={(tab) => {
-                      setActiveTab(tab);
-                      if (tab === "manual" && isAutoModeActiveRef.current) {
-                        stopAutoBet(); // Stop auto bet if switching to manual
-                      }
-                    }}
-                    betAmount={betAmount}
-                    onBetAmountChange={setBetAmount}
-                    difficulty={difficulty}
-                    onDifficultyChange={setDifficulty}
-                    onRandomPick={handleRandomPick}
-                    onClearTable={clearSelection}
-                    onBet={activeTab === "auto" ? (isAutoBetting ? stopAutoBet : startAutoBet) : startManualGame}
-                    disabled={isDrawing || isAutoBetting}
-                    maxWin={1000000}
-                    autoBetCount={autoBetCount}
-                    onAutoBetCountChange={setAutoBetCount}
-                    onWinP={onWinP}
-                    onOnWinPChange={setOnWinP}
-                    onLossP={onLossP}
-                    onOnLossPChange={setOnLossP}
-                    stopProfitA={stopProfitA}
-                    onStopProfitAChange={setStopProfitA}
-                    stopLossA={stopLossA}
-                    onStopLossAChange={setStopLossA}
-                    currency={currency}
-                    onCurrencyChange={setCurrency}
-                    isAutoBetting={isAutoBetting}
-                  />
-                </div>
-
-                <div className="dice-gameplay h-full flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
-                  {showResultModal && gameResultData && (
-                    <GameResultModal
-
-                      visible={showResultModal}
-                      data={{
-                        odds: gameResultData.odds,
-                        profit: gameResultData.profit,
-                        icon: <CurrencyIcon src={IMAGES.bitcoincurrency} className="h-5 w-5" />,
+      <GameLayout
+        fairnessContent={kenoFairnessContent}
+        gameType={GAME_TYPES.KENO}
+        wrapperClassName="kemo-game p-8 lg:p-0"
+        customLayout={
+          <>
+            {renderPayoutTable()}
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-8">
+              <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
+                <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
+                  <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings lg:h-full">
+                    <KenoBetPanel
+                      activeTab={activeTab}
+                      onTabChange={(tab) => {
+                        setActiveTab(tab);
+                        if (tab === "manual" && isAutoModeActiveRef.current) {
+                          stopAutoBet(); // Stop auto bet if switching to manual
+                        }
                       }}
+                      betAmount={betAmount}
+                      onBetAmountChange={setBetAmount}
+                      difficulty={difficulty}
+                      onDifficultyChange={setDifficulty}
+                      onRandomPick={handleRandomPick}
+                      onClearTable={clearSelection}
+                      onBet={activeTab === "auto" ? (isAutoBetting ? stopAutoBet : startAutoBet) : startManualGame}
+                      disabled={isDrawing || isAutoBetting}
+                      maxWin={1000000}
+                      autoBetCount={autoBetCount}
+                      onAutoBetCountChange={setAutoBetCount}
+                      onWinP={onWinP}
+                      onOnWinPChange={setOnWinP}
+                      onLossP={onLossP}
+                      onOnLossPChange={setOnLossP}
+                      stopProfitA={stopProfitA}
+                      onStopProfitAChange={setStopProfitA}
+                      stopLossA={stopLossA}
+                      onStopLossAChange={setStopLossA}
+                      currency={currency}
+                      onCurrencyChange={setCurrency}
+                      isAutoBetting={isAutoBetting}
                     />
-                  )}
-                  <div className="flex flex-col items-center justify-center lg:flex-row w-full gap-8 h-full">
-                    <div className="kero-game w-full">
-                      <div className={styles.kenoGrid}>
-                        {cells.map((cell) => {
-                          const isSelected = selectedNumbers.includes(cell.value);
-                          const isDrawn = drawnNumbers.includes(cell.value);
+                  </div>
 
-                          return (
-                            <div
-                              key={cell.value}
-                              className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
-                              onClick={() => handleCellClick(cell.value)}
-                            >
-                              <span className={`${styles.cellText} custom - celltext`}>{cell.value + 1}</span>
-                            </div>
-                          );
-                        })}
+                  <div className="dice-gameplay h-full flex flex-col items-start w-full playgame-container relative overflow-hidden lg:gap-8 lg:p-8 p-4 gap-4">
+                    {showResultModal && gameResultData && (
+                      <GameResultModal
+
+                        visible={showResultModal}
+                        data={{
+                          odds: gameResultData.odds,
+                          profit: gameResultData.profit,
+                          currency: gameResultData.currency,
+                        }}
+                      />
+                    )}
+                    <div className="flex flex-col items-center justify-center lg:flex-row w-full gap-8 h-full">
+                      <div className="kero-game w-full">
+                        <div className={styles.kenoGrid}>
+                          {cells.map((cell) => {
+                            const isSelected = selectedNumbers.includes(cell.value);
+                            const isDrawn = drawnNumbers.includes(cell.value);
+
+                            return (
+                              <div
+                                key={cell.value}
+                                className={`${styles.cell} ${styles.rectGroup} ${isSelected ? `${styles.selected} selected-cell` : ""} ${isDrawn ? `${styles.drawn} drawn-cell` : ""}`}
+                                onClick={() => handleCellClick(cell.value)}
+                              >
+                                <span className={`${styles.cellText} custom - celltext`}>{cell.value + 1}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                       <div className="kero-sidebox">
-                      {/* Drawn Numbers Display */}
-                      <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
-                        <div  className={styles.drawnNumbersTrack}>
-                          <AnimatePresence initial={false}>
-                            {drawnNumbers.map((num, index) => {
-                              const isLatest = index === drawnNumbers.length - 1;
-                              const isSelected = selectedNumbers.includes(num);
-                              return (
-                                <motion.div
-                                  key={`${num}-${index}`}
-                                  className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
-                                  initial={{
-                                    y: -280,
-                                    opacity: 0,
-                                  }}
-                                  animate={{
-                                    y: 0,
-                                    opacity: 1,
-                                  }}
-                                  exit={{
-                                    y: 50,
-                                    opacity: 0,
-                                    transition: { duration: 0.2 }
-                                  }}
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 150,
-                                    damping: 16,
-                                    mass: 0.7,
-                                  }}
-                                  layout
-                                  layoutTransition={{
-                                    type: "spring",
-                                    stiffness: 400,
-                                    damping: 30,
-                                  }}
-                                >
-                                  <div className="insidedrawnNumber drawn-inner">
-                                    {num + 1}
-                                  </div>
-                                </motion.div>
-                              );
-                            })}
-                          </AnimatePresence>
-                          {/* Scroll anchor - scrollIntoView targets this element */}
-                       
+                      <div className="kero-sidebox">
+                        {/* Drawn Numbers Display */}
+                        <div className={`${styles.drawnNumbersPanel} mainsidebox`}>
+                          <div className={styles.drawnNumbersTrack}>
+                            <AnimatePresence initial={false}>
+                              {drawnNumbers.map((num, index) => {
+                                const isLatest = index === drawnNumbers.length - 1;
+                                const isSelected = selectedNumbers.includes(num);
+                                return (
+                                  <motion.div
+                                    key={`${num}-${index}`}
+                                    className={`${styles.drawnNumber} drawnumber drawn-${index + 1} ${isLatest ? styles.latestNumber : ""} ${isSelected ? `${styles.matchedNumber} youwin` : ""}`}
+                                    initial={{
+                                      y: -280,
+                                      opacity: 0,
+                                    }}
+                                    animate={{
+                                      y: 0,
+                                      opacity: 1,
+                                    }}
+                                    exit={{
+                                      y: 50,
+                                      opacity: 0,
+                                      transition: { duration: 0.2 }
+                                    }}
+                                    transition={{
+                                      type: "spring",
+                                      stiffness: 150,
+                                      damping: 16,
+                                      mass: 0.7,
+                                    }}
+                                    layout
+                                    layoutTransition={{
+                                      type: "spring",
+                                      stiffness: 400,
+                                      damping: 30,
+                                    }}
+                                  >
+                                    <div className="insidedrawnNumber drawn-inner">
+                                      {num + 1}
+                                    </div>
+                                  </motion.div>
+                                );
+                              })}
+                            </AnimatePresence>
+                            {/* Scroll anchor - scrollIntoView targets this element */}
+
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="kero-cashout w-full lg:p-4 p-3">
-                    <div className={styles.payoutDisplay}>
-                      <div className={styles.payoutRow}>
-                        {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
-                          const difficultyMap = {
-                            easy: KENO_DIFFICULTY.EASY,
-                            medium: KENO_DIFFICULTY.MEDIUM,
-                            hard: KENO_DIFFICULTY.HARD,
-                          };
-                          const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
-                          const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
-                          const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
-                          return (
-                            <div key={hits} className={styles.payoutCard}>
-                              <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <div className="hitbg">
-                        {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
-                          // Calculate how many selected numbers match drawn numbers
-                          const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
-                          const isActive = matchCount === hits;
+                    <div className="kero-cashout w-full lg:p-4 p-3">
+                      <div className={styles.payoutDisplay}>
+                        <div className={styles.payoutRow}>
+                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
+                            const difficultyMap = {
+                              easy: KENO_DIFFICULTY.EASY,
+                              medium: KENO_DIFFICULTY.MEDIUM,
+                              hard: KENO_DIFFICULTY.HARD,
+                            };
+                            const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
+                            const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
+                            const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
+                            return (
+                              <div key={hits} className={styles.payoutCard}>
+                                <div className={styles.payoutValue}>{multiplier.toFixed(2)}x</div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="hitbg">
+                          {Array.from({ length: Math.max(5, selectedNumbers.length + 1) }, (_, i) => i).map((hits) => {
+                            // Calculate how many selected numbers match drawn numbers
+                            const matchCount = selectedNumbers.filter(num => drawnNumbers.includes(num)).length;
+                            const isActive = matchCount === hits;
 
-                          return (
-                            <div
-                              key={hits}
-                              className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
-                              style={{
-                                opacity: isActive ? 1 : 0.5,
-                                transform: isActive ? 'scale(1.1)' : 'scale(1)',
-                                transition: 'all 0.3s ease'
-                              }}
-                            >
-                              <span>{hits}x</span>
-                            </div>
-                          );
-                        })}
+                            return (
+                              <div
+                                key={hits}
+                                className={`${styles.hitCard} ${isActive ? 'active-hit' : ''}`}
+                                style={{
+                                  opacity: isActive ? 1 : 0.5,
+                                  transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                                  transition: 'all 0.3s ease'
+                                }}
+                              >
+                                <span>{hits}x</span>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section >
-        <GameHeaderBar fairnessContent={kenoFairnessContent} />
-      </div>
+          </>
+        }
+      />
       <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={KENO_GAME_STATE_CONFIG.gameName}
@@ -869,7 +876,7 @@ const KenoGame = () => {
           maxWin={KENO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={KENO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={KENO_GAME_STATE_CONFIG.gameIcon}
-          
+
           data={KENO_GAME_STATE_CONFIG.data}
           description={KENO_GAME_STATE_CONFIG.description}
         />
