@@ -17,8 +17,6 @@ const ArrowIcons = ({ scrollLeft, scrollRight }) => {
   );
 };
 
-ArrowIcons.propTypes = {
-  onArrowClick: PropTypes.func.isRequired,
-};
+
 
 export default ArrowIcons;

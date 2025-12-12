@@ -219,7 +219,7 @@ export const OverviewTab = ({ title, paragraphs = [], highlightContent, features
                 </div>
             )}
             {showLearnMore && (
-                <a href="#" className="learn-more-btn">
+                <a  className="learn-more-btn">
                     Learn More
                 </a>
             )}

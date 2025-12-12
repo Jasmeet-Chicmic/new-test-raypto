@@ -192,8 +192,8 @@ function App() {
         <SocketProvider>
           <ScrollToTop />
           <div className="bg-animation">
-            <div class="circle circle1"></div>
-            <div class="circle circle2"></div>
+            <div className="circle circle1"></div>
+            <div className="circle circle2"></div>
           </div>
           <SideBar className="main-sidebar" />
           <PageLayout className="main-page-layout">
