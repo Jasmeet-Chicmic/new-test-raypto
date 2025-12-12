@@ -10,15 +10,28 @@ const SectionContainer = styled.div`
 `;
 
 const SectionTitle = styled.h2`
-  font-size: 24px;
+  padding: 0 0 36px 0;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 24px 0;
+  font-size: 28px;
+  text-align: center;
+  color: #7AC753;
+  position:relative;
+
+  &::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:24px;
+    width:100%;
+    height:1px;
+    background:linear-gradient(90deg, rgba(121, 216, 43, 0) 0%, #70D028 49.94%, rgba(121, 216, 43, 0) 100%);
+  }
 
   @media (max-width: 768px) {
     font-size: 20px;
     margin-bottom: 16px;
   }
+  
 `;
 
 const GridContainer = styled.div`

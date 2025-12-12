@@ -3,12 +3,13 @@ import styled from "styled-components";
 import IMAGES_ALIAS from "../../../assets/images";
 
 const CardContainer = styled.div`
-  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
   border: 1px solid #355421;
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
+  position: relative;
   
   &:hover {
     transform: translateY(-4px);
@@ -20,9 +21,9 @@ const CardContainer = styled.div`
 const ImageContainer = styled.div`
   position: relative;
   width: 100%;
-  padding-top: 75%; // 4:3 aspect ratio
+  padding-top: 100%;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.3);
+  // background: rgba(0, 0, 0, 0.3);
 `;
 
 const GameImage = styled.img`
@@ -36,11 +37,18 @@ const GameImage = styled.img`
 
 const ContentContainer = styled.div`
   padding: 16px;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
 `;
 
 const Title = styled.h3`
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   color: #ffffff;
   margin: 0 0 4px 0;
   line-height: 1.3;
@@ -54,8 +62,11 @@ const Subtitle = styled.p`
 
 const Date = styled.p`
   font-size: 12px;
-  color: #7AC753;
+  color: #ffffff;
   margin: 0;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
 `;
 
 const PromotionCard = ({ promotion, onClick }) => {
@@ -69,7 +80,9 @@ const PromotionCard = ({ promotion, onClick }) => {
             </ImageContainer>
             <ContentContainer>
                 <Title>{promotion.title}</Title>
-                <Subtitle>{promotion.subtitle}</Subtitle>
+                <p className="font-semibold text-[13px] leading-[16px] text-white/50">120k Prize Pool</p>
+                {/* <Subtitle>{promotion.subtitle}</Subtitle> */}
+                <p className="mt-4 font-semibold text-[13px] leading-[16px] text-white/50">Ends at</p>
                 <Date>{promotion.date}</Date>
             </ContentContainer>
         </CardContainer>
