@@ -8,9 +8,11 @@ import { GAMES_NAMES } from "../../../constants/constants";
 const MinesPromotion = () => {
     return (
         <>
-            <BackButton to={ROUTES.PROMOTIONS} title={GAMES_NAMES.MINES} />
-            <MinesDescription />
-            <OtherPopularArticles excludeGameType="mines" />
+            <div className="custom-container ">
+                <BackButton to={ROUTES.PROMOTIONS} title={GAMES_NAMES.MINES} />
+                <MinesDescription />
+                <OtherPopularArticles excludeGameType="mines" />
+            </div>
         </>
     );
 };
