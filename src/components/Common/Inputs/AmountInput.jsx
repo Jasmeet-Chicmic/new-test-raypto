@@ -5,7 +5,7 @@ import Input from "./Input";
 import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
 import { useAppSelector } from "../../../store/hooks";
 import { selectGameSettings } from "../../../store/slices/gameSettingsSlice";
-
+const MAX_FALLBACK_VALUE = 1000;
 const AmountInput = ({
   onChange,
   disabled,
@@ -21,6 +21,9 @@ const AmountInput = ({
   // Read max bet enabled state from Redux for this specific game
   const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
   const { isMaxBetEnabled } = gameSettings;
+
+  // Read wallet details from Redux to get balance for current currency
+  const walletDetails = useAppSelector((state) => state.wallet.walletDetails);
 
   const isCurrencyControlled = typeof controlledCurrency === "string" && controlledCurrency.length > 0;
   const [internalCurrency, setInternalCurrency] = useState(controlledCurrency || "BTC");
@@ -59,9 +62,26 @@ const AmountInput = ({
   };
 
   const handleMaxClick = () => {
-    if (!disabled && maxValue > 0) {
-      onChange(maxValue);
+    if (disabled) return;
+
+    // Get current currency value (numeric ID)
+    const currencyId = isCurrencyControlled ? controlledCurrency : internalCurrency;
+
+    // Get balance for this currency from wallet details
+    const currencyBalance = walletDetails[currencyId]?.totalBalance || 0;
+
+    // Use the minimum of: user's balance, provided maxValue, or fallback
+    let valueToSet = 0;
+
+    if (maxValue > 0) {
+      // If maxValue is provided, use minimum of maxValue and balance
+      valueToSet = Math.min(maxValue, currencyBalance);
+    } else {
+      // If no maxValue, just use balance (or fallback if no balance)
+      valueToSet = currencyBalance 
     }
+
+    onChange(valueToSet);
   };
 
   return (
