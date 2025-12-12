@@ -9,6 +9,7 @@ export const TOAST_CONFIG = {
     TOAST_MESSAGES:{
         PLACE_BET_ERROR: "Please place a bet first",
         LOGIN_REQUIRED: "Please login first",
+        SOMETHING_WENT_WRONG: "Something went wrong, please refresh the page",
     }
 }
 

@@ -11,6 +11,8 @@ import { TOWER_GAME_STATE_CONFIG } from "./constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
+import { TOAST_CONFIG } from "../../../../constants/constants";
+import { useAppSelector } from "../../../../store/hooks";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -86,7 +88,7 @@ const createId = () => {
 
 const Tower = () => {
     const { socket } = useSocket();
-
+    const { isLoggedIn } = useAppSelector((state) => state.ui);
     const [balance, setBalance] = useState(STARTING_BALANCE);
     const [betAmount, setBetAmount] = useState(DEFAULT_BET);
     const [difficulty, setDifficulty] = useState(DIFFICULTY.NORMAL);
@@ -183,8 +185,12 @@ const Tower = () => {
 
     // Handle manual game start
     const handleManualBet = useCallback(() => {
+        if (!isLoggedIn) {
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+            return false;
+        }
         if (!socket) {
-            toast.error("Socket connection not available");
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
             return false;
         }
 
@@ -348,13 +354,18 @@ const Tower = () => {
 
     // Start auto betting
     const startAutoBet = useCallback(() => {
+        if (!isLoggedIn) {
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+            return false;
+        }
+
         if (isAutoModeActiveRef.current) {
             stopAutoBet();
             return;
         }
 
         if (!socket) {
-            toast.error("Socket connection not available");
+            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
             return;
         }
 
