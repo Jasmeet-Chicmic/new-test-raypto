@@ -3,58 +3,90 @@ import Button from "../../../Common/Buttons/Button";
 import { StyleWalletDropdownButton, StyledWalletPanel, StyledCurrencyRow } from "./StyledWalletDropdownButton";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown } from "../../../../store/slices/uiSlice";
-import { setWalletBalance } from "../../../../store/slices/walletSlice";
+import { setWalletDetails } from "../../../../store/slices/walletSlice";
 import IMAGES from "../../../../assets/images";
 import { useGetProfileQuery } from "../../../../store/api/userApi";
 import { formatCurrency } from "../../../../utils/formatters";
 import useWalletBalance from "../../../../hooks/useWalletBalance";
-
-// Currency configuration with icons and colors
-const CURRENCY_CONFIG = [
-  { code: "BTC", color: "#f7931a", icon: IMAGES.bitcoincurrency },
-  { code: "SOL", color: "#00d3b4", icon: IMAGES.solcurrency },
-  { code: "DOGE", color: "#c3a634", icon: IMAGES.dogecurrency },
-  { code: "TRX", color: "#ff002d", icon: IMAGES.trxcurrency },
-  { code: "BNB", color: "#f3ba2f", icon: IMAGES.bnbcurrency },
-  { code: "ETH", color: "#6374ff", icon: IMAGES.ethcurrency },
-];
+import { CURRENCY, CURRENCY_INFO } from "../../../../constants/constants";
 
 const WalletDropdownButton = () => {
   const dispatch = useAppDispatch();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
-  // Fetch user profile to get initial wallet balance
+  // Fetch user profile to get wallet details
   const { data: profileData, isLoading } = useGetProfileQuery();
 
-  // Use socket-based real-time wallet balance from Redux
-  const walletBalanceFromSocket = useWalletBalance();
+  // Use socket-based real-time wallet details from Redux
+  const walletDetailsFromRedux = useWalletBalance();
 
-  // Use socket balance if available (non-zero), otherwise fall back to profile data
-  const walletAmount = walletBalanceFromSocket?.totalBalance > 0
-    ? walletBalanceFromSocket.totalBalance
-    : (profileData?.data?.walletAmount || 0);
+  // Get walletDetails from profile data
+  const walletDetailsFromProfile = profileData?.data?.walletDetails || [];
 
-  // Initialize Redux wallet balance from profile data on first load
+  // Initialize Redux walletDetails from profile data on first load
   useEffect(() => {
-    if (profileData?.data?.walletAmount && (!walletBalanceFromSocket?.totalBalance || walletBalanceFromSocket.totalBalance === 0)) {
-      dispatch(setWalletBalance({
-        totalBalance: profileData.data.walletAmount,
-        withdrawableBalance: profileData.data.walletAmount,
-        nonWithdrawableBalance: 0,
-      }));
+    if (walletDetailsFromProfile.length > 0) {
+      dispatch(setWalletDetails(walletDetailsFromProfile));
     }
-  }, [profileData, dispatch, walletBalanceFromSocket?.totalBalance]);
+  }, [walletDetailsFromProfile, dispatch]);
 
-  const [selectedCurrency, setSelectedCurrency] = useState(CURRENCY_CONFIG[0]);
+  // Merge profile data with Redux data (Redux takes precedence for real-time updates)
+  const mergedWalletDetails = useMemo(() => {
+    const merged = {};
+
+    // First, add all from profile
+    walletDetailsFromProfile.forEach(detail => {
+      if (detail.currency) {
+        merged[detail.currency] = {
+          totalBalance: detail.totalBalance || 0,
+          withdrawableBalance: detail.withdrawableBalance || detail.totalBalance || 0,
+          nonWithdrawableBalance: detail.nonWithdrawableBalance || 0,
+        };
+      }
+    });
+
+    // Then override with Redux values (real-time socket updates)
+    if (walletDetailsFromRedux) {
+      Object.keys(walletDetailsFromRedux).forEach(currency => {
+        merged[currency] = walletDetailsFromRedux[currency];
+      });
+    }
+
+
+    return merged;
+  }, [walletDetailsFromProfile, walletDetailsFromRedux]);
+
+  // Build currencies array from walletDetails using CURRENCY_INFO
+  const currencies = useMemo(() => {
+    // Get all available currencies from CURRENCY constant
+    return Object.entries(CURRENCY).map(([code, value]) => {
+      const info = CURRENCY_INFO[value];
+      if (!info) return null;
+
+      // Find wallet detail for this currency
+      const walletDetail = mergedWalletDetails[value];
+      const balance = walletDetail?.totalBalance || 0;
+
+      return {
+        code: info.code,
+        currencyValue: value,
+        icon: IMAGES[info.iconKey],
+        amount: formatCurrency(balance, { smallDecimals: 12 }),
+        rawAmount: balance,
+      };
+    }).filter(Boolean); // Remove null entries
+  }, [mergedWalletDetails]);
+
+  const [selectedCurrency, setSelectedCurrency] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Create currencies array with wallet balance
-  const currencies = useMemo(() => {
-    return CURRENCY_CONFIG.map((currency) => ({
-      ...currency,
-      amount: formatCurrency(walletAmount, { smallDecimals: 12 }),
-    }));
-  }, [walletAmount]);
+  // Set default selected currency to the first one with balance, or BTC
+  useEffect(() => {
+    if (!selectedCurrency && currencies.length > 0) {
+      const firstWithBalance = currencies.find(c => c.rawAmount > 0);
+      setSelectedCurrency(firstWithBalance || currencies.find(c => c.currencyValue === CURRENCY.BTC) || currencies[0]);
+    }
+  }, [currencies, selectedCurrency]);
 
   const filteredCurrencies = useMemo(() => {
     if (!searchTerm.trim()) {
@@ -70,9 +102,10 @@ const WalletDropdownButton = () => {
 
   // Get selected currency with updated amount
   const selectedCurrencyWithAmount = useMemo(() => {
-    const found = currencies.find((c) => c.code === selectedCurrency.code);
+    if (!selectedCurrency) return currencies[0];
+    const found = currencies.find((c) => c.currencyValue === selectedCurrency.currencyValue);
     return found || currencies[0];
-  }, [currencies, selectedCurrency.code]);
+  }, [currencies, selectedCurrency]);
 
   const toggleDropdown = () => {
     dispatch(setOpenDropdown(openDropdown === "wallet" ? "" : "wallet"));
@@ -82,6 +115,10 @@ const WalletDropdownButton = () => {
     setSelectedCurrency(currency);
     dispatch(setOpenDropdown(""));
   };
+
+  if (!selectedCurrencyWithAmount) {
+    return null;
+  }
 
   return (
     <StyleWalletDropdownButton>
@@ -132,7 +169,6 @@ const WalletDropdownButton = () => {
                       {isLoading ? "..." : currency.amount}
                     </span>
                     <span className="token">
-                      {/* <i style={{ background: currency.color }} /> */}
                       <img src={currency.icon} alt="Wallet" />
                       {currency.code}
                     </span>

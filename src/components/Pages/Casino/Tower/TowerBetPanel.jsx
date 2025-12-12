@@ -123,6 +123,8 @@ const TowerBetPanel = ({
                         onChange={(value) => onBetAmountChange(Math.max(0, value))}
                         disabled={disabled || gamePhase !== "bet"}
                         label="Bet Amount"
+                        currency={currency}
+                        onCurrencyChange={onCurrencyChange}
                     />
                 </div>
 

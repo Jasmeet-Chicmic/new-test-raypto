@@ -4,14 +4,14 @@ import classNames from "../../../../utils/classNames";
 import LimboGame from "./LimboGame";
 import LimboBetPanel from "./LimboBetPanel";
 import styles from "./Limbo.module.css";
-import { GameHeaderBar } from "../Mines/components";
 import useSocket from "../../../../context/SocketContext";
 import { limboFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import useGameSound from "../../../../hooks/useGameSound";
+import GameLayout from "../../../Common/GameLayout";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
@@ -113,7 +113,7 @@ const Limbo = () => {
   const [onLossP, setOnLossP] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState("BTC");
+  const [currency, setCurrency] = useState(CURRENCY.BTC);
   const [isAutoBetting, setIsAutoBetting] = useState(false);
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
@@ -205,7 +205,8 @@ const Limbo = () => {
   }, [socket]);
 
   // Handle manual game
-  const handleManualBet = useCallback(() => {
+  const handleManualBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -238,6 +239,7 @@ const Limbo = () => {
 
     const eventData = {
       bet: betAmount,
+      currency: currency,
       higherThan: targetMultiplier,
     };
 
@@ -278,10 +280,11 @@ const Limbo = () => {
     });
 
     return true;
-  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn]);
+  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn,currency]);
 
   // Start auto betting
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
     if (!isLoggedIn) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
@@ -318,8 +321,9 @@ const Limbo = () => {
 
     const autoGameData = {
       bet: betAmount,
+      currency: currency,
       higherThan: targetMultiplier,
-      rounds:  autoBetCount,
+      rounds: autoBetCount,
       onWinAction,
       onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
       onLossAction,
@@ -357,6 +361,7 @@ const Limbo = () => {
     stopProfitA,
     stopLossA,
     stopAutoBet,
+    currency
   ]);
 
   // Listen for auto game updates
@@ -504,72 +509,71 @@ const Limbo = () => {
 
   return (
     <>
-      <section className={`${styles.page} mines-wrapper rounded-[6px] my-8 w-full`}>
-        <div className={`${styles.layout} w-full justify-center game-area game-outer `}>
-          <div className="flex gap-6 w-full flex-col-reverse lg:flex-row mx-auto p-6 md:p-8 max-w-[400px] lg:max-w-none md:max-w-none">
-            <div className="limbo-bet-box lg:w-[363px] p-6 flex-shrink-0 game-settings">
-              <LimboBetPanel
-                activeTab={activeTab}
-                onTabChange={(tab) => {
-                  setActiveTab(tab);
-                  if (tab === "manual" && isAutoModeActiveRef.current) {
-                    stopAutoBet();
-                  }
-                }}
-                betAmount={betAmount}
-                onBetAmountChange={setBetAmount}
-                targetMultiplier={targetMultiplier}
-                onTargetMultiplierChange={handleTargetMultiplierChange}
-                winChance={winChance}
-                onWinChanceChange={handleWinChanceChange}
-                profitOnWin={profitOnWin}
-                maxWin={1000000}
-                onBet={
-                  activeTab === "auto"
-                    ? isAutoBetting
-                      ? stopAutoBet
-                      : startAutoBet
-                    : gamePhase === GamePhase.RESULT
-                      ? resetGame
-                      : handleManualBet
-                }
-                disabled={gamePhase === GamePhase.RUNNING || !!targetMultiplierError}
-                autoBetCount={autoBetCount}
-                onAutoBetCountChange={setAutoBetCount}
-                onWinP={onWinP}
-                onOnWinPChange={setOnWinP}
-                onLossP={onLossP}
-                onOnLossPChange={setOnLossP}
-                stopProfitA={stopProfitA}
-                onStopProfitAChange={setStopProfitA}
-                stopLossA={stopLossA}
-                onStopLossAChange={setStopLossA}
-                currency={currency}
-                onCurrencyChange={setCurrency}
-                isAutoBetting={isAutoBetting}
-              />
-            </div>
-
-            <div className="limbo-gameplay flex items-start w-full playgame-container relative">
-              <LimboGame
-                className="limbo-game-board w-full h-full"
-                targetMultiplier={targetMultiplier}
-                resultValue={result?.multiplier ?? null}
-                gamePhase={gamePhase}
-                history={history}
-                previousResult={previousResult}
-                onTargetMultiplierChange={handleTargetMultiplierChange}
-                winChance={winChance}
-                onWinChanceChange={handleWinChanceChange}
-                disabled={gamePhase === GamePhase.RUNNING}
-                targetMultiplierError={targetMultiplierError}
-                isAutoBetting={isAutoBetting}
-              />
-            </div>
-          </div>
-        </div>
-        <GameHeaderBar fairnessContent={limboFairnessContent} />
-      </section>
+      <GameLayout
+        betPanel={
+          <LimboBetPanel
+            activeTab={activeTab}
+            onTabChange={(tab) => {
+              setActiveTab(tab);
+              if (tab === "manual" && isAutoModeActiveRef.current) {
+                stopAutoBet();
+              }
+            }}
+            betAmount={betAmount}
+            onBetAmountChange={setBetAmount}
+            targetMultiplier={targetMultiplier}
+            onTargetMultiplierChange={handleTargetMultiplierChange}
+            winChance={winChance}
+            onWinChanceChange={handleWinChanceChange}
+            profitOnWin={profitOnWin}
+            maxWin={1000000}
+            onBet={
+              activeTab === "auto"
+                ? isAutoBetting
+                  ? stopAutoBet
+                  : startAutoBet
+                : gamePhase === GamePhase.RESULT
+                  ? resetGame
+                  : handleManualBet
+            }
+            disabled={gamePhase === GamePhase.RUNNING || !!targetMultiplierError}
+            autoBetCount={autoBetCount}
+            onAutoBetCountChange={setAutoBetCount}
+            onWinP={onWinP}
+            onOnWinPChange={setOnWinP}
+            onLossP={onLossP}
+            onOnLossPChange={setOnLossP}
+            stopProfitA={stopProfitA}
+            onStopProfitAChange={setStopProfitA}
+            stopLossA={stopLossA}
+            onStopLossAChange={setStopLossA}
+            currency={currency}
+            onCurrencyChange={setCurrency}
+            isAutoBetting={isAutoBetting}
+          />
+        }
+        gameContent={
+          <LimboGame
+            className="limbo-game-board w-full h-full"
+            targetMultiplier={targetMultiplier}
+            resultValue={result?.multiplier ?? null}
+            gamePhase={gamePhase}
+            history={history}
+            previousResult={previousResult}
+            onTargetMultiplierChange={handleTargetMultiplierChange}
+            winChance={winChance}
+            onWinChanceChange={handleWinChanceChange}
+            disabled={gamePhase === GamePhase.RUNNING}
+            targetMultiplierError={targetMultiplierError}
+            isAutoBetting={isAutoBetting}
+          />
+        }
+        fairnessContent={limboFairnessContent}
+        gameType={GAME_TYPES.LIMBO}
+        pageClassName={`${styles.page} ${styles.layout}`}
+        betPanelClassName="limbo-bet-box"
+        gameAreaClassName="limbo-gameplay"
+      />
       <div className="max-w-[1200px] relative -z-0">
         <GameStatsAccordion
           gameName={LIMBO_GAME_STATE_CONFIG.gameName}
@@ -577,7 +581,6 @@ const Limbo = () => {
           maxWin={LIMBO_GAME_STATE_CONFIG.maxWin}
           maxWinUser={LIMBO_GAME_STATE_CONFIG.maxWinUser}
           gameIcon={LIMBO_GAME_STATE_CONFIG.gameIcon}
-          
           data={LIMBO_GAME_STATE_CONFIG.data}
           description={LIMBO_GAME_STATE_CONFIG.description}
         />

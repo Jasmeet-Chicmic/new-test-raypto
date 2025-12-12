@@ -318,6 +318,8 @@ const KenoBetPanel = ({
           onChange={onBetAmountChange}
           disabled={disabled}
           label="Bet Amount"
+          currency={currency}
+          onCurrencyChange={onCurrencyChange}
         />
       </div>
 
