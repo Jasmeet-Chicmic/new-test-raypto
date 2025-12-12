@@ -132,7 +132,10 @@ const SettingsDropdown = styled.div`
 // backdrop-filter: blur(35px);
 // border-radius: 10px;
 
-background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+// background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+
+background:linear-gradient(90deg, #232C21 0%, #2A4127 49.52%, #2D4D2A 79.28%, #2C4434 100%);
+
 border-radius: 8px;
 border: 1px solid #355421;
 border-top: none;
@@ -400,7 +403,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Animations</span>
-                
+
               </div>
 
               <div
@@ -414,7 +417,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Max Bet</span>
-                
+
               </div>
 
               <div

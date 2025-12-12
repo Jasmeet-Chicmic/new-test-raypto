@@ -3393,3 +3393,8 @@ table tbody tr td.player {
     flex-direction: column;
     flex: 1;
 }
+
+html:has(w3m-modal.open){  
+  overflow: hidden;
+  z-index: 9999;
+}
