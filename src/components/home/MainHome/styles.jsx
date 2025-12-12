@@ -5,7 +5,7 @@ export const StyledPageLayout = styled.div`
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 65px);
-  justify-content: space-between;
+  // justify-content: space-between;
   transition: all 250ms ease 0s;
   margin-top: 70px;
 

@@ -8,6 +8,7 @@ const Container = styled.div`
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
+  margin-top: 20px;
 `;
 
 const StyledBackButton = styled.button`
