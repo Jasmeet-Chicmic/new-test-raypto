@@ -590,7 +590,7 @@ const MinesGame = () => {
       setStatus(GAME_STATUS.LIVE);
       setResultVisible(false);
     }
-  }, [ensureBetAmount, loading, mineCount, resetGame, socket, betAmount, status,currency]);
+  }, [ensureBetAmount, loading, mineCount, resetGame, socket, betAmount, status, currency]);
 
   const endRoundWithWin = useCallback(
     (currentAreas) => {
@@ -1181,7 +1181,7 @@ const MinesGame = () => {
       setMineAreas([]);
       runAutoRound();
     }
-  }, [autoAreas, autoBetCount, betAmount, ensureBetAmount, loading, mineCount, onLossAction, onLossP, onWinAction, onWinP, runAutoRound, socket, status,currency]);
+  }, [autoAreas, autoBetCount, betAmount, ensureBetAmount, loading, mineCount, onLossAction, onLossP, onWinAction, onWinP, runAutoRound, socket, status, currency]);
 
   useEffect(() => {
     statusRef.current = status;
@@ -1478,7 +1478,7 @@ const MinesGame = () => {
             disabled={disabled}
             currency={currency}
             onCurrencyChange={setCurrency}
-             gameType={GAME_TYPES.MINES}
+            gameType={GAME_TYPES.MINES}
           />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
@@ -1578,7 +1578,7 @@ const MinesGame = () => {
         }
       />
       {/* Game Statistics Accordion */}
-      <div className="max-w-[1200px] relative -z-0">
+      <div className="max-w-[1200px] custom-container w-full relative -z-0">
         <GameStatsAccordion
           gameName={MINES_GAME_STATE_CONFIG.gameName}
           gameSubtitle={MINES_GAME_STATE_CONFIG.gameSubtitle}
