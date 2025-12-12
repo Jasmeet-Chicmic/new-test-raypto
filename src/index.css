@@ -3386,3 +3386,8 @@ table tbody tr td.player {
 .mine-game-boxes:focus-visible, .mine-game-boxes button:focus-visible{
   outline:none !important;
 }
+.hitbg > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
