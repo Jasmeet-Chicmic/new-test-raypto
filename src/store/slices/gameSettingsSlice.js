@@ -11,6 +11,8 @@ const initialState = {
   // Settings are stored per game type
   // Example: { 1: { isMaxBetEnabled: true, ... }, 2: { isMaxBetEnabled: false, ... } }
   byGameType: {},
+  // Global volume setting (0-1), applies to all games
+  volume: 0.5,
 };
 
 const gameSettingsSlice = createSlice({
@@ -81,6 +83,11 @@ const gameSettingsSlice = createSlice({
         state.byGameType = {};
       }
     },
+    setVolume(state, action) {
+      // Clamp volume between 0 and 1
+      const newVolume = Math.max(0, Math.min(1, action.payload));
+      state.volume = newVolume;
+    },
   },
 });
 
@@ -94,6 +101,7 @@ export const {
   toggleHotkeys,
   setHotkeys,
   resetGameSettings,
+  setVolume,
 } = gameSettingsSlice.actions;
 
 // Selector to get settings for a specific game type

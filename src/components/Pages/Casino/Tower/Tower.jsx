@@ -187,51 +187,51 @@ const Tower = () => {
     // Handle manual game start
     const handleManualBet = useCallback(
         () => {
-        if (!isLoggedIn) {
-            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-            return false;
-        }
-        if (!socket) {
-            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
-            return false;
-        }
-
-        if (!betAmount || betAmount <= 0) {
-            toast.error("Enter a valid wager.");
-            return false;
-        }
-
-        
-
-        // Deduct balance and prepare game, but don't set to PLAYING yet
-        setBalance((prev) => prev - betAmount);
-        setCurrentRow(MAX_ROWS - 1);
-        setCurrentMultiplier(1);
-        setResultVisible(false); // Hide modal when starting new game
-        initializeGrid();
-
-        const eventData = {
-            bet: betAmount,
-            currency: currency,
-            difficulty,
-        };
-
-        socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_MANUAL, eventData, (response) => {
-            if (response?.status && response?.data) {
-
-                setCurrentGameId(response.data.gameId);
-                // Only set to PLAYING after we have the gameId
-                setGamePhase(GamePhase.PLAYING);
-            } else {
-                // Refund balance and reset on error
-                setBalance((prev) => prev + betAmount);
-                setGamePhase(GamePhase.BET);
-                toast.error(response?.message || "Game failed");
+            if (!isLoggedIn) {
+                toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+                return false;
             }
-        });
+            if (!socket) {
+                toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
+                return false;
+            }
 
-        return true;
-    }, [socket, betAmount, balance, difficulty, initializeGrid,currency]);
+            if (!betAmount || betAmount <= 0) {
+                toast.error("Enter a valid wager.");
+                return false;
+            }
+
+
+
+            // Deduct balance and prepare game, but don't set to PLAYING yet
+            setBalance((prev) => prev - betAmount);
+            setCurrentRow(MAX_ROWS - 1);
+            setCurrentMultiplier(1);
+            setResultVisible(false); // Hide modal when starting new game
+            initializeGrid();
+
+            const eventData = {
+                bet: betAmount,
+                currency: currency,
+                difficulty,
+            };
+
+            socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_MANUAL, eventData, (response) => {
+                if (response?.status && response?.data) {
+
+                    setCurrentGameId(response.data.gameId);
+                    // Only set to PLAYING after we have the gameId
+                    setGamePhase(GamePhase.PLAYING);
+                } else {
+                    // Refund balance and reset on error
+                    setBalance((prev) => prev + betAmount);
+                    setGamePhase(GamePhase.BET);
+                    toast.error(response?.message || "Game failed");
+                }
+            });
+
+            return true;
+        }, [socket, betAmount, balance, difficulty, initializeGrid, currency]);
 
     // Handle tile selection
     const handleTileSelect = useCallback((row, col) => {
@@ -355,83 +355,83 @@ const Tower = () => {
     // Start auto betting
     const startAutoBet = useCallback(
         () => {
-        if (!isLoggedIn) {
-            toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-            return false;
-        }
-
-        if (isAutoModeActiveRef.current) {
-            stopAutoBet();
-            return;
-        }
-
-        if (!socket) {
-            toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
-            return;
-        }
-
-        if (!betAmount || betAmount <= 0) {
-            toast.error("Enter a valid wager.");
-            return;
-        }
-
-      
-
-        const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
-        const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
-
-        // Validate auto path selection
-        const selectedRows = Object.keys(autoSelectedCells).map(Number);
-        if (selectedRows.length === 0) {
-            toast.error("Please select at least one tile for auto betting path");
-            return;
-        }
-
-        const numCols = DIFFICULTY_COLUMNS[difficulty];
-        const flippedCellsPattern = [];
-        for (let row = MAX_ROWS - 1; row >= 0; row--) {
-            if (Object.prototype.hasOwnProperty.call(autoSelectedCells, row)) {
-                const col = autoSelectedCells[row];
-                const invertedRow = (MAX_ROWS - 1) - row;
-                const cellIndex = invertedRow * numCols + col;
-                flippedCellsPattern.push(cellIndex);
+            if (!isLoggedIn) {
+                toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+                return false;
             }
-        }
 
-        const autoGameData = {
-            bet: betAmount,
-            currency: currency,
-            difficulty,
-            rounds: autoBetCount,
-            onWinAction,
-            onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
-            onLossAction,
-            onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
-            flippedCells: flippedCellsPattern,
-        };
-
-        if (stopProfitA > 0) {
-            autoGameData.stopOnProfit = stopProfitA;
-        }
-        if (stopLossA > 0) {
-            autoGameData.stopOnLoss = stopLossA;
-        }
-
-        socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_AUTO, autoGameData, (response) => {
-            if (response?.status && response?.data?.autoGameId) {
-                currentAutoGameIdRef.current = response.data.autoGameId;
-                isAutoModeActiveRef.current = true;
-                setIsAutoBetting(true);
-                autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
-                setProfitA(0);
-                setLossA(0);
-                setResultVisible(false); // Hide modal when starting auto game
-                console.log("Auto game started:", response.data.autoGameId);
-            } else {
-                toast.error(response?.message || "Failed to start auto game");
+            if (isAutoModeActiveRef.current) {
+                stopAutoBet();
+                return;
             }
-        });
-    }, [
+
+            if (!socket) {
+                toast.error(TOAST_CONFIG.TOAST_MESSAGES.SOMETHING_WENT_WRONG);
+                return;
+            }
+
+            if (!betAmount || betAmount <= 0) {
+                toast.error("Enter a valid wager.");
+                return;
+            }
+
+
+
+            const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+            const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+            // Validate auto path selection
+            const selectedRows = Object.keys(autoSelectedCells).map(Number);
+            if (selectedRows.length === 0) {
+                toast.error("Please select at least one tile for auto betting path");
+                return;
+            }
+
+            const numCols = DIFFICULTY_COLUMNS[difficulty];
+            const flippedCellsPattern = [];
+            for (let row = MAX_ROWS - 1; row >= 0; row--) {
+                if (Object.prototype.hasOwnProperty.call(autoSelectedCells, row)) {
+                    const col = autoSelectedCells[row];
+                    const invertedRow = (MAX_ROWS - 1) - row;
+                    const cellIndex = invertedRow * numCols + col;
+                    flippedCellsPattern.push(cellIndex);
+                }
+            }
+
+            const autoGameData = {
+                bet: betAmount,
+                currency: currency,
+                difficulty,
+                rounds: autoBetCount,
+                onWinAction,
+                onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+                onLossAction,
+                onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+                flippedCells: flippedCellsPattern,
+            };
+
+            if (stopProfitA > 0) {
+                autoGameData.stopOnProfit = stopProfitA;
+            }
+            if (stopLossA > 0) {
+                autoGameData.stopOnLoss = stopLossA;
+            }
+
+            socket.emit(SOCKET_EVENTS.DRAGON_TOWER_START_AUTO, autoGameData, (response) => {
+                if (response?.status && response?.data?.autoGameId) {
+                    currentAutoGameIdRef.current = response.data.autoGameId;
+                    isAutoModeActiveRef.current = true;
+                    setIsAutoBetting(true);
+                    autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+                    setProfitA(0);
+                    setLossA(0);
+                    setResultVisible(false); // Hide modal when starting auto game
+                    console.log("Auto game started:", response.data.autoGameId);
+                } else {
+                    toast.error(response?.message || "Failed to start auto game");
+                }
+            });
+        }, [
         socket,
         betAmount,
         balance,
@@ -802,7 +802,7 @@ const Tower = () => {
                 betPanelClassName="tower-bet-box"
                 gameAreaClassName="tower-gameplay"
             />
-            <div className="max-w-[1200px] relative -z-0">
+            <div className="max-w-[1200px] custom-container w-full relative -z-0">
                 <GameStatsAccordion
                     gameName={TOWER_GAME_STATE_CONFIG.gameName}
                     gameSubtitle={TOWER_GAME_STATE_CONFIG.gameSubtitle}

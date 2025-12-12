@@ -3,24 +3,34 @@ import CasinoSlider from "./CasinoSlider";
 import VipProgress from "../../Common/VipProgress/VipProgress";
 import { useAppSelector } from "../../../store/hooks";
 import NewTableView from "../../home/MainHome/NewTableView";
+import { GAME_ROUTES } from "../../../constants/routes";
+import { useLocation } from "react-router-dom";
 const CasinoPageLayout = ({
   children,
   showVipProgress = true,
   showCasinoSlider = true,
 }) => {
   const { isLoggedIn } = useAppSelector((state) => state.ui);
-
+  const { pathname } = useLocation();
+const isGameRoute = GAME_ROUTES.includes(pathname)
   return (
-    < div className="custom-container">
-      {showVipProgress && isLoggedIn && (
-        <div className="mt-4">
-          <VipProgress />
-        </div>
-      )}
-      {showCasinoSlider && <CasinoSlider />}
-      {children}
-      <NewTableView />
-    </div>
+    <>
+      <div className="custom-container">
+        {showVipProgress && isLoggedIn && (
+          <div className="mt-4">
+            <VipProgress />
+          </div>
+        )}
+
+        {showCasinoSlider && <CasinoSlider />}
+      </div>
+      < div className={` ${isGameRoute ? "game-container" : "custom-container"}`}>
+        {children}
+      </div>
+      < div className="custom-container">
+        <NewTableView />
+      </div>
+    </>
   );
 };
 

@@ -381,7 +381,7 @@ const GameStatsAccordion = ({
   };
 
   return (
-    <AccordionContainer>
+    <AccordionContainer >
       <AccordionHeader onClick={() => setIsOpen(!isOpen)}>
         <HeaderLeft className="raypto-originals">
           <GameTitle className="flex gap-2 items-center">

@@ -5,27 +5,18 @@ import GameInfoModal from "../GameInfoModal";
 
 const StyledGameLayout = styled.div`
   &.fullscreen-mode {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 100;
-    background: #0f111a;
-    overflow-y: auto;
+     
 
     .mines-wrapper {
-      margin: 0;
-      border-radius: 0;
-      min-height: 100vh;
+      
     }
 
     .game-outer {
-      max-width: none !important;
+    //   max-width: none !important;
     }
 
     .game-area {
-      max-width: none !important;
+    //   max-width: none !important;
     }
   }
 `;
@@ -64,7 +55,7 @@ const GameLayout = ({
     const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
     const handleFullscreenClick = () => {
-        // setIsFullscreen(!isFullscreen);
+        setIsFullscreen(!isFullscreen);
     };
 
     const handleGameInfoClick = () => {
@@ -72,7 +63,7 @@ const GameLayout = ({
     };
 
     return (
-        <StyledGameLayout className={isFullscreen ? "fullscreen-mode" : ""}>
+        <StyledGameLayout className={isFullscreen ? "fullscreen-mode" : "normal-mode"}>
             <section className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full`}>
                 <div className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none py-8 ${wrapperClassName}`}>
                     {/* Optional header content (e.g., payout table for Keno) */}

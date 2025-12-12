@@ -536,7 +536,7 @@ const Dice = () => {
         betPanelClassName="dice-bet-box"
         gameAreaClassName="dice-gameplay"
       />
-      <div className="max-w-[1200px] relative -z-0">
+      <div className="max-w-[1200px] custom-container w-full relative -z-0">
         <GameStatsAccordion
           gameName={DICE_GAME_STATE_CONFIG.gameName}
           gameSubtitle={DICE_GAME_STATE_CONFIG.gameSubtitle}

@@ -4,7 +4,7 @@ import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
 import { Tooltip } from "react-tooltip";
 import { useAppDispatch, useAppSelector } from "../../../../../store/hooks";
-import { toggleMaxBet, toggleAnimations, selectGameSettings } from "../../../../../store/slices/gameSettingsSlice";
+import { toggleMaxBet, toggleAnimations, selectGameSettings, setVolume } from "../../../../../store/slices/gameSettingsSlice";
 
 const StyledGameHeaderBar = styled.div`
   // width: 100%;
@@ -184,7 +184,7 @@ border-top: none;
     font-size: 14px;
     font-weight: 500;
 
-    &:hover {
+    &:hover, &.active {
       background: rgba(122, 199, 83, 0.1);
       color: #7AC753;
     }
@@ -228,6 +228,8 @@ const GameHeaderBar = ({
   // Get settings for this specific game type
   const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
   const { isMaxBetEnabled, isAnimationsEnabled } = gameSettings;
+  // Get global volume setting
+  const volume = useAppSelector((state) => state.gameSettings.volume);
   const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef(null);
@@ -267,6 +269,11 @@ const GameHeaderBar = ({
       callback();
     }
     setIsSettingsOpen(false);
+  };
+
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    dispatch(setVolume(newVolume));
   };
 
   return (
@@ -336,6 +343,41 @@ const GameHeaderBar = ({
           {/* Settings Dropdown */}
           {isSettingsOpen && (
             <SettingsDropdown>
+              <div className="settings-option">
+                {/* Volume Slider */}
+                <div className="volume-control flex items-center justify-between gap-2 " >
+                  <div className="volume-header flex items-center gap-2 justify-between">
+                    <div className="flex items-center gap-2">
+                      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style={{ color: '#7AC753' }}>
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                      </svg>
+
+                    </div>
+
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={volume}
+                    onChange={handleVolumeChange}
+                    className="game-volume"
+                    style={{
+                      width: '100%',
+                      height: '6px',
+                      borderRadius: '3px',
+                      background: `linear-gradient(to right, #7AC753 0%, #7AC753 ${volume * 100}%,
+                      rgba(122, 199, 83, 0.2) ${volume * 100}%, rgba(122, 199, 83, 0.2) 100%)`,
+                      outline: 'none',
+                      cursor: 'pointer',
+                      WebkitAppearance: 'none',
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                  />
+                </div>
+              </div>
+
               <div
                 className="settings-option"
                 onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
@@ -358,13 +400,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Animations</span>
-                {isAnimationsEnabled && (
-                  <div className="option-indicator">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                    </svg>
-                  </div>
-                )}
+                
               </div>
 
               <div
@@ -378,13 +414,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Max Bet</span>
-                {isMaxBetEnabled && (
-                  <div className="option-indicator">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                    </svg>
-                  </div>
-                )}
+                
               </div>
 
               <div
@@ -399,6 +429,7 @@ const GameHeaderBar = ({
                 </div>
                 <span className="option-label">Game Info</span>
               </div>
+
 
 
             </SettingsDropdown>
