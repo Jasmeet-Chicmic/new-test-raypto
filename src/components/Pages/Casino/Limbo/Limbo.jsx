@@ -9,7 +9,7 @@ import { limboFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import useGameSound from "../../../../hooks/useGameSound";
 import GameLayout from "../../../Common/GameLayout";
 
@@ -113,7 +113,7 @@ const Limbo = () => {
   const [onLossP, setOnLossP] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState("BTC");
+  const [currency, setCurrency] = useState(CURRENCY.BTC);
   const [isAutoBetting, setIsAutoBetting] = useState(false);
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
@@ -238,6 +238,7 @@ const Limbo = () => {
 
     const eventData = {
       bet: betAmount,
+      currency: currency,
       higherThan: targetMultiplier,
     };
 
@@ -318,6 +319,7 @@ const Limbo = () => {
 
     const autoGameData = {
       bet: betAmount,
+      currency: currency,
       higherThan: targetMultiplier,
       rounds: autoBetCount,
       onWinAction,

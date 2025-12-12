@@ -15,7 +15,7 @@ import useSocket from "../../../../context/SocketContext";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { DICE_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import GameLayout from "../../../Common/GameLayout";
 
 const STARTING_BALANCE = 1000;
@@ -83,7 +83,7 @@ const Dice = () => {
   const [onLossP, setOnLossP] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState("BTC");
+  const [currency, setCurrency] = useState(CURRENCY.BTC);
   const [isAutoBetting, setIsAutoBetting] = useState(false);
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);
@@ -187,6 +187,7 @@ const Dice = () => {
     // Emit manual dice start event
     const eventData = {
       bet: betAmount,
+      currency: currency,
       higherThan: direction === "over" ? rangeValue : null,
       // lowerThan: direction === "under" ? rangeValue : null,
     };
@@ -258,6 +259,7 @@ const Dice = () => {
       higherThan: direction === "over" ? rangeValue : null,
       // lowerThan: direction === "under" ? rangeValue : null,
       rounds: autoBetCount, // Use large number for infinity
+      currency: currency,
       onWinAction,
       onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
       onLossAction,

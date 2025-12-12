@@ -2,16 +2,15 @@ import React, { Fragment } from "react";
 import { Menu, Transition } from "@headlessui/react";
 import styled from "styled-components";
 import IMAGES from "../../../assets/images";
+import { CURRENCY, CURRENCY_INFO } from "../../../constants/constants";
 
-
-export const CURRENCIES = [
-  { label: "Bitcoin", icon: IMAGES.bitcoincurrency, value: "BTC" },
-  { label: "BNB", icon: IMAGES.bnbcurrency, value: "BNB" },
-  { label: "Doge", icon: IMAGES.dogecurrency, value: "DOGE" },
-  { label: "Ethereum", icon: IMAGES.ethcurrency, value: "ETH" },
-  { label: "Solana", icon: IMAGES.solcurrency, value: "SOL" },
-  { label: "TRX", icon: IMAGES.trxcurrency, value: "TRX" },
-];
+// Build CURRENCIES array with numeric values and icons
+export const CURRENCIES = Object.entries(CURRENCY).map(([code, value]) => ({
+  value,
+  code,
+  label: CURRENCY_INFO[value]?.label || code,
+  icon: IMAGES[CURRENCY_INFO[value]?.iconKey] || IMAGES.bitcoincurrency,
+}));
 
 const StyledDropdown = styled.div`
   .dropdown-btn {
@@ -80,7 +79,8 @@ const StyledDropdown = styled.div`
 `;
 
 const CurrencyDropdown = ({ selectedValue, onChange }) => {
-  const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES[0];
+  // selectedValue is now a numeric CURRENCY value
+  const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES.find(c => c.value === CURRENCY.BTC) || CURRENCIES[0];
 
   return (
     <StyledDropdown>

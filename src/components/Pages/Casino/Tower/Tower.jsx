@@ -10,7 +10,7 @@ import { TOWER_GAME_STATE_CONFIG } from "./constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
-import { TOAST_CONFIG, GAME_TYPES } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import { useAppSelector } from "../../../../store/hooks";
 import GameLayout from "../../../Common/GameLayout";
 import { towerFairnessContent } from "./fairnessContent";
@@ -112,7 +112,7 @@ const Tower = () => {
     const [onLossP, setOnLossP] = useState(0);
     const [profitA, setProfitA] = useState(0);
     const [lossA, setLossA] = useState(0);
-    const [currency, setCurrency] = useState("BTC");
+    const [currency, setCurrency] = useState(CURRENCY.BTC);
     const [isAutoBetting, setIsAutoBetting] = useState(false);
     const autoBetTimerRef = useRef(null);
     const autoRoundsRef = useRef(0);
@@ -214,6 +214,7 @@ const Tower = () => {
 
         const eventData = {
             bet: betAmount,
+            currency: currency,
             difficulty,
         };
 
@@ -403,6 +404,7 @@ const Tower = () => {
 
         const autoGameData = {
             bet: betAmount,
+            currency: currency,
             difficulty,
             rounds: autoBetCount,
             onWinAction,
@@ -519,7 +521,7 @@ const Tower = () => {
 
                     if (didWin && isAutoBetting) {
                         setResultVisible(true);
-                        setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier });
+                        setGameResult({ won: didWin, amount: rewardAmount, multiplier: rewardMultiplier, currency: gameData.currency });
 
                     }
 
@@ -621,12 +623,12 @@ const Tower = () => {
                 if (didWin) {
                     setBalance((prev) => prev + rewardAmount);
                     setGamePhase(GamePhase.RESULT);
-                    setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier });
+                    setGameResult({ won: true, amount: rewardAmount, multiplier: rewardMultiplier, currency: data.currency });
                     setResultVisible(true);
 
                 } else {
                     setGamePhase(GamePhase.RESULT);
-                    setGameResult({ won: false, amount: 0, multiplier: rewardMultiplier });
+                    setGameResult({ won: false, amount: 0, multiplier: rewardMultiplier, currency: data.currency });
 
                 }
             }, 500);
@@ -791,7 +793,7 @@ const Tower = () => {
                             data={{
                                 multiplier: gameResult?.multiplier || 0,
                                 profit: gameResult?.amount || 0,
-                                icon: currencyIconElement,
+                                currency: gameResult?.currency,
                             }}
                         />
                     </>

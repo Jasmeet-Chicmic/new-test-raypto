@@ -98,6 +98,33 @@ export const GAME_TYPES = {
     ROCK_PAPER_SCISSORS: 9,
     SLIDE: 10
 };
+
+export const CURRENCY = {
+    ETH: 1,
+    BTC: 2,
+    SOL: 3,
+    DOGE: 4,
+    TRX: 5,
+    BNB: 6
+};
+
+// Currency info lookup by CURRENCY value - icons are imported where needed
+export const CURRENCY_INFO = {
+    [CURRENCY.BTC]: { label: "Bitcoin", code: "BTC", iconKey: "bitcoincurrency" },
+    [CURRENCY.ETH]: { label: "Ethereum", code: "ETH", iconKey: "ethcurrency" },
+    [CURRENCY.SOL]: { label: "Solana", code: "SOL", iconKey: "solcurrency" },
+    [CURRENCY.DOGE]: { label: "Doge", code: "DOGE", iconKey: "dogecurrency" },
+    [CURRENCY.TRX]: { label: "TRX", code: "TRX", iconKey: "trxcurrency" },
+    [CURRENCY.BNB]: { label: "BNB", code: "BNB", iconKey: "bnbcurrency" },
+};
+
+// Helper to get all currencies as an array
+export const CURRENCY_LIST = Object.entries(CURRENCY).map(([code, value]) => ({
+    value,
+    code,
+    ...CURRENCY_INFO[value]
+}));
+
 export const GAMES_NAMES = {
     MINES: "Mines",
     KENO: "Keno",

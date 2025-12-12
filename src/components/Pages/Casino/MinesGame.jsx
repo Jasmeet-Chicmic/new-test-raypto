@@ -37,7 +37,7 @@ import { calculateMinesGame, generateBombSet, mergeWithBombs } from "./Mines/hel
 import { BombSvg } from "./Mines/svgs";
 import IMAGES from "../../../assets/images";
 import GameBetPanel from "../../Common/GameBetPanel/GameBetPanel";
-import { GAME_STRINGS, GAME_TYPES } from "../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES, CURRENCY } from "../../../constants/constants";
 import CurrencyIcon from "./Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG } from "../../../constants/constants";
@@ -129,8 +129,8 @@ const MinesGame = () => {
   const [areaFlag, setAreaFlag] = useState(true);
   const [, setProfitA] = useState(0);
   const [, setLossA] = useState(0);
-  const [result, setResult] = useState({ odds: 0, profit: 0 });
-  const [currency, setCurrency] = useState("BTC");
+  const [result, setResult] = useState({ odds: 0, profit: 0, currency: null });
+  const [currency, setCurrency] = useState(CURRENCY.BTC);
   const [currentMultiplier, setCurrentMultiplier] = useState(0);
 
   // Backend game tracking
@@ -320,6 +320,7 @@ const MinesGame = () => {
         setResult({
           odds: rewardMultiplier || 0,
           profit: rewardAmount || 0,
+          currency: data.currency,
         });
         setResultVisible(true);
         playSound("win");
@@ -419,6 +420,7 @@ const MinesGame = () => {
           setResult({
             odds: rewardMultiplier || 0,
             profit: rewardAmount || 0,
+            currency: gameData.currency,
           });
           setResultVisible(true);
 
@@ -549,6 +551,7 @@ const MinesGame = () => {
       socket.emit(SOCKET_EVENTS.MINES_START_MANUAL, {
         mines: mineCount,
         bet: betAmount,
+        currency: currency,
       }, (response) => {
         setLoading(false);
         // Handle error response (can be array or object)
@@ -749,6 +752,7 @@ const MinesGame = () => {
           setResult({
             odds: rewardMultiplier || 0,
             profit: rewardAmount || 0,
+            currency: response.data.currency,
           });
           setResultVisible(true);
           playSound("win");
@@ -1108,6 +1112,7 @@ const MinesGame = () => {
       socket.emit(SOCKET_EVENTS.MINES_START_AUTO, {
         bet: betAmount,
         mines: mineCount,
+        currency: currency,
         rounds: autoBetCount, // 0 means infinity, use large number
         onWinAction: onWinAction,
         onWinIncreasePercentage: onWinP,
@@ -1497,72 +1502,72 @@ const MinesGame = () => {
         gameType={GAME_TYPES.MINES}
         customLayout={
           <MinesWrapper className="mines-wrapper-inner">
-            
-              <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
-                {!isMobile && (
-                  <aside className="w-full p-6 flex-shrink-0 game-settings lg:max-w-[363px]">
-                    <GameBetPanel
-                      className="game-bet-panel"
-                      activeTab={isAuto ? "auto" : "manual"}
-                      onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                      manualContent={renderManualControls()}
-                      autoContent={renderAutoControls()}
-                      disabled={disabled}
-                    />
-                  </aside>
-                )}
 
-                <div className="flex items-start w-full playgame-container lg:max-w-none mx-auto relative">
-                  <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
-                    <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
-                      {Array.from({ length: TOTAL_TILES }).map((_, index) => {
-                        const mine = mineAreas.find((m) => m.point === index);
-                        const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
-                        const handler = isAuto ? selectArea : placeBet;
-                        const isRevealing = revealState?.point === index;
-                        return (
-                          <div
-                            key={index}
-                            className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
-                          >
-                            <MineButton
-                              point={index}
-                              mine={mine}
-                              isAuto={auto}
-                              onClick={handler}
-                              isRevealing={isRevealing}
-                              revealType={revealState?.type}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <GameResultModal
-                      visible={resultVisible}
-                      data={{
-                        odds: result.odds,
-                        profit: result.profit,
-                        icon: currencyIconElement,
-                      }}
-                    />
+            <div className={`${isMobile ? "flex flex-col items-center gap-6 max-w-[400px] mx-auto py-8" : "flex gap-6 lg:max-w-none mx-auto lg:flex-row flex-col-reverse max-w-[400px]"} w-full`}>
+              {!isMobile && (
+                <aside className="w-full p-6 flex-shrink-0 game-settings lg:max-w-[363px]">
+                  <GameBetPanel
+                    className="game-bet-panel"
+                    activeTab={isAuto ? "auto" : "manual"}
+                    onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                    manualContent={renderManualControls()}
+                    autoContent={renderAutoControls()}
+                    disabled={disabled}
+                  />
+                </aside>
+              )}
+
+              <div className="flex items-start w-full playgame-container lg:max-w-none mx-auto relative">
+                <div className={`${isMobile ? "w-full p-6" : "w-full p-6"} relative`}>
+                  <div className={`grid grid-cols-5 gap-2.5 ${!areaFlag ? "animate-bounding2" : ""}`}>
+                    {Array.from({ length: TOTAL_TILES }).map((_, index) => {
+                      const mine = mineAreas.find((m) => m.point === index);
+                      const auto = isAuto ? autoAreas.some((m) => m.point === index) : false;
+                      const handler = isAuto ? selectArea : placeBet;
+                      const isRevealing = revealState?.point === index;
+                      return (
+                        <div
+                          key={index}
+                          className={`overflow-hidden max-h-[126px] mine-game-boxes ${mineAreas.length === 0 ? "animate-zoomIn" : ""}`}
+                        >
+                          <MineButton
+                            point={index}
+                            mine={mine}
+                            isAuto={auto}
+                            onClick={handler}
+                            isRevealing={isRevealing}
+                            revealType={revealState?.type}
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
+                  <GameResultModal
+                    visible={resultVisible}
+                    data={{
+                      odds: result.odds,
+                      profit: result.profit,
+                      currency: result.currency,
+                    }}
+                  />
                 </div>
-
-
-
-                {isMobile && (
-                  <div className="w-full p-8 bet-block">
-                    <GameBetPanel
-                      activeTab={isAuto ? "auto" : "manual"}
-                      onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
-                      manualContent={renderManualControls()}
-                      autoContent={renderAutoControls()}
-                      disabled={disabled}
-                    />
-                  </div>
-                )}
               </div>
-           
+
+
+
+              {isMobile && (
+                <div className="w-full p-8 bet-block">
+                  <GameBetPanel
+                    activeTab={isAuto ? "auto" : "manual"}
+                    onTabChange={(tab) => handleTabChange(tab === "auto" ? 1 : 0)}
+                    manualContent={renderManualControls()}
+                    autoContent={renderAutoControls()}
+                    disabled={disabled}
+                  />
+                </div>
+              )}
+            </div>
+
 
 
 
