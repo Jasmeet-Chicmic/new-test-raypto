@@ -6,7 +6,7 @@ import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/compone
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS } from "../../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
 
 const StyledBetContent = styled.div`
   display: flex;
@@ -219,6 +219,7 @@ const DiceBetPanel = ({
             label="Bet Amount"
             currency={currency}
             onCurrencyChange={onCurrencyChange}
+            gameType={GAME_TYPES.DICE}
           />
         </div>
 
@@ -346,6 +347,7 @@ const DiceBetPanel = ({
               label="Bet Amount"
               currency={currency}
               onCurrencyChange={onCurrencyChange}
+              gameType={GAME_TYPES.DICE}
             />
           </div>
 

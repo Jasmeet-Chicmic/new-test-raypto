@@ -6,6 +6,7 @@ import uiReducer from "./slices/uiSlice";
 import searchReducer from "./slices/searchSlice";
 import authReducer from "./slices/authSlice";
 import walletReducer from "./slices/walletSlice";
+import gameSettingsReducer from "./slices/gameSettingsSlice";
 import { baseApi } from "./api/baseApi";
 
 const rootReducer = combineReducers({
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
   search: searchReducer,
   auth: authReducer,
   wallet: walletReducer,
+  gameSettings: gameSettingsReducer,
   [baseApi.reducerPath]: baseApi.reducer,
 });
 

@@ -223,10 +223,7 @@ const Limbo = () => {
       return false;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return false;
-    }
+   
 
     if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
       toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
@@ -306,10 +303,7 @@ const Limbo = () => {
       return;
     }
 
-    if (betAmount > balance) {
-      toast.error("Insufficient balance.");
-      return;
-    }
+    
 
     if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
       toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);

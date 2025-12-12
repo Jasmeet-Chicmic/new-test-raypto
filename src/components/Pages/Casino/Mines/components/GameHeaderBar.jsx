@@ -3,6 +3,8 @@ import styled from "styled-components";
 import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
 import { Tooltip } from "react-tooltip";
+import { useAppDispatch, useAppSelector } from "../../../../../store/hooks";
+import { toggleMaxBet, toggleAnimations, selectGameSettings } from "../../../../../store/slices/gameSettingsSlice";
 
 const StyledGameHeaderBar = styled.div`
   // width: 100%;
@@ -220,7 +222,12 @@ const GameHeaderBar = ({
   onMaxBetClick,
   onGameInfoClick,
   onHotkeysClick,
+  gameType, // Game type ID from GAME_TYPES constant
 }) => {
+  const dispatch = useAppDispatch();
+  // Get settings for this specific game type
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
+  const { isMaxBetEnabled, isAnimationsEnabled } = gameSettings;
   const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef(null);
@@ -250,8 +257,13 @@ const GameHeaderBar = ({
   };
 
   const handleOptionClick = (callback, optionName) => {
-    console.log(`${optionName} clicked`);
-    if (callback) {
+    if (optionName === 'Max Bet') {
+      // Toggle max bet in Redux for this game type
+      dispatch(toggleMaxBet(gameType));
+    } else if (optionName === 'Animations') {
+      // Toggle animations in Redux for this game type
+      dispatch(toggleAnimations(gameType));
+    } else if (callback) {
       callback();
     }
     setIsSettingsOpen(false);
@@ -337,7 +349,7 @@ const GameHeaderBar = ({
               </div>
 
               <div
-                className="settings-option"
+                className={`settings-option ${isAnimationsEnabled ? 'active' : ''}`}
                 onClick={() => handleOptionClick(onAnimationsClick, 'Animations')}
               >
                 <div className="option-icon">
@@ -346,10 +358,17 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Animations</span>
+                {isAnimationsEnabled && (
+                  <div className="option-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                  </div>
+                )}
               </div>
 
               <div
-                className="settings-option"
+                className={`settings-option ${isMaxBetEnabled ? 'active' : ''}`}
                 onClick={() => handleOptionClick(onMaxBetClick, 'Max Bet')}
               >
                 <div className="option-icon">
@@ -359,6 +378,13 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Max Bet</span>
+                {isMaxBetEnabled && (
+                  <div className="option-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                  </div>
+                )}
               </div>
 
               <div
@@ -374,18 +400,7 @@ const GameHeaderBar = ({
                 <span className="option-label">Game Info</span>
               </div>
 
-              <div
-                className="settings-option"
-                onClick={() => handleOptionClick(onHotkeysClick, 'Hotkeys')}
-              >
-                <div className="option-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M10 16h4" />
-                  </svg>
-                </div>
-                <span className="option-label">Hotkeys</span>
-              </div>
+
             </SettingsDropdown>
           )}
         </div>

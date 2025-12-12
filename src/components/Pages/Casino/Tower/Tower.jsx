@@ -201,10 +201,7 @@ const Tower = () => {
             return false;
         }
 
-        if (betAmount > balance) {
-            toast.error("Insufficient balance.");
-            return false;
-        }
+        
 
         // Deduct balance and prepare game, but don't set to PLAYING yet
         setBalance((prev) => prev - betAmount);
@@ -378,10 +375,7 @@ const Tower = () => {
             return;
         }
 
-        if (betAmount > balance) {
-            toast.error("Insufficient balance.");
-            return;
-        }
+      
 
         const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
         const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
