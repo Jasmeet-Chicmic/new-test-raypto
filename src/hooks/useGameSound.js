@@ -1,15 +1,19 @@
-import { useRef, useCallback } from 'react';
+import { useRef, useCallback, useEffect } from 'react';
+import { useAppSelector } from '../store/hooks';
 
 /**
  * Custom hook for managing game sounds
+ * Automatically syncs volume with Redux global volume setting
  * @param {Object} soundMap - Object mapping sound names to audio file paths
  * @param {Object} options - Optional configuration
- * @param {number} options.volume - Default volume (0-1)
  * @param {boolean} options.muted - Whether sounds are muted
  * @returns {Object} - Object with playSound function and control methods
  */
 const useGameSound = (soundMap = {}, options = {}) => {
-  const { volume = 1.0, muted = false } = options;
+  const { muted = false } = options;
+  // Get volume from Redux global settings
+  const volumeFromRedux = useAppSelector((state) => state.gameSettings.volume);
+  
   const audioRefs = useRef({});
   const isMutedRef = useRef(muted);
 
@@ -21,14 +25,14 @@ const useGameSound = (soundMap = {}, options = {}) => {
       if (!audioRefs.current[name]) {
         try {
           const audio = new Audio(path);
-          audio.volume = volume;
+          audio.volume = volumeFromRedux; // Use Redux volume
           audioRefs.current[name] = audio;
         } catch (error) {
           console.warn(`Failed to load sound: ${name}`, error);
         }
       }
     });
-  }, [soundMap, volume]);
+  }, [soundMap, volumeFromRedux]);
 
   // Play a specific sound
   const playSound = useCallback((soundName) => {
@@ -86,6 +90,15 @@ const useGameSound = (soundMap = {}, options = {}) => {
       }
     });
   }, []);
+
+  // Automatically sync volume from Redux to all audio objects
+  useEffect(() => {
+    Object.values(audioRefs.current).forEach((audio) => {
+      if (audio) {
+        audio.volume = volumeFromRedux;
+      }
+    });
+  }, [volumeFromRedux]);
 
   return {
     playSound,

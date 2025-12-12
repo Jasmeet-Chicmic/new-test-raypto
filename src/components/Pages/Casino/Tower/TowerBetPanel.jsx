@@ -5,7 +5,7 @@ import AmountInput from "../../../Common/Inputs/AmountInput";
 import PrimaryButton from "../../../Common/Buttons/PrimaryButton";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS } from "../../../../constants/constants";
+import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
 import { BetNumberInput, MineCustomInput } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
