@@ -17,7 +17,7 @@ const WIN_CHANCE_ACTIONS = {
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
 
-  const percentage = (value / DICE_LIMITS.MAX_THRESHOLD) * 100;
+  const percentage = (value );
   const isWin = roll === "over" ? value > rangeValue : value < rangeValue;
   const markerClass = isWin ? styles.win : styles.lose;
 

@@ -97,6 +97,7 @@ const Dice = () => {
 
   const handleRangeChange = useCallback((value) => {
     // Allow user to enter any value, don't clamp it
+    
     setRangeValue(value);
     setGamePhase((prev) => (prev === GamePhase.RESULT ? GamePhase.BET : prev));
 

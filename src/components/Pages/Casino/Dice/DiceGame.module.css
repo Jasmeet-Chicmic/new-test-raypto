@@ -13,12 +13,31 @@
 }
 
 .scale {
-  display: flex;
+   position: relative;
     font-size: 0.85rem;
     color: #b6c2c2;
     width: calc(100% - 40px);
     justify-content: space-between;
     margin: auto;
+}
+.scale span{
+  position: absolute;
+  left:0%; 
+}
+.scale span:nth-child(2){
+  left:23%;
+}
+.scale span:nth-child(3){
+  left:48%;
+}
+.scale span:nth-child(4){
+  left:73%;
+}
+.scale span:first-child{
+  left: 0%;
+}
+.scale span:last-child{
+  left: 98%;
 }
   
 .sliderWrapper {
@@ -68,8 +87,8 @@
 .resultMarker {
     position: absolute;
     top: -50px;
-    transform: translateX(-48px);
     display: flex;
+    transform: translateX(-50px);
     flex-direction: column;
     align-items: center;
     gap: 10px;
