@@ -65,7 +65,7 @@ const GameLayout = ({
     return (
         <StyledGameLayout className={isFullscreen ? "fullscreen-mode" : "normal-mode"}>
             <section className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full`}>
-                <div className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none py-8 ${wrapperClassName}`}>
+                <div className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none p-4 md:p-8 lg:p-0 ${wrapperClassName}`}>
                     {/* Optional header content (e.g., payout table for Keno) */}
                     {headerContent}
 

@@ -17,7 +17,7 @@ const WIN_CHANCE_ACTIONS = {
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
 
-  const percentage = (value );
+  const percentage = (value);
   const isWin = roll === "over" ? value > rangeValue : value < rangeValue;
   const markerClass = isWin ? styles.win : styles.lose;
 
@@ -172,7 +172,7 @@ const DiceGame = ({
     <>
       <div className="dice-game-play w-full">
         <div className="dice-gameplay w-full min-h-[600px] flex justify-end flex-col gap-4 mt-auto">
-          <div className="p-8 w-full">
+          <div className="p-4 lg:p-8 w-full">
             <div className="number-slider">
               <div className="diceslider-out p-2 px-5">
                 <div className={styles.sliderWrapper}>

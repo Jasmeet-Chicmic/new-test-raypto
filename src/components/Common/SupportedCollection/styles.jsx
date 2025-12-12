@@ -194,6 +194,7 @@ export const StyleSupportedCollectionTable = styled.div`
     overflow: hidden;
     font-size: 12px;
     font-weight: 700;
+    height:40px;
     font-style: normal;
 
     padding-left: 24px;
