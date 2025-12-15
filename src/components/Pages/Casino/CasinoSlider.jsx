@@ -11,10 +11,10 @@ import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.webp
 import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.webp";
 import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.webp";
 
-import BANNER_IMG_1 from "../../../assets/banners/banner1.jpg";
-import BANNER_IMG_2 from "../../../assets/banners/banner2.jpg";
-import BANNER_IMG_3 from "../../../assets/banners/banner3.jpg";
-import BANNER_IMG_4 from "../../../assets/banners/banner4.jpg";
+import BANNER_IMG_1 from "../../../assets/banners/banner1.webp";
+import BANNER_IMG_2 from "../../../assets/banners/banner2.webp";
+import BANNER_IMG_3 from "../../../assets/banners/banner3.webp";
+import BANNER_IMG_4 from "../../../assets/banners/banner4.webp";
 import BANNER_IMG_5 from "../../../assets/banners/banner-lady.webp";
 import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.webp";
 import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.webp";
