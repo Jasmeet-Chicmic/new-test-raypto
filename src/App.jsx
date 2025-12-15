@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
-
+import { lazy, Suspense } from 'react';
 //components
 import HomeAppBar from "./components/home/header/AppBar";
 
@@ -80,7 +80,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { SocketProvider } from "./context/SocketContext";
 import { TOAST_CONFIG } from "./constants/constants";
-
+// import BackgroundAnimation from "./components/Common/BackgroundAnimation/BackgroundAnimation";
+const BackgroundAnimation = lazy(() => import("./components/Common/BackgroundAnimation/BackgroundAnimation"));
 
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
@@ -191,10 +192,10 @@ function App() {
       <AppKitProvider>
         <SocketProvider>
           <ScrollToTop />
-          <div className="bg-animation">
-            <div className="circle circle1"></div>
-            <div className="circle circle2"></div>
-          </div>
+          {/* <Suspense fallback={null}>
+            <BackgroundAnimation />
+
+          </Suspense> */}
           <SideBar className="main-sidebar" />
           <PageLayout className="main-page-layout">
             <NavBar className="main-navigation-bar" />

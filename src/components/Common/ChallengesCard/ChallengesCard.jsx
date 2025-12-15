@@ -10,7 +10,7 @@ const ChallengesCard = () => {
   return (
     <StyleChallengesCard>
       <div class="card-image">
-        <img src={CHALLENGES_ROLLBIT} alt="Rollbot Bonanza" />
+        <img loading="lazy" src={CHALLENGES_ROLLBIT} alt="Rollbot Bonanza" />
       </div>
       <div class="card-text">
         <p class="description">First to hit x1,000.00 with min $1,000.00 bet</p>
@@ -22,14 +22,14 @@ const ChallengesCard = () => {
           <div class="key">Creator</div>
           <div class="value" size="12">
             <div size="18" class="rank-icon">
-              <img src={IMAGES.usericon} alt="Gold 1" scale="0.72" />
+              <img loading="lazy" src={IMAGES.usericon} alt="Gold 1" scale="0.72" />
             </div>
             <div class="name">Razer</div>
           </div>
         </div>
       </div>
       <div class="featured">
-        <img src={FEATURED_TITLE} alt="Featured" />
+        <img loading="lazy" src={FEATURED_TITLE} alt="Featured" />
         <span>Featured</span>
       </div>
     </StyleChallengesCard>

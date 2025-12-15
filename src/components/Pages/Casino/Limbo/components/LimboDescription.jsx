@@ -7,7 +7,7 @@ const LimboDescription = () => {
         <Container className="games-description !p-8">
             <div className="header-section">
                 <div className="game-image">
-                    <img src={IMAGES.LimboCover || "https://via.placeholder.com/200x260?text=Limbo"} alt="Limbo" className="game-image" />
+                    <img loading="lazy" src={IMAGES.LimboCover || "https://via.placeholder.com/200x260?text=Limbo"} alt="Limbo" className="game-image" />
                 </div>
                 <div className="header-content">
                     <div className="tags">

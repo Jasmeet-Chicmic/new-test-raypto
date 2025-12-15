@@ -193,7 +193,7 @@ const WalletConnectionModal = ({ buttonText }) => {
             openAppKitModal();
           }}
         >
-          <img src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
+          <img loading="lazy" src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
           <span>{label}</span>
         </button>}
       </StyledRegisterModal>}

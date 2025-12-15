@@ -2,13 +2,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { StyledHoverableImgMainHome, StyledPlayingCount } from "./styles";
 
-const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0,disabled = false }) => {
+const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0, disabled = false }) => {
   const content = (
     <>
       <div className="game-slider">
         <StyledHoverableImgMainHome>
           <div className={`game ${disabled ? "grey-out" : ""}`}>
-            <img src={src} alt={alt} className="image-card" />
+            <img loading="lazy" src={src} alt={alt} width={100} height={100} className="image-card" />
           </div>
         </StyledHoverableImgMainHome>
         <StyledPlayingCount>

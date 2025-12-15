@@ -35,7 +35,7 @@ const DModel7 = () => {
           <p
             style={{ display: "flex", alignItems: "center", margin: "10px 0" }}
           >
-            <img
+            <img loading="lazy"
               src={ARROW}
               alt="arrow"
               style={{
@@ -46,7 +46,7 @@ const DModel7 = () => {
               }}
             />
 
-            <img
+            <img loading="lazy"
               src={SOL}
               alt="sol"
               style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -107,7 +107,7 @@ const DModel7 = () => {
             }}
           >
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -125,7 +125,7 @@ const DModel7 = () => {
 
           <div style={{ display: "flex", margin: "35px 20px", gap: "10px" }}>
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -144,7 +144,7 @@ const DModel7 = () => {
           </div>
 
           <div>
-            <img
+            <img loading="lazy"
               src={QRCODE}
               alt="qrcode"
               style={{
@@ -248,7 +248,7 @@ const DModel7 = () => {
             >
               <div style={{ display: "flex", margin: "140px 0" }}>
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={COIN}
                     alt="coin"
                     style={{
@@ -283,7 +283,7 @@ const DModel7 = () => {
                 </div>
 
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={SOL}
                     alt="sol"
                     style={{
@@ -384,7 +384,7 @@ const DModel7 = () => {
                     <div
                       style={{ display: "inline-flex", alignItems: "center" }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={TRANSACTION}
                         alt="transaction"
                         style={{ marginLeft: "100px" }}

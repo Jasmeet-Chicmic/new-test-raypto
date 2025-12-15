@@ -1229,7 +1229,7 @@ const MinesGame = () => {
             } rounded-full`}
         >
           <div className="mine-bomb">
-            <img src={IMAGES.MineBomb}></img>
+            <img loading="lazy" src={IMAGES.MineBomb}></img>
           </div>
           <div className="px-4 w-[10px] font-semibold text-[15px] leading-[18px] flex items-center text-white">{mineCount}</div>
           <div className="range-slider w-full">
@@ -1245,7 +1245,7 @@ const MinesGame = () => {
           </div>
           <div className="px-4 font-semibold text-[15px] leading-[18px] flex items-center text-white">24</div>
 
-          {/* <img src={IMAGES.MineDiamond}></img> */}
+          {/* <img loading="lazy" src={IMAGES.MineDiamond}></img> */}
 
         </div>
       </div>

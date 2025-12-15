@@ -147,7 +147,7 @@ function DModel4() {
               marginLeft: "16pc",
             }}
           >
-            <img src={CLOSE} alt="close" />
+            <img loading="lazy" src={CLOSE} alt="close" />
           </div>
         </div>
 
@@ -164,13 +164,13 @@ function DModel4() {
           <p
             style={{ display: "flex", alignItems: "center", margin: "10px 0" }}
           >
-            <img
+            <img loading="lazy"
               src={ARROW}
               alt="arrow"
               style={{ width: "9px", height: "16px", marginTop: "3px" }}
             />
 
-            <img
+            <img loading="lazy"
               src={ETH}
               alt="eth"
               style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -224,7 +224,7 @@ function DModel4() {
 
           <div style={{ display: "flex", margin: "0 20px", gap: "10px" }}>
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -243,7 +243,7 @@ function DModel4() {
 
           <div style={{ display: "flex", margin: "35px 20px", gap: "10px" }}>
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -262,7 +262,7 @@ function DModel4() {
           </div>
 
           <div>
-            <img
+            <img loading="lazy"
               src={QRCODE}
               alt="qrcode"
               style={{
@@ -399,7 +399,7 @@ function DModel4() {
             >
               <div style={{ display: "flex", margin: "140px 0" }}>
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={COIN}
                     alt="coin"
                     style={{
@@ -434,7 +434,7 @@ function DModel4() {
                 </div>
 
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={BTC}
                     alt="btc"
                     style={{
@@ -535,7 +535,7 @@ function DModel4() {
                     <div
                       style={{ display: "inline-flex", alignItems: "center" }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={TRANSACTION}
                         alt="transaction"
                         style={{ marginLeft: "100px" }}

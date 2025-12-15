@@ -50,7 +50,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                         <div className="limit-row" key={currency.code}>
                             <div className="limit-value">
                                 <span>{limits.maxBet.toFixed(8).replace(/\.?0+$/, "")}</span>
-                                <img
+                                <img loading="lazy"
                                     src={IMAGES[currency.iconKey]}
                                     alt={currency.code}
                                     className="currency-icon"
@@ -58,7 +58,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                             </div>
                             <div className="limit-value">
                                 <span>{limits.maxProfit.toFixed(8).replace(/\.?0+$/, "")}</span>
-                                <img
+                                <img loading="lazy"
                                     src={IMAGES[currency.iconKey]}
                                     alt={currency.code}
                                     className="currency-icon"
@@ -90,7 +90,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                         <span>Game Info</span>
                     </div>
                     <div className="close-btn" onClick={onClose}>
-                        <img src={IMAGES.CloseIcon} alt="close" />
+                        <img loading="lazy" src={IMAGES.CloseIcon} alt="close" />
                     </div>
                 </div>
 

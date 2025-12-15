@@ -95,19 +95,19 @@ const PageFooter = () => {
     <FooterWrapper className="footer-main">
       <div className="footer-container">
         <div className="footer-logo text-center flex justify-center items-center">
-          <img src={IMAGES.FooterLogo} alt="" className="logo" />
+          <img loading="lazy" src={IMAGES.FooterLogo} alt="" className="logo" />
         </div>
         <div className="footer-menu">
           <StyledLink href="#">ABOUT US</StyledLink>
           <StyledLink href="#">PRIVACY POLICY</StyledLink>
           <StyledLink href="#">RESPONSIBLE GAMING</StyledLink>
-          <StyledLink href="#">TERMS & CONDITIONS</StyledLink> 
+          <StyledLink href="#">TERMS & CONDITIONS</StyledLink>
         </div>
         <div className="footer-seperator my-4"></div>
         <div className="footer-terms text-center text-greentext leading-2">
           <p>This site and the brand Praise Casino is run and operated by N1 interactive LTD, a company registered in Malta with the registration number C 89632 and with registered address at Level 0, Spinola Park, Triq Mikiel Ang Borg, St Julians SPK 1000, Matta. Hero Bet Ltd is licensed and regulated by MGA (Malta Gaming Authority) under licence number MGA/CRP/253/2013 to offer type 1 and type 2 gaming services, issued on the 23rd of May 2019. More information about MGA can be found at www.mga.org.mt</p>
           <p><span className="text-red-600">Gambling can be addictive, </span>please play responsibly.</p>
-        </div> 
+        </div>
       </div>
     </FooterWrapper>
   );

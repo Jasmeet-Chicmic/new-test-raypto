@@ -9,72 +9,72 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
 
   return (
     <>
-        <StyleGameItem index={index} key={uniqueKey} className="game-itm">
-          {name && (
-            <td class="game">
-              <div>
-                <a href="/game/pragmaticexternal:FruitParty1">
-                  <div class="game-icon">
-                    <img src={IMAGES.slotIcon} alt="Fruit Party" />
-                  </div>
-                </a>
-                <a
-                  href="/game/pragmaticexternal:FruitParty1"
-                  style={{ color: "rgb(255, 255, 255)" }}
-                >
-                  {name}
-                </a>
-              </div>
-            </td>
-          )}
-          {player && (
-            <td class="player">
-              <div>
-                <div class="icon-name" size="14">
-                  {/* <div size="21" class="icon">
-                    <img src={IMG3} alt="Platinum 1" scale="0.72" />
+      <StyleGameItem index={index} key={uniqueKey} className="game-itm">
+        {name && (
+          <td class="game">
+            <div>
+              <a href="/game/pragmaticexternal:FruitParty1">
+                <div class="game-icon">
+                  <img loading="lazy" src={IMAGES.slotIcon} alt="Fruit Party" />
+                </div>
+              </a>
+              <a
+                href="/game/pragmaticexternal:FruitParty1"
+                style={{ color: "rgb(255, 255, 255)" }}
+              >
+                {name}
+              </a>
+            </div>
+          </td>
+        )}
+        {player && (
+          <td class="player">
+            <div>
+              <div class="icon-name" size="14">
+                {/* <div size="21" class="icon">
+                    <img loading="lazy" src={IMG3} alt="Platinum 1" scale="0.72" />
                   </div> */}
-                  <div class="name" style={{ color: "white", fontWeight: "500" }}>
-                    {player}
-                  </div>
+                <div class="name" style={{ color: "white", fontWeight: "500" }}>
+                  {player}
                 </div>
               </div>
-            </td>
-          )}
-          {time && (
-            <td class="table-value">
-              <div>{time}s</div>
-            </td>
-          )}
-          {bet && (
-            <td class="table-value">
-              <div className="flex items-center gap-1">
-                {betIcon ? (
-                  <img src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
-                ) : null}
-                <span>${bet}</span>
-              </div>
-            </td>
-          )}
-          {multiplier && (
-            <td class="table-value">
-              <div>
-                <span>{multiplier}x</span>
-              </div>
-            </td>
-          )}
-          {payout && (
-            <td class="table-value">
-              <div className="flex items-center gap-1">
-                {payoutIcon ? (
-                  <img src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
-                ) : null}
-                <span>${payout}</span>
-              </div>
-            </td>
-          )}
-          {/* {index !== data.length - 1 && <div className="spacer" />} */}
-        </StyleGameItem>  
+            </div>
+          </td>
+        )}
+        {time && (
+          <td class="table-value">
+            <div>{time}s</div>
+          </td>
+        )}
+        {bet && (
+          <td class="table-value">
+            <div className="flex items-center gap-1">
+              {betIcon ? (
+                <img loading="lazy" src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
+              ) : null}
+              <span>${bet}</span>
+            </div>
+          </td>
+        )}
+        {multiplier && (
+          <td class="table-value">
+            <div>
+              <span>{multiplier}x</span>
+            </div>
+          </td>
+        )}
+        {payout && (
+          <td class="table-value">
+            <div className="flex items-center gap-1">
+              {payoutIcon ? (
+                <img loading="lazy" src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
+              ) : null}
+              <span>${payout}</span>
+            </div>
+          </td>
+        )}
+        {/* {index !== data.length - 1 && <div className="spacer" />} */}
+      </StyleGameItem>
     </>
   );
 };

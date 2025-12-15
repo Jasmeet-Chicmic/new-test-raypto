@@ -9,7 +9,7 @@ const CardMessage = ({ message }) => {
     <StyledCardMessage className="message-item">
       <div class="container-name flex flex-row justify-start items-start gap-3">
         <div class="icon w-[45px] h-[45px] rounded-full overflow-hidden">
-          <img src={IMAGES.User1} alt="" scale="1" />
+          <img loading="lazy" src={IMAGES.User1} alt="" scale="1" />
         </div>
         <div className="message-text flex flex-col justify-center items-start gap-1">
           <div class="name">
@@ -26,7 +26,7 @@ const CardMessage = ({ message }) => {
                       (emoji) => emoji.id === p1
                     );
                     return selected
-                      ? `<img src="${selected.imgUrl}" alt="${p1}" />`
+                      ? `<img loading="lazy" src="${selected.imgUrl}" alt="${p1}" />`
                       : match;
                   }
                 ) ?? "",

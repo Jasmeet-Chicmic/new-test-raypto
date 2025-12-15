@@ -148,56 +148,56 @@ const DescriptionText = styled.p`
 `;
 
 const PromotionModal = ({ promotion, onClose }) => {
-    if (!promotion) return null;
+  if (!promotion) return null;
 
-    // Map image string to actual image
-    const getImage = (imageKey) => {
-        const imageMap = {
-            MINES_COVER: IMAGES_ALIAS.MinesCover,
-            DICE_COVER: IMAGES_ALIAS.DiceCover,
-            KENO_COVER: IMAGES_ALIAS.KenoCover,
-            LIMBO_COVER: IMAGES_ALIAS.LimboCover,
-            WHEEL_COVER: IMAGES_ALIAS.WheelCover,
-            COIN_FLIP_COVER: IMAGES_ALIAS.CoinFlipCover,
-        };
-        return imageMap[imageKey] || IMAGES_ALIAS.MinesCover;
+  // Map image string to actual image
+  const getImage = (imageKey) => {
+    const imageMap = {
+      MINES_COVER: IMAGES_ALIAS.MinesCover,
+      DICE_COVER: IMAGES_ALIAS.DiceCover,
+      KENO_COVER: IMAGES_ALIAS.KenoCover,
+      LIMBO_COVER: IMAGES_ALIAS.LimboCover,
+      WHEEL_COVER: IMAGES_ALIAS.WheelCover,
+      COIN_FLIP_COVER: IMAGES_ALIAS.CoinFlipCover,
     };
+    return imageMap[imageKey] || IMAGES_ALIAS.MinesCover;
+  };
 
-    const handleOverlayClick = (e) => {
-        if (e.target === e.currentTarget) {
-            onClose();
-        }
-    };
+  const handleOverlayClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
 
-    return (
-        <ModalOverlay onClick={handleOverlayClick}>
-            <ModalContent>
-                <CloseButton onClick={onClose}>
-                    <X size={20} />
-                </CloseButton>
-                <DescriptionContainer>
-                    <DescriptionHeader>
-                        <GameIcon>
-                            <img src={getImage(promotion.image)} alt={promotion.title} />
-                        </GameIcon>
-                        <GameInfo>
-                            <GameTags>
-                                {promotion.description.tags?.map((tag, index) => (
-                                    <Tag key={index}>{tag}</Tag>
-                                ))}
-                            </GameTags>
-                            {promotion.description.title && (
-                                <Title>{promotion.description.title}</Title>
-                            )}
-                            {promotion.description.paragraphs?.map((paragraph, index) => (
-                                <DescriptionText key={index}>{paragraph}</DescriptionText>
-                            ))}
-                        </GameInfo>
-                    </DescriptionHeader>
-                </DescriptionContainer>
-            </ModalContent>
-        </ModalOverlay>
-    );
+  return (
+    <ModalOverlay onClick={handleOverlayClick}>
+      <ModalContent>
+        <CloseButton onClick={onClose}>
+          <X size={20} />
+        </CloseButton>
+        <DescriptionContainer>
+          <DescriptionHeader>
+            <GameIcon>
+              <img loading="lazy" src={getImage(promotion.image)} alt={promotion.title} />
+            </GameIcon>
+            <GameInfo>
+              <GameTags>
+                {promotion.description.tags?.map((tag, index) => (
+                  <Tag key={index}>{tag}</Tag>
+                ))}
+              </GameTags>
+              {promotion.description.title && (
+                <Title>{promotion.description.title}</Title>
+              )}
+              {promotion.description.paragraphs?.map((paragraph, index) => (
+                <DescriptionText key={index}>{paragraph}</DescriptionText>
+              ))}
+            </GameInfo>
+          </DescriptionHeader>
+        </DescriptionContainer>
+      </ModalContent>
+    </ModalOverlay>
+  );
 };
 
 export default PromotionModal;

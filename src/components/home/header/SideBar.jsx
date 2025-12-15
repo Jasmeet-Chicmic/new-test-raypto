@@ -169,22 +169,22 @@ const SideBar = () => {
   return isSidebarOpen ? (
     <StyledOpenedSidebar className="sidebar-container">
       <div className="main-logo-container justify-between items-center flex">
-          <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
-            <img src={IMAGES.hamburgerIcon} alt="treasure" />
+        <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
+          <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" />
+        </button>
+        <div className="site-logo">
+          <button className="logo" onClick={() => navigate("/")}>
+            <img loading="lazy" src={IMAGES.fullLogo} alt="treasure" />
           </button>
-          <div className="site-logo">
-            <button className="logo" onClick={() => navigate("/")}>
-                <img src={IMAGES.fullLogo} alt="treasure" />
-              </button>
-          </div>
-        </div> 
+        </div>
+      </div>
       <div className="custom-scroll sidebar-scroll">
         <div className="sidebar-content">
           {/* <div className="menu-items p-4">
             <div className="casino-button">
               <button className="casino-btn w-full flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753]" onClick={() =>navigate(ROUTES.CASINO)}>
                 Casino
-                <img src={IMAGES.gamepadIcon} alt="Casino" />
+                <img loading="lazy" src={IMAGES.gamepadIcon} alt="Casino" />
               </button>
             </div>
           </div> */}
@@ -210,21 +210,21 @@ const SideBar = () => {
                   const optionKey = `${sectionIndex}-${optionIndex}-${option.text}`;
                   const usesCasinoButton = Boolean(option.useCasinoToggleButton);
                   const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
-                  
+
                   // Hide "Game category" when Casino dropdown is closed (by Casino button or route change)
                   // But keep it visible when Game category dropdown is open (user clicked on it)
                   const isGameCategory = sectionIndex === 0 && optionIndex === 1;
                   const casinoOption = sectionIndex === 0 ? sections[sectionIndex]?.options[0] : null;
                   const gameCategoryOption = isGameCategory ? option : null;
-                  const shouldHideGameCategory = 
-                    isGameCategory && 
-                    !casinoOption?.isOpenedDropdown && 
+                  const shouldHideGameCategory =
+                    isGameCategory &&
+                    !casinoOption?.isOpenedDropdown &&
                     !gameCategoryOption?.isOpenedDropdown;
-                  
+
                   if (shouldHideGameCategory) {
                     return null;
                   }
-                  
+
                   const shouldRenderDropdown =
                     option.isOpenedDropdown &&
                     option.dropdownOptions &&
@@ -246,7 +246,7 @@ const SideBar = () => {
 
                   const handleCasinoButtonClick = () => {
                     handleOptionSelection();
-                    
+
                     const updatedSections = [...sections];
                     const currentSection = updatedSections[sectionIndex];
                     if (!currentSection?.options?.[optionIndex]) {
@@ -282,7 +282,7 @@ const SideBar = () => {
                     if (stateChanged) {
                       setSections(updatedSections);
                     }
-                    
+
                     if (location.pathname !== option.sidebarUrl) {
                       navigate(option.sidebarUrl);
                     }

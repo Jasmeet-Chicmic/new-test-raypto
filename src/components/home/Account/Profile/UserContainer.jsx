@@ -11,7 +11,7 @@ const UserContainer = () => {
     <StyledUserContainer>
       <div size="70" class="rank-logo">
         {/* <div className="profile-icon"> */}
-        <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
+        <img loading="lazy" src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
         {/* </div> */}
       </div>
       <div class="user-info-container">
@@ -24,7 +24,7 @@ const UserContainer = () => {
           <div class="level-section">
             <span class="rank-info">Next:</span>
             <div size="24" class="rank-small-logo">
-              <img
+              <img loading="lazy"
                 src={IMAGES.bronzeIcon}
                 alt="Bronze 1"
                 scale="0.72"

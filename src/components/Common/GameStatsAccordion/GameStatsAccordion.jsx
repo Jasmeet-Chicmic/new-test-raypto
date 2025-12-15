@@ -344,7 +344,7 @@ const GameStatsAccordion = ({
         <DescriptionContainer>
           <DescriptionHeader>
             <div className="game game-preview">
-              <img src={gameIcon} className="image-card" />
+              <img loading="lazy" src={gameIcon} className="image-card" />
             </div>
             <GameInfo>
               <GameTags>
@@ -386,13 +386,13 @@ const GameStatsAccordion = ({
         <HeaderLeft className="raypto-originals">
           <GameTitle className="flex gap-2 items-center">
             <div className="logo-section">
-              <img src={IMAGES.fullLogo} alt="logo" />
+              <img loading="lazy" src={IMAGES.fullLogo} alt="logo" />
             </div>
             {/* {gameName} */}
             <GameSubtitle>{gameSubtitle}</GameSubtitle>
           </GameTitle>
           <StarIcon>
-            <img src={IMAGES.Star_Outline} alt="star" />
+            <img loading="lazy" src={IMAGES.Star_Outline} alt="star" />
           </StarIcon>
         </HeaderLeft>
         <HeaderRight>

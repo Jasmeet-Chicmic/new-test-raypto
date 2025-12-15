@@ -82,7 +82,7 @@ const SearchModal = () => {
             }}
             ref={searchButtonRef}
           >
-            <img src={IMAGES.SearchIcon} alt="Search" />
+            <img loading="lazy" src={IMAGES.SearchIcon} alt="Search" />
           </button>
         </StyledSearchTrigger>
       </div>
@@ -107,7 +107,7 @@ const SearchModal = () => {
           <div className="content-container">
             {/* <CloseButtonModal  /> */}
             <button className="close-btn lg:right-10 lg:absolute">
-              <img src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
+              <img loading="lazy" src={IMAGES.CloseIcon} alt="close" onClick={handleClose} />
             </button>
             <div className="div-container">
               {!isTabletScreen && (

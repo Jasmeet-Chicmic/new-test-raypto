@@ -17,7 +17,7 @@ const BonusCard = ({
       }}
     >
       <StyledCard>
-        <img src={imageSrc} alt="cart" className="card-image" />
+        <img loading="lazy" src={imageSrc} alt="cart" className="card-image" />
         <div className="container-information">
           <p className="bonus-text">
             {bonusText} <span className="bonus-amount">{bonusAmount}</span>

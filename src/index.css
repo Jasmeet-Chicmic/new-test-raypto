@@ -28,6 +28,11 @@
 
 body {
   font-family: "Inter";
+  font-display:"swap";
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 105%;
   background-color: #1d1e20;
 }
 

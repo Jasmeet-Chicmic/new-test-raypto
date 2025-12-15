@@ -57,7 +57,7 @@ const DepositWithdrawContent = ({ option }) => {
           <div class="options">
             <div class="option" onClick={() => handleOptionClick("Bitcoin")}>
               <div class="icons-container">
-                <img
+                <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/1.png"
                   size="32"
                   class="icon-img"
@@ -70,7 +70,7 @@ const DepositWithdrawContent = ({ option }) => {
             </div>
             <div class="option" onClick={() => handleOptionClick("Ethereum")}>
               <div class="icons-container">
-                <img
+                <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png"
                   size="32"
                   class="icon-img"
@@ -83,7 +83,7 @@ const DepositWithdrawContent = ({ option }) => {
             </div>
             <div class="option" onClick={() => handleOptionClick("Litecoin")}>
               <div class="icons-container">
-                <img
+                <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/2.png"
                   size="32"
                   class="icon-img"
@@ -96,7 +96,7 @@ const DepositWithdrawContent = ({ option }) => {
             </div>
             <div class="option" onClick={() => handleOptionClick("Solana")}>
               <div class="icons-container">
-                <img
+                <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/16116.png"
                   size="32"
                   class="icon-img"
@@ -147,19 +147,19 @@ const DepositWithdrawContent = ({ option }) => {
             <div class="option" onClick={() => handleOptionClick("ERC-20")}>
               <div class="icons-container">
                 <div class="multiple-icons">
-                  <img
+                  <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/18876.png"
                     size="32"
                     class="icon-img"
                     alt=""
                   />
-                  <img
+                  <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/18852.png"
                     size="32"
                     class="icon-img"
                     alt=""
                   />
-                  <img
+                  <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/1975.png"
                     size="32"
                     class="icon-img"
@@ -175,7 +175,7 @@ const DepositWithdrawContent = ({ option }) => {
             </div>
             <div class="option" onClick={() => handleOptionClick("NFT")}>
               <div class="icons-container">
-                <img
+                <img loading="lazy"
                   src="https://rollbit.com/static/media/nfts-small-row-3.16563e82f1d06c321a44.png"
                   alt=""
                   className="nft-img"

@@ -257,7 +257,7 @@ const LoginAppBar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} alt="close" />
             </div>
           </div>
 
@@ -278,7 +278,7 @@ const LoginAppBar = () => {
                 margin: "18px 0",
               }}
             >
-              <img src={ROLLBIT} alt="Raypto" />
+              <img loading="lazy" src={ROLLBIT} alt="Raypto" />
             </div>
 
             {/* text area */}
@@ -501,7 +501,7 @@ const LoginAppBar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} alt="close" />
             </div>
           </div>
 
@@ -522,7 +522,7 @@ const LoginAppBar = () => {
                 margin: "20px 0",
               }}
             >
-              <img src={RCOIN} alt="coin" />
+              <img loading="lazy" src={RCOIN} alt="coin" />
             </div>
 
             {/* text area */}
@@ -630,7 +630,7 @@ const LoginAppBar = () => {
         >
           <div style={{ display: "flex", alignItems: "center" }}>
             <Link to="/">
-              <img
+              <img loading="lazy"
                 src={LOGO}
                 alt="logo"
                 style={{
@@ -654,7 +654,7 @@ const LoginAppBar = () => {
                 cursor: "pointer",
               }}
             >
-              <img
+              <img loading="lazy"
                 src={TREASURE}
                 alt="treasure"
                 style={{ width: "26px", height: "26px" }}
@@ -672,7 +672,7 @@ const LoginAppBar = () => {
               >
                 Rewards
               </p>
-              <img
+              <img loading="lazy"
                 src={ARROW_DOWN}
                 alt="arrow"
                 style={{ width: "8px", height: "6px" }}
@@ -697,7 +697,7 @@ const LoginAppBar = () => {
                   background: "#10121B",
                 }}
               >
-                <img
+                <img loading="lazy"
                   src={COIN}
                   alt=""
                   style={{ width: "20px", height: "19px" }}
@@ -783,7 +783,7 @@ const LoginAppBar = () => {
                   cursor: "pointer",
                 }}
               >
-                <img
+                <img loading="lazy"
                   src={HEXAGON}
                   alt="hexagon"
                   style={{ width: "29px", height: "29px", margin: "5px 8px" }}
@@ -804,12 +804,12 @@ const LoginAppBar = () => {
                   >
                     Account
                   </p>
-                  <img
+                  <img loading="lazy"
                     src={RECTANGLE}
                     alt="rectangle"
                     style={{ width: "51px", height: "5px", margin: "-2px 6px" }}
                   />
-                  <img
+                  <img loading="lazy"
                     src={ARROW_DOWN}
                     alt="arrow"
                     style={{
@@ -822,8 +822,8 @@ const LoginAppBar = () => {
               </div>
 
               <div style={{ display: "flex", gap: "10px" }}>
-                <img src={SEARCH_ICON} alt="search" />
-                <img src={MESSAGE_ICON} alt="msg" />
+                <img loading="lazy" src={SEARCH_ICON} alt="search" />
+                <img loading="lazy" src={MESSAGE_ICON} alt="msg" />
               </div>
             </div>
           </div>
@@ -1090,7 +1090,7 @@ const LoginAppBar = () => {
                     cursor: "pointer",
                   }}
                 >
-                  <img src={CLOSE} alt="close" />
+                  <img loading="lazy" src={CLOSE} alt="close" />
                 </div>
               </div>
 
@@ -1329,7 +1329,7 @@ const LoginAppBar = () => {
                     cursor: "pointer",
                   }}
                 >
-                  <img src={CLOSE} alt="close" />
+                  <img loading="lazy" src={CLOSE} alt="close" />
                 </div>
               </div>
 

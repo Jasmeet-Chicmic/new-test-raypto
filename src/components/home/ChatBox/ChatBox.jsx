@@ -284,7 +284,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const remainingCharacters = Math.max(0, MAX_CHARACTERS - message?.length);
 
   const handleSend = () => {
-    if(message.trim() === "") return;
+    if (message.trim() === "") return;
     socket?.emit(
       "chatSendMessage",
       {
@@ -316,7 +316,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
 
   const formatCountryOption = ({ label, value, logoURL }) => (
     <div className="country-option" key={value}>
-      <img src={logoURL?.replace("48x36", "w20")} alt={`${label} flag`} />
+      <img loading="lazy" src={logoURL?.replace("48x36", "w20")} alt={`${label} flag`} />
       <span>{label}</span>
     </div>
   );
@@ -524,7 +524,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onClick={handleCollapse}
                 /> */}
             <button>
-              <img
+              <img loading="lazy"
                 src={IMAGES.CloseIcon}
                 alt="close"
                 onClick={() => setIsChatBox(false)}
@@ -611,7 +611,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onClick={toggleEmojiPicker}
                   ref={emojiButtonRef}
                 >
-                  <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
+                  <img loading="lazy" src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
                 </button>
                 {isEmojiPickerVisible && (
                   <div className="emoji-popover" ref={emojiPickerRef}>
@@ -659,7 +659,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                         disabled={!message}
                       >
                         Send
-                        <img src={IMAGES.SendWhite} alt="send" />
+                        <img loading="lazy" src={IMAGES.SendWhite} alt="send" />
                     </button>
                   </div>  */}
             </div>
@@ -679,7 +679,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                       aria-label="View chat rules"
                       ref={rulesButtonRef}
                     >
-                      <img
+                      <img loading="lazy"
                         src={IMAGES.exclamationIcon}
                         alt="rules"
                         className="Rules"
@@ -706,7 +706,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                                 onClick={() => setIsRulesModalOpen(false)}
                                 aria-label="Close"
                               >
-                                <img src={IMAGES.CloseIcon} alt="close" />
+                                <img loading="lazy" src={IMAGES.CloseIcon} alt="close" />
                               </button>
                             </header>
                             <div className="rules-modal-content">
@@ -725,7 +725,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     )}
                   </div>
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
-                  <img src={IMAGES.Settings} alt="emoji" className="settings" />
+                  <img loading="lazy" src={IMAGES.Settings} alt="emoji" className="settings" />
                 </div>
                 <div className="flex justify-end items-center mt-0">
                   <p className="info-value mr-0 text-right">

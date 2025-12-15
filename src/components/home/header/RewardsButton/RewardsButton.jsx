@@ -59,7 +59,7 @@ const RewardsButton = () => {
           cursor: "pointer",
         }}
       >
-        <img
+        <img loading="lazy"
           src={TREASURE}
           alt="treasure"
           style={{ width: "26px", height: "26px" }}

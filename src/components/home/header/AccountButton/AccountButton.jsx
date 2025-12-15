@@ -19,15 +19,15 @@ const AccountButton = ({ dropdownPlacement = "top" }) => {
   return (
     <StyleAccountButton>
       {/* {isTabletScreen ? ( */}
-        {/* <button className="button" onClick={handleBtnClick}>
+      {/* <button className="button" onClick={handleBtnClick}>
           <USER />
         </button> */}
       {/* ) : ( */}
-        <Button className="account-button" onClick={handleBtnClick}>
-          <div className="profile-icon">
-            <img src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
-          </div>
-        </Button>
+      <Button className="account-button" onClick={handleBtnClick}>
+        <div className="profile-icon">
+          <img loading="lazy" src={IMAGES.profileIcon} alt="Profile" width={16} height={16} />
+        </div>
+      </Button>
       {/* )} */}
       {openDropdown === "account" ? (
         <>

@@ -24,7 +24,7 @@ const Model3 = () => {
             margin: "20px 0",
           }}
         >
-          <img src={COIN} alt="coin" />
+          <img loading="lazy" src={COIN} alt="coin" />
         </div>
 
         {/* text area */}

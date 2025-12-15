@@ -62,7 +62,7 @@ const Model1 = () => {
           }}
         >
           <div className="flex items-center">
-            <img
+            <img loading="lazy"
               src={option.icon}
               alt="icon"
               style={{ width: "44px", height: "26px" }}

@@ -15,7 +15,7 @@ const GameResultModal = ({ visible, data }) => {
     let currencyIcon = data?.icon;
     if (data?.currency && CURRENCY_INFO[data.currency]) {
         const iconKey = CURRENCY_INFO[data.currency].iconKey;
-        currencyIcon = <img src={IMAGES[iconKey]} alt="" className="h-5 w-5" />;
+        currencyIcon = <img loading="lazy" src={IMAGES[iconKey]} alt="" className="h-5 w-5" />;
     }
 
     return (

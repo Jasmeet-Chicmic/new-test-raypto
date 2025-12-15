@@ -77,7 +77,7 @@ const BalancesPage = () => {
               <div
                 style={{ display: "flex", alignItems: "center", gap: "6px" }}
               >
-                <img
+                <img loading="lazy"
                   src={COIN}
                   alt="CIRCLE"
                   style={{ width: "17px", height: "16px" }}

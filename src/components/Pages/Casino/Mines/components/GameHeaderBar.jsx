@@ -283,13 +283,13 @@ const GameHeaderBar = ({
     <>
       <StyledGameHeaderBar className="game-headerbar mt-0">
         {/* <div className="logo-section">
-                <img src={IMAGES.fullLogo} alt="logo"/>
+                <img loading="lazy" src={IMAGES.fullLogo} alt="logo"/>
             </div> */}
         <div
           className="fairness flex gap-2 py-2 px-3"
           onClick={() => setIsFairnessModalOpen(true)}
         >
-          <img src={IMAGES.MyBets} alt="logo" />
+          <img loading="lazy" src={IMAGES.MyBets} alt="logo" />
           Fairness
         </div>
 
@@ -308,7 +308,7 @@ const GameHeaderBar = ({
                     title="Game Info"
                     aria-label="Game Info"
                 >
-                    <img src={IMAGES.exclamationIcon} alt="info" />
+                    <img loading="lazy" src={IMAGES.exclamationIcon} alt="info" />
                 </button> */}
 
           <button
@@ -319,7 +319,7 @@ const GameHeaderBar = ({
             data-tooltip-content="Fullscreen"
           >
             {/* Fullscreen Icon */}
-            <img src={IMAGES.Fullscreen} alt="fullscreen" />
+            <img loading="lazy" src={IMAGES.Fullscreen} alt="fullscreen" />
           </button>
 
           {/* <button
@@ -329,7 +329,7 @@ const GameHeaderBar = ({
                     aria-label="View Statistics"
                 > */}
           {/* Stats/Chart Icon */}
-          {/* <img src={IMAGES.Stat} alt="stats" /> */}
+          {/* <img loading="lazy" src={IMAGES.Stat} alt="stats" /> */}
           {/* </button> */}
 
           <button
@@ -340,7 +340,7 @@ const GameHeaderBar = ({
             data-tooltip-content="Settings"
           >
             {/* Settings Icon */}
-            <img src={IMAGES.Settings} alt="settings" />
+            <img loading="lazy" src={IMAGES.Settings} alt="settings" />
           </button>
 
           {/* Settings Dropdown */}

@@ -50,7 +50,7 @@ const SearchAndFilters = ({
     return "option";
   }, [selectedOption]);
   const searchState = useAppSelector((state) => state.search);
-  
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -123,50 +123,50 @@ const SearchAndFilters = ({
           onChange={(e) => dispatch(setSearchQuery(e.target.value))}
         />
         <div className="searchbar-icon">
-          <img src={IMAGES.SearchIcon} alt="search" />
+          <img loading="lazy" src={IMAGES.SearchIcon} alt="search" />
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-      {hasSwitchToggle && (
-        <SwitchToggle
-          checked={isToggle}
-          toggle={setIsToggle}
-          label={labelSwitchToggle}
-        />
-      )}
-      {hasProviderOptions && (
-        <Dropdown
-          options={providerOptions}
-          label="Provider"
-          selectedOption={searchState.selectedProvider}
-          onSelectOption={(value) => dispatch(setSelectedProvider(value))}
-          hasSearchInput={true}
-        />
-      )}
-      {hasSortByOptions && (
-        <Dropdown
-          options={sortByOptions}
-          label="Sort by"
-          selectedOption={searchState.selectedSort}
-          onSelectOption={(value) => dispatch(setSelectedSort(value))}
-        />
-      )}
-      {hasCollectionOptions && (
-        <Dropdown
-          options={collectionOptions}
-          label="Collection"
-          selectedOption={searchState.selectedCollection}
-          onSelectOption={(value) => dispatch(setSelectedCollection(value))}
-        />
-      )}
-      {hasTraitsOptions && (
-        <Dropdown
-          options={traitsOptions}
-          label="Traits"
-          selectedOption={searchState.selectedTrait}
-          onSelectOption={(value) => dispatch(setSelectedTrait(value))}
-        />
-      )}
+        {hasSwitchToggle && (
+          <SwitchToggle
+            checked={isToggle}
+            toggle={setIsToggle}
+            label={labelSwitchToggle}
+          />
+        )}
+        {hasProviderOptions && (
+          <Dropdown
+            options={providerOptions}
+            label="Provider"
+            selectedOption={searchState.selectedProvider}
+            onSelectOption={(value) => dispatch(setSelectedProvider(value))}
+            hasSearchInput={true}
+          />
+        )}
+        {hasSortByOptions && (
+          <Dropdown
+            options={sortByOptions}
+            label="Sort by"
+            selectedOption={searchState.selectedSort}
+            onSelectOption={(value) => dispatch(setSelectedSort(value))}
+          />
+        )}
+        {hasCollectionOptions && (
+          <Dropdown
+            options={collectionOptions}
+            label="Collection"
+            selectedOption={searchState.selectedCollection}
+            onSelectOption={(value) => dispatch(setSelectedCollection(value))}
+          />
+        )}
+        {hasTraitsOptions && (
+          <Dropdown
+            options={traitsOptions}
+            label="Traits"
+            selectedOption={searchState.selectedTrait}
+            onSelectOption={(value) => dispatch(setSelectedTrait(value))}
+          />
+        )}
       </div>
     </StyledSearchFilters>
   );

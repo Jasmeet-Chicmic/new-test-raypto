@@ -14,7 +14,7 @@ const Banner = () => {
   return (
     <StyledBanner className="container">
       <div className="main-content w-full @xl:w-auto">
-        <img src={FULL_LOGO} alt="logo" style={{ maxHeight: "40px" }} />
+        <img loading="lazy" src={FULL_LOGO} alt="logo" style={{ maxHeight: "40px" }} />
         <p className="main-heading">
           Experience true innovation with the highest rewards program within the
           industry.

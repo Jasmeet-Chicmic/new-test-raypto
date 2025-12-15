@@ -33,7 +33,7 @@ const dummyPaymentMethods = [
     img: IMAGES.USDT,
     img2: IMAGES.USDT_ACTIVE,
     isActive: false,
-  }, 
+  },
   {
     img: IMAGES.LTC,
     img2: IMAGES.LTC_ACTIVE,
@@ -62,7 +62,7 @@ const PaymentMethodStrip = ({
         {title} <span>{highlight}</span>
       </PaymentTitle>
 
-      <Divider  className="separator" />
+      <Divider className="separator" />
 
       <PaymentIcons className="payment-icons">
         {methods.map((method, index) => (
@@ -71,8 +71,8 @@ const PaymentMethodStrip = ({
             className={method.isActive ? "payment-icon active" : "payment-icon"}
           >
             <div className="coin-icon">
-              <img src={method.img} alt="payment method" loading="lazy" />
-              {method.img2 &&<img src={method.img2} alt="payment method" className="active-img" loading="lazy" />}
+              <img loading="lazy" src={method.img} alt="payment method" loading="lazy" />
+              {method.img2 && <img loading="lazy" src={method.img2} alt="payment method" className="active-img" loading="lazy" />}
             </div>
           </IconWrapper>
         ))}

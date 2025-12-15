@@ -219,7 +219,7 @@ export const OverviewTab = ({ title, paragraphs = [], highlightContent, features
                 </div>
             )}
             {showLearnMore && (
-                <a  className="learn-more-btn">
+                <a className="learn-more-btn">
                     Learn More
                 </a>
             )}
@@ -251,7 +251,7 @@ export const SeedsTab = ({
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeClientSeed)}>
-                        <img src={IMAGES.CopyIcon} alt="copy" />
+                        <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -266,7 +266,7 @@ export const SeedsTab = ({
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeServerSeed)}>
-                        <img src={IMAGES.CopyIcon} alt="copy" />
+                        <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -310,7 +310,7 @@ export const SeedsTab = ({
                             readOnly
                         />
                         <button className="copy-btn" onClick={() => copyToClipboard(newServerSeedHashed)}>
-                            <img src={IMAGES.CopyIcon} alt="copy" />
+                            <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
                         </button>
                     </div>
                 </div>

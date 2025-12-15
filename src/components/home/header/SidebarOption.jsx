@@ -27,10 +27,9 @@ const SidebarOption = ({
   return (
     <Link to={sidebarUrl}>
       <div
-        className={`option-sidebar ${
-          isOpenedDropdown ? "opened-dropdown" : ""
-        } ${isActive && !hasDropdown ? "option-active" : ""}`}
-        onClick={() =>{
+        className={`option-sidebar ${isOpenedDropdown ? "opened-dropdown" : ""
+          } ${isActive && !hasDropdown ? "option-active" : ""}`}
+        onClick={() => {
           onClick();
           onClickDropdown && onClickDropdown();
         }}
@@ -41,7 +40,7 @@ const SidebarOption = ({
             className={`icon-img ${isActive ? "activated" : ""}`}
           >
             {typeof Icon === "string" ? (
-              <img
+              <img loading="lazy"
                 src={Icon}
                 alt={`${text} icon`}
                 className="h-5 w-5 object-contain"
@@ -52,8 +51,8 @@ const SidebarOption = ({
           </div>
         )}
         <span
-          style={{ color: isBiggerOption ? "#97B588" : ""  }}
-          className={`info-text ${isActive && !hasDropdown ? "activated" : ""}  ${hasDropdown ? "hasdropdown" : "" }`}
+          style={{ color: isBiggerOption ? "#97B588" : "" }}
+          className={`info-text ${isActive && !hasDropdown ? "activated" : ""}  ${hasDropdown ? "hasdropdown" : ""}`}
         >
           {text}
         </span>
@@ -71,9 +70,9 @@ const SidebarOption = ({
         </div>
 
         {hasDropdown && (
-          <div className="arrow-dropdown"> 
+          <div className="arrow-dropdown">
             <DropdownBtn onClick={handleDropdownClick}>
-              {isOpenedDropdown ? <><img src={IMAGES.DownArrow} alt="arrow-up"/> </> : <><img src={IMAGES.UpArrow} alt="arrow-up"/> </>}
+              {isOpenedDropdown ? <><img loading="lazy" src={IMAGES.DownArrow} alt="arrow-up" /> </> : <><img loading="lazy" src={IMAGES.UpArrow} alt="arrow-up" /> </>}
             </DropdownBtn>
           </div>
         )}

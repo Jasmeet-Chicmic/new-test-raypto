@@ -17,7 +17,7 @@
 
 //         <div style={{ color: "#FFF", fontSize: "22px", textTransform: "uppercase", margin: "-10px 3.1pc" }}>
 
-//           <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px" }} />
+//           <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img loading="lazy" src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px" }} />
 
 //             <span style={{ margin: "0 23px" }}>Deposit ERC-20 Tokens</span>
 //           </p>
@@ -30,7 +30,7 @@
 //             <input type="text" style={{ display: "flex", color: "#fff", width: "725px", padding: "15px 50px", alignItems: "flex-start", gap: "10px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)" }} />
 //           </div>
 //           <div style={{ margin: "-5.4pc 3.5pc" }}>
-//             <img src={SEARCH} alt="search" style={{ width: "22px", height: "22px" }} />
+//             <img loading="lazy" src={SEARCH} alt="search" style={{ width: "22px", height: "22px" }} />
 //           </div>
 //         </div>
 

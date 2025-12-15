@@ -129,7 +129,7 @@ const CryptoFuturesCoins = () => {
                 href="/"
                 style={{ fontSize: "13px" }}
               >
-                <img
+                <img loading="lazy"
                   src={coin.icon}
                   size="20"
                   className="coin-icon"

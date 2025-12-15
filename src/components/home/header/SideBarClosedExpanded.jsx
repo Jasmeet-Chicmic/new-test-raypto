@@ -32,7 +32,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
   const location = useLocation();
   const dispatch = useAppDispatch();
   const [sections, setSections] = useState(SECTIONS);
-  
+
   const isCasinoRoute = useMemo(
     () => CASINO_DROPDOWN_ALLOWED_ROUTES.includes(location.pathname),
     [location.pathname]
@@ -119,7 +119,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
     };
 
     if (typeof icon === "string") {
-      return <img src={icon} alt="icon" {...commonProps} />;
+      return <img loading="lazy" src={icon} alt="icon" {...commonProps} />;
     }
 
     const IconComponent = icon;
@@ -130,138 +130,138 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
     <div className="sidebar-content custom-scroll scrollbar-hide">
       {sections.map((section, sectionIndex) => (
         <React.Fragment key={sectionIndex}>
-        <div className="section">
-          {section.options.map((option, optionIndex) => {
-            const isParentActive = option.sidebarUrl === selectedOption;
-            const hasSubOptions = option?.dropdownOptions?.length;
-            const usesCasinoButton = Boolean(option.useCasinoToggleButton);
-            const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
-            
-            // Hide "Game category" when Casino dropdown is closed (by Casino button or route change)
-            // But keep it visible when Game category dropdown is open (user clicked on it)
-            const isGameCategory = sectionIndex === 0 && optionIndex === 1;
-            const casinoOption = sectionIndex === 0 ? sections[sectionIndex]?.options[0] : null;
-            const gameCategoryOption = isGameCategory ? option : null;
-            const shouldHideGameCategory = 
-              isGameCategory && 
-              !casinoOption?.isOpenedDropdown && 
-              !gameCategoryOption?.isOpenedDropdown;
-            
-            if (shouldHideGameCategory) {
-              return null;
-            }
+          <div className="section">
+            {section.options.map((option, optionIndex) => {
+              const isParentActive = option.sidebarUrl === selectedOption;
+              const hasSubOptions = option?.dropdownOptions?.length;
+              const usesCasinoButton = Boolean(option.useCasinoToggleButton);
+              const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
 
-            const shouldRenderDropdown =
-              option.isOpenedDropdown &&
-              option.dropdownOptions &&
-              (!usesCasinoButton || isCasinoRoute);
+              // Hide "Game category" when Casino dropdown is closed (by Casino button or route change)
+              // But keep it visible when Game category dropdown is open (user clicked on it)
+              const isGameCategory = sectionIndex === 0 && optionIndex === 1;
+              const casinoOption = sectionIndex === 0 ? sections[sectionIndex]?.options[0] : null;
+              const gameCategoryOption = isGameCategory ? option : null;
+              const shouldHideGameCategory =
+                isGameCategory &&
+                !casinoOption?.isOpenedDropdown &&
+                !gameCategoryOption?.isOpenedDropdown;
 
-            const handleOptionSelection = () =>
-              handleSidebarOptionClick(
-                sectionIndex,
-                optionIndex,
-                option.sidebarUrl
-              );
-
-            const handleToggle = () =>
-              handleDropdownClick(
-                sectionIndex,
-                optionIndex,
-                option.sidebarUrl
-              );
-
-            const handleCasinoButtonClick = () => {
-              handleOptionSelection();
-              
-              const updatedSections = [...sections];
-              const currentSection = updatedSections[sectionIndex];
-              if (!currentSection?.options?.[optionIndex]) {
-                return;
+              if (shouldHideGameCategory) {
+                return null;
               }
 
-              const wasOpen = currentSection.options[optionIndex].isOpenedDropdown;
-              let stateChanged = false;
+              const shouldRenderDropdown =
+                option.isOpenedDropdown &&
+                option.dropdownOptions &&
+                (!usesCasinoButton || isCasinoRoute);
 
-              if (!wasOpen) {
-                currentSection.options[optionIndex].isOpenedDropdown = true;
-                stateChanged = true;
+              const handleOptionSelection = () =>
+                handleSidebarOptionClick(
+                  sectionIndex,
+                  optionIndex,
+                  option.sidebarUrl
+                );
 
-                const selectedSubOption = option.selectedSubOption;
-                if (selectedSubOption !== null) {
-                  currentSection.selectedOption = null;
+              const handleToggle = () =>
+                handleDropdownClick(
+                  sectionIndex,
+                  optionIndex,
+                  option.sidebarUrl
+                );
+
+              const handleCasinoButtonClick = () => {
+                handleOptionSelection();
+
+                const updatedSections = [...sections];
+                const currentSection = updatedSections[sectionIndex];
+                if (!currentSection?.options?.[optionIndex]) {
+                  return;
                 }
-              }
-              
-              const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
-              if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
-                const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
-                if (gameCategoryOption && gameCategoryOption.hasDropdown) {
-                  if (!gameCategoryOption.isOpenedDropdown) {
-                    currentSection.options[gameCategoryOptionIndex].isOpenedDropdown = true;
-                    stateChanged = true;
+
+                const wasOpen = currentSection.options[optionIndex].isOpenedDropdown;
+                let stateChanged = false;
+
+                if (!wasOpen) {
+                  currentSection.options[optionIndex].isOpenedDropdown = true;
+                  stateChanged = true;
+
+                  const selectedSubOption = option.selectedSubOption;
+                  if (selectedSubOption !== null) {
+                    currentSection.selectedOption = null;
                   }
                 }
-              }
-              
-              if (stateChanged) {
-                setSections(updatedSections);
-              }
-              
-              if (location.pathname !== option.sidebarUrl) {
-                navigate(option.sidebarUrl);
-              }
-            };
 
-            return (
-              <React.Fragment key={`${option.sidebarUrl}-${optionIndex}`}>
-                <div
-                  className={`parent-option ${isParentActive ? "active" : ""}`}
-                  onClick={() => {
-                    if (usesCasinoButton) {
-                      // For Casino option, reuse the same toggle + navigation logic
-                      handleCasinoButtonClick();
-                    } else if (hasSubOptions) {
-                      handleToggle();
-                    } else {
-                      handleOptionSelection();
-                      navigate(option.sidebarUrl);
+                const gameCategoryOptionIndex = 1; // Game category is the second option (index 1)
+                if (sectionIndex === 0 && gameCategoryOptionIndex < currentSection.options.length) {
+                  const gameCategoryOption = currentSection.options[gameCategoryOptionIndex];
+                  if (gameCategoryOption && gameCategoryOption.hasDropdown) {
+                    if (!gameCategoryOption.isOpenedDropdown) {
+                      currentSection.options[gameCategoryOptionIndex].isOpenedDropdown = true;
+                      stateChanged = true;
                     }
-                  }}
-                  data-tooltip-id="sidebar-tooltip"
-                  data-tooltip-content={option.text}
-                >
-                  {renderIcon(option.icon, isParentActive)}
-                </div>
+                  }
+                }
 
-                {shouldRenderDropdown && hasSubOptions ? (
-                  <div className="child-options">
-                    {option.dropdownOptions.map((subOption, subIndex) => {
-                      const isSubActive = subOption.sidebarUrl === selectedOption;
-                      return (
-                        <div
-                          key={`${subOption.sidebarUrl}-${subIndex}`}
-                          className={`child-option ${isSubActive ? "active" : ""}`}
-                          onClick={() => {
-                            handleOptionSelection();
-                            navigate(subOption.sidebarUrl);
-                          }}
-                          data-tooltip-id="sidebar-tooltip"
-                          data-tooltip-content={subOption.text}
-                        >
-                          {renderIcon(subOption.icon, isSubActive, 22)}
-                        </div>
-                      );
-                    })}
-                    <Divider className="separator"></Divider>
+                if (stateChanged) {
+                  setSections(updatedSections);
+                }
+
+                if (location.pathname !== option.sidebarUrl) {
+                  navigate(option.sidebarUrl);
+                }
+              };
+
+              return (
+                <React.Fragment key={`${option.sidebarUrl}-${optionIndex}`}>
+                  <div
+                    className={`parent-option ${isParentActive ? "active" : ""}`}
+                    onClick={() => {
+                      if (usesCasinoButton) {
+                        // For Casino option, reuse the same toggle + navigation logic
+                        handleCasinoButtonClick();
+                      } else if (hasSubOptions) {
+                        handleToggle();
+                      } else {
+                        handleOptionSelection();
+                        navigate(option.sidebarUrl);
+                      }
+                    }}
+                    data-tooltip-id="sidebar-tooltip"
+                    data-tooltip-content={option.text}
+                  >
+                    {renderIcon(option.icon, isParentActive)}
                   </div>
-                ) : null}
-                 
-              </React.Fragment>
-            );
-          })}
-          
-        {sectionIndex!==sections.length-1 && sectionIndex!==0 && <Divider></Divider>}
-        </div>
+
+                  {shouldRenderDropdown && hasSubOptions ? (
+                    <div className="child-options">
+                      {option.dropdownOptions.map((subOption, subIndex) => {
+                        const isSubActive = subOption.sidebarUrl === selectedOption;
+                        return (
+                          <div
+                            key={`${subOption.sidebarUrl}-${subIndex}`}
+                            className={`child-option ${isSubActive ? "active" : ""}`}
+                            onClick={() => {
+                              handleOptionSelection();
+                              navigate(subOption.sidebarUrl);
+                            }}
+                            data-tooltip-id="sidebar-tooltip"
+                            data-tooltip-content={subOption.text}
+                          >
+                            {renderIcon(subOption.icon, isSubActive, 22)}
+                          </div>
+                        );
+                      })}
+                      <Divider className="separator"></Divider>
+                    </div>
+                  ) : null}
+
+                </React.Fragment>
+              );
+            })}
+
+            {sectionIndex !== sections.length - 1 && sectionIndex !== 0 && <Divider></Divider>}
+          </div>
         </React.Fragment>
       ))}
       <Tooltip id="sidebar-tooltip" place="right" />

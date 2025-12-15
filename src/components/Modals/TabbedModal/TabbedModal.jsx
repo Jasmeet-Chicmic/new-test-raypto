@@ -18,11 +18,11 @@ const TabbedModal = ({ isOpen, onClose, tabs, defaultTab = 0 }) => {
         <div className='tabbed-modal-header p-4'>
           <div className='flex justify-between items-center gap-2 w-full relative'>
             <div className='fairness-title fairness flex gap-2 py-2 px-3'>
-              <img src={IMAGES.MyBets} alt='logo' />
+              <img loading="lazy" src={IMAGES.MyBets} alt='logo' />
               Fairness
             </div>
             <div className='absolute right-4 top-2'>
-              <img src={IMAGES.CloseIcon} alt='close' className="cursor-pointer" onClick={onClose} />
+              <img loading="lazy" src={IMAGES.CloseIcon} alt='close' className="cursor-pointer" onClick={onClose} />
             </div>
           </div>
         </div>

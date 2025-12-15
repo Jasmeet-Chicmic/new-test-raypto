@@ -120,14 +120,14 @@ const RegisterModal = ({ buttonText, modalOption }) => {
 
             {!isTabletScreen ? (
               <div>
-                <img
+                <img loading="lazy"
                   src={LOGO1}
                   style={{ position: "absolute", top: "50px", right: "9pc" }}
                   alt="profile"
                 />
                 <CloseButtonModal onClick={() => setShowModal(false)} />
 
-                <img
+                <img loading="lazy"
                   style={{
                     height: "100%",
                     width: "100%",

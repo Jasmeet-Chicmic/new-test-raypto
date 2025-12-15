@@ -7,7 +7,7 @@ const TowerDescription = () => {
         <Container className="games-description !p-8">
             <div className="header-section">
                 <div className="game-image">
-                    <img src={IMAGES.TowerCover || "https://via.placeholder.com/200x260?text=Tower"} alt="Dragon Tower" className="game-image" />
+                    <img loading="lazy" src={IMAGES.TowerCover || "https://via.placeholder.com/200x260?text=Tower"} alt="Dragon Tower" className="game-image" />
                 </div>
                 <div className="header-content">
                     <div className="tags">

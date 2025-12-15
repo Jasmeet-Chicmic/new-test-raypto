@@ -55,7 +55,7 @@ const BuyCryptoContent = ({ handleBack }) => {
               color: "rgb(17, 17, 17)",
             }}
           >
-            <img
+            <img loading="lazy"
               src="https://rollbit.com/static/media/moonpay.22244d1fb39c91d553d68689c18d53e3.svg"
               alt="MoonPay"
               style={{ width: "90px" }}
@@ -67,7 +67,7 @@ const BuyCryptoContent = ({ handleBack }) => {
             class="css-t4epbj"
             style={{ background: "rgb(255, 255, 255)" }}
           >
-            <img
+            <img loading="lazy"
               src="https://rollbit.com/static/media/chainbits.0a013f0372da2ca86706.png"
               alt="Chainbits"
               style={{ width: "90px" }}
@@ -79,7 +79,7 @@ const BuyCryptoContent = ({ handleBack }) => {
             class="css-t4epbj"
             style={{ background: "rgb(255, 255, 255)" }}
           >
-            <img
+            <img loading="lazy"
               src="https://rollbit.com/static/media/paybis.fded374340238cea4f30cceef87c6cd4.svg"
               alt="Paybis"
               style={{ width: "76px" }}

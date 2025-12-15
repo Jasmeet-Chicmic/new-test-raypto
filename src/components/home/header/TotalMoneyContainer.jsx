@@ -14,7 +14,7 @@ const TotalMoneyContainer = ({ money }) => {
         background: "#10121B",
       }}
     >
-      <img src={COIN} alt="" style={{ width: "20px", height: "19px" }} />
+      <img loading="lazy" src={COIN} alt="" style={{ width: "20px", height: "19px" }} />
       <p
         style={{
           width: "39px",

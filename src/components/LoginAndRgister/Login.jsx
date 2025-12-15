@@ -91,7 +91,7 @@ const Login = (props) => {
             >
               <span class="toggle-fa-code-text">2FA CODE</span>
               {FaCodeInput ? null : (
-                <img
+                <img loading="lazy"
                   class="toggle-fa-code-image"
                   src={TringleButton}
                   alt="triangle-btn"

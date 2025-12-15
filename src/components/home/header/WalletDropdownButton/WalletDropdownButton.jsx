@@ -124,7 +124,7 @@ const WalletDropdownButton = () => {
     <StyleWalletDropdownButton>
       <button type="button" className="wallet-pill wallet-currency" onClick={toggleDropdown}>
         <span className="token-icon">
-          <img src={selectedCurrencyWithAmount?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
+          <img loading="lazy" src={selectedCurrencyWithAmount?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
         </span>
         <span className="balance flex gap-4">
           <span className="currency hidden lg:inline-flex">{selectedCurrencyWithAmount?.code}</span>
@@ -134,7 +134,7 @@ const WalletDropdownButton = () => {
         </span>
         <span className={`caret ${openDropdown === "wallet" ? "open" : ""}`} />
         <span className="wallet-icon !hidden md:inline-flex">
-          <img src={IMAGES.WalletIcon2} alt="Wallet" />
+          <img loading="lazy" src={IMAGES.WalletIcon2} alt="Wallet" />
         </span>
       </button>
 
@@ -154,7 +154,7 @@ const WalletDropdownButton = () => {
                   onChange={(event) => setSearchTerm(event.target.value)}
                 />
                 <button type="button">
-                  <img src={IMAGES.SearchIcon} alt="search" />
+                  <img loading="lazy" src={IMAGES.SearchIcon} alt="search" />
                 </button>
               </div>
 
@@ -169,7 +169,7 @@ const WalletDropdownButton = () => {
                       {isLoading ? "..." : currency.amount}
                     </span>
                     <span className="token">
-                      <img src={currency.icon} alt="Wallet" />
+                      <img loading="lazy" src={currency.icon} alt="Wallet" />
                       {currency.code}
                     </span>
                   </StyledCurrencyRow>
@@ -177,7 +177,7 @@ const WalletDropdownButton = () => {
               </div>
 
               <button type="button" className="wallet-settings">
-                <img src={IMAGES.Settings} alt="settings" />
+                <img loading="lazy" src={IMAGES.Settings} alt="settings" />
                 Wallet Settings
               </button>
             </div>

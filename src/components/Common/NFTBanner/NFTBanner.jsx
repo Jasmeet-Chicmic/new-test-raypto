@@ -30,9 +30,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             {buttonText && (
               <Link to={url}>
                 <button
-                  className={`button-banner ${
-                    activeOption === 0 ? "button-first" : "button-second"
-                  }`}
+                  className={`button-banner ${activeOption === 0 ? "button-first" : "button-second"
+                    }`}
                 >
                   {buttonText}
                 </button>
@@ -74,9 +73,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             {buttonText && (
               <Link to={url}>
                 <button
-                  className={`button-banner ${
-                    activeOption === 0 ? "button-first" : "button-second"
-                  }`}
+                  className={`button-banner ${activeOption === 0 ? "button-first" : "button-second"
+                    }`}
                 >
                   {buttonText}
                 </button>
@@ -84,7 +82,7 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             )}
           </>
         )}
-        {isLoansBanner && <img src={LOANS_BANNER} alt=""></img>}
+        {isLoansBanner && <img loading="lazy" src={LOANS_BANNER} alt=""></img>}
       </StyledNFTBanner>
 
       {!isLoansBanner ? (
@@ -97,9 +95,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
               style={{ cursor: activeOption === index ? "default" : "pointer" }}
             >
               <div
-                className={`btn-${
-                  activeOption === index ? "active" : "default"
-                }`}
+                className={`btn-${activeOption === index ? "active" : "default"
+                  }`}
               ></div>
             </div>
           ))}

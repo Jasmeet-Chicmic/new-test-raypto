@@ -242,7 +242,7 @@ const CashierModal = () => {
                   cursor: "pointer",
                 }}
               >
-                <img src={CLOSE} alt="close" />
+                <img loading="lazy" src={CLOSE} alt="close" />
               </div>
             </div>
 

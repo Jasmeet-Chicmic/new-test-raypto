@@ -106,7 +106,7 @@ const NewTableView = () => {
     if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
 
     const handleUserGameFinished = (payload) => {
-      
+
 
       // Transform socket payload to match API data structure
       const newBet = {
@@ -138,7 +138,7 @@ const NewTableView = () => {
     if (activeOption !== BET_FILTERS.ALL_BETS && activeOption !== BET_FILTERS.BIG_WINS) return;
 
     const handleGameFinished = (payload) => {
-      
+
 
       // For BIG WINS, only add if isHighWin is true
       if (activeOption === BET_FILTERS.BIG_WINS && !payload.isHighWin) {
@@ -212,7 +212,7 @@ const NewTableView = () => {
           <>
             <a href={`/casino/${getGameName(row.type).toLowerCase()}`}>
               <div className="game-icon">
-                <img src={IMAGES.slotIcon} alt={getGameName(row.type)} />
+                <img loading="lazy" src={IMAGES.slotIcon} alt={getGameName(row.type)} />
               </div>
 
               {getGameName(row.type)}
@@ -252,7 +252,7 @@ const NewTableView = () => {
           accessor: 'betAmount',
           render: (row) => (
             <div className="flex items-center gap-1">
-              <img src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
+              <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
               <span>{(row.betAmount).toFixed(2)}</span>
             </div>
           ),
@@ -275,7 +275,7 @@ const NewTableView = () => {
       accessor: 'rewardAmount',
       render: (row) => (
         <div className="flex items-center gap-1">
-          <img src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
+          <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
           <span>{(row.rewardAmount).toFixed(1)}</span>
         </div>
       ),

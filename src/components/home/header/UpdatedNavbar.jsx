@@ -172,7 +172,7 @@ const UpdatedNavbar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} alt="close" />
             </div>
           </div>
 
@@ -193,7 +193,7 @@ const UpdatedNavbar = () => {
                 margin: "18px 0",
               }}
             >
-              <img src={ROLLBIT} alt="rollbit" />
+              <img loading="lazy" src={ROLLBIT} alt="rollbit" />
             </div>
 
             {/* text area */}
@@ -429,7 +429,7 @@ const UpdatedNavbar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} alt="close" />
             </div>
           </div>
 
@@ -450,7 +450,7 @@ const UpdatedNavbar = () => {
                 margin: "20px 0",
               }}
             >
-              <img src={RCOIN} alt="coin" />
+              <img loading="lazy" src={RCOIN} alt="coin" />
             </div>
 
             {/* text area */}
@@ -557,7 +557,7 @@ const UpdatedNavbar = () => {
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           <Link to="/">
-            <img
+            <img loading="lazy"
               src={LOGO}
               alt="logo"
               style={{
