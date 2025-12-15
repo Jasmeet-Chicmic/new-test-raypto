@@ -2,9 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 //assets
-import FULL_LOGO from "../../../../assets/LOGO/full-logo.png";
-import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
-// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.png";
+import FULL_LOGO from "../../../../assets/LOGO/full-logo.webp";
+import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.webp";
+// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.webp";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 

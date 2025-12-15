@@ -1,7 +1,7 @@
 import React from 'react';
 
 //assets
-import LTC from "../../../assets/images/IMAGE (24).png";
+import LTC from "../../../assets/images/IMAGE (24).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 

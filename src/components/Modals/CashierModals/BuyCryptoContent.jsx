@@ -68,7 +68,7 @@ const BuyCryptoContent = ({ handleBack }) => {
             style={{ background: "rgb(255, 255, 255)" }}
           >
             <img loading="lazy"
-              src="https://rollbit.com/static/media/chainbits.0a013f0372da2ca86706.png"
+              src="https://rollbit.com/static/media/chainbits.0a013f0372da2ca86706.webp"
               alt="Chainbits"
               style={{ width: "90px" }}
             />

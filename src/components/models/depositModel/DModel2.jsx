@@ -4,7 +4,7 @@ import React from "react";
 
 import TRANSACTION from "../../../assets/images/Frame 184.svg";
 import BTC from "../../../assets/images/IMAGE (1).svg";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 

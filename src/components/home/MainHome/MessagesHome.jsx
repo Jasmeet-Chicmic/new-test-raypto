@@ -6,7 +6,7 @@ import SWITCH from "../../../assets/images/Frame (32).svg";
 import ARROW_DOWN from "../../../assets/images/Frame (33).svg";
 import COLLAPSE from "../../../assets/images/Frame (34).svg";
 import CROSS from "../../../assets/images/Frame (35).svg";
-import EMOJI from "../../../assets/images/IMAGE (43).png";
+import EMOJI from "../../../assets/images/IMAGE (43).webp";
 import SETTINGS from "../../../assets/images/Frame (36).svg";
 
 const MessagesHome = () => {

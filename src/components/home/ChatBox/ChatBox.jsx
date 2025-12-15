@@ -53,19 +53,19 @@ export const CUSTOM_EMOJIS = [
   {
     names: ["Dog"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.webp",
     id: "dog",
   },
   {
     names: ["Hat"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.webp",
     id: "hat",
   },
   {
     names: ["Vest"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.webp",
     id: "vest",
   },
 

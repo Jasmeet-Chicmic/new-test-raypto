@@ -4,8 +4,8 @@ import React from "react";
 
 import ERROR from "../../../assets/images/Frame (62).svg";
 import TRANSACTION from "../../../assets/images/Frame 184.svg";
-import SOL from "../../../assets/images/IMAGE (28).png";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
+import SOL from "../../../assets/images/IMAGE (28).webp";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 

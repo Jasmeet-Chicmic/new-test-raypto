@@ -3,10 +3,10 @@ import React from "react";
 //assets
 import ERROR from "../../../assets/images/Frame (62).svg";
 import TRANSACTION from "../../../assets/images/Frame 184.svg";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
-import LTC from "../../../assets/modelImages/IMAGE (50).png";
+import LTC from "../../../assets/modelImages/IMAGE (50).webp";
 
 const DModel6 = () => {
   return (

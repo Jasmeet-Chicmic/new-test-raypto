@@ -17,8 +17,8 @@ import TeamCard from "./TeamCard";
 import { ReactComponent as ARROW_DOWN } from "../../../../../../assets/images/Arrow-Down.svg?react";
 import { ReactComponent as ARROW_LEFT } from "../../../../../../assets/images/arrow-left-container.svg?react";
 import { ReactComponent as ARROW_RIGHT } from "../../../../../../assets/images/arrow-right-container.svg?react";
-import BORUSIA_LOGO from "../../../../../../assets/images/borusia-logo.png";
-import CHELSEA_LOGO from "../../../../../../assets/images/chelsea-logo.png";
+import BORUSIA_LOGO from "../../../../../../assets/images/borusia-logo.webp";
+import CHELSEA_LOGO from "../../../../../../assets/images/chelsea-logo.webp";
 import DrawCard from "./DrawCard";
 import { useAppSelector } from "../../../../../../store/hooks";
 
@@ -124,8 +124,8 @@ const TopMatch = ({ icon, numColumns }) => {
               />
               {betAmounts.map((amount, index) =>
                 isMobileScreen &&
-                (index === betAmounts.length - 1 ||
-                  index === betAmounts.length - 2) ? null : (
+                  (index === betAmounts.length - 1 ||
+                    index === betAmounts.length - 2) ? null : (
                   <StyledBetButton
                     key={amount}
                     isActive={+selectedBetAmount === amount}

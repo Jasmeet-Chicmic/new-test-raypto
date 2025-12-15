@@ -1,6 +1,6 @@
 import React from "react";
 
-import COIN from "../../../assets/images/IMAGE (45).png";
+import COIN from "../../../assets/images/IMAGE (45).webp";
 
 const TotalMoneyContainer = ({ money }) => {
   return (

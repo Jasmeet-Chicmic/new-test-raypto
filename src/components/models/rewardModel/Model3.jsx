@@ -2,7 +2,7 @@ import React from "react";
 
 //assets
 
-import COIN from "../../../assets/modelImages/IMAGE (9).png";
+import COIN from "../../../assets/modelImages/IMAGE (9).webp";
 
 const Model3 = () => {
   return (

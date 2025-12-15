@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ReactComponent as ARROW_DOWN } from "../../../../assets/images/Frame (33).svg?react";
-import TREASURE from "../../../../assets/images/IMAGE (44).png";
+import TREASURE from "../../../../assets/images/IMAGE (44).webp";
 import Model1 from "../../../models/rewardModel/Model1";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setOpenDropdown } from "../../../../store/slices/uiSlice";

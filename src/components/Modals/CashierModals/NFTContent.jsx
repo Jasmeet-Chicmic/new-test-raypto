@@ -19,7 +19,7 @@ const NFTContent = ({ handleBack }) => {
           </svg>
         </div>
         <img loading="lazy"
-          src="https://s2.coinmarketcap.com/static/img/coins/64x64/1.png"
+          src="https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp"
           size="32"
           class="coin-img"
           alt=""

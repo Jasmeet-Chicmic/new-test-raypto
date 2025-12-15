@@ -3,18 +3,18 @@ import { Link } from "react-router-dom";
 
 //assets
 import ARROW_DOWN from "../../../assets/images/Frame (33).svg";
-import TREASURE from "../../../assets/images/IMAGE (44).png";
-import COIN from "../../../assets/images/IMAGE (45).png";
-import HEXAGON from "../../../assets/images/IMAGE (46).png";
-import LOGO from "../../../assets/images/LOGO (1).png";
-import MESSAGE_ICON from "../../../assets/images/MESSAGE.png";
-import RECTANGLE from "../../../assets/images/Rectangle (1).png";
-import SEARCH_ICON from "../../../assets/images/SEARCH.png";
-import RCOIN from "../../../assets/modelImages/IMAGE (9).png";
+import TREASURE from "../../../assets/images/IMAGE (44).webp";
+import COIN from "../../../assets/images/IMAGE (45).webp";
+import HEXAGON from "../../../assets/images/IMAGE (46).webp";
+import LOGO from "../../../assets/images/LOGO (1).webp";
+import MESSAGE_ICON from "../../../assets/images/MESSAGE.webp";
+import RECTANGLE from "../../../assets/images/Rectangle (1).webp";
+import SEARCH_ICON from "../../../assets/images/SEARCH.webp";
+import RCOIN from "../../../assets/modelImages/IMAGE (9).webp";
 
 //model assetss
 import CLOSE from "../../../assets/modelImages/Frame (3).svg";
-import ROLLBIT from "../../../assets/modelImages/IMAGE (8).png";
+import ROLLBIT from "../../../assets/modelImages/IMAGE (8).webp";
 
 //components
 import Profile from "../profile/Profile";

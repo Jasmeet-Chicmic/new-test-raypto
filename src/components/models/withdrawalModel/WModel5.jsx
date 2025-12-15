@@ -1,7 +1,7 @@
 import React from "react";
 
 //assets
-import SOL from "../../../assets/images/IMAGE (28).png";
+import SOL from "../../../assets/images/IMAGE (28).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 
