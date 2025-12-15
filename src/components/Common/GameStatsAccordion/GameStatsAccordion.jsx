@@ -10,7 +10,7 @@ const AccordionContainer = styled.div`
   border: 1px solid #355421;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   margin: 20px 0;
   overflow: hidden;
 `;
@@ -65,7 +65,7 @@ const MaxWinBadge = styled.div`
   gap: 8px;
   background: linear-gradient(90deg,#232C21 0%,#2A4127 49.52%,#2D4D2A 79.28%,#2C4434 100%);
   border: 1px solid rgba(54,88,54,0.6);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 8px 12px;
   font-size: 14px;
   color: #ffffff;
@@ -94,7 +94,7 @@ const TabsContainer = styled.div`
   padding: 10px 20px 10px;
   // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(22, 21, 23, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   @media screen and (max-width: 768px) {
     overflow-x: auto;
     scroll-behavior: smooth;
@@ -109,7 +109,7 @@ const TabsContainer = styled.div`
 const Tab = styled.button`
   background: ${(props) => (props.$active ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%) !important" : "transparent")};
   border: none;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   box-shadow:${(props) => (props.$active ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25 !important" : "none")};
   padding: 8px 20px;
   color: ${(props) => (props.$active ? "#ffffff" : "#7ac753")};
@@ -142,7 +142,7 @@ const RankBadge = styled.div`
   justify-content: center;
   // width: 32px;
   // height: 32px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-weight: 600;
   color: ${(props) => (props.$rank <= 3 ? "#96B487" : "#96B487")};
   font-size: 14px;
@@ -186,7 +186,7 @@ const GameIcon = styled.div`
   width: 120px;
   height: 120px;
   // background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -212,7 +212,7 @@ const Tag = styled.span`
   font-size: 12px;
   color: #b1bad3;
   background: rgba(22, 21, 23, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-style: normal;
   font-weight: 400;
   font-size: 15px;

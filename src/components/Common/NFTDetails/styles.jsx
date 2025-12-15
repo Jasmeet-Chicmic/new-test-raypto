@@ -33,7 +33,7 @@ export const StyleNFTDetails = styled.div`
     align-items: center;
     margin-right: 12px;
     padding: 8px 12px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     background: rgba(203, 215, 255, 0.03);
     color: rgb(177, 182, 198);
     font-size: 12px;
@@ -56,7 +56,7 @@ export const StyleNFTDetails = styled.div`
     user-select: none;
     height: 30px;
     padding: 0px 14px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     font-size: 13px;
 
     font-weight: 500;
@@ -83,7 +83,7 @@ export const StyleNFTDetails = styled.div`
 
       img {
         display: block;
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         width: 100%;
       }
     }
@@ -299,7 +299,7 @@ export const StyleStats = styled.div`
       .value {
         width: 100%;
         padding: 3px 0px;
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         border: 3px solid rgb(26, 29, 41);
         background: linear-gradient(
           90deg,

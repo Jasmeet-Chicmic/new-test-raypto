@@ -115,7 +115,7 @@ export const StyledPlayingCount = styled.div`
   .status-indicator {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: var(--r-50);
     background: #00ff85;
     display: inline-block;
     flex-shrink: 0;

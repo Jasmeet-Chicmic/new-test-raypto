@@ -39,7 +39,7 @@ const StyledGameHeaderBar = styled.div`
   .fairness {
     cursor: pointer;
     transition: all 0.2s ease;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     color: #7AC753;
 
     &:hover {
@@ -64,7 +64,7 @@ const StyledGameHeaderBar = styled.div`
       height: 36px;
       // background: rgba(122, 199, 83, 0.1);
       // border: 1px solid rgba(122, 199, 83, 0.3);
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       display: flex;
       align-items: center;
       justify-content: center;

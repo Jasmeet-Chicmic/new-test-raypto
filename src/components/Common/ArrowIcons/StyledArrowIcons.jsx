@@ -16,7 +16,7 @@ export const StyledArrowIcons = styled.div`
     align-items: center;
     justify-content: center;
     padding: 6px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     background: rgba(203, 215, 255, 0.03);
     cursor: pointer;
 

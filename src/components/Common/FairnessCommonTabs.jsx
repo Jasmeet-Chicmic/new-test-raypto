@@ -21,7 +21,7 @@ const SeedsContainer = styled.div`
     align-items: center;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     color: #7AC753;
     padding: 5px;
   }
@@ -54,7 +54,7 @@ const SeedsContainer = styled.div`
     }
 
   .change-btn{
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     box-shadow: 0px 0px 5px rgba(132, 23, 201, 0.25), inset 0px 1.6259px 3.2518px #C9FFB1, inset 0px -3.2518px 0px #48AE25;
     border-radius: 5px;
     cursor: pointer;
@@ -72,7 +72,7 @@ const SeedsContainer = styled.div`
     background: #7AC753;
     color: #000;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 10px 20px;
     font-weight: 600;
     cursor: pointer;
@@ -116,7 +116,7 @@ const VerifyContainer = styled.div`
     align-items: center;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     color: #7AC753;
     padding: 5px;
   }
@@ -192,7 +192,7 @@ const VerifyContainer = styled.div`
   .rotate-seedbx{
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 `;
 

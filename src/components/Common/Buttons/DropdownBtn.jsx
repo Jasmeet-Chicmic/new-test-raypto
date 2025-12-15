@@ -13,7 +13,7 @@ export const DropdownBtn = styled.div`
   letter-spacing: 0.5px;
   cursor: pointer;
   user-select: none;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 
   font-weight: 700;
   font-style: normal;

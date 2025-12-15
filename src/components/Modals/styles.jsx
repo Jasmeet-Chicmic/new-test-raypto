@@ -27,7 +27,7 @@ export const StyleModal = styled.div`
     }
     &::-webkit-scrollbar-thumb {
       background-color: rgba(203, 215, 255, 0.1);
-      border-radius: 6px;
+      border-radius: var(--r-sm);
     }
   }
 
@@ -289,7 +289,7 @@ export const StyleBonusBattleWelcome = styled.div`
     user-select: none;
     height: 30px;
     padding: 0px 14px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     font-size: 13px;
     font-weight: 500;
     font-style: normal;

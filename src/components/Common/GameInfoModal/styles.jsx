@@ -50,7 +50,7 @@ export const StyledGameInfoModal = styled.div`
     margin-bottom: 24px;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 10px 16px;
   }
 
@@ -64,17 +64,17 @@ export const StyledGameInfoModal = styled.div`
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
     &:hover {
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       color: #fff;
       text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     }
 
     &.active {
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       color: #fff;
       text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
@@ -178,7 +178,7 @@ export const StyledGameInfoModal = styled.div`
       .currency-icon {
         width: 20px;
         height: 20px;
-        border-radius: 50%;
+        border-radius: var(--r-50);
       }
     }
   }

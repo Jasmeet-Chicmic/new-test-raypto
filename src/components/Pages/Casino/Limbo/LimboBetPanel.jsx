@@ -82,7 +82,7 @@ const StyledBetContent = styled.div`
   .bet-button {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+    background: var(--grad-green);
     border: none;
     border-radius: 8px;
     color: #0F111A;

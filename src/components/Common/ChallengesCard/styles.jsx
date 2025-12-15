@@ -20,7 +20,7 @@ export const StyleChallengesCard = styled.div`
     img {
       display: block;
       width: 100%;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       cursor: pointer;
       user-select: none;
       opacity: 1;
