@@ -47,7 +47,7 @@ const StyledDropdown = styled.div`
     border: 1px solid rgba(74, 175, 39, 0.5);
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 4px;
     z-index: 50;
     min-width: 150px;

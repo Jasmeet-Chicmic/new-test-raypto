@@ -81,7 +81,7 @@ export const StyleProfile = styled.div`
     min-height: 50px;
     width: 100%;
     padding: 0px 5px 0px 15px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     border: 1px solid transparent;
     background: rgba(15, 17, 26, 0.55);
     transition: background 0.1s ease 0s;
@@ -123,7 +123,7 @@ export const StyleProfile = styled.div`
     user-select: none;
     height: 30px;
     padding: 0px 14px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     font-weight: 700;
     font-style: normal;
     font-size: 13px;
@@ -228,7 +228,7 @@ export const StyleProfile = styled.div`
     user-select: none;
     height: 30px;
     padding: 0px 14px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     font-weight: 700;
     font-style: normal;
     font-size: 13px;

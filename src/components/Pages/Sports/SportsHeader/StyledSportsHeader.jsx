@@ -31,7 +31,7 @@ export const StyledSportNavOption = styled.div`
   display: flex;
   position: relative;
   align-items: center;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   flex-direction: column;
   justify-content: center;
 
@@ -45,7 +45,7 @@ export const StyledSportNavOption = styled.div`
     z-index: 2;
     position: absolute;
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
+    border-radius: var(--r-50);
     background-color: #fff;
   }
 

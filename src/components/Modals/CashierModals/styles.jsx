@@ -162,7 +162,7 @@ export const StyledNavigationCashier = styled.div`
     cursor: pointer;
     user-select: none;
     height: 30px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     font-size: 13px;
     font-weight: 500;
     font-style: normal;
@@ -224,7 +224,7 @@ export const StyledCouponsContent = styled.div`
       min-height: 50px;
       width: 100%;
       padding: 0px 5px 0px 15px;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       border: 1px solid transparent;
       background: rgba(15, 17, 26, 0.55);
       transition: background 0.1s ease 0s;
@@ -448,7 +448,7 @@ export const StyledBitcoinContent = styled.div`
       -webkit-box-pack: justify;
       justify-content: space-between;
       padding: 8px;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       word-break: break-word;
       color: rgb(255, 255, 255);
       background: rgba(15, 17, 26, 0.55);
@@ -472,7 +472,7 @@ export const StyledBitcoinContent = styled.div`
         user-select: none;
         height: 30px;
         padding: 0px 14px;
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         font-weight: 700;
         font-style: normal;
         font-size: 13px;
@@ -508,7 +508,7 @@ export const StyledBitcoinContent = styled.div`
         min-height: 40px;
         width: 100%;
         padding: 0px 5px 0px 15px;
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         border: 1px solid transparent;
         background: rgba(15, 17, 26, 0.55);
         transition: background 0.1s ease 0s;
@@ -602,7 +602,7 @@ export const StyledBitcoinContent = styled.div`
       user-select: none;
       height: 30px;
       padding: 0px 14px;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       font-weight: 700;
       font-style: normal;
       font-size: 13px;

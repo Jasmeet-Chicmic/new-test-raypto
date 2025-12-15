@@ -28,7 +28,7 @@ export const StyledNavBar = styled.div`
 
   .container-items {
     height: 100%;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     transform: translateZ(0px);
     width: 100%;
     background: rgb(31, 35, 48);

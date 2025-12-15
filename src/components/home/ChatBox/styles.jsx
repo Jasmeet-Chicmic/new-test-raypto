@@ -59,7 +59,7 @@ export const StyledChatBoxContainer = styled.div`
     img {
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: var(--r-50);
       object-fit: cover;
       background: #000;
     }
@@ -73,7 +73,7 @@ export const StyledChatBoxContainer = styled.div`
     height: 30px;
     min-height: 30px;
     padding: 0px 10px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     color: rgb(103, 109, 124);
     text-transform: uppercase;
     transition: all 0.1s ease 0s;
@@ -129,7 +129,7 @@ export const StyledChatBoxContainer = styled.div`
     }
     &::-webkit-scrollbar-thumb {
       background-color: rgba(203, 215, 255, 0.1);
-      border-radius: 6px;
+      border-radius: var(--r-sm);
     }
   }
 
@@ -189,7 +189,7 @@ export const ChatContainer = styled.div`
   align-items: center;
   gap: 6px;
   background: rgba(203, 215, 255, 0.03);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 
   // img {
   //   height: 12px;
@@ -276,7 +276,7 @@ export const MessageInput = styled.div`
   min-height: 40px;
   width: 100%;
   padding: 6px 45px 6px 15px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   border: 1px solid #4AAF2780;
   background: rgba(15, 17, 26, 0.55);
   transition: background 0.1s ease 0s;
@@ -358,7 +358,7 @@ export const StyledIconSection = styled.div`
     // bottom: 40px;
     // z-index: 20;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border-radius: 12px;
+    border-radius: var(--r-md);
     overflow: hidden;
   }
 
@@ -393,7 +393,7 @@ export const StyledIconSection = styled.div`
       font-weight: 600;
       font-style: normal;
       font-size: 12px;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       cursor: pointer;
       filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
 
@@ -439,7 +439,7 @@ export const StyledCardMessage = styled.div`
   position: relative;
   padding: 8px;
   background: rgba(203, 215, 255, 0.03);
-  // border-radius: 6px;
+  // border-radius: var(--r-sm);
   margin-bottom: 8px;
 
   .container-name {

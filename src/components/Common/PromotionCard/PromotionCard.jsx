@@ -43,7 +43,7 @@ const ContentContainer = styled.div`
   background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 `;
 
 const Title = styled.h3`

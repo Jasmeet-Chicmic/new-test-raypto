@@ -75,7 +75,7 @@ const StyledBetContent = styled.div`
         padding: 8px;
         background: rgba(15, 17, 26, 0.8);
         border: 1px solid rgba(122, 199, 83, 0.3);
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         color: #97B588;
         font-size: 12px;
         font-weight: 600;

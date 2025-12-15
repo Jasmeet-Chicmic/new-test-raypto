@@ -50,7 +50,7 @@ export const StyledGameInfoModal = styled.div`
     margin-bottom: 24px;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 10px 16px;
   }
 
@@ -64,7 +64,7 @@ export const StyledGameInfoModal = styled.div`
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
     &:hover {
       background: var(--grad-green);
@@ -178,7 +178,7 @@ export const StyledGameInfoModal = styled.div`
       .currency-icon {
         width: 20px;
         height: 20px;
-        border-radius: 50%;
+        border-radius: var(--r-50);
       }
     }
   }

@@ -10,7 +10,7 @@ export const StyleWalletDropdownButton = styled.div`
     gap: 10px;
     // height: 42px;
     // padding: 0 10px 0 8px;
-    // border-radius: 12px;
+    // border-radius: var(--r-md);
     // background: linear-gradient(180deg, #12261a 0%, #0b130d 100%);
     // border: 1px solid rgba(85, 253, 121, 0.25);
     // box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
@@ -19,7 +19,7 @@ export const StyleWalletDropdownButton = styled.div`
     .token-icon {
       width: 26px;
       height: 26px;
-      border-radius: 50%;
+      border-radius: var(--r-50);
       // background: linear-gradient(145deg, #4cfec0, #37c88f);
       background: #1c201a;
       display: inline-flex;
@@ -67,7 +67,7 @@ export const StyleWalletDropdownButton = styled.div`
       height: 38px;
       background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -93,14 +93,14 @@ export const StyledWalletPanel = styled.div`
   // border: 1px solid #355421;
   // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   // backdrop-filter: blur(35px);
-  // border-radius: 6px;
+  // border-radius: var(--r-sm);
  
   .search-bar {
     display: flex;
     align-items: center;
     background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
     border: 1px solid rgba(74, 175, 39, 0.5);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     height:40px;
     margin:12px;
 
@@ -161,7 +161,7 @@ export const StyledCurrencyRow = styled.div`
   align-items: center;
   justify-content: space-between;
   background: #3C1D4466;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 0.55rem 0.75rem;
   // border: 1px solid rgba(255, 255, 255, 0.06);
 
@@ -180,7 +180,7 @@ export const StyledCurrencyRow = styled.div`
     i {
       width: 10px;
       height: 10px;
-      border-radius: 50%;
+      border-radius: var(--r-50);
       display: inline-block;
     }
   }

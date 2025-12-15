@@ -6,7 +6,7 @@
 .game-custom-select select {
   background: rgba(22, 21, 23, 0.5);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   height: 42px;
   padding: 0 10px;
   font-size: 15px;

@@ -10,7 +10,7 @@ export const StyledPopover = styled.div`
 
   .container-popover {
     height: 100%;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     transform: translateZ(0px);
     width: 100%;
     background: rgb(31, 35, 48);
@@ -22,7 +22,7 @@ export const StyledPopover = styled.div`
 
   .simple-popover {
     height: 100%;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     animation: 0.2s ease-out 0s 1 normal both running ${fadeAndSlideIn};
     transform: translateZ(0px);
     position: relative;
@@ -111,7 +111,7 @@ export const StyledPopover = styled.div`
     text-shadow: rgb(255, 93, 0) 0px 0px 8px;
     background: var(--grad-green);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
 
     svg {

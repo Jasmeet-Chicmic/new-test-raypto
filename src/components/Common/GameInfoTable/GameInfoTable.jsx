@@ -19,10 +19,10 @@ const StyledTable = styled.table`
   border-spacing: 0px 4px;
 
   thead tr {
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     // background: #243229 !important;
     background: rgba(22, 21, 23, 0.5);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 
   th {
@@ -33,7 +33,7 @@ const StyledTable = styled.table`
     text-transform: uppercase;
     color: #7ac753;
     background: rgba(22, 21, 23, 0.5);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     // background: #243229;
     /* Removed fixed width to allow dynamic sizing */
     
@@ -48,7 +48,7 @@ const StyledTable = styled.table`
   tbody tr {
     transition: background 0.2s;
     background: rgba(22, 21, 23, 0.5);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 
   td {

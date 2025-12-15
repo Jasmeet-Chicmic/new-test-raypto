@@ -36,7 +36,7 @@ export const StyleNotificationButton = styled.div`
     right: 0;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: var(--r-50);
     background: #57ff74;
     border: 1px solid #07130b;
   }
@@ -71,7 +71,7 @@ export const StyledNotificationPanel = styled.div`
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
   /* Note: backdrop-filter has minimal browser support */
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 
   .panel-header {
     display: flex;
@@ -164,7 +164,7 @@ export const StyledNotificationCard = styled.div`
       span {
         width: 6px;
         height: 6px;
-        border-radius: 50%;
+        border-radius: var(--r-50);
         background: ${({ $type }) => ($type === "deposit" ? "#84ff6c" : "#ffbd4c")};
       }
     }

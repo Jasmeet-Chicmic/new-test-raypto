@@ -61,7 +61,7 @@
 
 .betInput {
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(0, 0, 0, 0.3);

@@ -31,7 +31,7 @@ const StyledComponent = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     background: rgba(203, 215, 255, 0.08);
   }
 `;

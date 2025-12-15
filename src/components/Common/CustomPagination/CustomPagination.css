@@ -6,7 +6,7 @@
   padding: 15px 20px;
   margin-top: 20px;
   background: rgba(22, 21, 23, 0.3);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   flex-wrap: wrap;
   gap: 15px;
 }
@@ -35,7 +35,7 @@
   padding: 8px 12px;
   background: rgba(22, 21, 23, 0.5);
   border: 1px solid #355421;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   color: #97B588;
   transition: all 0.2s ease;
   display: flex;
@@ -78,7 +78,7 @@
 .pagination-page-btn {
   cursor: pointer;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   display: flex;
   align-items: center;
   justify-content: center;

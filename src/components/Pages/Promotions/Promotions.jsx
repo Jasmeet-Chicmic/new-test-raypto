@@ -33,7 +33,7 @@ const TabsContainer = styled.div`
   padding-bottom: 8px;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid #667066;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 10px;
 
   &::-webkit-scrollbar {
@@ -57,7 +57,7 @@ const Tab = styled.button`
             ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%)"
             : "transparent"};
   border: ${(props) => (props.$active ? "none" : "1px solid #00000033")};
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   box-shadow: ${(props) =>
         props.$active
             ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25"

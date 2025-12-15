@@ -39,7 +39,7 @@ export const StyledOpenedSidebar = styled.div`
     }
 
     &::-webkit-scrollbar-thumb {
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       background: #7ac753;
     }
   }
@@ -75,7 +75,7 @@ export const StyledOpenedSidebar = styled.div`
     font-style: normal;
     cursor: pointer;
     user-select: none;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
     &:hover {
       // background: rgba(203, 215, 255, 0.03);
@@ -92,7 +92,7 @@ export const StyledOpenedSidebar = styled.div`
     // background: rgba(203, 215, 255, 0.03);
     background: var(--grad-green);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 
   .numbers-spacer {
@@ -300,7 +300,7 @@ export const StyledClosedSidebar = styled.div`
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
         inset 0px 2px 4px #C9FFB1,
         inset 0px -2px 0px #48AE25;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
     }
 

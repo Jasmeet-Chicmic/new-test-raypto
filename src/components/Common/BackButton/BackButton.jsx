@@ -17,7 +17,7 @@ const StyledBackButton = styled.button`
   justify-content: center;
   background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
   border: 1px solid rgba(74, 175, 39, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 10px 12px;
   color: #7AC753;
   cursor: pointer;
@@ -34,7 +34,7 @@ const StyledBackButton = styled.button`
 const TitleBox = styled.div`
   background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
   border: 1px solid rgba(74, 175, 39, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 10px 20px;
   color: #7AC753;
   font-size: 16px;

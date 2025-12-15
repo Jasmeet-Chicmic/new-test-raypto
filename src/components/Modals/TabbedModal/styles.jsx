@@ -12,7 +12,7 @@ export const StyledTabbedModal = styled.div`
     margin-bottom: 15px;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid #667066;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 10px 16px;
   }
 
@@ -27,7 +27,7 @@ export const StyledTabbedModal = styled.div`
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
     &:hover {
       // color: rgba(255, 255, 255, 0.8);
@@ -41,7 +41,7 @@ export const StyledTabbedModal = styled.div`
     &.active {
       background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       color: #fff;
       text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
       
@@ -106,7 +106,7 @@ export const StyledTabbedModal = styled.div`
       margin: 0px 0;
       background: rgba(0, 0, 0, 0.2);
       border: 1px solid #667066;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       p{
         font-size: 16px;
         color: rgba(151, 181, 136, 1);
