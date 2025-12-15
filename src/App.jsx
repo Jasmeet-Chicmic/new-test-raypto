@@ -24,7 +24,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { SocketProvider } from "./context/SocketContext";
 import { TOAST_CONFIG } from "./constants/constants";
 import { CASINO_NAVIGATION_ROUTES, ROUTES } from "./constants/routes";
-import useIsMobile from "./hooks/useIsMobile";
+
 
 // ============================================================
 // LAZY LOADED PAGE COMPONENTS
@@ -216,7 +216,7 @@ const LazyRoute = ({ Component }) => (
 // ============================================================
 
 function App() {
-  const dispatch = useAppDispatch();
+
   const { isTabletScreen } = useAppSelector((state) => state.ui);
 
 
@@ -229,9 +229,9 @@ function App() {
           <PageLayout className="main-page-layout">
             <NavBar className="main-navigation-bar" />
 
-            {/* <Suspense fallback={null}>
-              {isMobile ? null : <BackgroundAnimation></BackgroundAnimation>}
-            </Suspense> */}
+            <Suspense fallback={null}>
+              { <BackgroundAnimation></BackgroundAnimation>}
+            </Suspense>
             {/* Sports Layout Routes */}
             <Routes>
               {routesSportsLayout.map((route) => (
