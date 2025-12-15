@@ -4,9 +4,9 @@ import { ReactComponent as TWITCH } from "../../../assets/images/Frame (23).svg?
 import { ReactComponent as METAMASK } from "../../../assets/images/Frame (24).svg?react";
 import SocialMediaButton from "../Buttons/SocialMediaButton/SocialMediaButton";
 
-import FULL_LOGO from "../../../assets/LOGO/full-logo.png";
-import SMALL_LOGO_NO_BG from "../../../assets/LOGO/small-logo.png";
-//import SMALL_LOGO_BLACK_BG from "../../../assets/LOGO/LOGO.png";
+import FULL_LOGO from "../../../assets/LOGO/full-logo.webp";
+import SMALL_LOGO_NO_BG from "../../../assets/LOGO/small-logo.webp";
+//import SMALL_LOGO_BLACK_BG from "../../../assets/LOGO/LOGO.webp";
 import RegisterModal from "../Modals/RegisterModal";
 import { StyledBanner } from "./StyledBanner";
 

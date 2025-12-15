@@ -3,13 +3,13 @@ import CryptoCard from "./CryptoCard";
 
 import { ReactComponent as CRYPTO } from "../../../assets/images/Frame (12).svg?react";
 
-import CRYPTO_IMG_1 from "../../../assets/images/IMAGE (21).png";
-import CRYPTO_IMG_2 from "../../../assets/images/IMAGE (22).png";
-import CRYPTO_IMG_3 from "../../../assets/images/IMAGE (23).png";
-import CRYPTO_IMG_4 from "../../../assets/images/IMAGE (24).png";
-import CRYPTO_IMG_5 from "../../../assets/images/IMAGE (25).png";
-import CRYPTO_IMG_6 from "../../../assets/images/IMAGE (26).png";
-import CRYPTO_IMG_7 from "../../../assets/images/IMAGE (27).png";
+import CRYPTO_IMG_1 from "../../../assets/images/IMAGE (21).webp";
+import CRYPTO_IMG_2 from "../../../assets/images/IMAGE (22).webp";
+import CRYPTO_IMG_3 from "../../../assets/images/IMAGE (23).webp";
+import CRYPTO_IMG_4 from "../../../assets/images/IMAGE (24).webp";
+import CRYPTO_IMG_5 from "../../../assets/images/IMAGE (25).webp";
+import CRYPTO_IMG_6 from "../../../assets/images/IMAGE (26).webp";
+import CRYPTO_IMG_7 from "../../../assets/images/IMAGE (27).webp";
 import useSlider from "../../../hooks/useSlider";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import Slider from "../Slider/Slider";

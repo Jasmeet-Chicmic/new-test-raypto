@@ -4,7 +4,7 @@
 // import CLOSE from "../../../assets/modelImages/Frame (3).svg";
 // import ARROW from "../../../assets/modelImages/Frame (5).svg";
 // import SEARCH from "../../../assets/images/Frame (61).svg";
-// import CHAIN from "../../../assets/images/IMAGE (49).png";
+// import CHAIN from "../../../assets/images/IMAGE (49).webp";
 
 // const DModel3 = () => {
 

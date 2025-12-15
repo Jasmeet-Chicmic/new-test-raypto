@@ -2,8 +2,6 @@ import React, { useMemo, memo } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./Tower.module.css";
-import SkullImage from "./assets/skull.png";
-import CheckmarkImage from "./assets/checkmark.png";
 import IMAGES from "../../../../assets/images";
 
 const MAX_ROWS = 9;

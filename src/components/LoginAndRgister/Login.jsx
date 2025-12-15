@@ -6,7 +6,7 @@ import * as Yup from "yup";
 import { ReactComponent as STEAM } from "../../assets/images/Frame (22).svg?react";
 import { ReactComponent as TWITCH } from "../../assets/images/Frame (23).svg?react";
 import { ReactComponent as METAMASK } from "../../assets/images/Frame (24).svg?react";
-import TringleButton from "../../assets/images/Vector.png";
+import TringleButton from "../../assets/images/Vector.webp";
 import SocialMediaButton from "../Common/Buttons/SocialMediaButton/SocialMediaButton";
 import { useAppDispatch } from "../../store/hooks";
 import { setLoggedIn } from "../../store/slices/uiSlice";

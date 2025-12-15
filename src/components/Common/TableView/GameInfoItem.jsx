@@ -1,6 +1,6 @@
 import React from "react";
-import IMG3 from "../../../assets/images/IMAGE (12).png";
-import IMG2 from "../../../assets/images/IMAGE (32).png";
+import IMG3 from "../../../assets/images/IMAGE (12).webp";
+import IMG2 from "../../../assets/images/IMAGE (32).webp";
 import { StyleGameItem } from "./styles";
 import IMAGES from "../../../assets/images";
 

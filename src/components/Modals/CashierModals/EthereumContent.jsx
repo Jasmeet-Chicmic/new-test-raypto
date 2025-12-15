@@ -21,7 +21,7 @@ const EthereumContent = ({ handleBack }) => {
           </svg>
         </div>
         <img loading="lazy"
-          src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png"
+          src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp"
           size="32"
           class="coin-img"
           alt=""
@@ -119,7 +119,7 @@ const EthereumContent = ({ handleBack }) => {
           <div class="equal-sign">=</div>
           <div class="input">
             <img loading="lazy"
-              src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png"
+              src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp"
               size="20"
               style={{ marginRight: "10px" }}
               alt=""

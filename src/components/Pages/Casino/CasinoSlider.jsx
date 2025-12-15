@@ -5,24 +5,24 @@ import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
 import useIsMobile from "../../../hooks/useIsMobile";
-import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png";
-import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
-import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
-import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
-import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.png";
+import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.webp";
+import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.webp";
+import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.webp";
+import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.webp";
+import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.webp";
 
 import BANNER_IMG_1 from "../../../assets/banners/banner1.jpg";
 import BANNER_IMG_2 from "../../../assets/banners/banner2.jpg";
 import BANNER_IMG_3 from "../../../assets/banners/banner3.jpg";
 import BANNER_IMG_4 from "../../../assets/banners/banner4.jpg";
-import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
-import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.png";
-import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.png";
-import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.png";
-import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.png";
-import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.png";
-import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.png";
-import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.png";
+import BANNER_IMG_5 from "../../../assets/banners/banner-lady.webp";
+import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.webp";
+import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.webp";
+import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.webp";
+import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.webp";
+import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.webp";
+import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.webp";
+import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.webp";
 
 
 import IMAGES from "../../../assets/images";
@@ -513,7 +513,7 @@ const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
       >
         {limitedCards.map((card, index) => (
           <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
-            {card.objectImage && <img loading="lazy" src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
+            {card.objectImage && <img src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
             {card.image && <CardImage src={card.image} className="bg" alt={card.headline || ""} />}
             <CardContent className="card-content">
               {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
@@ -525,7 +525,7 @@ const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
                 {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
                 {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
               </div>
-              {card.timerImage && <img loading="lazy" src={card.timerImage} alt="timer" className="timer-icon" />}
+              {card.timerImage && <img  src={card.timerImage} alt="timer" className="timer-icon" />}
               {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
             </CardContent>
           </PromoCard>

@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 //assets
-import LOGO from "../../../assets/images/LOGO (1).png";
-import RCOIN from "../../../assets/modelImages/IMAGE (9).png";
+import LOGO from "../../../assets/images/LOGO (1).webp";
+import RCOIN from "../../../assets/modelImages/IMAGE (9).webp";
 
 //model assetss
 import CLOSE from "../../../assets/modelImages/Frame (3).svg";
-import ROLLBIT from "../../../assets/modelImages/IMAGE (8).png";
+import ROLLBIT from "../../../assets/modelImages/IMAGE (8).webp";
 
 //models
 import CashierModal from "../../Modals/CashierModals/CashierModal";

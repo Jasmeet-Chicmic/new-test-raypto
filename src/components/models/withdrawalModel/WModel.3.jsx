@@ -1,7 +1,7 @@
 import React from "react";
 
 //assets
-import ETH from "../../../assets/images/IMAGE (22).png";
+import ETH from "../../../assets/images/IMAGE (22).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import BANNER_IMG from "../../../assets/images/sports-banner-image.png";
+import BANNER_IMG from "../../../assets/images/sports-banner-image.webp";
 
 export const SportsBannerImage = styled.div`
   background-image: url(${BANNER_IMG});

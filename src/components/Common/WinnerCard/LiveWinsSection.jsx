@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import DOT from "../../../assets/images/Rectangle.png";
+import DOT from "../../../assets/images/Rectangle.webp";
 
 import { WINNER_CARDS } from "../../../assets/MockData/mockData";
 import FilterButtonGroup from "../Buttons/FilterButtonGroup";

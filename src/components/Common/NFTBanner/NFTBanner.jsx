@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ReactComponent as NFT_LOANS } from "../../../assets/images/NFT_Loans.svg?react";
 import { ReactComponent as ARROW_RIGHT } from "../../../assets/images/arrow-line-right.svg?react";
-import LOANS_BANNER from "../../../assets/images/nft-loans-banner.png";
+import LOANS_BANNER from "../../../assets/images/nft-loans-banner.webp";
 import { StyledButtonsBanner, StyledNFTBanner } from "./styles";
 
 const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleChallengesCard } from "./styles";
 
-import RANK_ICON from "../../../assets/images/rank-icon-gold.png";
+import RANK_ICON from "../../../assets/images/rank-icon-gold.webp";
 import CHALLENGES_ROLLBIT from "../../../assets/images/roll-bit-challenges.webp";
 import FEATURED_TITLE from "../../../assets/images/tile-label-featured.svg";
 import IMAGES from "../../../assets/images";

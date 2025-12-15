@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import ARROW_HOME from "../../../assets/images/IMAGE (1).png";
+import ARROW_HOME from "../../../assets/images/IMAGE (1).webp";
 
 export const StyledStepSection = styled.div`
   margin: 0px auto;
