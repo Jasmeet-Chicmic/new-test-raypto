@@ -56,7 +56,7 @@ export const StyledModalSidebar = styled.div`
 
     &:hover {
       // background: rgba(203, 215, 255, 0.03);
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       border-radius: 6px;
       text-shadow: 0px 2px 4px rgba(45, 114, 13, 0.6);
@@ -92,7 +92,7 @@ export const StyledModalSidebar = styled.div`
 
   .active {
     // background: rgba(203, 215, 255, 0.03);
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
     border-radius: 6px;
     color: rgba(255,255,255,1) !important;

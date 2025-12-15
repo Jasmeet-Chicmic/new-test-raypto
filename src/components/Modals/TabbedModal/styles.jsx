@@ -32,14 +32,14 @@ export const StyledTabbedModal = styled.div`
     &:hover {
       // color: rgba(255, 255, 255, 0.8);
       // background: rgba(122, 199, 83, 0.05);
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       color: #fff;
       text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     }
 
     &.active {
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       border-radius: 6px;
       color: #fff;

@@ -86,9 +86,7 @@
 
   /* Gradients */
   --grad-green: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
-  --grad-glass: linear-gradient(90deg,
-      rgba(87, 142, 74, 0.15) 0%,
-      rgba(123, 130, 122, 0.15) 100%);
+  --grad-glass: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
 
   /* Shadows */
   --shadow-green:
@@ -316,7 +314,7 @@ html {
 }
 
 .send-button:hover {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25),
     inset 0px 1.62069px 3.24138px #c9ffb1, inset 0px -1.62069px 0px #48ae25;
   border-radius: 4.86207px;
@@ -439,7 +437,7 @@ html {
 }
 
 .casino-btn:hover {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
   color: #fff;
@@ -448,7 +446,7 @@ html {
 }
 
 .casino-btn.active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
   color: #fff;
@@ -563,7 +561,7 @@ html {
 }
 
 .wallet-settings {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
   border-radius: 0px 0px 6px 6px;
@@ -1043,7 +1041,7 @@ body:has(.chatboxmain) #tidio-chat {
   padding: 18px;
   height: 36px;
   font-size: 16px !important;
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
   border-radius: 6px;
@@ -1400,7 +1398,7 @@ body:has(.emoji-popover) #tidio-chat {
 .gamepad-btn:focus,
 .gamepad-btn:focus-visible,
 .gamepad-btn:active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 4.59023px rgba(132, 23, 201, 0.25),
     inset 0px 1.53008px 3.06015px #c9ffb1, inset 0px -3.06015px 0px #48ae25;
   border-radius: 60px !important;
@@ -1411,7 +1409,7 @@ body:has(.emoji-popover) #tidio-chat {
 .mobile-bottom-navbar .chatbox-btn.active button,
 .mobile-bottom-navbar .search-icon.active,
 .mobile-bottom-navbar .notify-btn.active .notification-btnmain {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 4.59023px rgba(132, 23, 201, 0.25),
     inset 0px 1.53008px 3.06015px #c9ffb1, inset 0px -3.06015px 0px #48ae25;
   border-radius: 60px !important;
@@ -1490,7 +1488,7 @@ body:has(.emoji-popover) #tidio-chat {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
   border-radius: 6px;
@@ -1533,7 +1531,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 .swiper .slideritem-1 .desktop-layout .slider-0 .card-content .card-btn {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
   border-radius: 6px;
@@ -1615,7 +1613,7 @@ body:has(.emoji-popover) #tidio-chat {
 .mainbanner.mobile-slider .slideritem-mobile-5 .card-content .card-btn,
 .mainbanner.mobile-slider .slideritem-mobile-6 .card-content .card-btn,
 .mainbanner.mobile-slider .slideritem-mobile-7 .card-content .card-btn {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 3.44879px rgba(132, 23, 201, 0.25),
     inset 0px 1.1496px 2.29919px #c9ffb1, inset 0px -1.1496px 0px #48ae25;
   border-radius: 3.44879px;
@@ -2286,7 +2284,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 .game-settings .tab-switcher .active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
   border-radius: 6px;
@@ -2295,7 +2293,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 .bet-button {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
   border-radius: 6px;
@@ -2314,7 +2312,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 .mine-buttons .bet-button-bx button {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
   border-radius: 6px !important;
@@ -2452,7 +2450,7 @@ body:has(.emoji-popover) #tidio-chat {
   width: 100%;
   height: 7px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 2.14169px rgba(132, 23, 201, 0.25),
     inset 0px 0.713896px 1.42779px #c9ffb1, inset 0px -0.713896px 0px #48ae25;
   outline: none;
@@ -2467,7 +2465,7 @@ body:has(.emoji-popover) #tidio-chat {
   border-radius: 50%;
   cursor: pointer;
   transition: transform 0.15s ease;
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 2.14169px rgba(132, 23, 201, 0.25),
     inset 0px 0.713896px 1.42779px #c9ffb1, inset 0px -0.713896px 0px #48ae25;
   border-radius: 90px;
@@ -2546,7 +2544,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 .game-settings-in .tab-switcher .active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
   border-radius: 6px;
@@ -3474,7 +3472,7 @@ table tbody tr td.player {
   border-radius: 50%;
   cursor: pointer;
   transition: transform 0.15s ease;
-  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
   border-radius: 50px;
 }

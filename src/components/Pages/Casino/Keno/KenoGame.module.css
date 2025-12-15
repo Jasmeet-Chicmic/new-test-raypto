@@ -70,7 +70,7 @@
 .selected {
   /* background: #a855f7;
   border: 2px solid #c084fc; */
-  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
   border-radius: 6px !important;
 }
@@ -440,7 +440,7 @@
 
 .latestNumber {
   /* animation: pulse 1s ease-in-out; */
-  /* background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%); */
+  /* background: var(--grad-green) */
   /* box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25; */
   border-radius: 6px;
   /* color: #FFFFFF; */

@@ -11,7 +11,7 @@ export const StyledNumberDropdown = styled.div`
     gap: 6px;
     padding: 4px 12px;
     border-radius: 4px;
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     border: none;
     cursor: pointer;
     color: #fff;

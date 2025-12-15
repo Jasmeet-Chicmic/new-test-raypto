@@ -90,7 +90,7 @@
 }
 
 .pagination-page-active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: var(--grad-green);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), 
     inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;

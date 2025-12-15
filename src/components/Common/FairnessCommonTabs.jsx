@@ -54,7 +54,7 @@ const SeedsContainer = styled.div`
     }
 
   .change-btn{
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     box-shadow: 0px 0px 5px rgba(132, 23, 201, 0.25), inset 0px 1.6259px 3.2518px #C9FFB1, inset 0px -3.2518px 0px #48AE25;
     border-radius: 5px;
     cursor: pointer;
