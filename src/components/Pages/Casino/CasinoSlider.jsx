@@ -525,7 +525,7 @@ const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
                 {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
                 {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
               </div>
-              {card.timerImage && <img  src={card.timerImage} alt="timer" className="timer-icon" />}
+              {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
               {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
             </CardContent>
           </PromoCard>
@@ -557,6 +557,8 @@ const CasinoSlider = () => {
   }, [isChatBoxOpen, isSidebarOpen]);
 
   const isMobile = useIsMobile(breakpoint);
+  console.log("ismobile", isMobile);
+
 
   const transformedSlides = useMemo(() => {
     return isMobile ? promoSlidesForMobile : promoSlides;
