@@ -61,7 +61,6 @@
 
 .cellText {
   color: #7AC753;
-  font-family: "inter", sans-serif;
   font-size: clamp(10px, 1.5vw, 16px);
   font-weight: 600;
   pointer-events: none;

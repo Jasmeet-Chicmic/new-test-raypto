@@ -3,7 +3,6 @@ import styled from "styled-components";
 
 const TableContainer = styled.div`
   margin-top: 20px;
-  font-family: "Inter", sans-serif;
   
   h2 {
     color: #fff;

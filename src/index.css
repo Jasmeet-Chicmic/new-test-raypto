@@ -1,6 +1,7 @@
 @import url("./assets/fonts/stylesheet.css");
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,17 +9,101 @@
 @layer base {
   html {
     font-size: 15px;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+    scroll-padding-top: 9rem;
   }
 
   body {
-    @apply font-inter;
+    background-color: #1d1e20;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
+@layer components {
+  .glass {
+    background: var(--grad-glass);
+    border: 1px solid var(--border-green);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .25);
+    backdrop-filter: blur(35px);
+    border-radius: var(--r-sm);
+  }
+
+  .btn-green {
+    background: var(--grad-green);
+    box-shadow: var(--shadow-green);
+    border-radius: var(--r-sm);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .btn-green:is(:hover, .active) {
+    filter: brightness(1.1);
+  }
+
+  .btn-green:disabled {
+    background: #61706e;
+    box-shadow: none;
+    color: #abb2b1;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--green-500);
+    border-radius: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: #426e2c;
+  }
+
+}
+
 :root {
+  /* Layout */
   --sidebar-width: 256px;
-  --chatbox-width: 253px;
   --sidebar-closed: 72px;
+  --chatbox-width: 253px;
+
+  /* Colors */
+  --green-500: #7ac753;
+  --green-600: #3b9b00;
+  --green-700: #48ae25;
+  --border-green: #355421;
+  --text-muted: #97b588;
+
+
+  /* Gradients */
+  --grad-green: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  --grad-glass: linear-gradient(90deg,
+      rgba(87, 142, 74, 0.15) 0%,
+      rgba(123, 130, 122, 0.15) 100%);
+
+  /* Shadows */
+  --shadow-green:
+    0 0 6px rgba(132, 23, 201, 0.25),
+    inset 0 2px 4px #c9ffb1,
+    inset 0 -2px 0 #48ae25;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 12px;
+
+  --z-navbar: 10;
+  --z-sidebar: 20;
+  --z-chat: 30;
+  --z-modal: 100;
   --space-left: 11%;
   --ladyimg: 304px;
   --slideheight: inherit;
@@ -26,9 +111,21 @@
   --timer-height: clamp(0.75rem, 3.889vw, 3.5rem) !important;
 }
 
+.casino-btn:is(:hover, .active) {
+  background: var(--grad-green);
+  box-shadow: var(--shadow-green);
+}
+
+.main-logo-container {
+  z-index: var(--z-navbar);
+}
+
+.chatboxmain {
+  z-index: var(--z-chat);
+}
+
 body {
-  font-family: "Inter";
-  font-display:"swap";
+  font-display: "swap";
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
@@ -63,14 +160,12 @@ textarea,
 text,
 rect,
 svg {
-  font-family: "Inter";
   /* font-weight: 600; */
 }
 
 html {
   overflow-x: hidden;
   scroll-padding-top: 9rem;
-  font-family: "Inter";
   /* scroll-behavior: smooth; */
 }
 
@@ -123,15 +218,6 @@ html {
   font-family: "Inter", sans-serif !important;
 }
 
-/* .logo-container {
-    display: flex;
-    height: 100%;
-    max-width: 256px;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    background: #222721;
-} */
 .menu-btn {
   padding: 0 10px;
 }
@@ -139,8 +225,6 @@ html {
 .mobile-menubtn {
   height: 62px;
   width: 62px;
-  /* background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%); */
-  /* border: 1px solid #355421; */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1642,19 +1726,20 @@ body:has(.emoji-popover) #tidio-chat {
 .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn {
   margin: 0;
 }
-.fullscreen-mode{
+
+.fullscreen-mode {
   max-width: 85vw;
   margin: auto;
 }
 
-.remove-animation{
+.remove-animation {
   animation: none !important;
 }
 
 /* Slider Ends */
 
 /* Responsive  */
-@media screen and (max-width: 1800.98px) {
+@media screen and (max-width: 1800px) {
 
   .chat-box-open.sidebar-open .custom-container,
   body:has(.chat-box-open.sidebar-open .custom-container) .custom-container {
@@ -1666,16 +1751,17 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 1600.98px) {
+@media screen and (max-width: 1600px) {
   /* .slider-wrapper{
     aspect-ratio: 1080 / 400;
   } */
 }
 
-@media screen and (max-width: 1440.98px) {
-  .fullscreen-mode{ 
+@media screen and (max-width: 1440px) {
+  .fullscreen-mode {
     max-width: 85vw;
   }
+
   .chat-box-open.sidebar-open .custom-container,
   body:has(.chat-box-open.sidebar-open .custom-container) .custom-container {
     max-width: 90%;
@@ -1686,10 +1772,10 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 1280.98px) {
+@media screen and (max-width: 1280px) {
   /* .desktop-slider{
     aspect-ratio: 1280 / 500;
-  } */ 
+  } */
 
   .timerbx {
     transform: scale(0.8);
@@ -1697,10 +1783,11 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 1024.98px) {
+@media screen and (max-width: 1024px) {
   .fullscreen-mode {
-      max-width: 100vw;
+    max-width: 100vw;
   }
+
   .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
     top: 40%;
     position: absolute;
@@ -1819,7 +1906,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 991.98px) {
+@media screen and (max-width: 991px) {
   .footer-menu a {
     gap: 10px;
     flex-wrap: wrap;
@@ -1848,7 +1935,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 800.98px) {
+@media screen and (max-width: 800px) {
   .footer-menu {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1865,7 +1952,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 768.98px) {
+@media screen and (max-width: 768px) {
   .bet-header-main .leaderboard-home {
     overflow-x: auto;
   }
@@ -1911,7 +1998,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 640.98px) {
+@media screen and (max-width: 640px) {
 
   .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn,
   .mainbanner.mobile-slider .slideritem-mobile-2 .mobile-layout .card-content .card-btn,
@@ -1964,7 +2051,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 480.98px) {
+@media screen and (max-width: 480px) {
   .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
     gap: 0px;
     top: auto;
@@ -2019,7 +2106,7 @@ body:has(.emoji-popover) #tidio-chat {
   }
 }
 
-@media screen and (max-width: 360.98px) {
+@media screen and (max-width: 360px) {
   .payment-icon {
     max-width: 26px;
   }
@@ -2164,9 +2251,11 @@ body:has(.emoji-popover) #tidio-chat {
   border-radius: 13px;
   transition: all 0.2s ease;
 }
-.mine-game-boxes button:focus-visible{
-  outline:none !important;
+
+.mine-game-boxes button:focus-visible {
+  outline: none !important;
 }
+
 .game-outer {
   border: 1px solid #355421;
   border-bottom: none;
@@ -2690,7 +2779,7 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
-.remove-bomb-animation{
+.remove-bomb-animation {
   height: 60%;
   width: 60%;
   background: url("./assets/icons/bomb-explod.svg") center no-repeat;
@@ -2698,7 +2787,8 @@ input[type="number"]::-webkit-outer-spin-button {
   background-size: cover;
   background-position-y: calc(100% - -5px);
 }
-.mine-bombimg{
+
+.mine-bombimg {
   background: url("./assets/icons/mine.svg") center no-repeat;
   background-size: cover;
 }
@@ -2915,7 +3005,8 @@ input[type="number"]::-webkit-outer-spin-button {
   .sidebar-container {
     z-index: 12;
   }
-  .fullscreen-mode{
+
+  .fullscreen-mode {
     max-width: 90vw;
     margin: auto;
   }
@@ -2926,7 +3017,7 @@ input[type="number"]::-webkit-outer-spin-button {
   width: 100% !important;
   height: 100% !important;
   display: flex;
-  border: 1px solid rgba(122,199,83,0.2);
+  border: 1px solid rgba(122, 199, 83, 0.2);
   border-radius: 10px;
 }
 
@@ -3197,8 +3288,9 @@ input[type="number"]::-webkit-outer-spin-button {
 
 @media screen and (max-width: 1024px) {
   .kero-sidebox {
-      width: 100%;
+    width: 100%;
   }
+
   input,
   textarea,
   select {
@@ -3219,7 +3311,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 table tbody tr::after {
-      /* background: rgba(0,0,0,0.3);
+  /* background: rgba(0,0,0,0.3);
       border-radius: 2px;
       content: "";
       position: absolute;
@@ -3229,7 +3321,7 @@ table tbody tr::after {
       left: 0px;
       z-index: -1;
       top: 0px; */
-    
+
 }
 
 /* .table-bx.raypto-original-table td {
@@ -3256,10 +3348,12 @@ table tbody tr {
   height: 40px;
   background: rgba(0, 0, 0, 0.4);
 }
-table tbody tr td:first-child{
+
+table tbody tr td:first-child {
   border-radius: 5px 0 0 5px;
 }
-table tbody tr td:last-child{
+
+table tbody tr td:last-child {
   border-radius: 0 5px 5px 0;
 }
 
@@ -3348,18 +3442,21 @@ table tbody tr td.player {
 .fullscreen-layout .game-outer {
   max-width: none !important;
 }
-.page-title{
+
+.page-title {
   font-size: 1.5rem;
   font-weight: 600;
 }
-.normal-mode { 
+
+.normal-mode {
   max-width: 1110px;
   padding: 0 15px;
   margin: 0 auto;
 }
+
 .game-volume {
   appearance: none;
-  -webkit-appearance: none; 
+  -webkit-appearance: none;
   width: 100%;
   height: 7px;
   border-radius: 999px;
@@ -3395,19 +3492,23 @@ table tbody tr td.player {
   background: #e3f8d6;
   cursor: pointer;
 }
-.slider-section .leaderboard-home{
+
+.slider-section .leaderboard-home {
   margin-top: 30px;
 }
-.mine-game-boxes:focus-visible, .mine-game-boxes button:focus-visible{
-  outline:none !important;
-}
-.hitbg > div {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+
+.mine-game-boxes:focus-visible,
+.mine-game-boxes button:focus-visible {
+  outline: none !important;
 }
 
-html:has(w3m-modal.open){  
+.hitbg>div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+html:has(w3m-modal.open) {
   overflow: hidden;
   z-index: 9999;
 }

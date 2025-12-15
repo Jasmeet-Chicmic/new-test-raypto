@@ -137,7 +137,7 @@ const PromoCard = styled.article`
     border-radius: 16px;
     // min-height: 320px;
   }
-  @media (max-width: 500.98px) {
+  @media (max-width: 500px) {
     padding: 1rem;
     border-radius: 16px;
     // min-height: 220px;

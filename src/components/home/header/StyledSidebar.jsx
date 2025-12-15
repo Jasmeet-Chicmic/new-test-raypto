@@ -70,7 +70,6 @@ export const StyledOpenedSidebar = styled.div`
     font-size: 15px;
     color: #97B588;
     font-weight: 600;
-    font-family: "Inter", sans-serif;
     transition: all 0.1s ease 0s;
     padding-right: 6px; 
     font-style: normal;
