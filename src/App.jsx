@@ -229,9 +229,9 @@ function App() {
           <PageLayout className="main-page-layout">
             <NavBar className="main-navigation-bar" />
 
-            {/* <Suspense fallback={null}>
-              {isMobile ? null : <BackgroundAnimation></BackgroundAnimation>}
-            </Suspense> */}
+            <Suspense fallback={null}>
+              <BackgroundAnimation></BackgroundAnimation>
+            </Suspense>
             {/* Sports Layout Routes */}
             <Routes>
               {routesSportsLayout.map((route) => (

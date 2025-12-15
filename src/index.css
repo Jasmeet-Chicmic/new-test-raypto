@@ -2909,10 +2909,10 @@ input[type="number"]::-webkit-outer-spin-button {
   filter: opacity(0.2);
 }
 
-.circle {
+/* .circle {
   position: absolute;
-  width: 40vw;
-  height: 40vw;
+  width: 60vw;
+  height: 60vw;
   aspect-ratio: 1/1;
   border-radius: var(--r-50);
   animation-duration: 4s;
@@ -2921,53 +2921,80 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .circle1 {
-  background: #0e622c;
-  filter: blur(300px);
   top: -20%;
   right: -20%;
+  transform: translate(20%, -30%);
+  background: url(./assets/images/circle.webp) center/cover no-repeat;
   animation-name: moveToBottomLeft;
 }
 
 .circle2 {
-  background: #2b2068;
-  background-blend-mode: lighten;
-  filter: blur(300px);
+  background: url(./assets/images/circle2.webp) center/cover no-repeat;
+  mix-blend-mode: lighten;
   bottom: -20%;
   left: -20%;
+  transform: translate(-20%, 25%);
   animation-name: moveToTopRight;
+} */
+
+body::after {
+  top: -20%;
+  right: -20%;
+  transform: translate(20%, -30%);
+  background: url(./assets/images/circle.webp) center/cover no-repeat;
+  animation-name: moveToBottomLeft;
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  aspect-ratio: 1/1;
+  border-radius: var(--r-50);
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+body::before{
+  background: url(./assets/images/circle2.webp) center/cover no-repeat;
+  mix-blend-mode: lighten;
+  bottom: -20%;
+  left: -20%;
+  transform: translate(-20%, 25%);
+  animation-name: moveToTopRight;
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  aspect-ratio: 1/1;
+  border-radius: var(--r-50);
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
 @keyframes moveToBottomLeft {
   0% {
-    top: -20%;
-    right: -20%;
+    transform: translate(0, 0);
   }
 
   50% {
-    top: 80%;
-    right: 80%;
+    transform: translate(-80vw, 80vh);
   }
 
   100% {
-    top: -20%;
-    right: -20%;
+    transform: translate(0, 0);
   }
 }
 
 @keyframes moveToTopRight {
   0% {
-    bottom: -20%;
-    left: -20%;
+    transform: translate(0, 0);
   }
 
   50% {
-    bottom: 80%;
-    left: 68%;
+    transform: translate(68vw, -80vh);
   }
 
   100% {
-    bottom: -20%;
-    left: -20%;
+    transform: translate(0, 0);
   }
 }
 
