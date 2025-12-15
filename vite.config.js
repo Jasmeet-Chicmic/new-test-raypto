@@ -43,12 +43,10 @@ export default defineConfig(({ mode }) => {
             /* State management */
             redux: ["react-redux", "@reduxjs/toolkit", "redux-persist"],
 
-            /* UI frameworks (heavy) */
-            mui: [
-              "@mui/material",
+            /* Styling */
+            styling: [
               "@emotion/react",
               "@emotion/styled",
-              "@mui/styled-engine-sc",
               "styled-components",
             ],
 
@@ -98,13 +96,6 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: true,
       port: 4173,
-    },
-
-    test: {
-      globals: true,
-      environment: "jsdom",
-      setupFiles: "./src/setupTests.js",
-      css: true,
     },
   };
 });
