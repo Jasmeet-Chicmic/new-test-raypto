@@ -95,7 +95,7 @@ const PageFooter = () => {
     <FooterWrapper className="footer-main">
       <div className="footer-container">
         <div className="footer-logo text-center flex justify-center items-center">
-          <img loading="lazy" src={IMAGES.FooterLogo} alt="" className="logo" />
+          <img loading="lazy" src={IMAGES.FooterLogo} alt="footer-logo" height={41} width={200} className="logo" />
         </div>
         <div className="footer-menu">
           <StyledLink href="#">ABOUT US</StyledLink>

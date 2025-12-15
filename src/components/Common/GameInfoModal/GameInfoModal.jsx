@@ -90,7 +90,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                         <span>Game Info</span>
                     </div>
                     <div className="close-btn" onClick={onClose}>
-                        <img loading="lazy" src={IMAGES.CloseIcon} alt="close" />
+                        <img loading="lazy" src={IMAGES.CloseIcon} width={16} height={16} alt="close" />
                     </div>
                 </div>
 

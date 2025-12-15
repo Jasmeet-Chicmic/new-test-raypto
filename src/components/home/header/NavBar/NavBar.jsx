@@ -102,13 +102,9 @@ const NavBar = () => {
             )}
 
             <div className="top-navbar flex justify-between items-center py-0 w-full" style={{ display: "flex", alignItems: "center" }}>
-              {/* <button className="logo" onClick={() => navigate("/")}>
-                  <img loading="lazy" src={FULL_LOGO} alt="logo" />
-                </button> */}
-
               <div className="logo-container lg:!hidden ">
                 <button className="logo mobile-logo" onClick={() => navigate("/")}>
-                  <img loading="lazy" src={SMALL_LOGO_NO_BG} alt="logo" />
+                  <img loading="lazy" src={SMALL_LOGO_NO_BG} height={35} width={50} alt="logo" />
                 </button>
               </div>
 

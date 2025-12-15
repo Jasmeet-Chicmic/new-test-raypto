@@ -14,7 +14,7 @@ const CasinoToggleButton = ({ isOpen, onClick }) => {
         aria-controls="casino-dropdown-options"
       >
         <span className="font-semibold text-[16px]">Casino</span>
-        <img loading="lazy" src={IMAGES.gamepadIcon} alt="Casino" />
+        <img loading="lazy" src={IMAGES.gamepadIcon} width={17} height={17} alt="Casino" />
       </button>
       <Divider></Divider>
     </div>

@@ -22,7 +22,7 @@ const ChallengesCard = () => {
           <div class="key">Creator</div>
           <div class="value" size="12">
             <div size="18" class="rank-icon">
-              <img loading="lazy" src={IMAGES.usericon} alt="Gold 1" scale="0.72" />
+              <img loading="lazy" src={IMAGES.usericon} width={18} height={18} alt="Gold 1" scale="0.72" />
             </div>
             <div class="name">Razer</div>
           </div>

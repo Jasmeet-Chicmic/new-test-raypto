@@ -124,7 +124,7 @@ const WalletDropdownButton = () => {
     <StyleWalletDropdownButton>
       <button type="button" className="wallet-pill wallet-currency" onClick={toggleDropdown}>
         <span className="token-icon">
-          <img loading="lazy" src={selectedCurrencyWithAmount?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
+          <img loading="lazy" height={18} width={18} src={selectedCurrencyWithAmount?.icon ?? IMAGES.CurrencySol} alt="Wallet" />
         </span>
         <span className="balance flex gap-4">
           <span className="currency hidden lg:inline-flex">{selectedCurrencyWithAmount?.code}</span>
@@ -154,7 +154,7 @@ const WalletDropdownButton = () => {
                   onChange={(event) => setSearchTerm(event.target.value)}
                 />
                 <button type="button">
-                  <img loading="lazy" src={IMAGES.SearchIcon} alt="search" />
+                  <img loading="lazy" src={IMAGES.SearchIcon} width={16} height={16} alt="search" />
                 </button>
               </div>
 

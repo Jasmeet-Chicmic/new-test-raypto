@@ -2911,8 +2911,9 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .circle {
   position: absolute;
-  width: 1500px;
-  height: 1500px;
+  width: 40vw;
+  height: 40vw;
+  aspect-ratio: 1/1;
   border-radius: var(--r-50);
   animation-duration: 4s;
   animation-timing-function: ease-in-out;

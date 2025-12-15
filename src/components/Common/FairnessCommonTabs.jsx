@@ -251,7 +251,7 @@ export const SeedsTab = ({
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeClientSeed)}>
-                        <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
+                        <img loading="lazy" height={18} width={16} src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -266,7 +266,7 @@ export const SeedsTab = ({
                         readOnly
                     />
                     <button className="copy-btn" onClick={() => copyToClipboard(activeServerSeed)}>
-                        <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
+                        <img loading="lazy" height={18} width={16} src={IMAGES.CopyIcon} alt="copy" />
                     </button>
                 </div>
             </div>
@@ -310,7 +310,7 @@ export const SeedsTab = ({
                             readOnly
                         />
                         <button className="copy-btn" onClick={() => copyToClipboard(newServerSeedHashed)}>
-                            <img loading="lazy" src={IMAGES.CopyIcon} alt="copy" />
+                            <img loading="lazy" height={18} width={16} src={IMAGES.CopyIcon} alt="copy" />
                         </button>
                     </div>
                 </div>

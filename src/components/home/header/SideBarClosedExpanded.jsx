@@ -119,7 +119,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
     };
 
     if (typeof icon === "string") {
-      return <img loading="lazy" src={icon} alt="icon" {...commonProps} />;
+      return <img loading="lazy" width={size} height={size} src={icon} alt="icon" {...commonProps} />;
     }
 
     const IconComponent = icon;

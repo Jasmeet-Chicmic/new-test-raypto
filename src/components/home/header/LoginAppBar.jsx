@@ -257,7 +257,7 @@ const LoginAppBar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img loading="lazy" src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
             </div>
           </div>
 
@@ -501,7 +501,7 @@ const LoginAppBar = () => {
                 marginLeft: "16pc",
               }}
             >
-              <img loading="lazy" src={CLOSE} alt="close" />
+              <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
             </div>
           </div>
 
@@ -822,8 +822,8 @@ const LoginAppBar = () => {
               </div>
 
               <div style={{ display: "flex", gap: "10px" }}>
-                <img loading="lazy" src={SEARCH_ICON} alt="search" />
-                <img loading="lazy" src={MESSAGE_ICON} alt="msg" />
+                <img loading="lazy" src={SEARCH_ICON} width={16} height={16} alt="search" />
+                <img loading="lazy" src={MESSAGE_ICON} width={16} height={16} alt="msg" />
               </div>
             </div>
           </div>
@@ -1090,7 +1090,7 @@ const LoginAppBar = () => {
                     cursor: "pointer",
                   }}
                 >
-                  <img loading="lazy" src={CLOSE} alt="close" />
+                  <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
                 </div>
               </div>
 
@@ -1329,7 +1329,7 @@ const LoginAppBar = () => {
                     cursor: "pointer",
                   }}
                 >
-                  <img loading="lazy" src={CLOSE} alt="close" />
+                  <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
                 </div>
               </div>
 

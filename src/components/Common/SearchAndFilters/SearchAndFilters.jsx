@@ -123,7 +123,7 @@ const SearchAndFilters = ({
           onChange={(e) => dispatch(setSearchQuery(e.target.value))}
         />
         <div className="searchbar-icon">
-          <img loading="lazy" src={IMAGES.SearchIcon} alt="search" />
+          <img loading="lazy" src={IMAGES.SearchIcon} width={16} height={16} alt="search" />
         </div>
       </div>
       <div className="flex flex-wrap gap-2">

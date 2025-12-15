@@ -46,8 +46,8 @@ const Messages = () => {
         <div style={{ margin: "-27.5pc 18px" }}>
 
           <div style={{ display: "inline-flex", alignItems: "flex-start", gap: "12px", }}>
-            <img loading="lazy" src={EMOJI} alt="emoji" style={{ width: "21px", height: "20px", flexShrink: "0" }} />
-            <img loading="lazy" src={SETTINGS} alt="settings" style={{ width: "13px", height: "13px", flexShrink: "0" }} />
+            <img loading="lazy" src={EMOJI} alt="emoji" width={21} height={21} style={{ width: "21px", height: "20px", flexShrink: "0" }} />
+            <img loading="lazy" src={SETTINGS} alt="settings" width={13} height={13} style={{ width: "13px", height: "13px", flexShrink: "0" }} />
             <p style={{ width: "37px", color: "#B1B6C6", fontSize: "12px", fontStyle: "normal", fontWeight: "400", lineHeight: "14.4px", textTransform: "uppercase" }}>Rules</p>
 
             <div style={{ display: "flex", gap: "6px", alignItems: "center", margin: "-5px 3.2pc" }}>
