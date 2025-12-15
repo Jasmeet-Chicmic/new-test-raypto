@@ -147,7 +147,7 @@ function DModel4() {
               marginLeft: "16pc",
             }}
           >
-            <img loading="lazy" src={CLOSE} alt="close" />
+            <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
           </div>
         </div>
 

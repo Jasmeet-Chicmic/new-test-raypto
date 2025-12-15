@@ -1659,6 +1659,7 @@ const DModel1 = () => {
               <img loading="lazy"
                 src={SEARCH}
                 alt="search"
+                width={16} height={16}
                 style={{ width: "22px", height: "22px" }}
               />
             </div>

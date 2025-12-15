@@ -17,11 +17,11 @@ const SideBarClosed = ({ toggleSideBar }) => {
   return (
     <StyledClosedSidebar className="sidebar-closed">
       <button className="menu-btn mobile-menubtn" onClick={() => toggleSideBar(true)}>
-        <img loading="lazy" src={IMAGES.hamburgerIcon} alt="open menu" />
+        <img loading="lazy" src={IMAGES.hamburgerIcon} width={18} height={24} alt="open menu" />
       </button>
       <div className="site-logo w-full flex justify-center items-center p-4">
         <button className="logo" onClick={() => navigate("/")}>
-          <img loading="lazy" src={IMAGES.smallLogo} alt="treasure" />
+          <img loading="lazy" src={IMAGES.smallLogo} width={40} height={30} alt="treasure" />
         </button>
       </div>
       <SideBarClosedExpanded onOptionSelect={handleOptionClick} />

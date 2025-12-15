@@ -87,7 +87,7 @@ const NotificationButton = ({ dropdownPlacement = "top", outsideClick = true }) 
       {/* )} */}
 
       <Button className={`notification-button ${isSidebarOpen ? "active" : ""}`} onClick={handleToggle}>
-        <img loading="lazy" src={IMAGES.NotificationIcon} alt="" />
+        <img loading="lazy" width={16} height={16} src={IMAGES.NotificationIcon} alt="" />
       </Button>
 
       {openDropdown === "notifications" ? (
@@ -109,7 +109,7 @@ const NotificationButton = ({ dropdownPlacement = "top", outsideClick = true }) 
             <header className="panel-header">
               <div className="title">
                 {/* <BellIcon hasUnread /> */}
-                <img loading="lazy" src={IMAGES.NotificationIcon} alt="" />
+                <img loading="lazy" width={16} height={16} src={IMAGES.NotificationIcon} alt="" />
                 <span>Notifications</span>
               </div>
               <div className="panel-actions">
@@ -122,7 +122,7 @@ const NotificationButton = ({ dropdownPlacement = "top", outsideClick = true }) 
                 <StyledNotificationCard key={item.id} $type={item.type}>
                   <div className="card-header">
                     <div>
-                      <img loading="lazy" src={IMAGES.WalletIcon3} alt="" />
+                      <img loading="lazy" width={22} height={22} src={IMAGES.WalletIcon3} alt="" />
                     </div>
                     <div className="flex gap-2 justify-center items-center">
                       <div className="icon">

@@ -15,7 +15,7 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
             <div>
               <a href="/game/pragmaticexternal:FruitParty1">
                 <div class="game-icon">
-                  <img loading="lazy" src={IMAGES.slotIcon} alt="Fruit Party" />
+                  <img loading="lazy" width={18} height={16} src={IMAGES.slotIcon} alt="Fruit Party" />
                 </div>
               </a>
               <a
@@ -50,7 +50,7 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           <td class="table-value">
             <div className="flex items-center gap-1">
               {betIcon ? (
-                <img loading="lazy" src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
+                <img loading="lazy" width={14} height={14} src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
               ) : null}
               <span>${bet}</span>
             </div>
@@ -67,7 +67,7 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           <td class="table-value">
             <div className="flex items-center gap-1">
               {payoutIcon ? (
-                <img loading="lazy" src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
+                <img loading="lazy" width={14} height={14} src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
               ) : null}
               <span>${payout}</span>
             </div>

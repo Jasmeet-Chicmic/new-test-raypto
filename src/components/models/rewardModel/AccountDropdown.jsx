@@ -51,7 +51,7 @@ const AccountDropdown = ({ placement = "top" }) => {
     const Icon = option?.icon;
     const iconContent =
       typeof Icon === "string"
-        ? <img loading="lazy" src={Icon} alt={option.label} />
+        ? <img loading="lazy" width={22} height={22} src={Icon} alt={option.label} />
         : Icon
           ? <Icon />
           : null;
@@ -69,7 +69,7 @@ const AccountDropdown = ({ placement = "top" }) => {
       {isConnected && address ? (
         <div className="wallet-address-row">
           <span className="menu-icon">
-            <img loading="lazy" src={IMAGES.WalletIcon} alt="Wallet icon" />
+            <img loading="lazy" src={IMAGES.WalletIcon} width={22} height={22} alt="Wallet icon" />
           </span>
           <span className="wallet-address !mb-0">{truncateAddress(address)}</span>
         </div>

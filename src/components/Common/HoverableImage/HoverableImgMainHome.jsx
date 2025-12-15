@@ -8,7 +8,7 @@ const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0, disabled
       <div className="game-slider">
         <StyledHoverableImgMainHome>
           <div className={`game ${disabled ? "grey-out" : ""}`}>
-            <img loading="lazy" src={src} alt={alt} width={100} height={100} className="image-card" />
+            <img loading="lazy" src={src} alt={alt} height={186} width={140} className="image-card" />
           </div>
         </StyledHoverableImgMainHome>
         <StyledPlayingCount>

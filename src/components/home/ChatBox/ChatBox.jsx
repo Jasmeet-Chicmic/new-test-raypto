@@ -527,6 +527,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
               <img loading="lazy"
                 src={IMAGES.CloseIcon}
                 alt="close"
+                width={16} height={16}
                 onClick={() => setIsChatBox(false)}
               />
             </button>
@@ -611,7 +612,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onClick={toggleEmojiPicker}
                   ref={emojiButtonRef}
                 >
-                  <img loading="lazy" src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
+                  <img loading="lazy" src={IMAGES.EmojiIcon} width={26} height={26} alt="emoji" className="emoji" />
                 </button>
                 {isEmojiPickerVisible && (
                   <div className="emoji-popover" ref={emojiPickerRef}>
@@ -706,7 +707,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                                 onClick={() => setIsRulesModalOpen(false)}
                                 aria-label="Close"
                               >
-                                <img loading="lazy" src={IMAGES.CloseIcon} alt="close" />
+                                <img loading="lazy" src={IMAGES.CloseIcon} width={16} height={16} alt="close" />
                               </button>
                             </header>
                             <div className="rules-modal-content">
@@ -725,7 +726,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     )}
                   </div>
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
-                  <img loading="lazy" src={IMAGES.Settings} alt="emoji" className="settings" />
+                  <img loading="lazy" src={IMAGES.Settings} width={16} height={16} alt="settings" className="settings" />
                 </div>
                 <div className="flex justify-end items-center mt-0">
                   <p className="info-value mr-0 text-right">
