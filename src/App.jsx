@@ -1,57 +1,11 @@
 import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
-import { lazy, Suspense } from 'react';
-//components
+import { lazy, Suspense } from "react";
+
+// Layout components (always needed - keep as regular imports)
 import HomeAppBar from "./components/home/header/AppBar";
-
-//reward section models
-
-// deposit section models
-import { useAppDispatch, useAppSelector } from "./store/hooks";
-import NFTDetails from "./components/Common/NFTDetails/NFTDetails";
 import ScrollToTop from "./components/Common/ScrollToTop";
-import SupportButton from "./components/Common/SupportButton/SupportButton";
-import AKOriginals from "./components/Pages/Casino/AKOriginals";
-import Blackjack from "./components/Pages/Casino/Blackjack";
-import BonusBattles from "./components/Pages/Casino/BonusBattles";
-import Casino from "./components/Pages/Casino/Casino";
-import Challenges from "./components/Pages/Casino/Challenges";
-import Clans from "./components/Pages/Casino/Clans";
-import CryptoPortfolio from "./components/Pages/Casino/CryptoPortfolio";
-import GameShows from "./components/Pages/Casino/GameShows";
-import LiveCasino from "./components/Pages/Casino/LiveCasino";
-import Rollercoaster from "./components/Pages/Casino/Rollercoaster";
-import Roulette from "./components/Pages/Casino/Roulette";
-import Slots from "./components/Pages/Casino/Slots";
-import WithChallenges from "./components/Pages/Casino/WithChallenges";
-import WithSidebets from "./components/Pages/Casino/WithSidebets";
-import AKBots from "./components/Pages/NFT/AkBots";
-import ManageRollbots from "./components/Pages/NFT/ManageRollbots";
-import ManageSportsbots from "./components/Pages/NFT/ManageSportsbots";
-import Marketplace from "./components/Pages/NFT/Marketplace";
-import MyNFTs from "./components/Pages/NFT/MyNfts";
-import NFTBox from "./components/Pages/NFT/NFTBox";
-import NFTExternal from "./components/Pages/NFT/NFTExternal";
-import NFTLoans from "./components/Pages/NFT/NFTLoans";
-import NFTLootboxes from "./components/Pages/NFT/NFTLootboxes";
-import NFTMainPage from "./components/Pages/NFT/NFTMainPage";
-import NFTMyLoans from "./components/Pages/NFT/NFTMyLoans";
-import NFTMyLootboxes from "./components/Pages/NFT/NFTMyLootboxes";
-import NFTMyPurchases from "./components/Pages/NFT/NFTMyPurchases";
-import NFTMySales from "./components/Pages/NFT/NFTMySales";
-import AKLottery from "./components/Pages/Other/AKLottery";
-import Jackpot from "./components/Pages/Other/Jackpot";
-import Race25K from "./components/Pages/Other/Race25k";
-import Streams from "./components/Pages/Other/Streams";
-import MyBets from "./components/Pages/Sports/MyBets/MyBets";
-import Sports from "./components/Pages/Sports/Sports";
 import ProtectedRoute from "./components/Router/ProtectedRoute";
 import AccountPageLayout from "./components/home/Account/AccountPageLayout";
-import BalancesPage from "./components/home/Account/Balances/Balances";
-import Deposits from "./components/home/Account/Deposits/Deposits";
-import Profile from "./components/home/Account/Profile/Profile";
-import Referrals from "./components/home/Account/Referrals/Referrals";
-import Settings from "./components/home/Account/Settings/Settings";
-import Withdrawals from "./components/home/Account/Withdrawals/Withdrawals";
 import PageLayout from "./components/home/MainHome/PageLayout";
 import {
   ContentLayout,
@@ -59,29 +13,94 @@ import {
 } from "./components/home/MainHome/styles";
 import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
-import MinesGame from "./components/Pages/Casino/MinesGame";
-import KenoGame from "./components/Pages/Casino/Keno/KenoGame";
-import Dice from "./components/Pages/Casino/Dice";
-import Limbo from "./components/Pages/Casino/Limbo";
-import Tower from "./components/Pages/Casino/Tower/Tower";
-import ChatBox from "./components/home/ChatBox/ChatBox";
-import { setChatBoxOpen } from "./store/slices/uiSlice";
 import CasinoNavigationLayout from "./components/Pages/Casino/CasinoNavigationLayout";
-import { CASINO_NAVIGATION_ROUTES, ROUTES } from "./constants/routes";
-import Promotions from "./components/Pages/Promotions/Promotions";
-import MinesPromotion from "./components/Pages/Promotions/MinesPromotion";
-import DicePromotion from "./components/Pages/Promotions/DicePromotion";
-import KenoPromotion from "./components/Pages/Promotions/KenoPromotion";
-import LimboPromotion from "./components/Pages/Promotions/LimboPromotion";
-import TowerPromotion from "./components/Pages/Promotions/TowerPromotion";
+import PageLoader from "./components/Common/PageLoader/PageLoader";
 
+// Providers and utilities
+import { useAppDispatch, useAppSelector } from "./store/hooks";
 import { AppKitProvider } from "./providers/AppKitProvider";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { SocketProvider } from "./context/SocketContext";
 import { TOAST_CONFIG } from "./constants/constants";
-// import BackgroundAnimation from "./components/Common/BackgroundAnimation/BackgroundAnimation";
-const BackgroundAnimation = lazy(() => import("./components/Common/BackgroundAnimation/BackgroundAnimation"));
+import { CASINO_NAVIGATION_ROUTES, ROUTES } from "./constants/routes";
+
+// ============================================================
+// LAZY LOADED PAGE COMPONENTS
+// ============================================================
+
+// Casino Pages
+const Casino = lazy(() => import("./components/Pages/Casino/Casino"));
+const MinesGame = lazy(() => import("./components/Pages/Casino/MinesGame"));
+const KenoGame = lazy(() => import("./components/Pages/Casino/Keno/KenoGame"));
+const Dice = lazy(() => import("./components/Pages/Casino/Dice"));
+const Limbo = lazy(() => import("./components/Pages/Casino/Limbo"));
+const Tower = lazy(() => import("./components/Pages/Casino/Tower/Tower"));
+const AKOriginals = lazy(() => import("./components/Pages/Casino/AKOriginals"));
+const Blackjack = lazy(() => import("./components/Pages/Casino/Blackjack"));
+const BonusBattles = lazy(() => import("./components/Pages/Casino/BonusBattles"));
+const Challenges = lazy(() => import("./components/Pages/Casino/Challenges"));
+const GameShows = lazy(() => import("./components/Pages/Casino/GameShows"));
+const LiveCasino = lazy(() => import("./components/Pages/Casino/LiveCasino"));
+const Rollercoaster = lazy(() => import("./components/Pages/Casino/Rollercoaster"));
+const Roulette = lazy(() => import("./components/Pages/Casino/Roulette"));
+const Slots = lazy(() => import("./components/Pages/Casino/Slots"));
+const WithChallenges = lazy(() => import("./components/Pages/Casino/WithChallenges"));
+const WithSidebets = lazy(() => import("./components/Pages/Casino/WithSidebets"));
+const CryptoPortfolio = lazy(() => import("./components/Pages/Casino/CryptoPortfolio"));
+const Clans = lazy(() => import("./components/Pages/Casino/Clans"));
+
+// NFT Pages
+const NFTMainPage = lazy(() => import("./components/Pages/NFT/NFTMainPage"));
+const Marketplace = lazy(() => import("./components/Pages/NFT/Marketplace"));
+const MyNFTs = lazy(() => import("./components/Pages/NFT/MyNfts"));
+const NFTLoans = lazy(() => import("./components/Pages/NFT/NFTLoans"));
+const NFTLootboxes = lazy(() => import("./components/Pages/NFT/NFTLootboxes"));
+const NFTMyLootboxes = lazy(() => import("./components/Pages/NFT/NFTMyLootboxes"));
+const NFTMyLoans = lazy(() => import("./components/Pages/NFT/NFTMyLoans"));
+const NFTMyPurchases = lazy(() => import("./components/Pages/NFT/NFTMyPurchases"));
+const NFTMySales = lazy(() => import("./components/Pages/NFT/NFTMySales"));
+const NFTBox = lazy(() => import("./components/Pages/NFT/NFTBox"));
+const NFTExternal = lazy(() => import("./components/Pages/NFT/NFTExternal"));
+const NFTDetails = lazy(() => import("./components/Common/NFTDetails/NFTDetails"));
+const ManageRollbots = lazy(() => import("./components/Pages/NFT/ManageRollbots"));
+const ManageSportsbots = lazy(() => import("./components/Pages/NFT/ManageSportsbots"));
+const AKBots = lazy(() => import("./components/Pages/NFT/AkBots"));
+
+// Sports Pages
+const Sports = lazy(() => import("./components/Pages/Sports/Sports"));
+const MyBets = lazy(() => import("./components/Pages/Sports/MyBets/MyBets"));
+
+// Account Pages
+const Profile = lazy(() => import("./components/home/Account/Profile/Profile"));
+const BalancesPage = lazy(() => import("./components/home/Account/Balances/Balances"));
+const Deposits = lazy(() => import("./components/home/Account/Deposits/Deposits"));
+const Withdrawals = lazy(() => import("./components/home/Account/Withdrawals/Withdrawals"));
+const Referrals = lazy(() => import("./components/home/Account/Referrals/Referrals"));
+const Settings = lazy(() => import("./components/home/Account/Settings/Settings"));
+
+// Other Pages
+const AKLottery = lazy(() => import("./components/Pages/Other/AKLottery"));
+const Jackpot = lazy(() => import("./components/Pages/Other/Jackpot"));
+const Race25K = lazy(() => import("./components/Pages/Other/Race25k"));
+const Streams = lazy(() => import("./components/Pages/Other/Streams"));
+
+// Promotion Pages
+const Promotions = lazy(() => import("./components/Pages/Promotions/Promotions"));
+const MinesPromotion = lazy(() => import("./components/Pages/Promotions/MinesPromotion"));
+const DicePromotion = lazy(() => import("./components/Pages/Promotions/DicePromotion"));
+const KenoPromotion = lazy(() => import("./components/Pages/Promotions/KenoPromotion"));
+const LimboPromotion = lazy(() => import("./components/Pages/Promotions/LimboPromotion"));
+const TowerPromotion = lazy(() => import("./components/Pages/Promotions/TowerPromotion"));
+
+// Background Animation (already lazy)
+const BackgroundAnimation = lazy(() =>
+  import("./components/Common/BackgroundAnimation/BackgroundAnimation")
+);
+
+// ============================================================
+// ROUTE CONFIGURATIONS
+// ============================================================
 
 const routesSportsLayout = [
   { path: "/sports", component: Sports },
@@ -97,7 +116,6 @@ const routesSportsLayout = [
   { path: "/nft/details", component: NFTDetails },
   { path: "/nft/rollbot/:tab", component: ManageRollbots },
   { path: "/nft/sportsbots/:tab", component: ManageSportsbots },
-  // Add more routes as needed
 ];
 
 const routesBets = [{ path: "/my-bets", component: MyBets }];
@@ -113,16 +131,16 @@ const routesContentLayout = [
   { path: "/games/casino/limbo", component: Limbo },
   { path: "/games/casino/tower", component: Tower },
   { path: "/raypto-originals", component: AKOriginals },
-  { path: "/blackjack", component: AKOriginals /*component: Blackjack*/ },
-  { path: "/bonus-battles", component: AKOriginals/*component: BonusBattles*/ },
-  { path: "/challenges", component: AKOriginals /*component: Challenges*/ },
+  { path: "/blackjack", component: AKOriginals },
+  { path: "/bonus-battles", component: AKOriginals },
+  { path: "/challenges", component: AKOriginals },
   { path: "/game-shows", component: GameShows },
   { path: "/live-casino", component: LiveCasino },
   { path: "/rollercoaster", component: Rollercoaster },
   { path: "/roulette", component: Roulette },
   { path: "/slots", component: Slots },
   { path: "/with-challenges", component: WithChallenges },
-  { path: "/with-sidebets", component: AKOriginals /*component: WithSidebets*/ },
+  { path: "/with-sidebets", component: AKOriginals },
   { path: "/crypto-portfolio", component: CryptoPortfolio },
   { path: "/clans", component: Clans },
   { path: "/lottery", component: AKLottery },
@@ -152,7 +170,7 @@ const routesContentLayout = [
   { path: "/casino18", component: Casino },
 ];
 
-const casinoNavigationRoutes = routesContentLayout
+const casinoNavigationRoutes = routesContentLayout;
 const standardContentRoutes = routesContentLayout.filter(
   (route) => !CASINO_NAVIGATION_PATHS.has(route.path)
 );
@@ -166,7 +184,6 @@ const routesAccountLayout = [
   { path: "/account/settings", component: Settings },
 ];
 
-// Routes that render with only navbar and sidebar (no ContentLayout wrapper)
 const routesSimpleLayout = [
   { path: ROUTES.PROMOTIONS, component: Promotions },
   { path: ROUTES.PROMOTIONS_MINES, component: MinesPromotion },
@@ -174,14 +191,28 @@ const routesSimpleLayout = [
   { path: ROUTES.PROMOTIONS_KENO, component: KenoPromotion },
   { path: ROUTES.PROMOTIONS_LIMBO, component: LimboPromotion },
   { path: ROUTES.PROMOTIONS_TOWER, component: TowerPromotion },
-  // Add more routes here that should only have navbar + sidebar
 ];
+
+// ============================================================
+// LAYOUT COMPONENTS
+// ============================================================
 
 const ContentLayoutWrapper = ({ isTabletScreen }) => (
   <ContentLayout isTabletScreen={isTabletScreen}>
     <Outlet />
   </ContentLayout>
 );
+
+// Suspense wrapper for lazy-loaded route components
+const LazyRoute = ({ Component }) => (
+  <Suspense fallback={<PageLoader />}>
+    <Component />
+  </Suspense>
+);
+
+// ============================================================
+// APP COMPONENT
+// ============================================================
 
 function App() {
   const dispatch = useAppDispatch();
@@ -192,13 +223,11 @@ function App() {
       <AppKitProvider>
         <SocketProvider>
           <ScrollToTop />
-          {/* <Suspense fallback={null}>
-            <BackgroundAnimation />
-
-          </Suspense> */}
           <SideBar className="main-sidebar" />
           <PageLayout className="main-page-layout">
             <NavBar className="main-navigation-bar" />
+
+            {/* Sports Layout Routes */}
             <Routes>
               {routesSportsLayout.map((route) => (
                 <Route
@@ -206,13 +235,14 @@ function App() {
                   path={route.path}
                   element={
                     <SportsContentLayout isTabletScreen={isTabletScreen}>
-                      <route.component />
+                      <LazyRoute Component={route.component} />
                     </SportsContentLayout>
                   }
                 />
               ))}
             </Routes>
 
+            {/* Content Layout Routes */}
             <Routes>
               <Route
                 element={<ContentLayoutWrapper isTabletScreen={isTabletScreen} />}
@@ -222,8 +252,7 @@ function App() {
                     <Route
                       key={route.path}
                       path={route.path}
-                      element={<route.component />
-                      }
+                      element={<LazyRoute Component={route.component} />}
                     />
                   ))}
                 </Route>
@@ -231,22 +260,24 @@ function App() {
                   <Route
                     key={route.path}
                     path={route.path}
-                    element={<route.component />}
+                    element={<LazyRoute Component={route.component} />}
                   />
                 ))}
               </Route>
             </Routes>
 
+            {/* Bets Routes */}
             <Routes>
               {routesBets.map((route) => (
                 <Route
                   key={route.path}
                   path={route.path}
-                  element={<route.component />}
+                  element={<LazyRoute Component={route.component} />}
                 />
               ))}
             </Routes>
 
+            {/* Account Layout Routes */}
             <Routes>
               {routesAccountLayout.map((route) => (
                 <Route
@@ -256,7 +287,7 @@ function App() {
                     <ContentLayout isTabletScreen={isTabletScreen}>
                       <ProtectedRoute>
                         <AccountPageLayout>
-                          <route.component />
+                          <LazyRoute Component={route.component} />
                         </AccountPageLayout>
                       </ProtectedRoute>
                     </ContentLayout>
@@ -265,25 +296,23 @@ function App() {
               ))}
             </Routes>
 
-            {/* Routes with only navbar and sidebar (no ContentLayout) */}
+            {/* Simple Layout Routes (Promotions) */}
             <div>
               <Routes>
                 {routesSimpleLayout.map((route) => (
                   <Route
                     key={route.path}
                     path={route.path}
-                    element={<ContentLayout isTabletScreen={isTabletScreen}><route.component /></ContentLayout>}
+                    element={
+                      <ContentLayout isTabletScreen={isTabletScreen}>
+                        <LazyRoute Component={route.component} />
+                      </ContentLayout>
+                    }
                   />
                 ))}
               </Routes>
             </div>
 
-            {/* {!isTabletScreen && <SupportButton />} */}
-            {/* <ChatBox
-            className="chat-box-modal"
-          isChatBox={isChatBoxOpen}
-          setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
-        /> */}
             <ToastContainer
               position="top-right"
               autoClose={3000}
