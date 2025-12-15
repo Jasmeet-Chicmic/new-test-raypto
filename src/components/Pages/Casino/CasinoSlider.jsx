@@ -513,8 +513,8 @@ const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
       >
         {limitedCards.map((card, index) => (
           <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
-            {card.objectImage && <img src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
-            {card.image && <CardImage src={card.image} width={100} height={100} className="bg" alt={card.headline || ""} />}
+            {card.objectImage && <img fetchPriority="high" src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
+            {card.image && <CardImage fetchpriority="high" src={card.image} width={100} height={100} className="bg" alt={card.headline || ""} />}
             <CardContent className="card-content">
               {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 

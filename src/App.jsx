@@ -230,7 +230,7 @@ function App() {
             <NavBar className="main-navigation-bar" />
 
             <Suspense fallback={null}>
-              { <BackgroundAnimation></BackgroundAnimation>}
+              <BackgroundAnimation></BackgroundAnimation>
             </Suspense>
             {/* Sports Layout Routes */}
             <Routes>
