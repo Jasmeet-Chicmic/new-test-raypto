@@ -56,8 +56,6 @@ export default defineConfig(({ mode }) => {
             animations: [
               "framer-motion",
               "swiper",
-              "react-slick",
-              "slick-carousel",
             ],
 
             /* Forms & validation */
