@@ -230,7 +230,7 @@ export const SECTIONS = [
         text: "Blog",
         // number: "$31.2",
         // count: "10",
-        sidebarUrl: "/casino4",
+        sidebarUrl: ROUTES.BLOG,
       },
       // { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
     ],

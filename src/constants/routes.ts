@@ -12,6 +12,7 @@ export const ROUTES = {
   SLOTS: "/slots",
   GAME_SHOWS: "/game-shows",
   PROMOTIONS: "/promotions",
+  BLOG: "/blog",
   PROMOTIONS_MINES: "/promotions/mines",
   PROMOTIONS_DICE: "/promotions/dice",
   PROMOTIONS_KENO: "/promotions/keno",
