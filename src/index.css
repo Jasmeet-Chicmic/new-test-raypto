@@ -2908,7 +2908,7 @@ input[type="number"]::-webkit-outer-spin-button {
   filter: opacity(0.2);
 }
 
-/* .circle {
+.circle {
   position: absolute;
   width: 60vw;
   height: 60vw;
@@ -2934,7 +2934,7 @@ input[type="number"]::-webkit-outer-spin-button {
   left: -20%;
   transform: translate(-20%, 25%);
   animation-name: moveToTopRight;
-} */
+}
 
 body::after {
   top: -20%;
