@@ -2936,39 +2936,6 @@ input[type="number"]::-webkit-outer-spin-button {
   animation-name: moveToTopRight;
 }
 
-body::after {
-  top: -20%;
-  right: -20%;
-  transform: translate(20%, -30%);
-  background: url(./assets/images/circle.webp) center/cover no-repeat;
-  animation-name: moveToBottomLeft;
-  position: absolute;
-  width: 60vw;
-  height: 60vw;
-  aspect-ratio: 1/1;
-  border-radius: var(--r-50);
-  animation-duration: 4s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-body::before{
-  background: url(./assets/images/circle2.webp) center/cover no-repeat;
-  mix-blend-mode: lighten;
-  bottom: -20%;
-  left: -20%;
-  transform: translate(-20%, 25%);
-  animation-name: moveToTopRight;
-  position: absolute;
-  width: 60vw;
-  height: 60vw;
-  aspect-ratio: 1/1;
-  border-radius: var(--r-50);
-  animation-duration: 4s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
 @keyframes moveToBottomLeft {
   0% {
     transform: translate(0, 0);
