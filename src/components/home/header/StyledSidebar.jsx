@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
   width: 256px;
-  height: calc(100vh - 60px);
+  // height: calc(100vh - 60px);
   flex: 0 0 auto;
   // background: #1a1d29;
   top: 0px;
@@ -18,12 +18,10 @@ export const StyledOpenedSidebar = styled.div`
   .sidebar-content {
     display: flex;
     flex-direction: column;
-    // padding: 20px 16px;
-    // height: 100%;
-    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
-    border: 1px solid #355421;
-    backdrop-filter: blur(35px);
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
+    // border: 1px solid #355421;
+    // backdrop-filter: blur(35px);
+    // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
