@@ -5,10 +5,11 @@
 }
 
 .responsible-gambling-page .page-title {
-  font-size: 26px;
-  font-weight: 600;
   color: #7ac753;
   margin: 20px 0;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 34px;
 }
 
 @media (max-width: 768px) {
@@ -30,12 +31,16 @@
 }
 
 /* Sidebar Tabs */
-.responsible-gambling-sidebar {
-  min-width: 220px;
-  max-width: 220px;
+.responsible-gambling-sidebar { 
   display: flex;
   flex-direction: column;
   gap: 4px;
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+  max-height: max-content;
 }
 
 @media (max-width: 900px) {
@@ -51,8 +56,8 @@
   background: transparent;
   border: none;
   border-radius: 6px;
-  padding: 12px 16px;
-  color: #97b588;
+  padding: 6px 12px;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -109,11 +114,13 @@
   align-items: center;
   padding: 24px 0;
   margin-bottom: 24px;
-  border-bottom: 1px solid #355421;
+  background: rgba(22, 21, 23, 0.5);
+  border-radius: 6px;
+  /* border-bottom: 1px solid #355421; */
 }
 
 .responsible-gambling-logo img {
-  height: 40px;
+  max-height: 100px;
   width: auto;
 }
 
@@ -127,16 +134,17 @@
 }
 
 .responsible-gambling-section-title {
-  font-size: 18px;
-  font-weight: 600;
   color: #7ac753;
   margin: 0 0 12px 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 22px;
 }
 
 .responsible-gambling-section-content {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #97b588;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #97B588;
   margin: 0;
 }
 
@@ -171,29 +179,59 @@
   align-items: center;
   text-align: center;
   transition: all 0.3s ease;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  box-shadow: 0px 3.50487px 13.1433px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
 }
 
 .responsible-gambling-tip-card:hover {
   transform: translateY(-4px);
   box-shadow: 0px 8px 20px rgba(122, 199, 83, 0.15);
-  border-color: #7ac753;
+  /* border-color: #7ac753; */
+  background: rgba(64, 124, 56, 0.5);
+  border: 1px solid #355421;
+  box-shadow: 0px 3.50487px 13.1433px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-icon{
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+  color: #ffffff;
+}
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-icon svg,
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-icon svg path{
+  fill: #ffffff;
+}
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-icon svg{
+  filter: drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.25));
+}
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-title,
+.responsible-gambling-tip-card:hover .responsible-gambling-tip-description{
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #7AC753;
 }
 
 .responsible-gambling-tip-icon {
-  width: 48px;
-  height: 48px;
+  width: 65px;
+  height: 65px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #3b9b00 0%, #2a7000 100%);
+  background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+  border: 1.5px solid rgba(74, 175, 39, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #97B588;
   margin-bottom: 16px;
 }
 
-.responsible-gambling-tip-icon svg {
-  width: 24px;
-  height: 24px;
-  color: #ffffff;
+.responsible-gambling-tip-icon svg{
+  width: 28px;
+  height: 28px;
 }
 
 .responsible-gambling-tip-title {
@@ -204,29 +242,35 @@
 }
 
 .responsible-gambling-tip-description {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #97b588;
   margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #97B588;
 }
 
 /* Info Sections (House Edge, Randomness, etc.) */
-.responsible-gambling-info-section {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid #355421;
+.responsible-gambling-info-section { 
+  /* border-top: 1px solid #355421; */
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+.responsible-gambling-info-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .responsible-gambling-info-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: #7ac753;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7AC753;
   margin: 0 0 8px 0;
 }
 
 .responsible-gambling-info-content {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #97b588;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #97B588;
   margin: 0;
 }
