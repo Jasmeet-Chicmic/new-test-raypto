@@ -140,6 +140,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const editorRef = useRef(null);
   const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
+  const [isSending, setIsSending] = useState(false); // Prevent duplicate sends
   const MAX_CHARACTERS = 200;
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
   const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
@@ -284,16 +285,21 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const remainingCharacters = Math.max(0, MAX_CHARACTERS - message?.length);
 
   const handleSend = () => {
-    if (message.trim() === "") return;
+    if (message.trim() === "" || isSending) return;
+
+    const messageToSend = message.trim();
+    setMessage(""); // Clear input immediately
+    setIsSending(true); // Block further sends
+
     socket?.emit(
       "chatSendMessage",
       {
         chatroomId: selectedCountry?._id,
-        message: message,
+        message: messageToSend,
       },
       (res) => {
+        setIsSending(false); // Re-enable sending
         if (res?.status) {
-          setMessage("");
           scrollableDivRef.current?.scrollTo({
             top: scrollableDivRef.current.scrollHeight,
             behavior: "smooth",
