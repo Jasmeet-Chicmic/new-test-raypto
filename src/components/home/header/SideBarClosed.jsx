@@ -5,6 +5,7 @@ import { setSelectedOption } from "../../../store/slices/uiSlice";
 import SideBarClosedExpanded from "./SideBarClosedExpanded";
 import IMAGES from "../../../assets/images";
 import { useNavigate } from "react-router-dom";
+import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
 
 const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
@@ -25,8 +26,14 @@ const SideBarClosed = ({ toggleSideBar }) => {
         </button>
       </div>
       <SideBarClosedExpanded onOptionSelect={handleOptionClick} />
+
+      {/* Language Switcher with popover for closed sidebar */}
+      <div className="mt-auto">
+        <LanguageSwitcher variant="popover" />
+      </div>
     </StyledClosedSidebar>
   );
 };
 
 export default SideBarClosed;
+

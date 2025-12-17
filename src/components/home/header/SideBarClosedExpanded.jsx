@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { useAppSelector, useAppDispatch } from "../../../store/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -7,6 +8,7 @@ import Divider from "../../Common/Divider/Divider";
 import { ROUTES } from "../../../constants/routes";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
 import { Tooltip } from "react-tooltip";
+import { getTranslationKey } from "../../../i18n/sidebarTranslations";
 
 const CASINO_DROPDOWN_ALLOWED_ROUTES = [
   ROUTES.CASINO,
@@ -27,6 +29,7 @@ const CASINO_DROPDOWN_ALLOWED_ROUTES = [
 ];
 
 const SideBarClosedExpanded = ({ onOptionSelect }) => {
+  const { t } = useTranslation();
   const selectedOption = useAppSelector((state) => state.ui.selectedOption);
   const navigate = useNavigate();
   const location = useLocation();
@@ -228,7 +231,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                       }
                     }}
                     data-tooltip-id="sidebar-tooltip"
-                    data-tooltip-content={option.text}
+                    data-tooltip-content={t(getTranslationKey(option.text))}
                   >
                     {renderIcon(option.icon, isParentActive)}
                   </div>
@@ -246,7 +249,7 @@ const SideBarClosedExpanded = ({ onOptionSelect }) => {
                               navigate(subOption.sidebarUrl);
                             }}
                             data-tooltip-id="sidebar-tooltip"
-                            data-tooltip-content={subOption.text}
+                            data-tooltip-content={t(getTranslationKey(subOption.text))}
                           >
                             {renderIcon(subOption.icon, isSubActive, 22)}
                           </div>
