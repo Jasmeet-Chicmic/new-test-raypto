@@ -3370,6 +3370,11 @@ input[type="number"]::-webkit-outer-spin-button {
     max-width: 62px;
     overflow: hidden;
   }
+  .emoji-popover{
+    right: 0px;
+    max-width: 330px;
+    bottom: 40px;
+  }
 }
 
 @media screen and (max-width: 1024px) {
