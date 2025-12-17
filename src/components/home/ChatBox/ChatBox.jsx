@@ -655,6 +655,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   allowSpaceInQuery
                   onKeyDown={handleEditorKeyDown}
                   onPaste={handleEditorPaste}
+                  className="chat-msg-input"
                   onChange={(e) => {
                     const newValue = e.target.value;
                     // Enforce MAX_CHARACTERS limit
