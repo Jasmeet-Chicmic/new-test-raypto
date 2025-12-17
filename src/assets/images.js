@@ -6,6 +6,7 @@ import smallLogo from "../assets/LOGO/small-logo.webp"
 import SideBarFavIcon from "./icons/sidebar-fav.svg"
 import Affilate from "./icons/affilate.svg"
 import Blog from "./icons/blog.svg"
+import ResponsibleGambling from "./icons/responsible-gambling.svg"
 import Challenges from "./icons/challenges.svg"
 import Crash from "./icons/crash.svg"
 import Favourites from "./icons/favourites.svg"
@@ -314,6 +315,7 @@ const IMAGES = {
     Stat,
     Fullscreen,
     DiceIcon,
+    ResponsibleGambling
 }
 
 export default IMAGES;

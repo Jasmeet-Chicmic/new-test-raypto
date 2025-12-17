@@ -5,6 +5,8 @@ const BackgroundAnimation = () => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setShowBgAnimation(true);
+          
+
         }, 10000);
         return () => {
             clearTimeout(timer);
@@ -12,12 +14,12 @@ const BackgroundAnimation = () => {
     }, [])
     return (
         <>
-        {showBgAnimation && (
-            <div className="bg-animation">
-                <div className="circle circle1"></div>
-                <div className="circle circle2"></div>
-            </div>
-        )}
+            {showBgAnimation && (
+                <div className="bg-animation">
+                    <div className="circle circle1"></div>
+                    <div className="circle circle2"></div>
+                </div>
+            )}
         </>
     )
 }

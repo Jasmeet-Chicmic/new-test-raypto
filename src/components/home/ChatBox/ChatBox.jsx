@@ -333,7 +333,11 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     const pastedText =
       event.clipboardData?.getData("text/plain") ?? getClipboardFallbackText();
     ensureSelectionWithinEditor();
-    setMessage((prev) => prev + pastedText);
+    // Limit pasted text to not exceed MAX_CHARACTERS
+    setMessage((prev) => {
+      const newMessage = prev + pastedText;
+      return newMessage.slice(0, MAX_CHARACTERS);
+    });
   };
 
   const toggleEmojiPicker = () => {
@@ -358,13 +362,19 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
 
   const handleEmojiSelect = (emojiData) => {
     if (emojiData?.isCustom && emojiData?.imageUrl) {
-      setMessage((prev) => prev + ` :${emojiData?.emoji}:`);
+      setMessage((prev) => {
+        const newMessage = prev + ` :${emojiData?.emoji}:`;
+        return newMessage.slice(0, MAX_CHARACTERS);
+      });
     } else {
       const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
       if (!emojiValue) {
         return;
       }
-      setMessage((prev) => prev + emojiValue);
+      setMessage((prev) => {
+        const newMessage = prev + emojiValue;
+        return newMessage.slice(0, MAX_CHARACTERS);
+      });
     }
   };
   const [trigger] = useLazyGetUsersQuery();
@@ -639,9 +649,16 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   allowSpaceInQuery
                   onKeyDown={handleEditorKeyDown}
                   onPaste={handleEditorPaste}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    const newValue = e.target.value;
+                    // Enforce MAX_CHARACTERS limit
+                    if (newValue.length <= MAX_CHARACTERS) {
+                      setMessage(newValue);
+                    } else {
+                      setMessage(newValue.slice(0, MAX_CHARACTERS));
+                    }
+                  }}
                   value={message}
-                  maxLength={MAX_CHARACTERS}
                   suggestionsPortalHost={portalHost}
                 >
                   <Mention

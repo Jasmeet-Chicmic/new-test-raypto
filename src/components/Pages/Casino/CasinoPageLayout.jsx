@@ -5,6 +5,7 @@ import { useAppSelector } from "../../../store/hooks";
 import NewTableView from "../../home/MainHome/NewTableView";
 import { GAME_ROUTES } from "../../../constants/routes";
 import { useLocation } from "react-router-dom";
+import LazyRender from "../../Common/LazyRender/LazyRender";
 const CasinoPageLayout = ({
   children,
   showVipProgress = true,
@@ -28,7 +29,9 @@ const CasinoPageLayout = ({
         {children}
       </div>
       < div className="custom-container">
-        <NewTableView />
+        <LazyRender minHeight="300px">
+          <NewTableView />
+        </LazyRender>
       </div>
     </>
   );

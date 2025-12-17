@@ -1,5 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg?react";
+import { useTranslation } from "react-i18next";
 
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
@@ -18,6 +19,8 @@ import IMAGES from "../../../assets/images";
 import { ROUTES } from "../../../constants/routes";
 import { useLocation, useNavigate } from "react-router-dom";
 import CasinoToggleButton from "./CasinoToggleButton";
+import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
+import { getTranslationKey } from "../../../i18n/sidebarTranslations";
 
 const CASINO_DROPDOWN_ALLOWED_ROUTES = [
   ROUTES.CASINO,
@@ -38,6 +41,7 @@ const CASINO_DROPDOWN_ALLOWED_ROUTES = [
 ];
 const SideBar = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [sections, setSections] = useState(SECTIONS);
   const dispatch = useAppDispatch();
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
@@ -300,6 +304,7 @@ const SideBar = () => {
                           onClick={handleOptionSelection}
                           onClickDropdown={handleToggle}
                           {...option}
+                          text={t(getTranslationKey(option.text))}
                           isActive={option.sidebarUrl === selectedOption}
                           sidebarUrl={option.sidebarUrl}
                           isBiggerOption={true}
@@ -344,6 +349,11 @@ const SideBar = () => {
               <GOOGLE_IMG />
             </div>
           </div> */}
+
+          {/* Language Switcher */}
+          <div className="menu-items px-4 mt-4">
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
     </StyledOpenedSidebar>

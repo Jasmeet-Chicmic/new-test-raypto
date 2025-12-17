@@ -234,7 +234,7 @@ export const GAME_INFO = {
             "Set your target multiplier before each round.",
             "If the result is equal to or higher than your target, you win.",
             "Higher target multipliers have lower win chances but bigger payouts.",
-            "Maximum potential win is 1,000,000x your stake.",
+            "Maximum potential win is 1,000,000x your Raypto.",
         ],
         bettingLimits: {
             BTC: { maxBet: 100.00000000, maxProfit: 20.00000000 },
