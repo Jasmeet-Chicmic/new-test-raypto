@@ -3614,3 +3614,6 @@ html:has(w3m-modal.open) {
   backdrop-filter: blur(35px);
   background:linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
 }
+.chat-msg-input {
+    height: 16px;
+}
