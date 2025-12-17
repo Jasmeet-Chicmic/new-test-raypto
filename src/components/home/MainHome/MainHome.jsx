@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 //components
 
@@ -10,22 +11,24 @@ import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStr
 import CasinoPageLayout from "../../Pages/Casino/CasinoPageLayout";
 import LazyRender from "../../Common/LazyRender/LazyRender";
 
-const steps = [
-  {
-    number: "01",
-    text: "Register Account",
-  },
-  {
-    number: "02",
-    text: "Make a Deposit and Play",
-  },
-  {
-    number: "03",
-    text: "Receive Rewards",
-  },
-];
-
 const MainHome = ({ update }) => {
+  const { t } = useTranslation();
+
+  const steps = [
+    {
+      number: "01",
+      text: t("home.registerAccount"),
+    },
+    {
+      number: "02",
+      text: t("home.makeDeposit"),
+    },
+    {
+      number: "03",
+      text: t("home.receiveRewards"),
+    },
+  ];
+
   return (
     <>
       {/* <div className="space-page-left"></div>   */}
@@ -41,11 +44,11 @@ const MainHome = ({ update }) => {
 
           {/* image area frame main */}
 
-          <LiveWinsSection title="Live wins" hasFilters={true} />
+          <LiveWinsSection title={t("home.liveWins")} hasFilters={true} />
 
           {/* casino view - Recently Played renders immediately for good FCP */}
           <CasinoSection
-            title="Recently Played"
+            title={t("home.recentlyPlayed")}
             showRecommended={false}
             showArrows={false}
             casinoGames={[
@@ -64,7 +67,7 @@ const MainHome = ({ update }) => {
 
           <LazyRender minHeight="300px">
             <CasinoSection
-              title="Favourites Games"
+              title={t("home.favouriteGames")}
               showRecommended={false}
               showArrows={true}
             />
@@ -90,8 +93,8 @@ const MainHome = ({ update }) => {
           {/* NFT LOOT BOXES */}
           {/* 
         <NTFSection
-          title="NFT Lootboxes"
-          buttonText="View All"
+          title={t("home.nftLootboxes")}
+          buttonText={t("home.viewAll")}
           buttonLink="/nft/lootboxes/play"
         /> */}
 
@@ -106,3 +109,4 @@ const MainHome = ({ update }) => {
 };
 
 export default MainHome;
+

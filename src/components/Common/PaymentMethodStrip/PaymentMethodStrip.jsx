@@ -1,5 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import {
   StyledPaymentMethodStrip,
   PaymentTitle,
@@ -52,14 +53,19 @@ const dummyPaymentMethods = [
 ];
 
 const PaymentMethodStrip = ({
-  title = "Deposit with",
-  highlight = "Your preferred payment method",
+  title,
+  highlight,
   methods = dummyPaymentMethods,
 }) => {
+  const { t } = useTranslation();
+
+  const displayTitle = title || t("home.depositWith");
+  const displayHighlight = highlight || t("home.preferredPaymentMethod");
+
   return (
     <StyledPaymentMethodStrip className="payment-methods">
       <PaymentTitle>
-        {title} <span>{highlight}</span>
+        {displayTitle} <span>{displayHighlight}</span>
       </PaymentTitle>
 
       <Divider className="separator" />

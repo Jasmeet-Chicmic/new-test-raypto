@@ -53,5 +53,28 @@
     "houseAdvantage": "Avantage de la Maison",
     "randomness": "Hasard",
     "independentOutcomes": "Résultats Indépendants"
+  },
+  "home": {
+    "liveWins": "Gains en direct",
+    "recentlyPlayed": "Joués Récemment",
+    "favouriteGames": "Jeux Favoris",
+    "registerAccount": "Créer un Compte",
+    "makeDeposit": "Déposer et Jouer",
+    "receiveRewards": "Recevoir des Récompenses",
+    "viewAll": "Voir Tout",
+    "nftLootboxes": "Coffres NFT",
+    "playing": "en jeu",
+    "depositWith": "Déposer avec",
+    "preferredPaymentMethod": "Votre méthode de paiement préférée"
+  },
+  "table": {
+    "game": "Jeu",
+    "user": "Utilisateur",
+    "betAmount": "Montant du Pari",
+    "multiplier": "Multiplicateur",
+    "payout": "Gain",
+    "noBetsFound": "Aucun pari trouvé",
+    "anonymous": "Anonyme",
+    "unknownGame": "Jeu Inconnu"
   }
 }

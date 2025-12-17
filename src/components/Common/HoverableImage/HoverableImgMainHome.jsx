@@ -1,8 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { StyledHoverableImgMainHome, StyledPlayingCount } from "./styles";
 
 const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0, disabled = false }) => {
+  const { t } = useTranslation();
+
   const content = (
     <>
       <div className="game-slider">
@@ -14,7 +17,7 @@ const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0, disabled
         <StyledPlayingCount>
           <span className="status-indicator"></span>
           <span className="count-number">{playingCount}</span>
-          <span className="playing-text">playing</span>
+          <span className="playing-text">{t("home.playing")}</span>
         </StyledPlayingCount>
       </div>
     </>
@@ -32,3 +35,4 @@ const HoverableImgMainHome = ({ src, alt, route = "", playingCount = 0, disabled
 };
 
 export default HoverableImgMainHome;
+

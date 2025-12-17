@@ -53,5 +53,28 @@
     "houseAdvantage": "House Advantage/House Edge",
     "randomness": "Randomness",
     "independentOutcomes": "Independent Outcomes"
+  },
+  "home": {
+    "liveWins": "Live wins",
+    "recentlyPlayed": "Recently Played",
+    "favouriteGames": "Favourites Games",
+    "registerAccount": "Register Account",
+    "makeDeposit": "Make a Deposit and Play",
+    "receiveRewards": "Receive Rewards",
+    "viewAll": "View All",
+    "nftLootboxes": "NFT Lootboxes",
+    "playing": "playing",
+    "depositWith": "Deposit with",
+    "preferredPaymentMethod": "Your preferred payment method"
+  },
+  "table": {
+    "game": "Game",
+    "user": "User",
+    "betAmount": "Bet Amount",
+    "multiplier": "Multiplier",
+    "payout": "Payout",
+    "noBetsFound": "No bets found",
+    "anonymous": "Anonymous",
+    "unknownGame": "Unknown Game"
   }
 }
