@@ -1,0 +1,57 @@
+{
+  "sidebar": {
+    "casino": "Casino",
+    "sports": "Sports",
+    "promotions": "Promotions",
+    "blog": "Blog",
+    "responsibleGambling": "Responsible Gambling",
+    "vipClub": "VIP Club",
+    "language": "Language",
+    "english": "English",
+    "french": "French",
+    "favourites": "Favourites",
+    "recent": "Recent",
+    "challenges": "Challenges",
+    "myBets": "My Bets",
+    "gameCategory": "Game category",
+    "slots": "Slots",
+    "table": "Table",
+    "live": "Live",
+    "lottery": "Lottery",
+    "nftTokenized": "NFT & Tokenized",
+    "crashInstantWin": "Crash & Instant Win",
+    "predictiveMarkets": "Predictive Markets",
+    "sponsorships": "Sponsorships",
+    "forum": "Forum",
+    "liveSupport": "Live Support"
+  },
+  "common": {
+    "login": "Login",
+    "logout": "Log out",
+    "register": "Register",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "balance": "Balance",
+    "wallet": "Wallet",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "games": {
+    "mines": "Mines",
+    "dice": "Dice",
+    "keno": "Keno",
+    "limbo": "Limbo",
+    "tower": "Tower",
+    "slots": "Slots",
+    "liveCasino": "Live Casino",
+    "gameShows": "Game Shows"
+  },
+  "responsibleGambling": {
+    "title": "Responsible Gambling",
+    "missionStatement": "Mission Statement",
+    "tipsTitle": "6 Tips For Effective Management Of Your Gambling Activities",
+    "houseAdvantage": "House Advantage/House Edge",
+    "randomness": "Randomness",
+    "independentOutcomes": "Independent Outcomes"
+  }
+}

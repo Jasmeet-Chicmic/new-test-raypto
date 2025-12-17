@@ -1,0 +1,57 @@
+{
+  "sidebar": {
+    "casino": "Casino",
+    "sports": "Sports",
+    "promotions": "Promotions",
+    "blog": "Blog",
+    "responsibleGambling": "Jeu Responsable",
+    "vipClub": "Club VIP",
+    "language": "Langue",
+    "english": "Anglais",
+    "french": "Français",
+    "favourites": "Favoris",
+    "recent": "Récent",
+    "challenges": "Défis",
+    "myBets": "Mes Paris",
+    "gameCategory": "Catégorie de Jeux",
+    "slots": "Machines à Sous",
+    "table": "Table",
+    "live": "En Direct",
+    "lottery": "Loterie",
+    "nftTokenized": "NFT & Tokenisé",
+    "crashInstantWin": "Crash & Gain Instantané",
+    "predictiveMarkets": "Marchés Prédictifs",
+    "sponsorships": "Parrainages",
+    "forum": "Forum",
+    "liveSupport": "Support en Direct"
+  },
+  "common": {
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "register": "S'inscrire",
+    "deposit": "Déposer",
+    "withdraw": "Retirer",
+    "balance": "Solde",
+    "wallet": "Portefeuille",
+    "settings": "Paramètres",
+    "profile": "Profil"
+  },
+  "games": {
+    "mines": "Mines",
+    "dice": "Dés",
+    "keno": "Keno",
+    "limbo": "Limbo",
+    "tower": "Tour",
+    "slots": "Machines à sous",
+    "liveCasino": "Casino en Direct",
+    "gameShows": "Jeux Télévisés"
+  },
+  "responsibleGambling": {
+    "title": "Jeu Responsable",
+    "missionStatement": "Déclaration de Mission",
+    "tipsTitle": "6 Conseils pour une Gestion Efficace de vos Activités de Jeu",
+    "houseAdvantage": "Avantage de la Maison",
+    "randomness": "Hasard",
+    "independentOutcomes": "Résultats Indépendants"
+  }
+}

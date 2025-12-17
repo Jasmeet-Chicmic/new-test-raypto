@@ -5,6 +5,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import App from "./App";
 import { store, persistor } from "./store";
 import "./index.css";
+import "./i18n"; // Initialize i18n
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
