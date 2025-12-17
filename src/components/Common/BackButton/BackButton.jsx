@@ -52,7 +52,7 @@ const BackButton = ({ to, title, children = "" }) => {
     };
 
     return (
-        <Container>
+        <Container className="lg:pl-8">
             <StyledBackButton onClick={handleClick}>
                 <ArrowLeft size={18} />
             </StyledBackButton>
