@@ -94,6 +94,9 @@ const KenoPromotion = lazy(() => import("./components/Pages/Promotions/KenoPromo
 const LimboPromotion = lazy(() => import("./components/Pages/Promotions/LimboPromotion"));
 const TowerPromotion = lazy(() => import("./components/Pages/Promotions/TowerPromotion"));
 
+// Responsible Gambling Page
+const ResponsibleGambling = lazy(() => import("./components/Pages/ResponsibleGambling/ResponsibleGambling"));
+
 // Blog Pages
 const Blog = lazy(() => import("./components/Pages/Blog/Blog"));
 const BlogDetail = lazy(() => import("./components/Pages/Blog/BlogDetail"));
@@ -196,6 +199,8 @@ const routesSimpleLayout = [
   { path: ROUTES.PROMOTIONS_KENO, component: KenoPromotion },
   { path: ROUTES.PROMOTIONS_LIMBO, component: LimboPromotion },
   { path: ROUTES.PROMOTIONS_TOWER, component: TowerPromotion },
+  // Responsible Gambling route
+  { path: ROUTES.RESPONSIBLE_GAMBLING, component: ResponsibleGambling },
   // Blog routes
   { path: "/blog", component: Blog },
   { path: "/blog/:slug", component: BlogDetail },

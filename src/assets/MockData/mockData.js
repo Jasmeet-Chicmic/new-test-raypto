@@ -218,19 +218,27 @@ export const SECTIONS = [
       //   // count: "10",
       //   sidebarUrl: "/casino2",
       // },
-       {
-        icon: IMAGES_ALIAS.Vip,
-        text: "VIP Club",
-        // number: "$31.2",
-        // count: "10",
-        sidebarUrl: "/casino3",
-      },
+     
        {
         icon: IMAGES_ALIAS.Blog,
         text: "Blog",
         // number: "$31.2",
         // count: "10",
         sidebarUrl: ROUTES.BLOG,
+      },
+       {
+        icon: IMAGES_ALIAS.ResponsibleGambling,
+        text: "Responsible Gambling",
+        // number: "$31.2",
+        // count: "10",
+        sidebarUrl: ROUTES.RESPONSIBLE_GAMBLING,
+      },
+        {
+        icon: IMAGES_ALIAS.Vip,
+        text: "VIP Club",
+        // number: "$31.2",
+        // count: "10",
+        sidebarUrl: "/casino3",
       },
       // { icon: VIDEO_IMG, text: "Streams", sidebarUrl: "/streams" },
     ],
@@ -909,7 +917,7 @@ export const NFT_BANNER_OPTIONS = [
     url: "/nft/loans",
   },
   {
-    title: "STAKE NFTS AND CASH FOR A CHANCE TO WIN THE JACKPOT!",
+    title: "RAYPTO NFTS AND CASH FOR A CHANCE TO WIN THE JACKPOT!",
     color: "rgb(255, 232, 26)",
     buttonText: "Play Jackpot",
     image: NFT_Banner,

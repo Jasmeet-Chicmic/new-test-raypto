@@ -13,6 +13,7 @@ export const ROUTES = {
   GAME_SHOWS: "/game-shows",
   PROMOTIONS: "/promotions",
   BLOG: "/blog",
+  RESPONSIBLE_GAMBLING: "/responsible-gambling",
   PROMOTIONS_MINES: "/promotions/mines",
   PROMOTIONS_DICE: "/promotions/dice",
   PROMOTIONS_KENO: "/promotions/keno",
