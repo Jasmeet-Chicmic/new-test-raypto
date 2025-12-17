@@ -142,7 +142,7 @@ const NavBar = () => {
                     <div className="chatbox-btn">
                       <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
                         {/* <MESSAGE_ICON /> */}
-                        <img loading="lazy" src={IMAGES.ChatIcon} alt="" />
+                        <img loading="lazy" src={IMAGES.ChatIcon} alt="chat-icon" width={20} height={20} />
                       </Button>
                     </div>
                   }
