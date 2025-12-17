@@ -1951,6 +1951,15 @@ body:has(.emoji-popover) #tidio-chat {
   .leaderboard-in {
     padding: 0 0px;
   }
+  .leaderboard-in::before {
+      content: "";
+      position: absolute;
+      top: 0px;
+      width: calc(100% - 6px);
+      height: 20px;
+      background: #273027;
+      z-index: 1; 
+  }
 
   .leaderboard-in table {
     padding: 0px;
