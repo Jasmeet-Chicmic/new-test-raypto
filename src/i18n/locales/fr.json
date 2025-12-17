@@ -76,5 +76,14 @@
     "noBetsFound": "Aucun pari trouvé",
     "anonymous": "Anonyme",
     "unknownGame": "Jeu Inconnu"
+  },
+  "footer": {
+    "aboutUs": "À PROPOS",
+    "privacyPolicy": "POLITIQUE DE CONFIDENTIALITÉ",
+    "responsibleGaming": "JEU RESPONSABLE",
+    "termsConditions": "CONDITIONS GÉNÉRALES",
+    "disclaimer": "Ce site et la marque Raypto sont exploités par Raypto Entertainment Ltd. Raypto.com s'engage à promouvoir le jeu responsable et utilise des mesures de sécurité de pointe pour protéger vos données. Nous sommes licenciés et réglementés pour fournir un environnement de jeu sûr et équitable. Pour plus d'informations, veuillez visiter raypto.com.",
+    "gamblingWarning": "Les jeux d'argent peuvent créer une dépendance,",
+    "playResponsibly": "veuillez jouer de manière responsable."
   }
 }

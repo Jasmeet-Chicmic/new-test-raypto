@@ -195,13 +195,13 @@ const NewTableView = () => {
   // Map game type to game name
   const getGameName = (type) => {
     const gameNames = {
-      [GAME_TYPES.DICE]: t('games.dice'),
-      [GAME_TYPES.MINES]: t('games.mines'),
-      [GAME_TYPES.KENO]: t('games.keno'),
-      [GAME_TYPES.LIMBO]: t('games.limbo'),
-      [GAME_TYPES.DRAGON_TOWER]: t('games.tower'),
+     [GAME_TYPES.DICE]: 'Dice',
+      [GAME_TYPES.MINES]: 'Mines',
+      [GAME_TYPES.KENO]: 'Keno',
+      [GAME_TYPES.LIMBO]: 'Limbo',
+      [GAME_TYPES.DRAGON_TOWER]: 'Tower',
     };
-    return gameNames[type] || t('table.unknownGame');
+    return gameNames[type] ;
   };
 
   // Define columns configuration

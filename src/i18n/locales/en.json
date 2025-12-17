@@ -76,5 +76,14 @@
     "noBetsFound": "No bets found",
     "anonymous": "Anonymous",
     "unknownGame": "Unknown Game"
+  },
+  "footer": {
+    "aboutUs": "ABOUT US",
+    "privacyPolicy": "PRIVACY POLICY",
+    "responsibleGaming": "RESPONSIBLE GAMING",
+    "termsConditions": "TERMS & CONDITIONS",
+    "disclaimer": "This site and the brand Raypto is operated by Raypto Entertainment Ltd. Raypto.com is committed to responsible gaming and employs industry-leading security measures to protect your data. We are licensed and regulated to provide a safe and fair gaming environment. For more information, please visit raypto.com.",
+    "gamblingWarning": "Gambling can be addictive,",
+    "playResponsibly": "please play responsibly."
   }
 }
