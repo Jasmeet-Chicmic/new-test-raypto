@@ -700,7 +700,7 @@ const KenoGame = () => {
         customLayout={
           <>
             {renderPayoutTable()}
-            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-0 lg:p-8">
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-0 lg:p-0">
               <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
                 <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
                   <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings lg:h-full">
