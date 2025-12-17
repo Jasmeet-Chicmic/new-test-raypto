@@ -487,25 +487,14 @@ export const StyledCardMessage = styled.div`
     color: #93949D;
     white-space: normal;
     overflow-wrap: break-word;
-    // word-break: break-all;
     text-transform: none;
     margin-bottom:8px;
     word-break: break-all;
-    // display: flex;
     gap: 2px;
-    // flex-wrap: wrap;
-    word-break: break-all;
-    // white-space: nowrap;
-    // white-space: normal;
-    // max-width: 123px;
     img {
-        width: 16px;
-        height: 16px;
-        display:inline;
-        // display: flex;
-        // align-items: center;
-        // justify-content: center;
-        // flex-wrap: wrap;
+      width: 16px;
+      height: 16px;
+      display:inline;
     }
     .user-reference{
       color: #7AC753;
@@ -527,6 +516,15 @@ export const StyledRulesModalOverlay = styled.div`
   backdrop-filter: blur(12.5px);
   padding: 0;
   z-index: 50;
+
+  @media (max-width: 768px) {
+    max-width: 330px;
+    bottom: 30px;
+    left: 0;
+    right: auto;
+    margin: auto;
+    transform: translate(-110px, 0px);
+  }
 
   .rules-modal {
     // width: 500px;

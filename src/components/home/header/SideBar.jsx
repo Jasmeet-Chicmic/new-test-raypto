@@ -349,12 +349,12 @@ const SideBar = () => {
               <GOOGLE_IMG />
             </div>
           </div> */}
-
-          {/* Language Switcher */}
-          <div className="menu-items px-4 mt-4">
-            <LanguageSwitcher />
-          </div>
         </div>
+      </div>
+
+      {/* Language Switcher */}
+      <div className="mt-auto language-menu w-full p-4">
+        <LanguageSwitcher className="w-full !m-0" />
       </div>
     </StyledOpenedSidebar>
   ) : (
