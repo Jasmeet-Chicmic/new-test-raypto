@@ -5,6 +5,10 @@ import styles from "./DiceGame.module.css";
 import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
 import IMAGES from "../../../../assets/images";
 import NumberInput from "../../../Common/Inputs/NumberInput";
+import { selectGameSettings } from "../../../../store/slices/gameSettingsSlice";
+import { useAppSelector } from "../../../../store/hooks";
+import { GAME_TYPES } from "../../../../constants/constants";
+
 
 // Win chance adjustment actions
 const WIN_CHANCE_ACTIONS = {
@@ -16,6 +20,7 @@ const WIN_CHANCE_ACTIONS = {
 
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
+  
 
   const percentage = (value);
   const isWin = roll === "over" ? value > rangeValue : value < rangeValue;
@@ -59,7 +64,8 @@ const DiceGame = ({
   const [animatedResult, setAnimatedResult] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const animationFrameRef = useRef(null);
-
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.DICE));
+ 
   useEffect(() => {
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
@@ -67,6 +73,18 @@ const DiceGame = ({
     }
 
     if (gamePhase === GamePhase.RESULT && typeof resultValue === "number") {
+      if(!gameSettings?.isAnimationsEnabled) {
+        setAnimatedResult(resultValue);
+        animationFrameRef.current = null;
+          setIsAnimating(false);
+          if (onAnimationStateChange) {
+            onAnimationStateChange(false);
+          }
+          if (onAnimationComplete) {
+            onAnimationComplete();
+          }
+        return;
+      };
       const startValue = previousResult ?? DICE_LIMITS.MIN_THRESHOLD;
       const target = resultValue;
       const duration = 200;

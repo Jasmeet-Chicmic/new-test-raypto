@@ -381,7 +381,7 @@ const GameHeaderBar = ({
                 </div>
               </div>
 
-              <div
+              {/* <div
                 className="settings-option"
                 onClick={() => handleOptionClick(onInstantBetClick, 'Instant Bet')}
               >
@@ -391,7 +391,7 @@ const GameHeaderBar = ({
                   </svg>
                 </div>
                 <span className="option-label">Instant Bet</span>
-              </div>
+              </div> */}
 
               <div
                 className={`settings-option ${isAnimationsEnabled ? 'active' : ''}`}
