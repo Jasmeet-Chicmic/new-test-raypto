@@ -110,7 +110,8 @@ const NewTableView = () => {
 
     const handleUserGameFinished = (payload) => {
 
-
+      console.log("user game finished", payload);
+      
       // Transform socket payload to match API data structure
       const newBet = {
         _id: payload.gameId,
@@ -279,7 +280,7 @@ const NewTableView = () => {
       render: (row) => (
         <div className="flex items-center gap-1">
           <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
-          <span>{(row.rewardAmount).toFixed(1)}</span>
+          <span>{(row.rewardAmount).toFixed(2)}</span>
         </div>
       ),
     });
