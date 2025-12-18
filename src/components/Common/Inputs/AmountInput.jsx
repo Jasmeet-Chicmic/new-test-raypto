@@ -5,7 +5,8 @@ import Input from "./Input";
 import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
 import { useAppSelector } from "../../../store/hooks";
 import { selectGameSettings } from "../../../store/slices/gameSettingsSlice";
-const MAX_FALLBACK_VALUE = 1000;
+import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
+
 const AmountInput = ({
   onChange,
   disabled,
@@ -24,6 +25,12 @@ const AmountInput = ({
 
   // Read wallet details from Redux to get balance for current currency
   const walletDetails = useAppSelector((state) => state.wallet.walletDetails);
+
+  // Fetch game config for max bet limits
+  const { data: gameConfigResponse } = useGetGameConfigForUserQuery(
+    { gameType },
+    { skip: !gameType }
+  );
 
   const isCurrencyControlled = typeof controlledCurrency === "string" && controlledCurrency.length > 0;
   const [internalCurrency, setInternalCurrency] = useState(controlledCurrency || "BTC");
@@ -70,16 +77,28 @@ const AmountInput = ({
     // Get balance for this currency from wallet details
     const currencyBalance = walletDetails[currencyId]?.totalBalance || 0;
 
-    // Use the minimum of: user's balance, provided maxValue, or fallback
-    let valueToSet = 0;
-
-    if (maxValue > 0) {
-      // If maxValue is provided, use minimum of maxValue and balance
-      valueToSet = Math.min(maxValue, currencyBalance);
-    } else {
-      // If no maxValue, just use balance (or fallback if no balance)
-      valueToSet = currencyBalance 
+    // If balance is 0, return 0
+    if (currencyBalance <= 0) {
+      onChange(0);
+      return;
     }
+
+    // Get max bet limit from game config for the selected currency
+    let maxBetLimit = 0;
+    if (gameConfigResponse?.data?.amountLimit) {
+      const currencyLimit = gameConfigResponse.data.amountLimit.find(
+        (limit) => limit.currency === currencyId
+      );
+      if (currencyLimit) {
+        maxBetLimit = currencyLimit.maxBetAmount;
+      }
+    }
+
+    // If max bet limit is available, use it; otherwise fall back to provided maxValue
+    const effectiveMaxBet = maxBetLimit > 0 ? maxBetLimit : (maxValue > 0 ? maxValue : Infinity);
+
+    // If max bet limit > balance, return balance; otherwise return max bet limit
+    const valueToSet = Math.min(effectiveMaxBet, currencyBalance);
 
     onChange(valueToSet);
   };
@@ -148,3 +167,4 @@ const AmountInput = ({
 };
 
 export default AmountInput;
+
