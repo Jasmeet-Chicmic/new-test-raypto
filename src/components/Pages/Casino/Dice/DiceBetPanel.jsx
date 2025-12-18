@@ -227,13 +227,13 @@ const DiceBetPanel = ({
           <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
             <div className="flex justify-between mb-3">
               <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
-              <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin}</p>
+              <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753] flex items-center gap-1">{currencyIconElement}{profitOnWin}</p>
             </div>
 
 
             <div className="bet-custom-input">
               <div className="profit-display w-full bg-transparent border-none outline-none">
-                <CoinIcon />
+                {currencyIconElement}
                 <span className="profit-value !text-[#97B588]">
                   {profitOnWin}
                 </span>
