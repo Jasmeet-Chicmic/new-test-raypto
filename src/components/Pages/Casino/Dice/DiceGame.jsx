@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./DiceGame.module.css";
@@ -20,7 +20,7 @@ const WIN_CHANCE_ACTIONS = {
 
 const SliderResultMarker = ({ value, rangeValue, roll, isAnimating }) => {
   if (value === null || value === undefined) return null;
-  
+
 
   const percentage = (value);
   const isWin = roll === "over" ? value > rangeValue : value < rangeValue;
@@ -65,7 +65,7 @@ const DiceGame = ({
   const [isAnimating, setIsAnimating] = useState(false);
   const animationFrameRef = useRef(null);
   const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.DICE));
- 
+
   useEffect(() => {
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
@@ -73,16 +73,16 @@ const DiceGame = ({
     }
 
     if (gamePhase === GamePhase.RESULT && typeof resultValue === "number") {
-      if(!gameSettings?.isAnimationsEnabled) {
+      if (!gameSettings?.isAnimationsEnabled) {
         setAnimatedResult(resultValue);
         animationFrameRef.current = null;
-          setIsAnimating(false);
-          if (onAnimationStateChange) {
-            onAnimationStateChange(false);
-          }
-          if (onAnimationComplete) {
-            onAnimationComplete();
-          }
+        setIsAnimating(false);
+        if (onAnimationStateChange) {
+          onAnimationStateChange(false);
+        }
+        if (onAnimationComplete) {
+          onAnimationComplete();
+        }
         return;
       };
       const startValue = previousResult ?? DICE_LIMITS.MIN_THRESHOLD;
@@ -136,8 +136,22 @@ const DiceGame = ({
       }
     };
   }, [gamePhase, resultValue, previousResult, onAnimationComplete, onAnimationStateChange]);
+  const getDisplayedResult = useCallback(() => {
+    if (animatedResult !== null && animatedResult !== undefined) {
+      return animatedResult;
+    }
 
-  const displayedResult = animatedResult ?? (gamePhase === GamePhase.RESULT ? resultValue : (gamePhase === GamePhase.RUNNING ? previousResult : null));
+    if (gamePhase === GamePhase.RESULT) {
+      return resultValue;
+    }
+
+    if (gamePhase === GamePhase.RUNNING) {
+      return 0;
+    }
+
+    return null;
+  }, [animatedResult, gamePhase, resultValue]);
+  const displayedResult = getDisplayedResult();
   const indicatorAnimating = Boolean(gamePhase === GamePhase.RESULT && animatedResult !== null && animatedResult !== resultValue);
 
   const displayMultiplier = useMemo(() => multiplier.toFixed(2), [multiplier]);
