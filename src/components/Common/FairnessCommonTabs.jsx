@@ -196,7 +196,7 @@ const VerifyContainer = styled.div`
   }
 `;
 
-export const OverviewTab = ({ title, paragraphs = [], highlightContent, features = [], showLearnMore = true }) => {
+export const OverviewTab = ({ title, paragraphs = [], highlightContent, features = [], showLearnMore = false }) => {
     return (
         <div>
             <h3>{title}</h3>
