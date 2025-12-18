@@ -218,6 +218,10 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         ...provided,
         padding: "0 8px",
       }),
+      input: (provided) => ({
+        ...provided,
+        color: "#FFFFFF",
+      }),
       indicatorsContainer: (provided) => ({
         ...provided,
         svg: { fill: "#9EF837" },
