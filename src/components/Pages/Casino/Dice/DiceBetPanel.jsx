@@ -249,7 +249,7 @@ const DiceBetPanel = ({
             {GAME_STRINGS.BUTTONS.BET}
           </PrimaryButton>
         </div>
-        <MaxWinDisplay amount={1000000} />
+        <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DICE} />
       </StyledBetContent>
     </div>
   );
@@ -366,7 +366,7 @@ const DiceBetPanel = ({
             {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
           </PrimaryButton>
         </div>
-        <MaxWinDisplay amount={1000000} />
+        <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DICE} />
       </div>
     </StyledBetContent>
   );

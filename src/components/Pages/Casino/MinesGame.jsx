@@ -44,6 +44,7 @@ import { TOAST_CONFIG } from "../../../constants/constants";
 import GameStatsAccordion from "../../Common/GameStatsAccordion";
 import { useAppSelector } from "../../../store/hooks";
 import GameLayout from "../../Common/GameLayout";
+import MaxWinDisplay from "../../Common/MaxWinDisplay/MaxWinDisplay";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -1460,7 +1461,7 @@ const MinesGame = () => {
         {renderActionButton()}
         {renderRandomPickBtn()}
         <div className="mine-button-bx w-full">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+          <MaxWinDisplay currency={currency} gameType={GAME_TYPES.MINES} />
         </div>
       </div>
     );
@@ -1489,7 +1490,7 @@ const MinesGame = () => {
         </div>
         {renderActionButton()}
         <div className="mine-button-bx w-full mt-0">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+          <MaxWinDisplay currency={currency} gameType={GAME_TYPES.MINES} />
         </div>
       </div>
     );

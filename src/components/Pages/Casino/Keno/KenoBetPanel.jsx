@@ -365,7 +365,7 @@ const KenoBetPanel = ({
         {GAME_STRINGS.BUTTONS.BET}
       </PrimaryButton>
 
-      <MaxWinDisplay amount={maxWin} />
+      <MaxWinDisplay currency={currency} gameType={GAME_TYPES.KENO} />
     </StyledBetContent>
   );
 
@@ -430,7 +430,7 @@ const KenoBetPanel = ({
         {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
       </PrimaryButton>
 
-      <MaxWinDisplay amount={maxWin} />
+      <MaxWinDisplay currency={currency} gameType={GAME_TYPES.KENO} />
     </StyledBetContent>
   );
 
