@@ -36,7 +36,6 @@ const NewTableView = () => {
     () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
     [isLoggedIn]
   );
-  console.log("filteroptions", filterOptions);
 
 
   // Set default to MY BETS when logged in, otherwise first option
