@@ -1303,7 +1303,7 @@ const MinesGame = () => {
   const renderActionButton = () => {
     const disabledAction = isAuto
       ? status === GAME_STATUS.LIVE
-        ? false // Stop Autobet should always be enabled
+        ? isRevealingAll // Stop Autobet should always be enabled
         : betAmount <= 0 || loading || autoAreas.length === 0 || isRevealingAll // Start Autobet disabled during reveal animation
       : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll || (status === GAME_STATUS.LIVE && mineAreas.length === 0);
 
