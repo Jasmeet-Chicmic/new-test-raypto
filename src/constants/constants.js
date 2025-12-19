@@ -10,6 +10,7 @@ export const TOAST_CONFIG = {
         PLACE_BET_ERROR: "Please place a bet first",
         LOGIN_REQUIRED: "Please login first",
         SOMETHING_WENT_WRONG: "Something went wrong, please refresh the page",
+        MESSAGE_UPDATED_SUCCESSFULLY: "Message updated successfully",
     }
 }
 
@@ -171,6 +172,11 @@ export const SOCKET_EVENTS = {
     // Emit events (room management)
     JOIN_ROOM: "joinRoom",
     LEAVE_ROOM: "leaveRoom",
+    // Chat events
+    CHAT_SEND_MESSAGE: "chatSendMessage",
+    CHAT_MESSAGE_SENT: "chatMessageSent", // Listen event for new messages
+    CHAT_EDIT_MESSAGE: "chatEditMessage",
+    CHAT_DELETE_MESSAGE: "chatDeleteMessage",
 };
 
 // Socket Rooms

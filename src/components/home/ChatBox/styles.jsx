@@ -468,6 +468,14 @@ export const StyledCardMessage = styled.div`
       }
     }
 
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+    }
+
     .name {
       overflow: hidden;
       white-space: nowrap;
@@ -476,6 +484,144 @@ export const StyledCardMessage = styled.div`
       color: white;
       font-weight: 600;
     }
+  }
+
+  .message-menu-wrapper {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+
+  .menu-btn {
+    opacity: 0;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 4px;
+    cursor: pointer;
+    color: #93949D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+  }
+
+  &:hover .menu-btn {
+    opacity: 1;
+  }
+
+  .message-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 4px 0;
+    min-width: 100px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    color: #b1b6c6;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+
+    &:hover {
+      background: rgba(122, 199, 83, 0.15);
+      color: #7AC753;
+    }
+
+    &.delete {
+      color: #ef4444;
+
+      &:hover {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+      }
+    }
+  }
+
+  .edit-message-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .edit-message-input {
+    width: 100%;
+    padding: 8px 10px;
+    background: rgba(15, 17, 26, 0.55);
+    border: 1px solid #4AAF2780;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: #7AC753;
+    }
+  }
+
+  .edit-message-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .edit-action-btn {
+    background: transparent;
+    border: 1px solid;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &.confirm {
+      border-color: #7AC753;
+      color: #7AC753;
+
+      &:hover {
+        background: rgba(122, 199, 83, 0.15);
+      }
+    }
+
+    &.cancel {
+      border-color: #ef4444;
+      color: #ef4444;
+
+      &:hover {
+        background: rgba(239, 68, 68, 0.15);
+      }
+    }
+  }
+
+  .edited-label {
+    font-size: 10px;
+    color: #676d7c;
+    font-style: italic;
+    margin-top: 2px;
   }
 
   .message {
