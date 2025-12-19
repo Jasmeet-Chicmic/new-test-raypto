@@ -2,8 +2,6 @@ import React, { useMemo, memo } from "react";
 import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import styles from "./Tower.module.css";
-import SkullImage from "./assets/skull.png";
-import CheckmarkImage from "./assets/checkmark.png";
 import IMAGES from "../../../../assets/images";
 
 const MAX_ROWS = 9;
@@ -67,7 +65,7 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
                     [styles.tileDisabled]: isDisabled,
                     [styles.tileClickable]: isClickable,
                 }
-            )} ${isClickable ? "current-row" : ""} ${cell.selected && !isAutoModeSelection || isInSelectedPath ? "cell-selected" : "cell-not-selected"} ${cell.hasSkull?"skull-revealed":""}`
+            )} ${isClickable ? "current-row" : ""} ${cell.selected && !isAutoModeSelection || isInSelectedPath ? "cell-selected" : "cell-not-selected"} ${cell.hasSkull ? "skull-revealed" : ""}`
 
             }
         >
@@ -76,11 +74,11 @@ const Tile = memo(({ row, col, cell, currentRow, gamePhase, isAutoModeSelection,
                 <div className={`${styles.tileContent} tower-box`}>
                     {cell.hasSkull ? (
                         <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragon"}`}>
-                            <img src={IMAGES.dragon} alt="Skull" className={styles.skullIcon} />
+                            <img loading="lazy" src={IMAGES.dragon} alt="Skull" className={styles.skullIcon} />
                         </div>
                     ) : (
                         <div className={`${isInSelectedPath ? "w-full h-full auto-cell-selected" : "dragonegg"}`}>
-                            {!isAutoModeSelection && <img src={IMAGES.dragonegg} alt="Safe" className={styles.dragonegg} />}
+                            {!isAutoModeSelection && <img loading="lazy" src={IMAGES.dragonegg} alt="Safe" className={styles.dragonegg} />}
                         </div>
                     )}
                 </div>

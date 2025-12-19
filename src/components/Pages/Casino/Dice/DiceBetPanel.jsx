@@ -72,7 +72,7 @@ const StyledBetContent = styled.div`
         padding: 8px;
         background: rgba(15, 17, 26, 0.8);
         border: 1px solid rgba(122, 199, 83, 0.3);
-        border-radius: 6px;
+        border-radius: var(--r-sm);
         color: #97B588;
         font-size: 12px;
         font-weight: 600;
@@ -137,7 +137,7 @@ const StyledBetContent = styled.div`
   .bet-button {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+    background: var(--grad-green);
     border: none;
     border-radius: 8px;
     color: #0F111A;
@@ -227,13 +227,13 @@ const DiceBetPanel = ({
           <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
             <div className="flex justify-between mb-3">
               <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
-              <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin}</p>
+              <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753] flex items-center gap-1">{currencyIconElement}{profitOnWin}</p>
             </div>
 
 
             <div className="bet-custom-input">
               <div className="profit-display w-full bg-transparent border-none outline-none">
-                <CoinIcon />
+                {currencyIconElement}
                 <span className="profit-value !text-[#97B588]">
                   {profitOnWin}
                 </span>
@@ -249,7 +249,7 @@ const DiceBetPanel = ({
             {GAME_STRINGS.BUTTONS.BET}
           </PrimaryButton>
         </div>
-        <MaxWinDisplay amount={1000000} />
+        <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DICE} />
       </StyledBetContent>
     </div>
   );
@@ -366,7 +366,7 @@ const DiceBetPanel = ({
             {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
           </PrimaryButton>
         </div>
-        <MaxWinDisplay amount={1000000} />
+        <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DICE} />
       </div>
     </StyledBetContent>
   );

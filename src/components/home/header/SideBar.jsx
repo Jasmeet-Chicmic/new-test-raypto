@@ -1,5 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { ReactComponent as BALANCE_IMG } from "../../../assets/images/AK BALANCE.svg?react";
+import { useTranslation } from "react-i18next";
 
 import { SECTIONS } from "../../../assets/MockData/mockData";
 import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
@@ -18,6 +19,8 @@ import IMAGES from "../../../assets/images";
 import { ROUTES } from "../../../constants/routes";
 import { useLocation, useNavigate } from "react-router-dom";
 import CasinoToggleButton from "./CasinoToggleButton";
+import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
+import { getTranslationKey } from "../../../i18n/sidebarTranslations";
 
 const CASINO_DROPDOWN_ALLOWED_ROUTES = [
   ROUTES.CASINO,
@@ -38,6 +41,7 @@ const CASINO_DROPDOWN_ALLOWED_ROUTES = [
 ];
 const SideBar = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [sections, setSections] = useState(SECTIONS);
   const dispatch = useAppDispatch();
   const { isTabletScreen, selectedOption, isSidebarOpen } = useAppSelector((state) => state.ui);
@@ -169,22 +173,22 @@ const SideBar = () => {
   return isSidebarOpen ? (
     <StyledOpenedSidebar className="sidebar-container">
       <div className="main-logo-container justify-between items-center flex">
-          <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
-            <img src={IMAGES.hamburgerIcon} alt="treasure" />
+        <button className="menu-btn mobile-menubtn" onClick={() => dispatch(setSidebarOpen(false))}>
+          <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" />
+        </button>
+        <div className="site-logo">
+          <button className="logo" onClick={() => navigate("/")}>
+            <img loading="lazy" src={IMAGES.fullLogo} alt="treasure" />
           </button>
-          <div className="site-logo">
-            <button className="logo" onClick={() => navigate("/")}>
-                <img src={IMAGES.fullLogo} alt="treasure" />
-              </button>
-          </div>
-        </div> 
+        </div>
+      </div>
       <div className="custom-scroll sidebar-scroll">
         <div className="sidebar-content">
           {/* <div className="menu-items p-4">
             <div className="casino-button">
               <button className="casino-btn w-full flex justify-between items-center gap-x-4 gap-y-2 text-[#7AC753]" onClick={() =>navigate(ROUTES.CASINO)}>
                 Casino
-                <img src={IMAGES.gamepadIcon} alt="Casino" />
+                <img loading="lazy" src={IMAGES.gamepadIcon} alt="Casino" />
               </button>
             </div>
           </div> */}
@@ -210,21 +214,21 @@ const SideBar = () => {
                   const optionKey = `${sectionIndex}-${optionIndex}-${option.text}`;
                   const usesCasinoButton = Boolean(option.useCasinoToggleButton);
                   const isOpenCasino = usesCasinoButton && option.isOpenedDropdown && isCasinoRoute;
-                  
+
                   // Hide "Game category" when Casino dropdown is closed (by Casino button or route change)
                   // But keep it visible when Game category dropdown is open (user clicked on it)
                   const isGameCategory = sectionIndex === 0 && optionIndex === 1;
                   const casinoOption = sectionIndex === 0 ? sections[sectionIndex]?.options[0] : null;
                   const gameCategoryOption = isGameCategory ? option : null;
-                  const shouldHideGameCategory = 
-                    isGameCategory && 
-                    !casinoOption?.isOpenedDropdown && 
+                  const shouldHideGameCategory =
+                    isGameCategory &&
+                    !casinoOption?.isOpenedDropdown &&
                     !gameCategoryOption?.isOpenedDropdown;
-                  
+
                   if (shouldHideGameCategory) {
                     return null;
                   }
-                  
+
                   const shouldRenderDropdown =
                     option.isOpenedDropdown &&
                     option.dropdownOptions &&
@@ -246,7 +250,7 @@ const SideBar = () => {
 
                   const handleCasinoButtonClick = () => {
                     handleOptionSelection();
-                    
+
                     const updatedSections = [...sections];
                     const currentSection = updatedSections[sectionIndex];
                     if (!currentSection?.options?.[optionIndex]) {
@@ -282,7 +286,7 @@ const SideBar = () => {
                     if (stateChanged) {
                       setSections(updatedSections);
                     }
-                    
+
                     if (location.pathname !== option.sidebarUrl) {
                       navigate(option.sidebarUrl);
                     }
@@ -300,6 +304,7 @@ const SideBar = () => {
                           onClick={handleOptionSelection}
                           onClickDropdown={handleToggle}
                           {...option}
+                          text={t(getTranslationKey(option.text))}
                           isActive={option.sidebarUrl === selectedOption}
                           sidebarUrl={option.sidebarUrl}
                           isBiggerOption={true}
@@ -345,6 +350,11 @@ const SideBar = () => {
             </div>
           </div> */}
         </div>
+      </div>
+
+      {/* Language Switcher */}
+      <div className="mt-auto language-menu w-full p-4">
+        <LanguageSwitcher className="w-full !m-0" />
       </div>
     </StyledOpenedSidebar>
   ) : (

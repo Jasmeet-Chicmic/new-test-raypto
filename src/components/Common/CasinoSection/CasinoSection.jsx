@@ -2,12 +2,12 @@ import React, { useMemo } from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
 
 import { ReactComponent as CASINO } from "../../../assets/images/Frame (9).svg?react";
-import CASINO_IMG_1 from "../../../assets/images/IMAGE (14).png";
-import CASINO_IMG_2 from "../../../assets/images/IMAGE (15).png";
-import CASINO_IMG_3 from "../../../assets/images/IMAGE (16).png";
-import CASINO_IMG_4 from "../../../assets/images/IMAGE (17).png";
-import CASINO_IMG_5 from "../../../assets/images/IMAGE (18).png";
-import CASINO_IMG_6 from "../../../assets/images/IMAGE (19).png";
+import CASINO_IMG_1 from "../../../assets/images/IMAGE (14).webp";
+import CASINO_IMG_2 from "../../../assets/images/IMAGE (15).webp";
+import CASINO_IMG_3 from "../../../assets/images/IMAGE (16).webp";
+import CASINO_IMG_4 from "../../../assets/images/IMAGE (17).webp";
+import CASINO_IMG_5 from "../../../assets/images/IMAGE (18).webp";
+import CASINO_IMG_6 from "../../../assets/images/IMAGE (19).webp";
 import useSlider from "../../../hooks/useSlider";
 import HoverableImgMainHome from "../HoverableImage/HoverableImgMainHome";
 import Slider from "../Slider/Slider";

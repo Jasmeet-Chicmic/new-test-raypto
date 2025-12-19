@@ -5,24 +5,24 @@ import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
 import useIsMobile from "../../../hooks/useIsMobile";
-import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.png";
-import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.png";
-import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.png";
-import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.png";
-import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.png";
+import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.webp";
+import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.webp";
+import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.webp";
+import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.webp";
+import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.webp";
 
-import BANNER_IMG_1 from "../../../assets/banners/banner1.jpg";
-import BANNER_IMG_2 from "../../../assets/banners/banner2.jpg";
-import BANNER_IMG_3 from "../../../assets/banners/banner3.jpg";
-import BANNER_IMG_4 from "../../../assets/banners/banner4.jpg";
-import BANNER_IMG_5 from "../../../assets/banners/banner-lady.png";
-import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.png";
-import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.png";
-import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.png";
-import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.png";
-import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.png";
-import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.png";
-import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.png";
+import BANNER_IMG_1 from "../../../assets/banners/banner1.webp";
+import BANNER_IMG_2 from "../../../assets/banners/banner2.webp";
+import BANNER_IMG_3 from "../../../assets/banners/banner3.webp";
+import BANNER_IMG_4 from "../../../assets/banners/banner4.webp";
+import BANNER_IMG_5 from "../../../assets/banners/banner-lady.webp";
+import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.webp";
+import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.webp";
+import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.webp";
+import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.webp";
+import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.webp";
+import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.webp";
+import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.webp";
 
 
 import IMAGES from "../../../assets/images";
@@ -137,7 +137,7 @@ const PromoCard = styled.article`
     border-radius: 16px;
     // min-height: 320px;
   }
-  @media (max-width: 500.98px) {
+  @media (max-width: 500px) {
     padding: 1rem;
     border-radius: 16px;
     // min-height: 220px;
@@ -270,14 +270,14 @@ const promoSlides = [
         image: BANNER_IMG_1,
         // image: IMAGES.BANNER_IMG_5,
         // image: CONTAINER_IMG_4,
-        objectImage:BANNER_IMG_5,
+        objectImage: BANNER_IMG_5,
         // timerImage:IMAGES.TIMER_ICON,
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
-        subline2:" 08", 
-        subline3:" 45", 
-        subline4:" 12",
+        subline2: " 08",
+        subline3: " 45",
+        subline4: " 12",
         ctaLabel: "Claim Bonus",
       },
       {
@@ -308,7 +308,7 @@ const promoSlides = [
       },
     ],
   },
-  
+
   {
     id: "3",
     cards: [
@@ -318,9 +318,9 @@ const promoSlides = [
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
-        subline2:" 08", 
-        subline3:" 45", 
-        subline4:" 12",
+        subline2: " 08",
+        subline3: " 45",
+        subline4: " 12",
         ctaLabel: "CLAIM BONUS",
       },
       {
@@ -331,7 +331,7 @@ const promoSlides = [
         // subline: "Time left 08 : 45 : 12",
         ctaLabel: "Play Now",
       }
-     
+
     ],
   },
   {
@@ -345,17 +345,17 @@ const promoSlides = [
         // subline: "Time left 08 : 45 : 12",
         ctaLabel: "Register Now",
       }
-     
+
     ],
   },
-   
-  
+
+
 ];
 const promoSlidesForMobile = [
   {
     id: "mobile-1",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_1,
         // image: IMAGES.BANNER_IMG_5,
@@ -365,9 +365,9 @@ const promoSlidesForMobile = [
         // tag: "Featured",
         // headline: "Play with $5000 Bonus + Free Spins",
         subline: "Time left",
-        subline2:" 08", 
-        subline3:" 45", 
-        subline4:" 12",
+        subline2: " 08",
+        subline3: " 45",
+        subline4: " 12",
         ctaLabel: "Claim Bonus",
       }]
 
@@ -375,7 +375,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-2",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_2,
         // ctaLabel: "Claim Bonus",
@@ -385,7 +385,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-3",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_3,
         ctaLabel: "Claim",
@@ -395,7 +395,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-4",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_4,
         ctaLabel: "Claim",
@@ -405,7 +405,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-5",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_5,
         ctaLabel: "Register Now",
@@ -414,7 +414,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-6",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_6,
         ctaLabel: "Claim Bonus",
@@ -423,7 +423,7 @@ const promoSlidesForMobile = [
   {
     id: "mobile-7",
     cards: [
-      {  
+      {
         id: "lady",
         image: MOBILE_BANNER_IMG_7,
         ctaLabel: "Play Now",
@@ -503,34 +503,34 @@ const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
 
   return (
     <>
-    
-    <PromoGrid 
-      ref={gridRef}
-      className={`slider-main ${isMobile ? 'mobile-layout' : 'desktop-layout'}`}  
-      $columns={config.columns} 
-      $rows={config.rows} 
-      $areas={config.areas}
-    >
-      {limitedCards.map((card, index) => (
-        <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
-          {card.objectImage && <img src={card.objectImage} className={card.id} alt={card.headline || ""} />}
-          {card.image && <CardImage src={card.image} className="bg" alt={card.headline || ""} />}
-          <CardContent className="card-content">
-            {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 
-            {card.headline ? <h3>{card.headline}</h3> : null}
-            {card.subline ? <p>{card.subline}</p> : null}
-            <div className="timerbx">
-              {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
-              {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
-              {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
-            </div>
-            {card.timerImage && <img src={card.timerImage} alt="timer" className="timer-icon" />}
-            {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
-          </CardContent>
-        </PromoCard>
-      ))}
-    </PromoGrid> 
+      <PromoGrid
+        ref={gridRef}
+        className={`slider-main ${isMobile ? 'mobile-layout' : 'desktop-layout'}`}
+        $columns={config.columns}
+        $rows={config.rows}
+        $areas={config.areas}
+      >
+        {limitedCards.map((card, index) => (
+          <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
+            {card.objectImage && <img fetchPriority="high" src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
+            {card.image && <CardImage fetchpriority="high" src={card.image} width={100} height={100} className="bg" alt={card.headline || ""} />}
+            <CardContent className="card-content">
+              {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
+
+              {card.headline ? <h3>{card.headline}</h3> : null}
+              {card.subline ? <p>{card.subline}</p> : null}
+              <div className="timerbx">
+                {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
+                {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
+                {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
+              </div>
+              {card.timerImage && <img  src={card.timerImage} width={100} height={100} alt="timer" className="timer-icon" />}
+              {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
+            </CardContent>
+          </PromoCard>
+        ))}
+      </PromoGrid>
 
     </>
   );
@@ -557,6 +557,8 @@ const CasinoSlider = () => {
   }, [isChatBoxOpen, isSidebarOpen]);
 
   const isMobile = useIsMobile(breakpoint);
+  console.log("ismobile", isMobile);
+
 
   const transformedSlides = useMemo(() => {
     return isMobile ? promoSlidesForMobile : promoSlides;
@@ -577,7 +579,7 @@ const CasinoSlider = () => {
 
   // Mobile-specific slider configuration
   const mobileSwiperProps = {
-   
+
     slidesPerView: 1,
     spaceBetween: 16,
     watchSlidesProgress: true,
@@ -591,7 +593,7 @@ const CasinoSlider = () => {
 
   // Desktop slider configuration
   const desktopSwiperProps = {
-   
+
     slidesPerView: 1,
     spaceBetween: 24,
     pagination: {
@@ -603,28 +605,28 @@ const CasinoSlider = () => {
   const swiperProps = isMobile ? mobileSwiperProps : desktopSwiperProps;
 
   return (
-    <SliderWrapper 
+    <SliderWrapper
       className={`slider-wrapper mainbanner ${isMobile ? 'mobile-slider' : 'desktop-slider'}`}
     >
-      <Swiper 
+      <Swiper
         key={`swiper-${isMobile ? 'mobile' : 'desktop'}-${transformedSlides.length}`}
         ref={swiperRef}
-        className="slider-view-in" 
+        className="slider-view-in"
         {...swiperProps}
         autoplay={{
           delay: 2500,
           disableOnInteraction: false,
         }}
-        
+
       >
         {transformedSlides.map((slide) => (
-          <SwiperSlide 
-            key={slide.id} 
+          <SwiperSlide
+            key={slide.id}
             className={`slider-slide slideritem-${slide.id}`}
           >
-            <PromoSlide 
-              cards={slide.cards} 
-              isMobile={isMobile} 
+            <PromoSlide
+              cards={slide.cards}
+              isMobile={isMobile}
               className={`slider-slide-inner`}
               swiperRef={swiperRef}
             />

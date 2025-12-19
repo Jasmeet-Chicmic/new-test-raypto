@@ -5,10 +5,10 @@ const CouponsReferralsContent = ({ option }) => {
   return (
     <form>
       <StyledCouponsContent>
-        <img
+        <img loading="lazy"
           src={
             option === "Coupons"
-              ? "https://rollbit.com/static/media/coupon.5448383faf0dfbd2c111.png"
+              ? "https://rollbit.com/static/media/coupon.5448383faf0dfbd2c111.webp"
               : "https://rollbit.com/static/media/coin.c832c5bf7167a98755e1.webp"
           }
           size="153"

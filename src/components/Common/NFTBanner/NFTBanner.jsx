@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ReactComponent as NFT_LOANS } from "../../../assets/images/NFT_Loans.svg?react";
 import { ReactComponent as ARROW_RIGHT } from "../../../assets/images/arrow-line-right.svg?react";
-import LOANS_BANNER from "../../../assets/images/nft-loans-banner.png";
+import LOANS_BANNER from "../../../assets/images/nft-loans-banner.webp";
 import { StyledButtonsBanner, StyledNFTBanner } from "./styles";
 
 const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
@@ -30,9 +30,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             {buttonText && (
               <Link to={url}>
                 <button
-                  className={`button-banner ${
-                    activeOption === 0 ? "button-first" : "button-second"
-                  }`}
+                  className={`button-banner ${activeOption === 0 ? "button-first" : "button-second"
+                    }`}
                 >
                   {buttonText}
                 </button>
@@ -74,9 +73,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             {buttonText && (
               <Link to={url}>
                 <button
-                  className={`button-banner ${
-                    activeOption === 0 ? "button-first" : "button-second"
-                  }`}
+                  className={`button-banner ${activeOption === 0 ? "button-first" : "button-second"
+                    }`}
                 >
                   {buttonText}
                 </button>
@@ -84,7 +82,7 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
             )}
           </>
         )}
-        {isLoansBanner && <img src={LOANS_BANNER} alt=""></img>}
+        {isLoansBanner && <img loading="lazy" src={LOANS_BANNER} alt=""></img>}
       </StyledNFTBanner>
 
       {!isLoansBanner ? (
@@ -97,9 +95,8 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
               style={{ cursor: activeOption === index ? "default" : "pointer" }}
             >
               <div
-                className={`btn-${
-                  activeOption === index ? "active" : "default"
-                }`}
+                className={`btn-${activeOption === index ? "active" : "default"
+                  }`}
               ></div>
             </div>
           ))}

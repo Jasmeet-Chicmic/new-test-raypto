@@ -24,7 +24,7 @@ const Model4 = () => {
           <p
             style={{ display: "flex", alignItems: "center", margin: "10px 0" }}
           >
-            <img
+            <img loading="lazy"
               src={ARROW}
               alt="arrow"
               style={{ width: "9px", height: "16px", marginTop: "3px" }}
@@ -57,9 +57,9 @@ const Model4 = () => {
         {/* images */}
 
         <div style={{ margin: "55px 39px", display: "flex", gap: "15px" }}>
-          <img src={BTN1} alt="btn1" />
-          <img src={BTN2} alt="btn2" />
-          <img src={BTN3} alt="btn3" />
+          <img loading="lazy" src={BTN1} alt="btn1" />
+          <img loading="lazy" src={BTN2} alt="btn2" />
+          <img loading="lazy" src={BTN3} alt="btn3" />
         </div>
       </div>
     </div>

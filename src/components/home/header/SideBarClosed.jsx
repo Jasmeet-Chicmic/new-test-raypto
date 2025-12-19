@@ -5,6 +5,7 @@ import { setSelectedOption } from "../../../store/slices/uiSlice";
 import SideBarClosedExpanded from "./SideBarClosedExpanded";
 import IMAGES from "../../../assets/images";
 import { useNavigate } from "react-router-dom";
+import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
 
 const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
@@ -17,16 +18,22 @@ const SideBarClosed = ({ toggleSideBar }) => {
   return (
     <StyledClosedSidebar className="sidebar-closed">
       <button className="menu-btn mobile-menubtn" onClick={() => toggleSideBar(true)}>
-        <img src={IMAGES.hamburgerIcon} alt="open menu" />
+        <img loading="lazy" src={IMAGES.hamburgerIcon} width={18} height={24} alt="open menu" />
       </button>
       <div className="site-logo w-full flex justify-center items-center p-4">
         <button className="logo" onClick={() => navigate("/")}>
-            <img src={IMAGES.smallLogo} alt="treasure" />
-          </button>
+          <img loading="lazy" src={IMAGES.smallLogo} width={40} height={30} alt="treasure" />
+        </button>
       </div>
       <SideBarClosedExpanded onOptionSelect={handleOptionClick} />
+
+      {/* Language Switcher with popover for closed sidebar */}
+      <div className="mt-auto">
+        <LanguageSwitcher variant="popover" />
+      </div>
     </StyledClosedSidebar>
   );
 };
 
 export default SideBarClosed;
+

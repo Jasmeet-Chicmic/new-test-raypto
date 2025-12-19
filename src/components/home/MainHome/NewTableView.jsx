@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 //assets
 import { ReactComponent as IMG1 } from "../../../assets/images/Frame (28).svg?react";
@@ -27,6 +28,7 @@ const BASE_FILTER_OPTIONS = [BET_FILTERS.ALL_BETS, BET_FILTERS.BIG_WINS];
 const LOGGED_IN_FILTER_OPTIONS = [BET_FILTERS.MY_BETS, ...BASE_FILTER_OPTIONS];
 
 const NewTableView = () => {
+  const { t } = useTranslation();
   const { isTabletScreen, isLoggedIn } = useAppSelector((state) => state.ui);
   const isMobile = useIsMobile();
   const { socket, joinRoom, leaveRoom } = useSocket();
@@ -34,6 +36,7 @@ const NewTableView = () => {
     () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
     [isLoggedIn]
   );
+
 
   // Set default to MY BETS when logged in, otherwise first option
   const [activeOption, setActiveOption] = useState(
@@ -106,8 +109,9 @@ const NewTableView = () => {
     if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
 
     const handleUserGameFinished = (payload) => {
-      
 
+      console.log("user game finished", payload);
+      
       // Transform socket payload to match API data structure
       const newBet = {
         _id: payload.gameId,
@@ -138,7 +142,7 @@ const NewTableView = () => {
     if (activeOption !== BET_FILTERS.ALL_BETS && activeOption !== BET_FILTERS.BIG_WINS) return;
 
     const handleGameFinished = (payload) => {
-      
+
 
       // For BIG WINS, only add if isHighWin is true
       if (activeOption === BET_FILTERS.BIG_WINS && !payload.isHighWin) {
@@ -191,20 +195,20 @@ const NewTableView = () => {
   // Map game type to game name
   const getGameName = (type) => {
     const gameNames = {
-      [GAME_TYPES.DICE]: 'Dice',
+     [GAME_TYPES.DICE]: 'Dice',
       [GAME_TYPES.MINES]: 'Mines',
       [GAME_TYPES.KENO]: 'Keno',
       [GAME_TYPES.LIMBO]: 'Limbo',
       [GAME_TYPES.DRAGON_TOWER]: 'Tower',
     };
-    return gameNames[type] || 'Unknown Game';
+    return gameNames[type] ;
   };
 
   // Define columns configuration
   const columns = useMemo(() => {
     const baseColumns = [
       {
-        header: 'Game',
+        header: t('table.game'),
         className: 'th-collection',
         tdClassName: 'game',
         accessor: 'type',
@@ -212,7 +216,7 @@ const NewTableView = () => {
           <>
             <a href={`/casino/${getGameName(row.type).toLowerCase()}`}>
               <div className="game-icon">
-                <img src={IMAGES.slotIcon} alt={getGameName(row.type)} />
+                <img loading="lazy" src={IMAGES.slotIcon} alt={getGameName(row.type)} />
               </div>
 
               {getGameName(row.type)}
@@ -228,14 +232,14 @@ const NewTableView = () => {
     // Add User column conditionally
     if (shouldShowUserColumn) {
       baseColumns.push({
-        header: 'User',
+        header: t('table.user'),
         className: 'th-collection',
         tdClassName: 'player',
         accessor: 'user',
         render: (row) => (
           <div className="icon-name" size="14">
             <div className="name" style={{ color: "white", fontWeight: "500" }}>
-              {row.user?.name || row.user?.wallet?.slice(0, 6) + '...' || 'Anonymous'}
+              {row.user?.name || row.user?.wallet?.slice(0, 6) + '...' || t('table.anonymous')}
             </div>
           </div>
         ),
@@ -246,19 +250,19 @@ const NewTableView = () => {
     if (!isMobile) {
       baseColumns.push(
         {
-          header: 'Bet Amount',
+          header: t('table.betAmount'),
           className: 'th-borrow',
           tdClassName: 'table-value',
           accessor: 'betAmount',
           render: (row) => (
             <div className="flex items-center gap-1">
-              <img src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
+              <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
               <span>{(row.betAmount).toFixed(2)}</span>
             </div>
           ),
         },
         {
-          header: 'Multiplier',
+          header: t('table.multiplier'),
           className: 'th-borrow',
           tdClassName: 'table-value',
           accessor: 'rewardMultiplier',
@@ -269,20 +273,20 @@ const NewTableView = () => {
 
     // Always add payout column
     baseColumns.push({
-      header: 'Payout',
+      header: t('table.payout'),
       className: 'th-borrow',
       tdClassName: 'table-value',
       accessor: 'rewardAmount',
       render: (row) => (
         <div className="flex items-center gap-1">
-          <img src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
-          <span>{(row.rewardAmount).toFixed(1)}</span>
+          <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
+          <span>{(row.rewardAmount).toFixed(2)}</span>
         </div>
       ),
     });
 
     return baseColumns;
-  }, [isMobile, activeOption]);
+  }, [isMobile, activeOption, t]);
 
   return (
     <div className="bet-header">
@@ -304,7 +308,7 @@ const NewTableView = () => {
         columns={columns}
         data={isError ? [] : betsData}
         rowKey={(row, index) => row._id || `${index}`}
-        noDataText="No bets found"
+        noDataText={t('table.noBetsFound')}
         isLoading={isLoading}
         enableScrollAnimation={false}
         animationInterval={1000}

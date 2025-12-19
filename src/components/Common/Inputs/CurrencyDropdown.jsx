@@ -47,7 +47,7 @@ const StyledDropdown = styled.div`
     border: 1px solid rgba(74, 175, 39, 0.5);
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 4px;
     z-index: 50;
     min-width: 150px;
@@ -78,7 +78,7 @@ const StyledDropdown = styled.div`
   }
 `;
 
-const CurrencyDropdown = ({ selectedValue, onChange,isDisabled }) => {
+const CurrencyDropdown = ({ selectedValue, onChange, isDisabled }) => {
   // selectedValue is now a numeric CURRENCY value
   const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES.find(c => c.value === CURRENCY.BTC) || CURRENCIES[0];
 
@@ -86,7 +86,7 @@ const CurrencyDropdown = ({ selectedValue, onChange,isDisabled }) => {
     <StyledDropdown>
       <Menu as="div" className="relative inline-block text-left">
         <Menu.Button className="dropdown-btn">
-          <img src={selected.icon} alt={selected.label} />
+          <img loading="lazy" src={selected.icon} alt={selected.label} />
           <span className="arrow">▼</span>
         </Menu.Button>
         <Transition
@@ -104,9 +104,9 @@ const CurrencyDropdown = ({ selectedValue, onChange,isDisabled }) => {
                 {({ active }) => (
                   <button
                     className={`dropdown-item ${active ? "active" : ""}`}
-                    onClick={() => {if(!isDisabled)onChange(currency.value)}}
+                    onClick={() => { if (!isDisabled) onChange(currency.value) }}
                   >
-                    <img src={currency.icon} alt={currency.label} />
+                    <img loading="lazy" src={currency.icon} alt={currency.label} />
                     <span>{currency.label}</span>
                   </button>
                 )}

@@ -5,7 +5,8 @@ import Input from "./Input";
 import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
 import { useAppSelector } from "../../../store/hooks";
 import { selectGameSettings } from "../../../store/slices/gameSettingsSlice";
-const MAX_FALLBACK_VALUE = 1000;
+import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
+
 const AmountInput = ({
   onChange,
   disabled,
@@ -24,6 +25,12 @@ const AmountInput = ({
 
   // Read wallet details from Redux to get balance for current currency
   const walletDetails = useAppSelector((state) => state.wallet.walletDetails);
+
+  // Fetch game config for max bet limits
+  const { data: gameConfigResponse } = useGetGameConfigForUserQuery(
+    { gameType },
+    { skip: !gameType }
+  );
 
   const isCurrencyControlled = typeof controlledCurrency === "string" && controlledCurrency.length > 0;
   const [internalCurrency, setInternalCurrency] = useState(controlledCurrency || "BTC");
@@ -46,10 +53,32 @@ const AmountInput = ({
     [controlledCurrency, internalCurrency, isCurrencyControlled]
   );
 
+  // Get max bet limit from game config for the selected currency
+  const maxBetLimit = useMemo(() => {
+    if (gameConfigResponse?.data?.amountLimit && currentCurrency) {
+      const currencyLimit = gameConfigResponse.data.amountLimit.find(
+        (limit) => limit.currency === currentCurrency
+      );
+      if (currencyLimit) {
+        return currencyLimit.maxBetAmount;
+      }
+    }
+    return maxValue > 0 ? maxValue : Infinity;
+  }, [gameConfigResponse, currentCurrency, maxValue]);
+
   const handleInputChange = (val) => {
     const newValue = formatInputValue(val);
+    const numValue = Number(newValue);
+
+    // Clamp to max bet limit if exceeded
+    if (maxBetLimit > 0 && numValue > maxBetLimit) {
+      setInputValue(formatInputValue(maxBetLimit));
+      onChange(maxBetLimit);
+      return;
+    }
+
     setInputValue(newValue);
-    onChange(Number(newValue));
+    onChange(numValue);
   };
 
   const handleCurrencyChange = (nextCurrency) => {
@@ -64,22 +93,18 @@ const AmountInput = ({
   const handleMaxClick = () => {
     if (disabled) return;
 
-    // Get current currency value (numeric ID)
-    const currencyId = isCurrencyControlled ? controlledCurrency : internalCurrency;
-
     // Get balance for this currency from wallet details
-    const currencyBalance = walletDetails[currencyId]?.totalBalance || 0;
+    const currencyBalance = walletDetails[currentCurrency]?.totalBalance || 0;
 
-    // Use the minimum of: user's balance, provided maxValue, or fallback
-    let valueToSet = 0;
-
-    if (maxValue > 0) {
-      // If maxValue is provided, use minimum of maxValue and balance
-      valueToSet = Math.min(maxValue, currencyBalance);
-    } else {
-      // If no maxValue, just use balance (or fallback if no balance)
-      valueToSet = currencyBalance 
+    // If balance is 0, return 0
+    if (currencyBalance <= 0) {
+      onChange(0);
+      return;
     }
+
+    // Use the memoized maxBetLimit (already computed above)
+    // If max bet limit > balance, return balance; otherwise return max bet limit
+    const valueToSet = Math.min(maxBetLimit, currencyBalance);
 
     onChange(valueToSet);
   };
@@ -132,7 +157,11 @@ const AmountInput = ({
                 <button
                   type="button"
                   disabled={disabled}
-                  onClick={() => onChange(value * 2)}
+                  onClick={() => {
+                    const doubledValue = value * 2;
+                    // Clamp to max bet limit
+                    onChange(maxBetLimit > 0 && doubledValue > maxBetLimit ? maxBetLimit : doubledValue);
+                  }}
                   className={`px-2 text-text_1 focus:outline-none ${disabled ? "cursor-not-allowed" : "hover:bg-input_hover active:scale-90"
                     }`}
                 >
@@ -148,3 +177,4 @@ const AmountInput = ({
 };
 
 export default AmountInput;
+

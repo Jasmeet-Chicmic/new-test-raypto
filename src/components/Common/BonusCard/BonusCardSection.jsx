@@ -1,8 +1,8 @@
 import React from "react";
 import { ReactComponent as BONUS } from "../../../assets/images/Frame (27).svg?react";
-import BOUNUS1 from "../../../assets/images/IMAGE (29).png";
-import BOUNUS2 from "../../../assets/images/IMAGE (30).png";
-import BOUNUS3 from "../../../assets/images/IMAGE (31).png";
+import BOUNUS1 from "../../../assets/images/IMAGE (29).webp";
+import BOUNUS2 from "../../../assets/images/IMAGE (30).webp";
+import BOUNUS3 from "../../../assets/images/IMAGE (31).webp";
 import useSlider from "../../../hooks/useSlider";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import Slider from "../Slider/Slider";

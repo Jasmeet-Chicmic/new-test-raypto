@@ -44,6 +44,7 @@ import { TOAST_CONFIG } from "../../../constants/constants";
 import GameStatsAccordion from "../../Common/GameStatsAccordion";
 import { useAppSelector } from "../../../store/hooks";
 import GameLayout from "../../Common/GameLayout";
+import MaxWinDisplay from "../../Common/MaxWinDisplay/MaxWinDisplay";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -1229,7 +1230,7 @@ const MinesGame = () => {
             } rounded-full`}
         >
           <div className="mine-bomb">
-            <img src={IMAGES.MineBomb}></img>
+            <img loading="lazy" src={IMAGES.MineBomb}></img>
           </div>
           <div className="px-4 w-[10px] font-semibold text-[15px] leading-[18px] flex items-center text-white">{mineCount}</div>
           <div className="range-slider w-full">
@@ -1245,7 +1246,7 @@ const MinesGame = () => {
           </div>
           <div className="px-4 font-semibold text-[15px] leading-[18px] flex items-center text-white">24</div>
 
-          {/* <img src={IMAGES.MineDiamond}></img> */}
+          {/* <img loading="lazy" src={IMAGES.MineDiamond}></img> */}
 
         </div>
       </div>
@@ -1302,8 +1303,8 @@ const MinesGame = () => {
   const renderActionButton = () => {
     const disabledAction = isAuto
       ? status === GAME_STATUS.LIVE
-        ? false
-        : betAmount <= 0 || loading || autoAreas.length === 0
+        ? isRevealingAll // Stop Autobet should always be enabled
+        : betAmount <= 0 || loading || autoAreas.length === 0 || isRevealingAll // Start Autobet disabled during reveal animation
       : betAmount <= 0 || (status !== GAME_STATUS.LIVE && loading) || isRevealingAll || (status === GAME_STATUS.LIVE && mineAreas.length === 0);
 
     const label =
@@ -1460,7 +1461,7 @@ const MinesGame = () => {
         {renderActionButton()}
         {renderRandomPickBtn()}
         <div className="mine-button-bx w-full">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+          <MaxWinDisplay currency={currency} gameType={GAME_TYPES.MINES} />
         </div>
       </div>
     );
@@ -1489,7 +1490,7 @@ const MinesGame = () => {
         </div>
         {renderActionButton()}
         <div className="mine-button-bx w-full mt-0">
-          <p className="font-semibold">Max Win: <span className="text-[#7AC753]">$1,000,000</span></p>
+          <MaxWinDisplay currency={currency} gameType={GAME_TYPES.MINES} />
         </div>
       </div>
     );

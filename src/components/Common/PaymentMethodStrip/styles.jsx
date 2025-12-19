@@ -51,7 +51,7 @@ export const PaymentIcons = styled.div`
 export const IconWrapper = styled.div`
   // width: clamp(48px, 7vw, 64px);
   // height: clamp(48px, 7vw, 64px);
-  // border-radius: 50%;
+  // border-radius: var(--r-50);
   // background: rgba(124, 201, 111, 0.14);
   // border: 1px solid rgba(124, 201, 111, 0.35);
   // display: flex;

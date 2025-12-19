@@ -15,7 +15,7 @@ const StyledGameBetPanel = styled.div`
       flex: 1;
       padding: 10px 16px;
       border: none;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;

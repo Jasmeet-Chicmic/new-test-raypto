@@ -8,7 +8,7 @@ const DiceDescription = () => {
         <Container className="games-description !p-8">
             <div className="header-section">
                 <div className="game-image">
-                    <img src={IMAGES.DiceCover || "https://via.placeholder.com/200x260?text=Dice"} alt="Dice" />
+                    <img loading="lazy" src={IMAGES.DiceCover || "https://via.placeholder.com/200x260?text=Dice"} height={256} width={140} alt="Dice" />
                 </div>
                 <div className="header-content">
                     <div className="tags">

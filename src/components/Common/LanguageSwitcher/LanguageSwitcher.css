@@ -1,0 +1,164 @@
+/* Language Switcher Styles */
+.language-switcher {
+  position: relative;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.language-switcher-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #97b588;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.language-switcher-toggle:hover {
+  background: rgba(122, 199, 83, 0.1);
+  color: #7ac753;
+}
+
+.language-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.language-label {
+  flex: 1;
+}
+
+.language-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.language-arrow.open {
+  transform: rotate(180deg);
+}
+
+.language-dropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background: #1a2e12;
+  border: 1px solid #355421;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 4px;
+  z-index: 100;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #97b588;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.language-option:hover {
+  background: rgba(122, 199, 83, 0.15);
+  color: #7ac753;
+}
+
+.language-option.active {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  color: #ffffff;
+}
+
+.language-native {
+  font-weight: 500;
+}
+
+.language-english {
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.language-option.active .language-english {
+  opacity: 0.9;
+}
+
+/* Popover variant for closed sidebar */
+.language-switcher-popover {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+}
+
+.language-switcher-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-switcher-icon-btn:hover {
+  background: rgba(122, 199, 83, 0.15);
+}
+
+.language-switcher-icon-btn img {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.language-switcher-icon-btn:hover img {
+  opacity: 1;
+}
+
+.language-popover {
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  margin-left: 8px;
+  min-width: 180px;
+  background: #1a2e12;
+  border: 1px solid #355421;
+  border-radius: 8px;
+  padding: 8px;
+  z-index: 1000;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.language-popover-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7ac753;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #355421;
+  margin-bottom: 8px;
+}

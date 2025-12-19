@@ -7,7 +7,7 @@ import StepsSection from "../../Common/StepSection/StepsSection";
 import HeaderCollection from "../../Common/SupportedCollection/HeaderCollection";
 import SupportedCollectionTable from "../../Common/SupportedCollection/SupportedCollectionTable";
 import { StyledPageContainer } from "../Casino/styles";
-import NFT_Banner from "./../../../assets/images/nft-banner.png";
+import NFT_Banner from "./../../../assets/images/nft-banner.webp";
 
 const options = [
   {

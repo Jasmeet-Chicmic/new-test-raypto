@@ -32,7 +32,7 @@ const StyledComponent = styled.div`
 }
 
 &::-webkit-scrollbar-thumb {
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: rgba(203, 215, 255, 0.08);
 }
 
@@ -52,9 +52,9 @@ const WModel1 = () => {
                 {/* title */}
                 <div style={{ color: "#FFF", fontSize: "22px", textTransform: "uppercase", margin: "-10px 3.1pc" }}>
 
-                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
+                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img loading="lazy" onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
 
-                        <img src={BTC} alt="btc" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
+                        <img loading="lazy" src={BTC} alt="btc" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
 
                         <span style={{ margin: "0 6px", width: "225px" }}>Withdraw Bitcoin</span>
                         <p style={{ width: "422px", color: "#FFB018", textTransform: "none", fontSize: "14px", marginLeft: "10px", fontStyle: "normal", fontWeight: "400", }}>View Transactions</p>
@@ -94,7 +94,7 @@ const WModel1 = () => {
                             <div style={{ display: "flex", }}>
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between" }}>
-                                        <img src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
+                                        <img loading="lazy" src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "3.7pc", outline: "none" }} />
 
                                     </div>
@@ -107,7 +107,7 @@ const WModel1 = () => {
 
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between", alignItems: "center" }}>
-                                        <img src={BTC} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
+                                        <img loading="lazy" src={BTC} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "2.7pc", outline: "none", marginLeft: '10px' }} />
                                         <div style={{ display: "inline-flex", padding: "18px 30px", margin: "-5px 2pc", height: "55px", borderRadius: "8px", background: "#86F454", boxShadow: "0px 0px 10px 0px rgba(118, 255, 25, 0.40)", textAlign: "center", textTransform: "uppercase" }}>
 
@@ -171,9 +171,9 @@ const WModel1 = () => {
                 {/* title */}
                 <div style={{ color: "#FFF", fontSize: "22px", textTransform: "uppercase", margin: "-10px 3.1pc" }}>
 
-                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
+                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img loading="lazy" onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
 
-                        <img src={ETH} alt="eth" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
+                        <img loading="lazy" src={ETH} alt="eth" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
 
                         <span style={{ margin: "0 6px", width: "285px" }}>Withdraw ETHereum</span>
                         <p style={{ width: "422px", color: "#FFB018", textTransform: "none", fontSize: "14px", marginLeft: "10px", fontStyle: "normal", fontWeight: "400", }}>View Transactions</p>
@@ -213,7 +213,7 @@ const WModel1 = () => {
                             <div style={{ display: "flex", }}>
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between" }}>
-                                        <img src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
+                                        <img loading="lazy" src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "3.7pc", outline: "none" }} />
 
                                     </div>
@@ -226,7 +226,7 @@ const WModel1 = () => {
 
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between", alignItems: "center" }}>
-                                        <img src={ETH} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
+                                        <img loading="lazy" src={ETH} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "2.7pc", outline: "none", marginLeft: '10px' }} />
                                         <div style={{ display: "inline-flex", padding: "18px 30px", margin: "-5px 2pc", height: "55px", borderRadius: "8px", background: "#86F454", boxShadow: "0px 0px 10px 0px rgba(118, 255, 25, 0.40)", textAlign: "center", textTransform: "uppercase" }}>
 
@@ -296,9 +296,9 @@ const WModel1 = () => {
                 {/* title */}
                 <div style={{ color: "#FFF", fontSize: "22px", textTransform: "uppercase", margin: "-10px 3.1pc" }}>
 
-                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
+                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img loading="lazy" onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: "pointer" }} />
 
-                        <img src={LTC} alt="ltc" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
+                        <img loading="lazy" src={LTC} alt="ltc" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
 
                         <span style={{ margin: "0 6px", width: "285px" }}>Withdraw Litecoin</span>
                         <p style={{ width: "422px", color: "#FFB018", textTransform: "none", fontSize: "14px", marginLeft: "10px", fontStyle: "normal", fontWeight: "400", }}>View Transactions</p>
@@ -338,7 +338,7 @@ const WModel1 = () => {
                             <div style={{ display: "flex", }}>
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between" }}>
-                                        <img src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
+                                        <img loading="lazy" src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "3.7pc", outline: "none" }} />
 
                                     </div>
@@ -351,7 +351,7 @@ const WModel1 = () => {
 
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between", alignItems: "center" }}>
-                                        <img src={LTC} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
+                                        <img loading="lazy" src={LTC} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "2.7pc", outline: "none", marginLeft: '10px' }} />
                                         <div style={{ display: "inline-flex", padding: "18px 30px", margin: "-5px 2pc", height: "55px", borderRadius: "8px", background: "#86F454", boxShadow: "0px 0px 10px 0px rgba(118, 255, 25, 0.40)", textAlign: "center", textTransform: "uppercase" }}>
 
@@ -407,9 +407,9 @@ const WModel1 = () => {
                 {/* title */}
                 <div style={{ color: "#FFF", fontSize: "22px", textTransform: "uppercase", margin: "-10px 3.1pc" }}>
 
-                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: 'pointer' }} />
+                    <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}><img loading="lazy" onClick={() => setisCoin("")} src={ARROW} alt="arrow" style={{ width: "9px", height: "16px", marginTop: "3px", cursor: 'pointer' }} />
 
-                        <img src={SOL} alt="sol" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
+                        <img loading="lazy" src={SOL} alt="sol" style={{ width: "32px", height: "32px", marginLeft: "25px" }} />
 
                         <span style={{ margin: "0 6px", width: "285px" }}>Withdraw Solana</span>
                         <p style={{ width: "422px", color: "#FFB018", textTransform: "none", fontSize: "14px", marginLeft: "-55px", fontStyle: "normal", fontWeight: "400", }}>View Transactions</p>
@@ -449,7 +449,7 @@ const WModel1 = () => {
                             <div style={{ display: "flex", }}>
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between" }}>
-                                        <img src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
+                                        <img loading="lazy" src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "3.7pc", outline: "none" }} />
 
                                     </div>
@@ -462,7 +462,7 @@ const WModel1 = () => {
 
                                 <div style={{ display: "flex", width: "230px", color: "#fff", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", margin: "20px 20px", borderRadius: "6px", background: "rgba(15, 17, 26, 0.55)", }}>
                                     <div style={{ display: "flex", width: "280px", justifyContent: "space-between", alignItems: "center" }}>
-                                        <img src={SOL} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
+                                        <img loading="lazy" src={SOL} alt="coin" style={{ marginLeft: "10px", height: "20px" }} />
                                         <input type="text" style={{ background: "transparent", width: "15pc", height: "2.7pc", outline: "none", marginLeft: '10px' }} />
                                         <div style={{ display: "inline-flex", padding: "18px 30px", margin: "-5px 2pc", height: "55px", borderRadius: "8px", background: "#86F454", boxShadow: "0px 0px 10px 0px rgba(118, 255, 25, 0.40)", textAlign: "center", textTransform: "uppercase" }}>
 
@@ -532,26 +532,26 @@ const WModel1 = () => {
 
                     <div onClick={() => setisCoin("bitCoin")} style={{ display: "inline-flex", padding: "45px 0px", margin: "20px 35px", flexDirection: "column", alignItems: "center", gap: "26 px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)", cursor: "pointer" }}>
 
-                        <img src={BTC} alt="btc" style={{ marginTop: "-20px" }} />
+                        <img loading="lazy" src={BTC} alt="btc" style={{ marginTop: "-20px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0px 35px", marginTop: "24px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Bitcoin (BTC)</p>
                     </div>
 
                     <div onClick={() => setisCoin("ethereum")} style={{ display: "inline-flex", padding: "45px 0px", margin: "20px -22px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)", cursor: "pointer" }}>
 
-                        <img src={ETH} alt="eth" style={{ marginTop: "-20px" }} />
+                        <img loading="lazy" src={ETH} alt="eth" style={{ marginTop: "-20px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Ethereum (ETH)</p>
                     </div>
 
                     <div onClick={() => setisCoin("latecoin")} style={{ display: "inline-flex", padding: "45px 0px", margin: "20px 35px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)", cursor: "pointer" }}>
 
-                        <img src={LTC} alt="ltc" style={{ marginTop: "-20px" }} />
+                        <img loading="lazy" src={LTC} alt="ltc" style={{ marginTop: "-20px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Litecoin (LTC)</p>
                     </div>
 
 
                     <div onClick={() => setisCoin("solana")} style={{ display: "inline-flex", padding: "45px 0px", margin: "20px -22px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)", cursor: "pointer" }}>
 
-                        <img src={SOL} alt="sol" style={{ marginTop: "-20px" }} />
+                        <img loading="lazy" src={SOL} alt="sol" style={{ marginTop: "-20px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Solana (SOL)</p>
                     </div>
                 </div>
@@ -565,20 +565,20 @@ const WModel1 = () => {
 
                     <div style={{ display: "inline-flex", margin: "30px 35px", flexDirection: "column", alignItems: "center", gap: "26 px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)" }}>
 
-                        <img src={RLB} alt="rlb" style={{ marginTop: "25px" }} />
+                        <img loading="lazy" src={RLB} alt="rlb" style={{ marginTop: "25px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "108px", margin: "35px 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>Raypto Coin (RLB)</p>
                     </div>
 
                     <div style={{ display: "inline-flex", margin: "30px -22px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)" }}>
 
-                        <img src={ERC} alt="erc" style={{ marginTop: "15px" }} />
+                        <img loading="lazy" src={ERC} alt="erc" style={{ marginTop: "15px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>ERC-20 </p>
                         <span style={{ color: "#B1B6C6", textAlign: "center", marginTop: "-24px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>(UsDx, APE, and more)</span>
                     </div>
 
                     <div style={{ display: "inline-flex", margin: "30px 35px", flexDirection: "column", alignItems: "center", gap: "26px", borderRadius: "8px", background: "rgba(203, 215, 255, 0.03)" }}>
 
-                        <img src={NFT} alt="nft" style={{ marginTop: "15px", width: "68px", height: "68px" }} />
+                        <img loading="lazy" src={NFT} alt="nft" style={{ marginTop: "15px", width: "68px", height: "68px" }} />
                         <p style={{ color: "#B1B6C6", textAlign: "center", width: "106px", margin: "0 35px", fontSize: "14px", fontStyle: "normal", fontWeight: "400", lineHeight: "16.8px" }}>NFT</p>
                     </div>
 

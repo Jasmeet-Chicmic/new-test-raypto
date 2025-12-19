@@ -7,7 +7,7 @@ const Collection = () => {
   return (
     <StyleCollection>
       <a href="/nft/eth:0x1de7abda2d73a01aa8dca505bdcb773841211daf">
-        <img
+        <img loading="lazy"
           src="https://i.seadn.io/gae/57kEC5ISf2rx0C289XRZai0sIbsyKELEskI4tRWkEh8ZcTDZZaVfo8lcybI3jmKCaalzGV3PF6z2V7Fooam99Ef2HYQs-3Grt56srw?w=500&amp;auto=format"
           className="banner-img"
           alt=""
@@ -15,7 +15,7 @@ const Collection = () => {
       </a>
       <div className="collection-title">
         <a href="/nft/eth:0x1de7abda2d73a01aa8dca505bdcb773841211daf">
-          <img
+          <img loading="lazy"
             src="https://i.seadn.io/gae/vY0sat6irhxODPlVqkFbKpwwfvTttLmwa4jj8WfNyLK8s0R7aY_3IgXd38Zb54GA1yKxEXZ0bufRBllQAy_y0mzelIk27A6RaOx22A?w=500&amp;auto=format"
             className="nft-img"
             alt=""

@@ -36,7 +36,7 @@ const NavigationHeader = ({ isNftPage }) => {
                   {button.icon}
                 </div>
               )} */}
-              {button.icon && (<img src={button.icon} alt={button.label} />)}
+              {button.icon && (<img loading="lazy" width={17} height={17} src={button.icon} alt={button.label} />)}
               {button.label}
             </StyledNavHeaderBtn>
           </Link>

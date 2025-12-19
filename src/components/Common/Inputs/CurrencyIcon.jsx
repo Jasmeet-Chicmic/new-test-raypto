@@ -2,7 +2,7 @@ import React from "react";
 
 const CurrencyIcon = (props) => {
   if (props.src) {
-    return <img src={props.src} alt="currency" {...props} />;
+    return <img loading="lazy" src={props.src} alt="currency" {...props} />;
   }
 
   return (

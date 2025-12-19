@@ -29,7 +29,7 @@ const DModel5 = () => {
           <p
             style={{ display: "flex", alignItems: "center", margin: "10px 0" }}
           >
-            <img
+            <img loading="lazy"
               src={ARROW}
               alt="arrow"
               style={{ width: "9px", height: "16px", marginTop: "3px" }}
@@ -91,7 +91,7 @@ const DModel5 = () => {
                   margin: "40px 12.5pc",
                 }}
               >
-                <img src={METAMASK} alt="METAMASK" />
+                <img loading="lazy" src={METAMASK} alt="METAMASK" />
 
                 <div>
                   <p

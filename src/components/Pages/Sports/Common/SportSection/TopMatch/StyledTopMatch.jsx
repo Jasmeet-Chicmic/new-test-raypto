@@ -151,7 +151,7 @@ export const StyledInput = styled.input`
   text-align: end;
   gap: 10px;
 
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   border: 1px solid #171924;
   background: #171924;
 `;
@@ -224,7 +224,7 @@ export const StyledRoundButton = styled.button`
   align-items: center;
   justify-content: center;
 
-  border-radius: 50%;
+  border-radius: var(--r-50);
   background: #2b2e3b;
 
   &:hover {

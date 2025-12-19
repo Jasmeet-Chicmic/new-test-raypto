@@ -142,7 +142,7 @@ export const StyledSwitchBets = styled.div`
     position: absolute;
     transition: transform 0.3s;
     align-items: center;
-    border-radius: 50%;
+    border-radius: var(--r-50);
     justify-content: center;
     top: 1px;
     left: 1px;

@@ -59,7 +59,7 @@ export const StyledChatBoxContainer = styled.div`
     img {
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: var(--r-50);
       object-fit: cover;
       background: #000;
     }
@@ -73,7 +73,7 @@ export const StyledChatBoxContainer = styled.div`
     height: 30px;
     min-height: 30px;
     padding: 0px 10px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     color: rgb(103, 109, 124);
     text-transform: uppercase;
     transition: all 0.1s ease 0s;
@@ -129,7 +129,7 @@ export const StyledChatBoxContainer = styled.div`
     }
     &::-webkit-scrollbar-thumb {
       background-color: rgba(203, 215, 255, 0.1);
-      border-radius: 6px;
+      border-radius: var(--r-sm);
     }
   }
 
@@ -189,7 +189,7 @@ export const ChatContainer = styled.div`
   align-items: center;
   gap: 6px;
   background: rgba(203, 215, 255, 0.03);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 
   // img {
   //   height: 12px;
@@ -276,7 +276,7 @@ export const MessageInput = styled.div`
   min-height: 40px;
   width: 100%;
   padding: 6px 45px 6px 15px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   border: 1px solid #4AAF2780;
   background: rgba(15, 17, 26, 0.55);
   transition: background 0.1s ease 0s;
@@ -358,7 +358,7 @@ export const StyledIconSection = styled.div`
     // bottom: 40px;
     // z-index: 20;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border-radius: 12px;
+    border-radius: var(--r-md);
     overflow: hidden;
   }
 
@@ -393,12 +393,12 @@ export const StyledIconSection = styled.div`
       font-weight: 600;
       font-style: normal;
       font-size: 12px;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       cursor: pointer;
       filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
 
       &:hover {
-        background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+        background: var(--grad-green);
         box-shadow: 0px 0px 4.86207px rgba(132, 23, 201, 0.25), inset 0px 1.62069px 3.24138px #C9FFB1, inset 0px -1.62069px 0px #48AE25;
       }
 
@@ -439,7 +439,7 @@ export const StyledCardMessage = styled.div`
   position: relative;
   padding: 8px;
   background: rgba(203, 215, 255, 0.03);
-  // border-radius: 6px;
+  // border-radius: var(--r-sm);
   margin-bottom: 8px;
 
   .container-name {
@@ -487,25 +487,14 @@ export const StyledCardMessage = styled.div`
     color: #93949D;
     white-space: normal;
     overflow-wrap: break-word;
-    // word-break: break-all;
     text-transform: none;
     margin-bottom:8px;
     word-break: break-all;
-    // display: flex;
     gap: 2px;
-    // flex-wrap: wrap;
-    word-break: break-all;
-    // white-space: nowrap;
-    // white-space: normal;
-    // max-width: 123px;
     img {
-        width: 16px;
-        height: 16px;
-        display:inline;
-        // display: flex;
-        // align-items: center;
-        // justify-content: center;
-        // flex-wrap: wrap;
+      width: 16px;
+      height: 16px;
+      display:inline;
     }
     .user-reference{
       color: #7AC753;
@@ -527,6 +516,15 @@ export const StyledRulesModalOverlay = styled.div`
   backdrop-filter: blur(12.5px);
   padding: 0;
   z-index: 50;
+
+  @media (max-width: 768px) {
+    max-width: 330px;
+    bottom: 30px;
+    left: 0;
+    right: auto;
+    margin: auto;
+    transform: translate(-110px, 0px);
+  }
 
   .rules-modal {
     // width: 500px;

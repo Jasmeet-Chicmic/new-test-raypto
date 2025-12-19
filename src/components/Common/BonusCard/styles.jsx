@@ -24,7 +24,7 @@ export const StyledCard = styled.div`
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     cursor: pointer;
     user-select: none;
   }

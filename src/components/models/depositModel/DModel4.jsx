@@ -3,8 +3,8 @@ import React from "react";
 import ERROR from "../../../assets/images/Frame (62).svg";
 import TRANSACTION from "../../../assets/images/Frame 184.svg";
 import BTC from "../../../assets/images/IMAGE (1).svg";
-import ETH from "../../../assets/images/IMAGE (22).png";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
+import ETH from "../../../assets/images/IMAGE (22).webp";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import CLOSE from "../../../assets/modelImages/Frame (3).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
@@ -147,7 +147,7 @@ function DModel4() {
               marginLeft: "16pc",
             }}
           >
-            <img src={CLOSE} alt="close" />
+            <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
           </div>
         </div>
 
@@ -164,13 +164,13 @@ function DModel4() {
           <p
             style={{ display: "flex", alignItems: "center", margin: "10px 0" }}
           >
-            <img
+            <img loading="lazy"
               src={ARROW}
               alt="arrow"
               style={{ width: "9px", height: "16px", marginTop: "3px" }}
             />
 
-            <img
+            <img loading="lazy"
               src={ETH}
               alt="eth"
               style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -224,7 +224,7 @@ function DModel4() {
 
           <div style={{ display: "flex", margin: "0 20px", gap: "10px" }}>
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -243,7 +243,7 @@ function DModel4() {
 
           <div style={{ display: "flex", margin: "35px 20px", gap: "10px" }}>
             <div>
-              <img src={ERROR} alt="error" />
+              <img loading="lazy" src={ERROR} alt="error" />
             </div>
             <p
               style={{
@@ -262,7 +262,7 @@ function DModel4() {
           </div>
 
           <div>
-            <img
+            <img loading="lazy"
               src={QRCODE}
               alt="qrcode"
               style={{
@@ -399,7 +399,7 @@ function DModel4() {
             >
               <div style={{ display: "flex", margin: "140px 0" }}>
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={COIN}
                     alt="coin"
                     style={{
@@ -434,7 +434,7 @@ function DModel4() {
                 </div>
 
                 <div style={{ display: "flex" }}>
-                  <img
+                  <img loading="lazy"
                     src={BTC}
                     alt="btc"
                     style={{
@@ -535,7 +535,7 @@ function DModel4() {
                     <div
                       style={{ display: "inline-flex", alignItems: "center" }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={TRANSACTION}
                         alt="transaction"
                         style={{ marginLeft: "100px" }}

@@ -1,0 +1,89 @@
+{
+  "sidebar": {
+    "casino": "Casino",
+    "sports": "Sports",
+    "promotions": "Promotions",
+    "blog": "Blog",
+    "responsibleGambling": "Responsible Gambling",
+    "vipClub": "VIP Club",
+    "language": "Language",
+    "english": "English",
+    "french": "French",
+    "favourites": "Favourites",
+    "recent": "Recent",
+    "challenges": "Challenges",
+    "myBets": "My Bets",
+    "gameCategory": "Game category",
+    "slots": "Slots",
+    "table": "Table",
+    "live": "Live",
+    "lottery": "Lottery",
+    "nftTokenized": "NFT & Tokenized",
+    "crashInstantWin": "Crash & Instant Win",
+    "predictiveMarkets": "Predictive Markets",
+    "sponsorships": "Sponsorships",
+    "forum": "Forum",
+    "liveSupport": "Live Support"
+  },
+  "common": {
+    "login": "Login",
+    "logout": "Log out",
+    "register": "Register",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "balance": "Balance",
+    "wallet": "Wallet",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "games": {
+    "mines": "Mines",
+    "dice": "Dice",
+    "keno": "Keno",
+    "limbo": "Limbo",
+    "tower": "Tower",
+    "slots": "Slots",
+    "liveCasino": "Live Casino",
+    "gameShows": "Game Shows"
+  },
+  "responsibleGambling": {
+    "title": "Responsible Gambling",
+    "missionStatement": "Mission Statement",
+    "tipsTitle": "6 Tips For Effective Management Of Your Gambling Activities",
+    "houseAdvantage": "House Advantage/House Edge",
+    "randomness": "Randomness",
+    "independentOutcomes": "Independent Outcomes"
+  },
+  "home": {
+    "liveWins": "Live wins",
+    "recentlyPlayed": "Recently Played",
+    "favouriteGames": "Favourites Games",
+    "registerAccount": "Register Account",
+    "makeDeposit": "Make a Deposit and Play",
+    "receiveRewards": "Receive Rewards",
+    "viewAll": "View All",
+    "nftLootboxes": "NFT Lootboxes",
+    "playing": "playing",
+    "depositWith": "Deposit with",
+    "preferredPaymentMethod": "Your preferred payment method"
+  },
+  "table": {
+    "game": "Game",
+    "user": "User",
+    "betAmount": "Bet Amount",
+    "multiplier": "Multiplier",
+    "payout": "Payout",
+    "noBetsFound": "No bets found",
+    "anonymous": "Anonymous",
+    "unknownGame": "Unknown Game"
+  },
+  "footer": {
+    "aboutUs": "ABOUT US",
+    "privacyPolicy": "PRIVACY POLICY",
+    "responsibleGaming": "RESPONSIBLE GAMING",
+    "termsConditions": "TERMS & CONDITIONS",
+    "disclaimer": "This site and the brand Raypto is operated by Raypto Entertainment Ltd. Raypto.com is committed to responsible gaming and employs industry-leading security measures to protect your data. We are licensed and regulated to provide a safe and fair gaming environment. For more information, please visit raypto.com.",
+    "gamblingWarning": "Gambling can be addictive,",
+    "playResponsibly": "please play responsibly."
+  }
+}

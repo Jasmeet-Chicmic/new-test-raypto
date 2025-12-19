@@ -44,19 +44,19 @@ const MobileNavBar = () => {
     <StyledMobileNavBar className="mobile-bottom-navbar">
       <div className="buttons-container">
         <button className={`menu-btn mobile-menubtn ${isSidebarOpen ? "active" : ""}`} onClick={handleSidebarToggle}>
-          <img src={IMAGES.hamburgerIcon} alt="treasure" />
+          <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" />
         </button>
         <SearchModal />
         {!isLoggedIn && <div className={`gamepad-btn`}>
           <Button className="" onClick={handleGamepadOpen}>
             {/* <MESSAGE_ICON /> */}
-            <img src={IMAGES.gamepadIcon} alt="" />
+            <img loading="lazy" src={IMAGES.gamepadIcon} alt="" />
           </Button>
         </div>}
         {isLoggedIn && <div className={`chatbox-btn ${isChatBoxOpen ? "active" : ""}`}>
           <Button className="" onClick={handleChatBoxOpen}>
             {/* <MESSAGE_ICON /> */}
-            <img src={IMAGES.ChatIcon} alt="" />
+            <img loading="lazy" src={IMAGES.ChatIcon} alt="" />
           </Button>
         </div>}
         {isLoggedIn && (

@@ -40,7 +40,7 @@ const MyPopover = ({
           <Link to={parentOption.sidebarUrl} className="link" onClick={onClick}>
             {parentOption.icon && (
               typeof parentOption.icon === "string" ? (
-                <img
+                <img loading="lazy"
                   src={parentOption.icon}
                   alt={`${parentOption.text} icon`}
                   className={
@@ -56,7 +56,7 @@ const MyPopover = ({
                 />
               )
             )}
-            {/* <img src={IMAGES.hamburgerIcon} alt="treasure" /> */}
+            {/* <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" /> */}
           </Link>
         ) : (
           <div className="link" onClick={onClick}>
@@ -93,7 +93,7 @@ const MyPopover = ({
                       {option.icon && (
                         <div class="icon">
                           {typeof option.icon === "string" ? (
-                            <img
+                            <img loading="lazy"
                               src={option.icon}
                               alt={`${option.text} icon`}
                               className={
@@ -125,9 +125,8 @@ const MyPopover = ({
             <div class="simple-popover">
               {parentOption ? parentOption.text : title}
               <div
-                class={`arrow ${
-                  position === "left" ? "arrow-left" : "arrow-right"
-                }`}
+                class={`arrow ${position === "left" ? "arrow-left" : "arrow-right"
+                  }`}
                 style={{ top: "6.60001px" }}
               ></div>
             </div>

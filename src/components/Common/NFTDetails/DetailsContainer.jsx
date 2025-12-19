@@ -32,7 +32,7 @@ const DetailsContainer = ({ nftDetails }) => {
     <div className="container-nft">
       <div className="nft-img">
         <div style={{ cursor: "pointer" }}>
-          <img src={nftImageSrc} alt="nft" />
+          <img loading="lazy" src={nftImageSrc} alt="nft" />
         </div>
       </div>
       <div className="container-info">

@@ -30,7 +30,7 @@ const ModalOverlay = styled.div`
 const ModalContent = styled.div`
   background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.25) -154.88%, rgba(129, 129, 129, 0.25) -10.36%, rgba(64, 150, 45, 0.25) 155.58%);
   border: 1px solid #355421;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   max-width: 800px;
   width: 100%;
   max-height: 90vh;
@@ -60,7 +60,7 @@ const CloseButton = styled.button`
   right: 16px;
   background: rgba(122, 199, 83, 0.2);
   border: 1px solid #7AC753;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   width: 36px;
   height: 36px;
   display: flex;
@@ -100,7 +100,7 @@ const DescriptionHeader = styled.div`
 const GameIcon = styled.div`
   width: 120px;
   height: 120px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   overflow: hidden;
   flex-shrink: 0;
 
@@ -127,7 +127,7 @@ const Tag = styled.span`
   font-size: 13px;
   color: #97B588;
   background: rgba(22, 21, 23, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-weight: 500;
 `;
 
@@ -148,56 +148,56 @@ const DescriptionText = styled.p`
 `;
 
 const PromotionModal = ({ promotion, onClose }) => {
-    if (!promotion) return null;
+  if (!promotion) return null;
 
-    // Map image string to actual image
-    const getImage = (imageKey) => {
-        const imageMap = {
-            MINES_COVER: IMAGES_ALIAS.MinesCover,
-            DICE_COVER: IMAGES_ALIAS.DiceCover,
-            KENO_COVER: IMAGES_ALIAS.KenoCover,
-            LIMBO_COVER: IMAGES_ALIAS.LimboCover,
-            WHEEL_COVER: IMAGES_ALIAS.WheelCover,
-            COIN_FLIP_COVER: IMAGES_ALIAS.CoinFlipCover,
-        };
-        return imageMap[imageKey] || IMAGES_ALIAS.MinesCover;
+  // Map image string to actual image
+  const getImage = (imageKey) => {
+    const imageMap = {
+      MINES_COVER: IMAGES_ALIAS.MinesCover,
+      DICE_COVER: IMAGES_ALIAS.DiceCover,
+      KENO_COVER: IMAGES_ALIAS.KenoCover,
+      LIMBO_COVER: IMAGES_ALIAS.LimboCover,
+      WHEEL_COVER: IMAGES_ALIAS.WheelCover,
+      COIN_FLIP_COVER: IMAGES_ALIAS.CoinFlipCover,
     };
+    return imageMap[imageKey] || IMAGES_ALIAS.MinesCover;
+  };
 
-    const handleOverlayClick = (e) => {
-        if (e.target === e.currentTarget) {
-            onClose();
-        }
-    };
+  const handleOverlayClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
 
-    return (
-        <ModalOverlay onClick={handleOverlayClick}>
-            <ModalContent>
-                <CloseButton onClick={onClose}>
-                    <X size={20} />
-                </CloseButton>
-                <DescriptionContainer>
-                    <DescriptionHeader>
-                        <GameIcon>
-                            <img src={getImage(promotion.image)} alt={promotion.title} />
-                        </GameIcon>
-                        <GameInfo>
-                            <GameTags>
-                                {promotion.description.tags?.map((tag, index) => (
-                                    <Tag key={index}>{tag}</Tag>
-                                ))}
-                            </GameTags>
-                            {promotion.description.title && (
-                                <Title>{promotion.description.title}</Title>
-                            )}
-                            {promotion.description.paragraphs?.map((paragraph, index) => (
-                                <DescriptionText key={index}>{paragraph}</DescriptionText>
-                            ))}
-                        </GameInfo>
-                    </DescriptionHeader>
-                </DescriptionContainer>
-            </ModalContent>
-        </ModalOverlay>
-    );
+  return (
+    <ModalOverlay onClick={handleOverlayClick}>
+      <ModalContent>
+        <CloseButton onClick={onClose}>
+          <X size={20} />
+        </CloseButton>
+        <DescriptionContainer>
+          <DescriptionHeader>
+            <GameIcon>
+              <img loading="lazy" src={getImage(promotion.image)} alt={promotion.title} />
+            </GameIcon>
+            <GameInfo>
+              <GameTags>
+                {promotion.description.tags?.map((tag, index) => (
+                  <Tag key={index}>{tag}</Tag>
+                ))}
+              </GameTags>
+              {promotion.description.title && (
+                <Title>{promotion.description.title}</Title>
+              )}
+              {promotion.description.paragraphs?.map((paragraph, index) => (
+                <DescriptionText key={index}>{paragraph}</DescriptionText>
+              ))}
+            </GameInfo>
+          </DescriptionHeader>
+        </DescriptionContainer>
+      </ModalContent>
+    </ModalOverlay>
+  );
 };
 
 export default PromotionModal;

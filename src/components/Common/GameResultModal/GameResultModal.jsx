@@ -1,5 +1,5 @@
 import React from "react";
-import { formatCompactNumber } from "../../../utils/formatters";
+import { formatCurrency } from "../../../utils/formatters";
 import IMAGES from "../../../assets/images";
 import { CURRENCY_INFO } from "../../../constants/constants";
 
@@ -9,13 +9,13 @@ const GameResultModal = ({ visible, data }) => {
 
     const multiplier = data?.multiplier || data?.odds || 0;
     const profit = data?.profit || data?.amount || 0;
-    const formattedProfit = formatCompactNumber(profit, 2);
+    const formattedProfit = formatCurrency(profit);
 
     // Get currency icon from currency value (if provided), otherwise use passed icon
     let currencyIcon = data?.icon;
     if (data?.currency && CURRENCY_INFO[data.currency]) {
         const iconKey = CURRENCY_INFO[data.currency].iconKey;
-        currencyIcon = <img src={IMAGES[iconKey]} alt="" className="h-5 w-5" />;
+        currencyIcon = <img loading="lazy" src={IMAGES[iconKey]} alt="" className="h-5 w-5" />;
     }
 
     return (

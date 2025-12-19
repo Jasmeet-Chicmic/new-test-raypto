@@ -14,6 +14,11 @@ import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/consta
 import { useAppSelector } from "../../../../store/hooks";
 import GameLayout from "../../../Common/GameLayout";
 import { towerFairnessContent } from "./fairnessContent";
+import useGameSound from "../../../../hooks/useGameSound";
+
+import clickSound from "../../../../assets/sounds/keno/click.wav";
+import dingSound from "../../../../assets/sounds/keno/ding.wav";
+import bellSound from "../../../../assets/sounds/keno/bell.wav";
 
 const STARTING_BALANCE = 1000;
 const DEFAULT_BET = 10;
@@ -90,6 +95,14 @@ const createId = () => {
 const Tower = () => {
     const { socket } = useSocket();
     const { isLoggedIn } = useAppSelector((state) => state.ui);
+
+    // Initialize game sounds
+    const { playSound } = useGameSound({
+        click: clickSound,
+        win: dingSound,
+        lose: bellSound,
+    });
+
     const [balance, setBalance] = useState(STARTING_BALANCE);
     const [betAmount, setBetAmount] = useState(DEFAULT_BET);
     const [difficulty, setDifficulty] = useState(DIFFICULTY.NORMAL);
@@ -283,6 +296,7 @@ const Tower = () => {
         const cellIndex = invertedRow * numCols + col;
 
 
+        playSound("click");
         socket.emit(
             SOCKET_EVENTS.DRAGON_TOWER_FLIP_CELL,
             { gameId: currentGameId, cellIndex },
@@ -310,6 +324,7 @@ const Tower = () => {
                     });
 
                     if (isSafe) {
+                        playSound("win");
                         // Safe tile - move to next row
                         if (row === 0) {
                             // Reached the top - wait for dragonTowerGameFinished for reward
@@ -322,6 +337,7 @@ const Tower = () => {
                             }, 300);
                         }
                     } else {
+                        playSound("lose");
                         // Hit skull - dragonTowerGameFinished will handle the full reveal
                         console.log("Hit skull - waiting for game finished event");
                     }
@@ -330,7 +346,7 @@ const Tower = () => {
                 }
             }
         );
-    }, [socket, currentGameId, gamePhase, currentRow, difficulty, activeTab]);
+    }, [socket, currentGameId, gamePhase, currentRow, difficulty, activeTab, playSound]);
 
     // Handle cashout
     const handleCashout = useCallback(() => {
@@ -515,6 +531,7 @@ const Tower = () => {
                     }
 
                     setGamePhase(GamePhase.RESULT);
+                    playSound(didWin ? "win" : "lose");
 
                     if (didWin && isAutoBetting) {
                         setResultVisible(true);
@@ -569,7 +586,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_AUTO_GAME_UPDATED, handleAutoGameUpdate);
         };
-    }, [socket, stopAutoBet, betAmount, isAutoBetting]);
+    }, [socket, stopAutoBet, betAmount, isAutoBetting, playSound]);
 
     // Listen for game finished event (manual mode)
     useEffect(() => {
@@ -617,6 +634,7 @@ const Tower = () => {
             const didWin = rewardAmount > 0;
 
             setTimeout(() => {
+                playSound(didWin ? "win" : "lose");
                 if (didWin) {
                     setBalance((prev) => prev + rewardAmount);
                     setGamePhase(GamePhase.RESULT);
@@ -636,7 +654,7 @@ const Tower = () => {
         return () => {
             socket.off(SOCKET_EVENTS.DRAGON_TOWER_GAME_FINISHED, handleGameFinished);
         };
-    }, [socket, currentGameId, difficulty, grid]);
+    }, [socket, currentGameId, difficulty, grid, playSound]);
 
 
     const resetGame = useCallback(() => {

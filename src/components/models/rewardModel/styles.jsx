@@ -12,7 +12,7 @@ export const StyledAccountDropdown = styled.div`
   border: 1px solid #355421;
   box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(30px);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   position: absolute;
   right: 0;
   ${({ $placement }) =>
@@ -32,7 +32,7 @@ export const StyledAccountDropdown = styled.div`
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     background: rgba(64, 124, 56, 0.52);
     color: #ffffff;
     font-size: 14px;
@@ -71,7 +71,7 @@ export const StyledAccountDropdown = styled.div`
     gap: 12px;
     width: 100%;
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: var(--r-md);
     background: transparent;
     color: #d9f5dc;
     font-size: 14px;
@@ -80,13 +80,13 @@ export const StyledAccountDropdown = styled.div`
 
     &:hover {
       background: rgba(64, 124, 56, 0.52);
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       color: #ffffff;
     }
   }
 
   .menu-option--highlight {
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 
   .menu-icon {

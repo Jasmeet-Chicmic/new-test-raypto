@@ -82,7 +82,7 @@ const StyledBetContent = styled.div`
   .bet-button {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+    background: var(--grad-green);
     border: none;
     border-radius: 8px;
     color: #0F111A;
@@ -233,12 +233,15 @@ const LimboBetPanel = ({
         <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
           <div className="flex justify-between mb-3">
             <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
-            <p className="text-[15px] font-semibold leading-[18px] text-[#7AC753]">${profitOnWin.toFixed(2)}</p>
+            <p className="flex text-[15px] font-semibold leading-[18px] text-[#7AC753]">
+
+              {currencyIconElement}{profitOnWin.toFixed(2)}
+            </p>
           </div>
 
           <div className="bet-custom-input">
             <div className="profit-display w-full bg-transparent border-none outline-none flex items-center gap-2">
-              <CoinIcon />
+              {currencyIconElement}
               <span className="profit-value !text-[#97B588]">
                 {profitOnWin.toFixed(2)}
               </span>
@@ -252,7 +255,7 @@ const LimboBetPanel = ({
           {GAME_STRINGS.BUTTONS.BET}
         </PrimaryButton>
       </div>
-      <MaxWinDisplay amount={maxWin} />
+      <MaxWinDisplay currency={currency} gameType={GAME_TYPES.LIMBO} />
     </StyledBetContent>
   );
 
@@ -287,7 +290,7 @@ const LimboBetPanel = ({
           {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
         </PrimaryButton>
       </div>
-      <MaxWinDisplay amount={maxWin} className="mt-3" />
+      <MaxWinDisplay currency={currency} gameType={GAME_TYPES.LIMBO} className="mt-3" />
     </StyledBetContent>
   );
 

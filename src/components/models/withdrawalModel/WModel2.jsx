@@ -18,13 +18,13 @@ const WModel2 = () => {
         }}
       >
         <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}>
-          <img
+          <img loading="lazy"
             src={ARROW}
             alt="arrow"
             style={{ width: "9px", height: "16px", marginTop: "3px" }}
           />
 
-          <img
+          <img loading="lazy"
             src={BTC}
             alt="btc"
             style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -136,7 +136,7 @@ const WModel2 = () => {
 
             <div style={{ display: "flex" }}>
               <div style={{ display: "flex", alignItems: "center" }}>
-                <img
+                <img loading="lazy"
                   src={COIN}
                   alt="coin"
                   style={{ position: "absolute", top: "28.2pc", left: "7.7pc" }}
@@ -160,7 +160,7 @@ const WModel2 = () => {
               </div>
 
               <div style={{ display: "flex" }}>
-                <img
+                <img loading="lazy"
                   src={BTC}
                   alt="btc"
                   style={{

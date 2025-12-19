@@ -125,7 +125,7 @@ const TowerBetPanel = ({
                         label="Bet Amount"
                         currency={currency}
                         onCurrencyChange={onCurrencyChange}
-                        gameType={GAME_TYPES.TOWER}
+                        gameType={GAME_TYPES.DRAGON_TOWER}
                     />
                 </div>
 
@@ -162,7 +162,7 @@ const TowerBetPanel = ({
                     </PrimaryButton>
                 </div>
 
-                <MaxWinDisplay amount={1000000} />
+                <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DRAGON_TOWER} />
             </StyledBetContent>
         </div>
     );
@@ -233,7 +233,7 @@ const TowerBetPanel = ({
                             label="Bet Amount"
                             currency={currency}
                             onCurrencyChange={onCurrencyChange}
-                              gameType={GAME_TYPES.TOWER}
+                            gameType={GAME_TYPES.DRAGON_TOWER}
                         />
                     </div>
 
@@ -269,7 +269,7 @@ const TowerBetPanel = ({
                     </PrimaryButton>
                 </div>
 
-                <MaxWinDisplay amount={1000000} />
+                <MaxWinDisplay currency={currency} gameType={GAME_TYPES.DRAGON_TOWER} />
             </div>
         </StyledBetContent>
     );

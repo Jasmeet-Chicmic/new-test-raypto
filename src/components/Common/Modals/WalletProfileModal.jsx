@@ -21,10 +21,10 @@ const WalletProfileModal = ({
         <div className="p-6 space-y-4 relative">
           {/* <CloseButtonModal className="close-button"/> */}
           <button className="close-button" onClick={onClose}>
-            <img src={IMAGES.CloseIcon} alt="close"  />
+            <img loading="lazy" src={IMAGES.CloseIcon} width={16} height={16} alt="close" />
           </button>
           <div className="flex items-center gap-2 justify-center text-center pop-logo">
-            <img src={IMAGES.fullLogo} alt="logo" className="logo" />
+            <img loading="lazy" src={IMAGES.fullLogo} width={140} height={35} alt="logo" className="logo" />
           </div>
 
           <ProfileDetailsForm

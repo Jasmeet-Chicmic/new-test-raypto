@@ -1,0 +1,89 @@
+{
+  "sidebar": {
+    "casino": "Casino",
+    "sports": "Sports",
+    "promotions": "Promotions",
+    "blog": "Blog",
+    "responsibleGambling": "Jeu Responsable",
+    "vipClub": "Club VIP",
+    "language": "Langue",
+    "english": "Anglais",
+    "french": "Français",
+    "favourites": "Favoris",
+    "recent": "Récent",
+    "challenges": "Défis",
+    "myBets": "Mes Paris",
+    "gameCategory": "Catégorie de Jeux",
+    "slots": "Machines à Sous",
+    "table": "Table",
+    "live": "En Direct",
+    "lottery": "Loterie",
+    "nftTokenized": "NFT & Tokenisé",
+    "crashInstantWin": "Crash & Gain Instantané",
+    "predictiveMarkets": "Marchés Prédictifs",
+    "sponsorships": "Parrainages",
+    "forum": "Forum",
+    "liveSupport": "Support en Direct"
+  },
+  "common": {
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "register": "S'inscrire",
+    "deposit": "Déposer",
+    "withdraw": "Retirer",
+    "balance": "Solde",
+    "wallet": "Portefeuille",
+    "settings": "Paramètres",
+    "profile": "Profil"
+  },
+  "games": {
+    "mines": "Mines",
+    "dice": "Dés",
+    "keno": "Keno",
+    "limbo": "Limbo",
+    "tower": "Tour",
+    "slots": "Machines à sous",
+    "liveCasino": "Casino en Direct",
+    "gameShows": "Jeux Télévisés"
+  },
+  "responsibleGambling": {
+    "title": "Jeu Responsable",
+    "missionStatement": "Déclaration de Mission",
+    "tipsTitle": "6 Conseils pour une Gestion Efficace de vos Activités de Jeu",
+    "houseAdvantage": "Avantage de la Maison",
+    "randomness": "Hasard",
+    "independentOutcomes": "Résultats Indépendants"
+  },
+  "home": {
+    "liveWins": "Gains en direct",
+    "recentlyPlayed": "Joués Récemment",
+    "favouriteGames": "Jeux Favoris",
+    "registerAccount": "Créer un Compte",
+    "makeDeposit": "Déposer et Jouer",
+    "receiveRewards": "Recevoir des Récompenses",
+    "viewAll": "Voir Tout",
+    "nftLootboxes": "Coffres NFT",
+    "playing": "en jeu",
+    "depositWith": "Déposer avec",
+    "preferredPaymentMethod": "Votre méthode de paiement préférée"
+  },
+  "table": {
+    "game": "Jeu",
+    "user": "Utilisateur",
+    "betAmount": "Montant du Pari",
+    "multiplier": "Multiplicateur",
+    "payout": "Gain",
+    "noBetsFound": "Aucun pari trouvé",
+    "anonymous": "Anonyme",
+    "unknownGame": "Jeu Inconnu"
+  },
+  "footer": {
+    "aboutUs": "À PROPOS",
+    "privacyPolicy": "POLITIQUE DE CONFIDENTIALITÉ",
+    "responsibleGaming": "JEU RESPONSABLE",
+    "termsConditions": "CONDITIONS GÉNÉRALES",
+    "disclaimer": "Ce site et la marque Raypto sont exploités par Raypto Entertainment Ltd. Raypto.com s'engage à promouvoir le jeu responsable et utilise des mesures de sécurité de pointe pour protéger vos données. Nous sommes licenciés et réglementés pour fournir un environnement de jeu sûr et équitable. Pour plus d'informations, veuillez visiter raypto.com.",
+    "gamblingWarning": "Les jeux d'argent peuvent créer une dépendance,",
+    "playResponsibly": "veuillez jouer de manière responsable."
+  }
+}

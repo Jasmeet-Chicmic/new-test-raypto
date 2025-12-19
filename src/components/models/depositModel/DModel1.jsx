@@ -14,8 +14,8 @@ import BTC from "../../../assets/images/IMAGE (1).svg";
 import ETH from "../../../assets/images/IMAGE (2).svg";
 import LTC from "../../../assets/images/IMAGE (3).svg";
 import SOL from "../../../assets/images/IMAGE (4).svg";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
-import CHAIN from "../../../assets/images/IMAGE (49).png";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
+import CHAIN from "../../../assets/images/IMAGE (49).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import NFT from "../../../assets/images/svg.svg";
 import METAMASK from "../../../assets/modelImages/Frame (63).svg";
@@ -31,7 +31,7 @@ const StyledComponent = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     background: rgba(203, 215, 255, 0.08);
   }
 `;
@@ -62,7 +62,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -74,7 +74,7 @@ const DModel1 = () => {
                 }}
               />
 
-              <img
+              <img loading="lazy"
                 src={BTC}
                 alt="btc"
                 style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -125,7 +125,7 @@ const DModel1 = () => {
             </div>
 
             <div>
-              <img
+              <img loading="lazy"
                 src={QRCODE}
                 alt="qrcode"
                 style={{
@@ -224,7 +224,7 @@ const DModel1 = () => {
                         justifyContent: "space-between",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={COIN}
                         alt="coin"
                         style={{ marginLeft: "10px" }}
@@ -271,7 +271,7 @@ const DModel1 = () => {
                         alignItems: "center",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={BTC}
                         alt="coin"
                         style={{ marginLeft: "10px", height: "20px" }}
@@ -363,7 +363,7 @@ const DModel1 = () => {
                       <div
                         style={{ display: "inline-flex", alignItems: "center" }}
                       >
-                        <img
+                        <img loading="lazy"
                           src={TRANSACTION}
                           alt="transaction"
                           style={{ marginLeft: "100px" }}
@@ -403,7 +403,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -415,7 +415,7 @@ const DModel1 = () => {
                 }}
               />
 
-              <img
+              <img loading="lazy"
                 src={ETH}
                 alt="eth"
                 style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -469,7 +469,7 @@ const DModel1 = () => {
 
             <div style={{ display: "flex", margin: "0 20px", gap: "10px" }}>
               <div>
-                <img src={ERROR} alt="error" />
+                <img loading="lazy" src={ERROR} alt="error" />
               </div>
               <p
                 style={{
@@ -488,7 +488,7 @@ const DModel1 = () => {
 
             <div style={{ display: "flex", margin: "35px 20px", gap: "10px" }}>
               <div>
-                <img src={ERROR} alt="error" />
+                <img loading="lazy" src={ERROR} alt="error" />
               </div>
               <p
                 style={{
@@ -507,7 +507,7 @@ const DModel1 = () => {
             </div>
 
             <div>
-              <img
+              <img loading="lazy"
                 src={QRCODE}
                 alt="qrcode"
                 style={{
@@ -666,7 +666,7 @@ const DModel1 = () => {
                         justifyContent: "space-between",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={COIN}
                         alt="coin"
                         style={{ marginLeft: "10px" }}
@@ -713,7 +713,7 @@ const DModel1 = () => {
                         alignItems: "center",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={ETH}
                         alt="coin"
                         style={{ marginLeft: "10px", height: "20px" }}
@@ -805,7 +805,7 @@ const DModel1 = () => {
                       <div
                         style={{ display: "inline-flex", alignItems: "center" }}
                       >
-                        <img
+                        <img loading="lazy"
                           src={TRANSACTION}
                           alt="transaction"
                           style={{ marginLeft: "100px" }}
@@ -843,7 +843,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -855,7 +855,7 @@ const DModel1 = () => {
                 }}
               />
 
-              <img
+              <img loading="lazy"
                 src={LTC}
                 alt="ltc"
                 style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -909,7 +909,7 @@ const DModel1 = () => {
 
             <div style={{ display: "flex", margin: "-10px 20px", gap: "10px" }}>
               <div>
-                <img src={ERROR} alt="error" />
+                <img loading="lazy" src={ERROR} alt="error" />
               </div>
               <p
                 style={{
@@ -927,7 +927,7 @@ const DModel1 = () => {
             </div>
 
             <div>
-              <img
+              <img loading="lazy"
                 src={QRCODE}
                 alt="qrcode"
                 style={{
@@ -1021,7 +1021,7 @@ const DModel1 = () => {
                         justifyContent: "space-between",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={COIN}
                         alt="coin"
                         style={{ marginLeft: "10px" }}
@@ -1068,7 +1068,7 @@ const DModel1 = () => {
                         alignItems: "center",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={LTC}
                         alt="coin"
                         style={{ marginLeft: "10px", height: "20px" }}
@@ -1160,7 +1160,7 @@ const DModel1 = () => {
                       <div
                         style={{ display: "inline-flex", alignItems: "center" }}
                       >
-                        <img
+                        <img loading="lazy"
                           src={TRANSACTION}
                           alt="transaction"
                           style={{ marginLeft: "100px" }}
@@ -1200,7 +1200,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -1212,7 +1212,7 @@ const DModel1 = () => {
                 }}
               />
 
-              <img
+              <img loading="lazy"
                 src={SOL}
                 alt="sol"
                 style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -1273,7 +1273,7 @@ const DModel1 = () => {
               }}
             >
               <div>
-                <img src={ERROR} alt="error" />
+                <img loading="lazy" src={ERROR} alt="error" />
               </div>
               <p
                 style={{
@@ -1291,7 +1291,7 @@ const DModel1 = () => {
 
             <div style={{ display: "flex", margin: "35px 20px", gap: "10px" }}>
               <div>
-                <img src={ERROR} alt="error" />
+                <img loading="lazy" src={ERROR} alt="error" />
               </div>
               <p
                 style={{
@@ -1310,7 +1310,7 @@ const DModel1 = () => {
             </div>
 
             <div>
-              <img
+              <img loading="lazy"
                 src={QRCODE}
                 alt="qrcode"
                 style={{
@@ -1434,7 +1434,7 @@ const DModel1 = () => {
                         justifyContent: "space-between",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={COIN}
                         alt="coin"
                         style={{ marginLeft: "10px" }}
@@ -1481,7 +1481,7 @@ const DModel1 = () => {
                         alignItems: "center",
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={SOL}
                         alt="coin"
                         style={{ marginLeft: "10px", height: "20px" }}
@@ -1573,7 +1573,7 @@ const DModel1 = () => {
                       <div
                         style={{ display: "inline-flex", alignItems: "center" }}
                       >
-                        <img
+                        <img loading="lazy"
                           src={TRANSACTION}
                           alt="transaction"
                           style={{ marginLeft: "100px" }}
@@ -1615,7 +1615,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -1656,9 +1656,10 @@ const DModel1 = () => {
               />
             </div>
             <div style={{ margin: "-5.4pc 3.5pc" }}>
-              <img
+              <img loading="lazy"
                 src={SEARCH}
                 alt="search"
+                width={16} height={16}
                 style={{ width: "22px", height: "22px" }}
               />
             </div>
@@ -1728,7 +1729,7 @@ const DModel1 = () => {
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "10px" }}
                 >
-                  <img
+                  <img loading="lazy"
                     src={CHAIN}
                     alt="chain"
                     style={{
@@ -1811,7 +1812,7 @@ const DModel1 = () => {
                 margin: "10px 0",
               }}
             >
-              <img
+              <img loading="lazy"
                 onClick={() => setisCoin("")}
                 src={ARROW}
                 alt="arrow"
@@ -1879,7 +1880,7 @@ const DModel1 = () => {
                     margin: "40px 12.5pc",
                   }}
                 >
-                  <img src={METAMASK} alt="METAMASK" />
+                  <img loading="lazy" src={METAMASK} alt="METAMASK" />
 
                   <div>
                     <p
@@ -1972,7 +1973,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img src={BTC} alt="btc" style={{ marginTop: "-20px" }} />
+              <img loading="lazy" src={BTC} alt="btc" style={{ marginTop: "-20px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2004,7 +2005,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img src={ETH} alt="eth" style={{ marginTop: "-20px" }} />
+              <img loading="lazy" src={ETH} alt="eth" style={{ marginTop: "-20px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2035,7 +2036,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img src={LTC} alt="ltc" style={{ marginTop: "-20px" }} />
+              <img loading="lazy" src={LTC} alt="ltc" style={{ marginTop: "-20px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2066,7 +2067,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img src={SOL} alt="sol" style={{ marginTop: "-20px" }} />
+              <img loading="lazy" src={SOL} alt="sol" style={{ marginTop: "-20px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2099,7 +2100,7 @@ const DModel1 = () => {
                 background: "rgba(203, 215, 255, 0.03)",
               }}
             >
-              <img src={RLB} alt="rlb" style={{ marginTop: "25px" }} />
+              <img loading="lazy" src={RLB} alt="rlb" style={{ marginTop: "25px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2129,7 +2130,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img src={ERC} alt="erc" style={{ marginTop: "15px" }} />
+              <img loading="lazy" src={ERC} alt="erc" style={{ marginTop: "15px" }} />
               <p
                 style={{
                   color: "#B1B6C6",
@@ -2172,7 +2173,7 @@ const DModel1 = () => {
                 cursor: "pointer",
               }}
             >
-              <img
+              <img loading="lazy"
                 src={NFT}
                 alt="nft"
                 style={{ marginTop: "15px", width: "68px", height: "68px" }}
@@ -2204,7 +2205,7 @@ const DModel1 = () => {
                 background: "rgba(203, 215, 255, 0.03)",
               }}
             >
-              <img src={CRYPTO} alt="crypto" style={{ marginTop: "20px" }} />
+              <img loading="lazy" src={CRYPTO} alt="crypto" style={{ marginTop: "20px" }} />
               <p
                 style={{
                   color: "#B1B6C6",

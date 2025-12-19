@@ -6,7 +6,7 @@ const BoxCard = ({ imageSrc, title, amount }) => {
     <StyledBoxCard>
       <div className="box-wrapper">
         <div className="content">
-          <img src={imageSrc} alt="cart" className="box-image" />
+          <img loading="lazy" src={imageSrc} alt="cart" className="box-image" />
           <p className="box-title">{title}</p>
         </div>
         <p className="box-amount">{amount}</p>

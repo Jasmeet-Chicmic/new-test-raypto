@@ -17,7 +17,7 @@ const SidebetsWelcome = ({ isOpen, onClose }) => {
           </div>
         </h1>
         <div class="description">
-          <img
+          <img loading="lazy"
             src="https://rollbit.com/static/media/sidebets.955255260f99dac78953.webp"
             alt=""
             style={{ maxWidth: "300px", marginBottom: "24px" }}
@@ -27,7 +27,7 @@ const SidebetsWelcome = ({ isOpen, onClose }) => {
             Slots.
           </p>
           <p>The Sidebets feature is available under every supported Slot.</p>
-          <img
+          <img loading="lazy"
             src="https://rollbit.com/static/media/sidebets-form.04ab220f0a905c1e2afb.jpg"
             alt=""
           />

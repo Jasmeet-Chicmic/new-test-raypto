@@ -5,12 +5,12 @@ import IMAGES from "../../../../../assets/images";
 
 
 const CURRENCIES = [
-    { label: "Bitcoin", icon: IMAGES.bitcoincurrency, value: "BTC" },
-    { label: "BNB", icon: IMAGES.bnbcurrency, value: "BNB" },
-    { label: "Doge", icon: IMAGES.dogecurrency, value: "DOGE" },
-    { label: "Ethereum", icon: IMAGES.ethcurrency, value: "ETH" },
-    { label: "Solana", icon: IMAGES.solcurrency, value: "SOL" },
-    { label: "TRX", icon: IMAGES.trxcurrency, value: "TRX" },
+  { label: "Bitcoin", icon: IMAGES.bitcoincurrency, value: "BTC" },
+  { label: "BNB", icon: IMAGES.bnbcurrency, value: "BNB" },
+  { label: "Doge", icon: IMAGES.dogecurrency, value: "DOGE" },
+  { label: "Ethereum", icon: IMAGES.ethcurrency, value: "ETH" },
+  { label: "Solana", icon: IMAGES.solcurrency, value: "SOL" },
+  { label: "TRX", icon: IMAGES.trxcurrency, value: "TRX" },
 ];
 
 const StyledDropdown = styled.div`
@@ -50,7 +50,7 @@ const StyledDropdown = styled.div`
     border: 1px solid rgba(74, 175, 39, 0.5);
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding: 4px;
     z-index: 50;
     min-width: 150px;
@@ -82,43 +82,43 @@ const StyledDropdown = styled.div`
 `;
 
 const CurrencyDropdown = ({ selectedValue, onChange }) => {
-    const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES[0];
+  const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES[0];
 
-    return (
-        <StyledDropdown>
-            <Menu as="div" className="relative inline-block text-left">
-                <Menu.Button className="dropdown-btn">
-                    <img src={selected.icon} alt={selected.label} />
-                    <span className="arrow">▼</span>
-                </Menu.Button>
-                <Transition
-                    as={Fragment}
-                    enter="transition ease-out duration-100"
-                    enterFrom="transform opacity-0 scale-95"
-                    enterTo="transform opacity-100 scale-100"
-                    leave="transition ease-in duration-75"
-                    leaveFrom="transform opacity-100 scale-100"
-                    leaveTo="transform opacity-0 scale-95"
-                >
-                    <Menu.Items className="dropdown-items">
-                        {CURRENCIES.map((currency) => (
-                            <Menu.Item key={currency.value}>
-                                {({ active }) => (
-                                    <button
-                                        className={`dropdown-item ${active ? "active" : ""}`}
-                                        onClick={() => onChange(currency.value)}
-                                    >
-                                        <img src={currency.icon} alt={currency.label} />
-                                        <span>{currency.label}</span>
-                                    </button>
-                                )}
-                            </Menu.Item>
-                        ))}
-                    </Menu.Items>
-                </Transition>
-            </Menu>
-        </StyledDropdown>
-    );
+  return (
+    <StyledDropdown>
+      <Menu as="div" className="relative inline-block text-left">
+        <Menu.Button className="dropdown-btn">
+          <img loading="lazy" src={selected.icon} alt={selected.label} />
+          <span className="arrow">▼</span>
+        </Menu.Button>
+        <Transition
+          as={Fragment}
+          enter="transition ease-out duration-100"
+          enterFrom="transform opacity-0 scale-95"
+          enterTo="transform opacity-100 scale-100"
+          leave="transition ease-in duration-75"
+          leaveFrom="transform opacity-100 scale-100"
+          leaveTo="transform opacity-0 scale-95"
+        >
+          <Menu.Items className="dropdown-items">
+            {CURRENCIES.map((currency) => (
+              <Menu.Item key={currency.value}>
+                {({ active }) => (
+                  <button
+                    className={`dropdown-item ${active ? "active" : ""}`}
+                    onClick={() => onChange(currency.value)}
+                  >
+                    <img loading="lazy" src={currency.icon} alt={currency.label} />
+                    <span>{currency.label}</span>
+                  </button>
+                )}
+              </Menu.Item>
+            ))}
+          </Menu.Items>
+        </Transition>
+      </Menu>
+    </StyledDropdown>
+  );
 };
 
 export default CurrencyDropdown;

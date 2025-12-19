@@ -1,8 +1,12 @@
 import React, { useState, useMemo } from "react";
 import styled from "styled-components";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import IMAGES from "../../../assets/images";
 import CustomTable from "../CustomTable";
+import { useGetBetsHistoryQuery, GAME_HISTORY_TYPE } from "../../../store/api/gamesApi";
+import { GAME_TYPES, CURRENCY } from "../../../constants/constants";
 
 const AccordionContainer = styled.div`
   // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
@@ -10,7 +14,7 @@ const AccordionContainer = styled.div`
   border: 1px solid #355421;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   margin: 20px 0;
   overflow: hidden;
 `;
@@ -65,7 +69,7 @@ const MaxWinBadge = styled.div`
   gap: 8px;
   background: linear-gradient(90deg,#232C21 0%,#2A4127 49.52%,#2D4D2A 79.28%,#2C4434 100%);
   border: 1px solid rgba(54,88,54,0.6);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   padding: 8px 12px;
   font-size: 14px;
   color: #ffffff;
@@ -94,7 +98,7 @@ const TabsContainer = styled.div`
   padding: 10px 20px 10px;
   // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(22, 21, 23, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   @media screen and (max-width: 768px) {
     overflow-x: auto;
     scroll-behavior: smooth;
@@ -109,7 +113,7 @@ const TabsContainer = styled.div`
 const Tab = styled.button`
   background: ${(props) => (props.$active ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%) !important" : "transparent")};
   border: none;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   box-shadow:${(props) => (props.$active ? "0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1, inset 0px -4px 0px #48ae25 !important" : "none")};
   padding: 8px 20px;
   color: ${(props) => (props.$active ? "#ffffff" : "#7ac753")};
@@ -142,7 +146,7 @@ const RankBadge = styled.div`
   justify-content: center;
   // width: 32px;
   // height: 32px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-weight: 600;
   color: ${(props) => (props.$rank <= 3 ? "#96B487" : "#96B487")};
   font-size: 14px;
@@ -186,7 +190,7 @@ const GameIcon = styled.div`
   width: 120px;
   height: 120px;
   // background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -212,7 +216,7 @@ const Tag = styled.span`
   font-size: 12px;
   color: #b1bad3;
   background: rgba(22, 21, 23, 0.5);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-style: normal;
   font-weight: 400;
   font-size: 15px;
@@ -240,24 +244,85 @@ const GameStatsAccordion = ({
   tabs = ["Big Wins", "Description"],
   data = {},
   description = {},
+  gameType, // Game type ID from GAME_TYPES constant
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(tabs[0]);
 
-  // Array of available currency icons
-  const currencyIcons = [
-    IMAGES.bitcoincurrency,
-    IMAGES.bnbcurrency,
-    IMAGES.dogecurrency,
-    IMAGES.ethcurrency,
-    IMAGES.solcurrency,
-    IMAGES.trxcurrency,
-  ];
+  // Fetch Big Wins data from API (only when accordion is open and Big Wins tab is active)
+  const { data: apiData, isLoading } = useGetBetsHistoryQuery(
+    {
+      type: GAME_HISTORY_TYPE.BIG_WINS,
+      limit: 10,
+      sortKey: 'createdAt',
+      sortDirection: -1,
+      page: 0,
+    },
+    {
+      skip: !isOpen || activeTab !== "Big Wins", // Only fetch when accordion is open and Big Wins tab active
+    }
+  );
 
-  // Function to get a random currency icon
-  const getRandomCurrencyIcon = () => {
-    return currencyIcons[Math.floor(Math.random() * currencyIcons.length)];
+  // Currency icons mapping using CURRENCY constants
+  const currencyIcons = useMemo(() => ({
+    [CURRENCY.ETH]: IMAGES.ethcurrency,
+    [CURRENCY.BTC]: IMAGES.bitcoincurrency,
+    [CURRENCY.SOL]: IMAGES.solcurrency,
+    [CURRENCY.DOGE]: IMAGES.dogecurrency,
+    [CURRENCY.TRX]: IMAGES.trxcurrency,
+    [CURRENCY.BNB]: IMAGES.bnbcurrency,
+  }), []);
+
+  // Get currency icon by currency ID
+  const getCurrencyIcon = (currencyId) => {
+    return currencyIcons[currencyId] || IMAGES.bitcoincurrency;
   };
+
+  // Map game type to game name
+  const getGameName = (type) => {
+    const gameNames = {
+      [GAME_TYPES.DICE]: 'Dice',
+      [GAME_TYPES.MINES]: 'Mines',
+      [GAME_TYPES.KENO]: 'Keno',
+      [GAME_TYPES.LIMBO]: 'Limbo',
+      [GAME_TYPES.DRAGON_TOWER]: 'Tower',
+    };
+    return gameNames[type] || 'Unknown';
+  };
+
+  // Format date for display
+  const formatDate = (dateString) => {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  // Transform API data for the table
+  const bigWinsData = useMemo(() => {
+    const apiResults = apiData?.data?.data || [];
+
+    // Filter by gameType if provided
+    const filteredData = gameType
+      ? apiResults.filter(bet => bet.type === gameType)
+      : apiResults;
+
+    return filteredData.map((bet, index) => ({
+      rank: index + 1,
+      user: bet.user?.name || bet.user?.wallet?.slice(0, 6) + '...' || 'Anonymous',
+      date: formatDate(bet.createdAt),
+      bet: bet.betAmount?.toFixed(2) || '0.00',
+      multiplier: `${bet.rewardMultiplier?.toFixed(2) || '0.00'}x`,
+      payout: bet.rewardAmount?.toFixed(2) || '0.00',
+      currencyId: bet.currency,
+      game: getGameName(bet.type),
+    }));
+  }, [apiData, gameType]);
+
 
   // Define columns configuration for CustomTable
   const columns = useMemo(() => [
@@ -284,15 +349,6 @@ const GameStatsAccordion = ({
       ),
     },
     {
-      header: 'Date',
-      accessor: 'date',
-      className: 'th-collection',
-      tdClassName: 'player',
-      render: (row) => (
-        <div className="table-headcell-left">{row.date}</div>
-      ),
-    },
-    {
       header: 'Bet Amount',
       accessor: 'bet',
       className: 'th-borrow',
@@ -300,8 +356,8 @@ const GameStatsAccordion = ({
       render: (row) => (
         <div className="table-headcell-right">
           <AmountWithIcon>
-            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-            ${row.bet}
+            <CurrencyIcon src={getCurrencyIcon(row.currencyId)} alt="currency" />
+            {row.bet}
           </AmountWithIcon>
         </div>
       ),
@@ -323,13 +379,13 @@ const GameStatsAccordion = ({
       render: (row) => (
         <div className="table-headcell-right">
           <AmountWithIcon>
-            <CurrencyIcon src={getRandomCurrencyIcon()} alt="currency" />
-            ${row.payout}
+            <CurrencyIcon src={getCurrencyIcon(row.currencyId)} alt="currency" />
+            {row.payout}
           </AmountWithIcon>
         </div>
       ),
     },
-  ], []);
+  ], [currencyIcons]);
 
   const renderContent = () => {
     if (activeTab === "Description") {
@@ -344,7 +400,7 @@ const GameStatsAccordion = ({
         <DescriptionContainer>
           <DescriptionHeader>
             <div className="game game-preview">
-              <img src={gameIcon} className="image-card" />
+              <img loading="lazy" src={gameIcon} className="image-card" />
             </div>
             <GameInfo>
               <GameTags>
@@ -362,21 +418,21 @@ const GameStatsAccordion = ({
       );
     }
 
-    const currentData = data[activeTab] || [];
+    // Use API data for Big Wins tab
+    const tableData = activeTab === "Big Wins" ? bigWinsData : (data[activeTab] || []);
 
     return (
-      // <TableContainer className="table-bx">
       <div className="table-bx raypto-original-table">
         <CustomTable
           columns={columns}
-          data={currentData}
+          data={tableData}
           rowKey={(row, index) => `${activeTab}-${index}`}
           noDataText="No data available"
           enableScrollAnimation={false}
           className="accordian-bg"
+          isLoading={isLoading && activeTab === "Big Wins"}
         />
       </div>
-      // </TableContainer>
     );
   };
 
@@ -386,13 +442,13 @@ const GameStatsAccordion = ({
         <HeaderLeft className="raypto-originals">
           <GameTitle className="flex gap-2 items-center">
             <div className="logo-section">
-              <img src={IMAGES.fullLogo} alt="logo" />
+              <img loading="lazy" src={IMAGES.fullLogo} alt="logo" />
             </div>
             {/* {gameName} */}
             <GameSubtitle>{gameSubtitle}</GameSubtitle>
           </GameTitle>
           <StarIcon>
-            <img src={IMAGES.Star_Outline} alt="star" />
+            <img loading="lazy" src={IMAGES.Star_Outline} alt="star" />
           </StarIcon>
         </HeaderLeft>
         <HeaderRight>

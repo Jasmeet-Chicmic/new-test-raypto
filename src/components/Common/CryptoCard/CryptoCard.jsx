@@ -6,7 +6,7 @@ const CryptoCard = ({ imageSrc, symbol, value, percentage }) => {
     <StyledCryptoCard>
       <div className="padding-wrapper">
         <div className="card-wrapper">
-          <img src={imageSrc} alt="crypto" className="crypto-image" />
+          <img loading="lazy" src={imageSrc} alt="crypto" className="crypto-image" />
           <p className="symbol">{symbol}</p>
           <p className="value">{value}</p>
           <p className="percentage">{percentage}</p>

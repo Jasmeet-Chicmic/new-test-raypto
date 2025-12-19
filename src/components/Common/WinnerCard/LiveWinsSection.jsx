@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import DOT from "../../../assets/images/Rectangle.png";
+import DOT from "../../../assets/images/Rectangle.webp";
 
 import { WINNER_CARDS } from "../../../assets/MockData/mockData";
 import FilterButtonGroup from "../Buttons/FilterButtonGroup";
@@ -23,11 +23,11 @@ const LiveWinsSection = ({ icon: Icon, title, hasFilters }) => {
     //   <LiveWinsSectionStyled>
     //     <div className="dot-section">
     //       {hasFilters ? (
-    //         <img src={DOT} alt="dot" className="dot-icon" />
+    //         <img loading="lazy" src={DOT} alt="dot" className="dot-icon" />
     //       ) : (
     //         <Icon className="wins-icon" />
     //       )}
-    //       {/* {icon && <img src={DOT} alt="dot" className="dot-icon" />} */}
+    //       {/* {icon && <img loading="lazy" src={DOT} alt="dot" className="dot-icon" />} */}
     //       {title && <span className="live-wins-text uppercase">{title}</span>}
     //     </div>
 

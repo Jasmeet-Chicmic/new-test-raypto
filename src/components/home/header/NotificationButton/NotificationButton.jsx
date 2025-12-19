@@ -56,19 +56,19 @@ const BellIcon = ({ hasUnread = true }) => (
   </div>
 );
 
-const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => {
+const NotificationButton = ({ dropdownPlacement = "top", outsideClick = true }) => {
   const dispatch = useAppDispatch();
   const isMobile = useIsMobile(1024);
-  const { openDropdown,isSidebarOpen } = useAppSelector((state) => state.ui);
+  const { openDropdown, isSidebarOpen } = useAppSelector((state) => state.ui);
 
   const handleToggle = () => {
     if (openDropdown === "notifications") {
       dispatch(setOpenDropdown(""));
     } else {
       // Close all others and open notification dropdown atomically
-      if(!isMobile){
+      if (!isMobile) {
         dispatch(setOpenDropdown("notifications"));
-      }else{
+      } else {
         dispatch(openModalExclusively("notification"));
 
       }
@@ -78,16 +78,16 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
   return (
     <StyleNotificationButton className="notification-btnmain">
       {/* {isTabletScreen ? ( */}
-        {/* <button className="icon-button" onClick={handleToggle} type="button"> */}
-          {/* <BellIcon /> */}
-           {/* <img src={IMAGES.NotificationIcon} alt=""/> */}
-         {/* </button> */}
-       {/* ) : ( */}
-        
-       {/* )} */}
+      {/* <button className="icon-button" onClick={handleToggle} type="button"> */}
+      {/* <BellIcon /> */}
+      {/* <img loading="lazy" src={IMAGES.NotificationIcon} alt=""/> */}
+      {/* </button> */}
+      {/* ) : ( */}
+
+      {/* )} */}
 
       <Button className={`notification-button ${isSidebarOpen ? "active" : ""}`} onClick={handleToggle}>
-          <img src={IMAGES.NotificationIcon} alt=""/>
+        <img loading="lazy" width={16} height={16} src={IMAGES.NotificationIcon} alt="" />
       </Button>
 
       {openDropdown === "notifications" ? (
@@ -97,19 +97,19 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
             onClick={() => outsideClick && dispatch(setOpenDropdown(""))}
             style={
               outsideClick ? {
-              position: "fixed",
-              inset: 0,
-              background: "transparent",
-              cursor: "pointer",
-            } : {
-              display: "none",
-            }}
+                position: "fixed",
+                inset: 0,
+                background: "transparent",
+                cursor: "pointer",
+              } : {
+                display: "none",
+              }}
           />
           <StyledNotificationPanel className="notifications-panel" $placement={dropdownPlacement}>
             <header className="panel-header">
               <div className="title">
                 {/* <BellIcon hasUnread /> */}
-                <img src={IMAGES.NotificationIcon} alt=""/>
+                <img loading="lazy" width={16} height={16} src={IMAGES.NotificationIcon} alt="" />
                 <span>Notifications</span>
               </div>
               <div className="panel-actions">
@@ -122,7 +122,7 @@ const NotificationButton = ({ dropdownPlacement = "top",outsideClick=true }) => 
                 <StyledNotificationCard key={item.id} $type={item.type}>
                   <div className="card-header">
                     <div>
-                      <img src={IMAGES.WalletIcon3} alt=""/>
+                      <img loading="lazy" width={22} height={22} src={IMAGES.WalletIcon3} alt="" />
                     </div>
                     <div className="flex gap-2 justify-center items-center">
                       <div className="icon">

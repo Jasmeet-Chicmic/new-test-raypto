@@ -2,7 +2,7 @@ import React from "react";
 
 //assets
 
-import ROLLBIT from "../../../assets/modelImages/IMAGE (8).png";
+import ROLLBIT from "../../../assets/modelImages/IMAGE (8).webp";
 
 const Cop = () => {
   return (
@@ -24,7 +24,7 @@ const Cop = () => {
             margin: "18px 0",
           }}
         >
-          <img src={ROLLBIT} alt="Raypto" />
+          <img loading="lazy" src={ROLLBIT} alt="Raypto" />
         </div>
 
         {/* text area */}

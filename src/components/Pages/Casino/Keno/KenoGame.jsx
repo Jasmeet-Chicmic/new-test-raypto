@@ -17,6 +17,7 @@ import GameResultModal from "../../../Common/GameResultModal";
 import IMAGES from "../../../../assets/images";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import GameLayout from "../../../Common/GameLayout";
+import { selectGameSettings } from "../../../../store/slices/gameSettingsSlice";
 
 // Socket event names
 const SOCKET_EVENTS = {
@@ -110,6 +111,10 @@ const KenoGame = () => {
   const [autoGameId, setAutoGameId] = useState(null);
   const [showResultModal, setShowResultModal] = useState(false);
   const [gameResultData, setGameResultData] = useState(null);
+
+  //Game settings 
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.KENO));
+
   const pendingResultRef = useRef(null); // Store pending result to show after animation
 
   const drawIntervalRef = useRef(null);
@@ -250,6 +255,90 @@ const KenoGame = () => {
       updateMessage(`You won ${payout} credits`);
     },
     [playSound, updateMessage]
+  );
+
+  /**
+   * Draw numbers with or without animation based on gameSettings
+   * @param {number[]} draws - Array of drawn numbers
+   * @param {Function} onComplete - Callback when drawing is complete
+   * @param {string} completionMessage - Message to show when complete
+   */
+  const drawNumbersWithAnimation = useCallback(
+    (draws, onComplete, completionMessage = "Game Over. Push Play to Draw Again.") => {
+      const isAnimationEnabled = gameSettings?.isAnimationsEnabled;
+
+      if (!isAnimationEnabled) {
+        // Instant draw - no animation
+        setDrawnNumbers(draws);
+
+        // Play sounds for each number instantly
+        draws.forEach((value) => {
+          if (selectedNumbers.includes(value)) {
+            playSound(matchAudioRef);
+          }
+        });
+
+        // Finalize immediately
+        setIsDrawing(false);
+        updateMessage(completionMessage);
+        const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
+        awardCredit(selectedNumbers.length, matchCount);
+
+        // Show result modal if there's a pending win result
+        if (pendingResultRef.current) {
+          setGameResultData(pendingResultRef.current);
+          setShowResultModal(true);
+          pendingResultRef.current = null;
+        }
+
+        if (onComplete) {
+          // Add a small delay to allow UI to render the drawn numbers before triggering next auto round
+          setTimeout(() => {
+            onComplete();
+          }, 100);
+        }
+      } else {
+        // Animated draw with interval
+        const picks = [];
+        let counter = 0;
+
+        drawIntervalRef.current = setInterval(() => {
+          const value = draws[counter];
+          picks.push(value);
+          setDrawnNumbers((prev) => [...prev, value]);
+
+          if (selectedNumbers.includes(value)) {
+            playSound(matchAudioRef);
+          } else {
+            playSound(pickAudioRef);
+          }
+
+          counter += 1;
+          if (counter >= draws.length) {
+            clearInterval(drawIntervalRef.current);
+            drawIntervalRef.current = null;
+
+            // Finalize round
+            setIsDrawing(false);
+            updateMessage(completionMessage);
+            const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
+            awardCredit(selectedNumbers.length, matchCount);
+
+            // Show result modal if there's a pending win result
+            if (pendingResultRef.current) {
+              setGameResultData(pendingResultRef.current);
+              setShowResultModal(true);
+              pendingResultRef.current = null;
+            }
+
+            if (onComplete) {
+              onComplete();
+            }
+          }
+        }, 750);
+      }
+    },
+    [gameSettings?.isAnimationsEnabled, selectedNumbers, playSound, updateMessage, awardCredit]
   );
 
   const stopAutoBet = useCallback(() => {
@@ -415,40 +504,8 @@ const KenoGame = () => {
           console.log(response, "keno manual");
           const { draws, rewardAmount, rewardMultiplier } = response.data;
 
-          // Animate drawing numbers
-          const picks = [];
-          let counter = 0;
-
-          drawIntervalRef.current = setInterval(() => {
-            const value = draws[counter];
-            picks.push(value);
-            setDrawnNumbers((prev) => [...prev, value]);
-
-            if (selectedNumbers.includes(value)) {
-              playSound(matchAudioRef);
-            } else {
-              playSound(pickAudioRef);
-            }
-
-            counter += 1;
-            if (counter >= draws.length) {
-              clearInterval(drawIntervalRef.current);
-              drawIntervalRef.current = null;
-
-              // Finalize round
-              setIsDrawing(false);
-              updateMessage("Game Over. Push Play to Draw Again.");
-              const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
-              awardCredit(selectedNumbers.length, matchCount);
-
-              // Show result modal if there's a pending win result
-              if (pendingResultRef.current) {
-                setGameResultData(pendingResultRef.current);
-                setShowResultModal(true);
-                pendingResultRef.current = null;
-              }
-            }
-          }, 750);
+          // Draw numbers with or without animation based on settings
+          drawNumbersWithAnimation(draws, null, "Game Over. Push Play to Draw Again.");
         } else {
           // Handle error
           setIsDrawing(false);
@@ -463,8 +520,7 @@ const KenoGame = () => {
     difficulty,
     clearDrawing,
     updateMessage,
-    playSound,
-    awardCredit,
+    drawNumbersWithAnimation,
     currency
   ]);
 
@@ -508,57 +564,79 @@ const KenoGame = () => {
         setIsDrawing(true);
         updateMessage("Drawing Numbers...");
 
-        // Animate drawing numbers
-        const picks = [];
-        let counter = 0;
+        const isAnimationEnabled = gameSettings?.isAnimationsEnabled;
 
-        drawIntervalRef.current = setInterval(() => {
-          const value = draws[counter];
-          picks.push(value);
-          setDrawnNumbers((prev) => [...prev, value]);
+        // Function to handle round completion
+        const onRoundComplete = () => {
+          // Finalize round
+          setIsDrawing(false);
+          updateMessage("Game Over. Next round starting...");
+          const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
+          awardCredit(selectedNumbers.length, matchCount);
 
-          if (selectedNumbers.includes(value)) {
-            playSound(matchAudioRef);
+          // Update profit/loss tracking
+          if (didWin) {
+            setProfitA((prev) => prev + (rewardAmount - currentBetAmount));
           } else {
-            playSound(pickAudioRef);
+            setLossA((prev) => prev + currentBetAmount);
           }
 
-          counter += 1;
-          if (counter >= draws.length) {
-            clearInterval(drawIntervalRef.current);
-            drawIntervalRef.current = null;
+          // Show result modal if there's a pending win result
+          if (pendingResultRef.current) {
+            setGameResultData(pendingResultRef.current);
+            setShowResultModal(true);
+            pendingResultRef.current = null;
+          }
 
-            // Finalize round
-            setIsDrawing(false);
-            updateMessage("Game Over. Next round starting...");
-            const matchCount = selectedNumbers.filter((value) => draws.includes(value)).length;
-            awardCredit(selectedNumbers.length, matchCount);
+          // Emit autoGameRoundComplete if in auto mode
+          if (isAutoModeActiveRef.current && autoGameId && socket) {
+            socket.emit(SOCKET_EVENTS.KENO_AUTO_GAME_ROUND_COMPLETE, {
+              autoGameId: autoGameId,
+            }, (response) => {
+              console.log("autoGameRoundComplete response:", response);
+            });
+          }
+        };
 
-            // Update profit/loss tracking
-            if (didWin) {
-              setProfitA((prev) => prev + (rewardAmount - currentBetAmount));
+        if (!isAnimationEnabled) {
+          // Instant draw - no animation
+          setDrawnNumbers(draws);
+
+          // Play sounds for each number instantly
+          draws.forEach((value) => {
+            if (selectedNumbers.includes(value)) {
+              playSound(matchAudioRef);
+            }
+          });
+
+          // Add a small delay to allow UI to render the drawn numbers before triggering next auto round
+          setTimeout(() => {
+            onRoundComplete();
+          }, 100);
+        } else {
+          // Animated draw with interval
+          const picks = [];
+          let counter = 0;
+
+          drawIntervalRef.current = setInterval(() => {
+            const value = draws[counter];
+            picks.push(value);
+            setDrawnNumbers((prev) => [...prev, value]);
+
+            if (selectedNumbers.includes(value)) {
+              playSound(matchAudioRef);
             } else {
-              setLossA((prev) => prev + currentBetAmount);
+              playSound(pickAudioRef);
             }
 
-            // Show result modal if there's a pending win result
-            if (pendingResultRef.current) {
-              setGameResultData(pendingResultRef.current);
-              setShowResultModal(true);
-              pendingResultRef.current = null;
+            counter += 1;
+            if (counter >= draws.length) {
+              clearInterval(drawIntervalRef.current);
+              drawIntervalRef.current = null;
+              onRoundComplete();
             }
-
-            // Emit autoGameRoundComplete if in auto mode
-            if (isAutoModeActiveRef.current && autoGameId && socket) {
-
-              socket.emit(SOCKET_EVENTS.KENO_AUTO_GAME_ROUND_COMPLETE, {
-                autoGameId: autoGameId,
-              }, (response) => {
-                console.log("autoGameRoundComplete response:", response);
-              });
-            }
-          }
-        }, 750);
+          }, 750);
+        }
       }
 
       // Check if auto game is finished
@@ -584,7 +662,7 @@ const KenoGame = () => {
     return () => {
       socket.off(SOCKET_EVENTS.KENO_AUTO_GAME_UPDATED, handleAutoGameUpdate);
     };
-  }, [socket, autoGameId, selectedNumbers, clearDrawing, updateMessage, playSound, awardCredit, stopAutoBet]);
+  }, [socket, autoGameId, selectedNumbers, clearDrawing, updateMessage, playSound, awardCredit, stopAutoBet, gameSettings]);
 
   // Listen for userGameFinished event (for manual mode wins)
   useEffect(() => {
@@ -700,7 +778,7 @@ const KenoGame = () => {
         customLayout={
           <>
             {renderPayoutTable()}
-            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-0 lg:p-8">
+            <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] mx-auto md:max-w-none justify-center game-area mb-8 md:mb-0 p-0 lg:p-0">
               <div className="w-full max-w-[400px] mx-auto flex lg:items-stretch justify-center lg:max-w-none md:p-0">
                 <div className={`${styles.gameLayout} flex items-stretch flex-col-reverse lg:flex-row`}>
                   <div className="dice-bet-box lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings lg:h-full">

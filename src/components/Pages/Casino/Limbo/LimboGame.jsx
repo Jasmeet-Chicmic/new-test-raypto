@@ -3,6 +3,9 @@ import PropTypes from "prop-types";
 import classNames from "../../../../utils/classNames";
 import HistoryPanel from "../../../Common/HistoryPanel";
 import styles from "./LimboGame.module.css";
+import { GAME_TYPES } from "../../../../constants/constants";
+import { selectGameSettings } from "../../../../store/slices/gameSettingsSlice";
+import { useAppSelector } from "../../../../store/hooks";
 
 const MIN_MULTIPLIER = 1.01;
 const MAX_MULTIPLIER = 100;
@@ -28,6 +31,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
   const [winChanceInput, setWinChanceInput] = useState(winChance ? String(winChance.toFixed(8)) : '');
   const [showWinChanceTooltip, setShowWinChanceTooltip] = useState(false);
   const frameRef = useRef(null);
+  const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.LIMBO));
 
   useEffect(() => {
     // Cancel any existing animation
@@ -53,6 +57,12 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
 
     // Don't animate if values are the same
     if (Math.abs(startValue - targetValue) < 0.01) {
+      setDisplayValue(targetValue);
+      return undefined;
+    }
+
+    // If animations are disabled, set value directly
+    if (!gameSettings?.isAnimationsEnabled) {
       setDisplayValue(targetValue);
       return undefined;
     }

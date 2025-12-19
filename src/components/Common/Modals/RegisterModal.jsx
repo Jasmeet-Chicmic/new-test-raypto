@@ -3,7 +3,7 @@ import Register from "../../LoginAndRgister/Register";
 
 //model images
 import Image from "../../../assets/images/IMAGE.jpg";
-import LOGO1 from "../../../assets/images/LOGO.png";
+import LOGO1 from "../../../assets/images/LOGO.webp";
 import Login from "../../LoginAndRgister/Login";
 import CloseButtonModal from "../../Modals/CloseButtonModal";
 import Modal from "../../Modals/Modal";
@@ -120,14 +120,14 @@ const RegisterModal = ({ buttonText, modalOption }) => {
 
             {!isTabletScreen ? (
               <div>
-                <img
+                <img loading="lazy"
                   src={LOGO1}
                   style={{ position: "absolute", top: "50px", right: "9pc" }}
                   alt="profile"
                 />
                 <CloseButtonModal onClick={() => setShowModal(false)} />
 
-                <img
+                <img loading="lazy"
                   style={{
                     height: "100%",
                     width: "100%",

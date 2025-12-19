@@ -4,7 +4,7 @@ import React from "react";
 
 import TRANSACTION from "../../../assets/images/Frame 184.svg";
 import BTC from "../../../assets/images/IMAGE (1).svg";
-import QRCODE from "../../../assets/images/IMAGE (48).png";
+import QRCODE from "../../../assets/images/IMAGE (48).webp";
 import COIN from "../../../assets/images/IMAGE (5).svg";
 import ARROW from "../../../assets/modelImages/Frame (5).svg";
 
@@ -22,13 +22,13 @@ const DModel2 = () => {
         }}
       >
         <p style={{ display: "flex", alignItems: "center", margin: "10px 0" }}>
-          <img
+          <img loading="lazy"
             src={ARROW}
             alt="arrow"
             style={{ width: "9px", height: "16px", marginTop: "3px" }}
           />
 
-          <img
+          <img loading="lazy"
             src={BTC}
             alt="btc"
             style={{ width: "32px", height: "32px", marginLeft: "25px" }}
@@ -79,7 +79,7 @@ const DModel2 = () => {
         </div>
 
         <div>
-          <img
+          <img loading="lazy"
             src={QRCODE}
             alt="qrcode"
             style={{
@@ -175,7 +175,7 @@ const DModel2 = () => {
                     justifyContent: "space-between",
                   }}
                 >
-                  <img src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
+                  <img loading="lazy" src={COIN} alt="coin" style={{ marginLeft: "10px" }} />
                   <input
                     type="text"
                     style={{
@@ -212,7 +212,7 @@ const DModel2 = () => {
                     alignItems: "center",
                   }}
                 >
-                  <img
+                  <img loading="lazy"
                     src={BTC}
                     alt="coin"
                     style={{ marginLeft: "10px", height: "20px" }}
@@ -302,7 +302,7 @@ const DModel2 = () => {
                     </p>
                   </div>
                   <div style={{ display: "inline-flex", alignItems: "center" }}>
-                    <img
+                    <img loading="lazy"
                       src={TRANSACTION}
                       alt="transaction"
                       style={{ marginLeft: "100px" }}

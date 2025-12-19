@@ -3,72 +3,72 @@ import { StyledCryptoCoin } from "./styles";
 
 const cryptoCoins = [
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp",
     name: "BTC",
     price: 35646.69,
   },
   {
-    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    icon: "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp",
     name: "ETH",
     price: 2587.23,
   },
@@ -129,7 +129,7 @@ const CryptoFuturesCoins = () => {
                 href="/"
                 style={{ fontSize: "13px" }}
               >
-                <img
+                <img loading="lazy"
                   src={coin.icon}
                   size="20"
                   className="coin-icon"

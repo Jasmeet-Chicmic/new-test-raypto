@@ -244,7 +244,7 @@ const BuyCryptoModal = () => {
                   cursor: "pointer",
                 }}
               >
-                <img src={CLOSE} alt="close" />
+                <img loading="lazy" src={CLOSE} width={16} height={16} alt="close" />
               </div>
             </div>
 

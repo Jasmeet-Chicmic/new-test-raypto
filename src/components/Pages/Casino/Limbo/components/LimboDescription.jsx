@@ -7,7 +7,7 @@ const LimboDescription = () => {
         <Container className="games-description !p-8">
             <div className="header-section">
                 <div className="game-image">
-                    <img src={IMAGES.LimboCover || "https://via.placeholder.com/200x260?text=Limbo"} alt="Limbo" className="game-image" />
+                    <img loading="lazy" src={IMAGES.LimboCover || "https://via.placeholder.com/200x260?text=Limbo"} alt="Limbo" className="game-image" />
                 </div>
                 <div className="header-content">
                     <div className="tags">
@@ -17,7 +17,7 @@ const LimboDescription = () => {
                     </div>
 
                     <p>
-                        Limbo is an online casino game that offers unrivalled gameplay and some seriously big wins. This is a <a href="#">Raypto original game</a> with an exceptionally high maximum potential win of 1,000,000x your stake up for grabs.
+                        Limbo is an online casino game that offers unrivalled gameplay and some seriously big wins. This is a <a href="#">Raypto original game</a> with an exceptionally high maximum potential win of 1,000,000x your Raypto up for grabs.
                     </p>
 
                     <p>
@@ -77,7 +77,7 @@ const LimboDescription = () => {
 
             <h2>Limbo Payouts & House Edge</h2>
             <p>
-                Theoretically, the maximum payout in Limbo is 1,000,000x your stake, but in practice, the payouts can exceed this amount. The house edge of the game is set at just 1%.
+                Theoretically, the maximum payout in Limbo is 1,000,000x your Raypto, but in practice, the payouts can exceed this amount. The house edge of the game is set at just 1%.
             </p>
 
             <p>

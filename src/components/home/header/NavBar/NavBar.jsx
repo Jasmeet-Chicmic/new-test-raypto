@@ -2,9 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 //assets
-import FULL_LOGO from "../../../../assets/LOGO/full-logo.png";
-import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.png";
-// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.png";
+import FULL_LOGO from "../../../../assets/LOGO/full-logo.webp";
+import SMALL_LOGO_NO_BG from "../../../../assets/LOGO/small-logo.webp";
+// import SMALL_LOGO_BLACK_BG from "../../../../assets/LOGO/LOGO.webp";
 import { ReactComponent as MESSAGE_ICON } from "../../../../assets/images/message.svg?react";
 import hamburgerIcon from "../../../../assets/icons/hamburger.svg";
 
@@ -29,45 +29,45 @@ import { useGetChatRoomsQuery } from "../../../../store/api/chatApi";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen,isSidebarOpen } = useAppSelector((state) => state.ui);
-  const {data} = useGetChatRoomsQuery({limit:100},{refetchOnMountOrArgChange:true,skip:!isLoggedIn});
+  const { isChatBoxOpen, isLoggedIn, isMobileScreen, isTabletScreen, isSidebarOpen } = useAppSelector((state) => state.ui);
+  const { data } = useGetChatRoomsQuery({ limit: 100 }, { refetchOnMountOrArgChange: true, skip: !isLoggedIn });
   return (
     <>
-    <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
-      <div
-        // className="h-16 flex justify-between items-center p-0"
-        className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
-        style={{
-          // boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
-          // width: "100%",
-          // marginleft: "0px",
-          position: "fixed",
-          top: "0",
-          left: "auto",
-          maxHeight: "64px",
-          right: "auto",
-          background: "linear-gradient(90deg, #273125 0%, #252D24 50.13%, #242923 100%)",
-          zIndex: 11,
-        }}
-      >
-        {/* <div className="space-page-left"></div> */}
-        <div className="custom-container flex justify-between items-center w-full">
-              {/* <div className={`logo-container ${ isTabletScreen ? "logo-container-mobile" : ""}`}> */}
+      <StyledNavBar className={`navbar flex justify-between items-center ${isChatBoxOpen ? "chat-box-open" : ""} ${isSidebarOpen ? "sidebar-open" : "sidebar-closed-small"}`}>
+        <div
+          // className="h-16 flex justify-between items-center p-0"
+          className={`navbar ${isChatBoxOpen ? "h-16 flex justify-between items-center p-0 chat-box-open-full" : ""} ${isSidebarOpen ? "h-16 flex justify-between items-center p-0 sidebar-open-full" : "sidebar-closed-small-full"}`}
+          style={{
+            // boxShadow: "2px 2px 2px rgba(0,0,0,0.3)",
+            // width: "100%",
+            // marginleft: "0px",
+            position: "fixed",
+            top: "0",
+            left: "auto",
+            maxHeight: "64px",
+            right: "auto",
+            background: "linear-gradient(90deg, #273125 0%, #252D24 50.13%, #242923 100%)",
+            zIndex: 11,
+          }}
+        >
+          {/* <div className="space-page-left"></div> */}
+          <div className="custom-container flex justify-between items-center w-full">
+            {/* <div className={`logo-container ${ isTabletScreen ? "logo-container-mobile" : ""}`}> */}
 
-              {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
-                <img
+            {/* <Link to="/ " className="flex h-10 flex-shrink-0 cursor-pointer">
+                <img loading="lazy"
                   src={isMobileScreen ? SMALL_LOGO_NO_BG : FULL_LOGO}
                   alt="logo"
                 />
               </Link> */}
-              {/* <button className="menu-btn">
-                <img src={hamburgerIcon} alt="treasure" />
+            {/* <button className="menu-btn">
+                <img loading="lazy" src={hamburgerIcon} alt="treasure" />
               </button> */}
 
 
-              
-              {/* Rewards Button */}
-              {/* {isLoggedIn && (
+
+            {/* Rewards Button */}
+            {/* {isLoggedIn && (
                 <div className="money-container">
                   {isTabletScreen && !isMobileScreen ? (
                     <TotalMoneyContainer money="$0.00" />
@@ -76,7 +76,7 @@ const NavBar = () => {
                 </div>
               )} */}
             {/* </div> */}
-            
+
 
             {isLoggedIn && (
               <>
@@ -102,16 +102,12 @@ const NavBar = () => {
             )}
 
             <div className="top-navbar flex justify-between items-center py-0 w-full" style={{ display: "flex", alignItems: "center" }}>
-                {/* <button className="logo" onClick={() => navigate("/")}>
-                  <img src={FULL_LOGO} alt="logo" />
-                </button> */}
-
               <div className="logo-container lg:!hidden ">
                 <button className="logo mobile-logo" onClick={() => navigate("/")}>
-                  <img src={SMALL_LOGO_NO_BG} alt="logo" />
+                  <img loading="lazy" src={SMALL_LOGO_NO_BG} height={35} width={50} alt="logo" />
                 </button>
               </div>
-              
+
 
               <div className="centerbx mx-4 lg:mx-0">
                 {isLoggedIn &&
@@ -120,57 +116,57 @@ const NavBar = () => {
                   </div>
                 }
               </div>
-              
+
               <div className="rightbx lg:flex lg:justify-between items-center justify-end">
                 {/* {!isTabletScreen && ( */}
-                  <>
-                    { <div className="top-buttons flex justify-between items-center gap-4">
-                          {!isTabletScreen && <div className="header-search">
-                            <SearchModal className="search-btn" />
-                          </div>}
-                          {!isTabletScreen && isLoggedIn &&
-                            <div className="notifications hidden lg:block">
-                              <NotificationButton />
-                            </div>
-                          } 
-                          {isLoggedIn &&
-                            <div className="profile-details">
-                              <AccountButton dropdownPlacement="top" />
-                            </div>
-                          }
+                <>
+                  {<div className="top-buttons flex justify-between items-center gap-4">
+                    {!isTabletScreen && <div className="header-search">
+                      <SearchModal className="search-btn" />
                     </div>}
-                  </>
-                {/* )} */}
-                <div className="flex lg:items-center lg:justify-center ms-4  lg:flex">
-                    {isLoggedIn &&
-                      <div className="chatbox-btn">
-                        <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
-                            {/* <MESSAGE_ICON /> */}
-                            <img src={IMAGES.ChatIcon} alt="" />
-                        </Button> 
+                    {!isTabletScreen && isLoggedIn &&
+                      <div className="notifications hidden lg:block">
+                        <NotificationButton />
                       </div>
                     }
+                    {isLoggedIn &&
+                      <div className="profile-details">
+                        <AccountButton dropdownPlacement="top" />
+                      </div>
+                    }
+                  </div>}
+                </>
+                {/* )} */}
+                <div className="flex lg:items-center lg:justify-center ms-4  lg:flex">
+                  {isLoggedIn &&
+                    <div className="chatbox-btn">
+                      <Button className="mr-5" onClick={() => dispatch(setChatBoxOpen(true))}>
+                        {/* <MESSAGE_ICON /> */}
+                        <img loading="lazy" src={IMAGES.ChatIcon} alt="chat-icon" width={20} height={20} />
+                      </Button>
+                    </div>
+                  }
 
                   <div className="connect-wallet-bx">
-                    { (
+                    {(
                       <WalletConnectionModal buttonText="Wallet Connect" />
                     )}
+                  </div>
                 </div>
+
               </div>
 
             </div>
- 
+          </div>
         </div>
-      </div>
-      </div>
-    </StyledNavBar>
-    <ChatBox
+      </StyledNavBar>
+      <ChatBox
         className="chat-box-modal"
         isChatBox={isChatBoxOpen}
         setIsChatBox={(value) => dispatch(setChatBoxOpen(value))}
         chatRooms={data?.data?.data || []}
       />
-     
+
     </>
   );
 };

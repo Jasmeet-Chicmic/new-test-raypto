@@ -11,9 +11,9 @@ export const StyledNavigationHeader = styled.div`
   .active {
     color:#ffffff;
     text-shadow: rgb(0, 0, 0) 0px 0px 10px;
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     gap: 4px;
   }
 
@@ -37,7 +37,7 @@ export const StyledNavigationHeader = styled.div`
     // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
     background: linear-gradient(90deg, #232C21 0%, #2A4127 49.52%, #2D4D2A 79.28%, #2C4434 100%);
     border: 1px solid rgba(74, 175, 39, 0.5);
-    border-radius: 6px;
+    border-radius: var(--r-sm);
     padding:8px;
     a{
       display: flex;

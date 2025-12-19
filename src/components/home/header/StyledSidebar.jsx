@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledOpenedSidebar = styled.div`
   width: 256px;
-  height: calc(100vh - 60px);
+  // height: calc(100vh - 60px);
   flex: 0 0 auto;
   // background: #1a1d29;
   top: 0px;
@@ -18,12 +18,10 @@ export const StyledOpenedSidebar = styled.div`
   .sidebar-content {
     display: flex;
     flex-direction: column;
-    // padding: 20px 16px;
-    // height: 100%;
-    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
-    border: 1px solid #355421;
-    backdrop-filter: blur(35px);
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    // background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%) !important;
+    // border: 1px solid #355421;
+    // backdrop-filter: blur(35px);
+    // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     overflow: hidden auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -39,7 +37,7 @@ export const StyledOpenedSidebar = styled.div`
     }
 
     &::-webkit-scrollbar-thumb {
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       background: #7ac753;
     }
   }
@@ -70,13 +68,12 @@ export const StyledOpenedSidebar = styled.div`
     font-size: 15px;
     color: #97B588;
     font-weight: 600;
-    font-family: "Inter", sans-serif;
     transition: all 0.1s ease 0s;
     padding-right: 6px; 
     font-style: normal;
     cursor: pointer;
     user-select: none;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 
     &:hover {
       // background: rgba(203, 215, 255, 0.03);
@@ -91,9 +88,9 @@ export const StyledOpenedSidebar = styled.div`
 
   .option-active {
     // background: rgba(203, 215, 255, 0.03);
-    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    background: var(--grad-green);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
   }
 
   .numbers-spacer {
@@ -297,11 +294,11 @@ export const StyledClosedSidebar = styled.div`
     }
 
     &.active {
-      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      background: var(--grad-green);
       box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
         inset 0px 2px 4px #C9FFB1,
         inset 0px -2px 0px #48AE25;
-      border-radius: 6px;
+      border-radius: var(--r-sm);
       filter: drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6));
     }
 

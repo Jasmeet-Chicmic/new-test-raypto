@@ -2,7 +2,7 @@ import React from "react";
 
 //assets
 
-import COIN from "../../../assets/modelImages/IMAGE (9).png";
+import COIN from "../../../assets/modelImages/IMAGE (9).webp";
 
 const Model3 = () => {
   return (
@@ -24,7 +24,7 @@ const Model3 = () => {
             margin: "20px 0",
           }}
         >
-          <img src={COIN} alt="coin" />
+          <img loading="lazy" src={COIN} alt="coin" />
         </div>
 
         {/* text area */}

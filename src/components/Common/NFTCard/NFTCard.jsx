@@ -43,7 +43,7 @@ const NFTCard = ({
         </div>
 
         <div className="image-section">
-          <img src={imageSrc} alt="cart" />
+          <img loading="lazy" src={imageSrc} alt="cart" />
           {hasPercentageText && (
             <div class="img-percentage-text">
               <div style={{ height: "3px" }}></div>
@@ -65,7 +65,7 @@ const NFTCard = ({
         <div className="info-section">
           <p className="info-text">
             <div className="name-img">
-              <img src={NFT} alt="cart" />{" "}
+              <img loading="lazy" src={NFT} alt="cart" />{" "}
               <span className="info-name">AKbot</span>
             </div>
             {isLootbox && <span className="item-count">7 Items</span>}

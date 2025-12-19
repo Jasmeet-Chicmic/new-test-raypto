@@ -53,19 +53,19 @@ export const CUSTOM_EMOJIS = [
   {
     names: ["Dog"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/dog.webp",
     id: "dog",
   },
   {
     names: ["Hat"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/hat.webp",
     id: "hat",
   },
   {
     names: ["Vest"],
     imgUrl:
-      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.png",
+      "https://cdn.jsdelivr.net/gh/ealush/emoji-picker-react@custom_emojis_assets/vest.webp",
     id: "vest",
   },
 
@@ -140,6 +140,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const editorRef = useRef(null);
   const [message, setMessage] = useState(""); // Track the input message
   const [messages, setMessages] = useState([]); // Store chat messages
+  const [isSending, setIsSending] = useState(false); // Prevent duplicate sends
   const MAX_CHARACTERS = 200;
   const [activeButton, setActiveButton] = useState("chat"); // Track the active button
   const [isEmojiPickerVisible, setIsEmojiPickerVisible] = useState(false);
@@ -217,6 +218,10 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         ...provided,
         padding: "0 8px",
       }),
+      input: (provided) => ({
+        ...provided,
+        color: "#FFFFFF",
+      }),
       indicatorsContainer: (provided) => ({
         ...provided,
         svg: { fill: "#9EF837" },
@@ -284,16 +289,21 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const remainingCharacters = Math.max(0, MAX_CHARACTERS - message?.length);
 
   const handleSend = () => {
-    if(message.trim() === "") return;
+    if (message.trim() === "" || isSending) return;
+
+    const messageToSend = message.trim();
+    setMessage(""); // Clear input immediately
+    setIsSending(true); // Block further sends
+
     socket?.emit(
       "chatSendMessage",
       {
         chatroomId: selectedCountry?._id,
-        message: message,
+        message: messageToSend,
       },
       (res) => {
+        setIsSending(false); // Re-enable sending
         if (res?.status) {
-          setMessage("");
           scrollableDivRef.current?.scrollTo({
             top: scrollableDivRef.current.scrollHeight,
             behavior: "smooth",
@@ -316,7 +326,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
 
   const formatCountryOption = ({ label, value, logoURL }) => (
     <div className="country-option" key={value}>
-      <img src={logoURL?.replace("48x36", "w20")} alt={`${label} flag`} />
+      <img loading="lazy" src={logoURL?.replace("48x36", "w20")} alt={`${label} flag`} />
       <span>{label}</span>
     </div>
   );
@@ -333,7 +343,11 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     const pastedText =
       event.clipboardData?.getData("text/plain") ?? getClipboardFallbackText();
     ensureSelectionWithinEditor();
-    setMessage((prev) => prev + pastedText);
+    // Limit pasted text to not exceed MAX_CHARACTERS
+    setMessage((prev) => {
+      const newMessage = prev + pastedText;
+      return newMessage.slice(0, MAX_CHARACTERS);
+    });
   };
 
   const toggleEmojiPicker = () => {
@@ -358,13 +372,19 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
 
   const handleEmojiSelect = (emojiData) => {
     if (emojiData?.isCustom && emojiData?.imageUrl) {
-      setMessage((prev) => prev + ` :${emojiData?.emoji}:`);
+      setMessage((prev) => {
+        const newMessage = prev + ` :${emojiData?.emoji}:`;
+        return newMessage.slice(0, MAX_CHARACTERS);
+      });
     } else {
       const emojiValue = emojiData?.emoji ?? emojiData?.native ?? "";
       if (!emojiValue) {
         return;
       }
-      setMessage((prev) => prev + emojiValue);
+      setMessage((prev) => {
+        const newMessage = prev + emojiValue;
+        return newMessage.slice(0, MAX_CHARACTERS);
+      });
     }
   };
   const [trigger] = useLazyGetUsersQuery();
@@ -524,9 +544,10 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onClick={handleCollapse}
                 /> */}
             <button>
-              <img
+              <img loading="lazy"
                 src={IMAGES.CloseIcon}
                 alt="close"
+                width={16} height={16}
                 onClick={() => setIsChatBox(false)}
               />
             </button>
@@ -611,7 +632,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   onClick={toggleEmojiPicker}
                   ref={emojiButtonRef}
                 >
-                  <img src={IMAGES.EmojiIcon} alt="emoji" className="emoji" />
+                  <img loading="lazy" src={IMAGES.EmojiIcon} width={26} height={26} alt="emoji" className="emoji" />
                 </button>
                 {isEmojiPickerVisible && (
                   <div className="emoji-popover" ref={emojiPickerRef}>
@@ -638,9 +659,17 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                   allowSpaceInQuery
                   onKeyDown={handleEditorKeyDown}
                   onPaste={handleEditorPaste}
-                  onChange={(e) => setMessage(e.target.value)}
+                  className="chat-msg-input"
+                  onChange={(e) => {
+                    const newValue = e.target.value;
+                    // Enforce MAX_CHARACTERS limit
+                    if (newValue.length <= MAX_CHARACTERS) {
+                      setMessage(newValue);
+                    } else {
+                      setMessage(newValue.slice(0, MAX_CHARACTERS));
+                    }
+                  }}
                   value={message}
-                  maxLength={MAX_CHARACTERS}
                   suggestionsPortalHost={portalHost}
                 >
                   <Mention
@@ -659,7 +688,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                         disabled={!message}
                       >
                         Send
-                        <img src={IMAGES.SendWhite} alt="send" />
+                        <img loading="lazy" src={IMAGES.SendWhite} alt="send" />
                     </button>
                   </div>  */}
             </div>
@@ -679,7 +708,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                       aria-label="View chat rules"
                       ref={rulesButtonRef}
                     >
-                      <img
+                      <img loading="lazy"
                         src={IMAGES.exclamationIcon}
                         alt="rules"
                         className="Rules"
@@ -706,7 +735,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                                 onClick={() => setIsRulesModalOpen(false)}
                                 aria-label="Close"
                               >
-                                <img src={IMAGES.CloseIcon} alt="close" />
+                                <img loading="lazy" src={IMAGES.CloseIcon} width={16} height={16} alt="close" />
                               </button>
                             </header>
                             <div className="rules-modal-content">
@@ -725,7 +754,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                     )}
                   </div>
                   {/* <p className="font-inter font-[10px] text-[#97B588]">Rules</p> */}
-                  <img src={IMAGES.Settings} alt="emoji" className="settings" />
+                  <img loading="lazy" src={IMAGES.Settings} width={16} height={16} alt="settings" className="settings" />
                 </div>
                 <div className="flex justify-end items-center mt-0">
                   <p className="info-value mr-0 text-right">

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 //components
 
@@ -8,90 +9,99 @@ import { ROUTES } from "../../../constants/routes";
 import IMAGES from "../../../assets/images";
 import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
 import CasinoPageLayout from "../../Pages/Casino/CasinoPageLayout";
-const steps = [
-  {
-    number: "01",
-    text: "Register Account",
-  },
-  {
-    number: "02",
-    text: "Make a Deposit and Play",
-  },
-  {
-    number: "03",
-    text: "Receive Rewards",
-  },
-];
+import LazyRender from "../../Common/LazyRender/LazyRender";
 
 const MainHome = ({ update }) => {
+  const { t } = useTranslation();
+
+  const steps = [
+    {
+      number: "01",
+      text: t("home.registerAccount"),
+    },
+    {
+      number: "02",
+      text: t("home.makeDeposit"),
+    },
+    {
+      number: "03",
+      text: t("home.receiveRewards"),
+    },
+  ];
+
   return (
     <>
       {/* <div className="space-page-left"></div>   */}
-      <div >
-   
+      <div>
         <div>
-   
-        
-     
-        {/* Homepage main image area */}
+          {/* Homepage main image area */}
 
-        {/* <StepsSection
+          {/* <StepsSection
           hasMarginBottom={true}
           steps={steps}
           className="@xl:block hidden"
         /> */}
 
-        {/* image area frame main */}
+          {/* image area frame main */}
 
-        <LiveWinsSection title="Live wins" hasFilters={true} />
+          <LiveWinsSection title={t("home.liveWins")} hasFilters={true} />
 
-        {/* casino view */}
-        <CasinoSection
-          title="Recently Played"
-          showRecommended={false}
-          showArrows={false}
-          casinoGames={[
-            { src: IMAGES.MinesCover, route: ROUTES.MINES, playingCount: 100 },
-            { src: IMAGES.KenoCover, route: ROUTES.KENO, playingCount: 89 },
-            { src: IMAGES.DiceCover, route: ROUTES.DICE, playingCount: 89 },
-            { src: IMAGES.LimboCover, route: ROUTES.LIMBO, playingCount: 64 },
-            { src: IMAGES.TowerCover, route: ROUTES.TOWER, playingCount: 64 },
-           
-          ]}
-        />
-        <CasinoSection showRecommended={false} showArrows={true} />
-        <CasinoSection
-          title="Favourites Games"
-          showRecommended={false}
-          showArrows={true}
-        />
-                <PaymentMethodStrip/>
-       
+          {/* casino view - Recently Played renders immediately for good FCP */}
+          <CasinoSection
+            title={t("home.recentlyPlayed")}
+            showRecommended={false}
+            showArrows={false}
+            casinoGames={[
+              { src: IMAGES.MinesCover, route: ROUTES.MINES, playingCount: 100 },
+              { src: IMAGES.KenoCover, route: ROUTES.KENO, playingCount: 89 },
+              { src: IMAGES.DiceCover, route: ROUTES.DICE, playingCount: 89 },
+              { src: IMAGES.LimboCover, route: ROUTES.LIMBO, playingCount: 64 },
+              { src: IMAGES.TowerCover, route: ROUTES.TOWER, playingCount: 64 },
+            ]}
+          />
 
-        {/* Crypto view */}
+          {/* Below-the-fold sections - lazy rendered for better FCP */}
+          <LazyRender minHeight="300px">
+            <CasinoSection showRecommended={false} showArrows={true} />
+          </LazyRender>
 
-        {/* <CryptoSection /> */}
+          <LazyRender minHeight="300px">
+            <CasinoSection
+              title={t("home.favouriteGames")}
+              showRecommended={false}
+              showArrows={true}
+            />
+          </LazyRender>
 
-        {/* Bonus */}
+          <LazyRender minHeight="100px">
+            <PaymentMethodStrip />
+          </LazyRender>
 
-        {/* <BonusCardSection /> */}
 
-        {/* Daily Bonuses */}
+          {/* Crypto view */}
 
-        {/* <BoxesSection /> */}
+          {/* <CryptoSection /> */}
 
-        {/* NFT LOOT BOXES */}
-  {/* 
+          {/* Bonus */}
+
+          {/* <BonusCardSection /> */}
+
+          {/* Daily Bonuses */}
+
+          {/* <BoxesSection /> */}
+
+          {/* NFT LOOT BOXES */}
+          {/* 
         <NTFSection
-          title="NFT Lootboxes"
-          buttonText="View All"
+          title={t("home.nftLootboxes")}
+          buttonText={t("home.viewAll")}
           buttonLink="/nft/lootboxes/play"
         /> */}
 
-        {/* table view */}
+          {/* table view */}
 
         </div>
-  
+
 
       </div>
     </>
@@ -99,3 +109,4 @@ const MainHome = ({ update }) => {
 };
 
 export default MainHome;
+
