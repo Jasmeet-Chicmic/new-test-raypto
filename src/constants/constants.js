@@ -83,7 +83,23 @@ export const GAME_STRINGS = {
         
         // Warnings
         INSUFFICIENT_BALANCE_AUTO: "Insufficient balance to continue auto betting",
+        
     },
+    GAME_STATUS: {
+        // Loading
+        LOADING_TITLE: "Loading Game",
+        LOADING_MESSAGE: "Please wait while we prepare the game for you...",
+
+        // Maintenance
+        MAINTENANCE_TITLE: "Under Maintenance",
+        MAINTENANCE_MESSAGE:
+         "This game is currently under maintenance. Please check back later.",
+
+        // Disabled/Unavailable
+        UNAVAILABLE_TITLE: "Game Unavailable",
+        UNAVAILABLE_MESSAGE:
+         "This game is currently unavailable. Please try again later or choose another game.",
+       },
 };
 
 export const GAME_TYPES = {

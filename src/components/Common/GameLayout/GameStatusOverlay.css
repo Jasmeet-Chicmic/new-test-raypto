@@ -1,0 +1,75 @@
+.game-status-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: 6px;
+  padding: 24px;
+  text-align: center;
+}
+
+.game-status-overlay__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-status-overlay__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.game-status-overlay__icon--loading {
+  background: rgba(122, 199, 83, 0.15);
+  color: #7ac753;
+}
+
+.game-status-overlay__icon--maintenance {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+}
+
+.game-status-overlay__icon--disabled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.game-status-overlay__spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.game-status-overlay__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.game-status-overlay__message {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 400px;
+  line-height: 1.5;
+}
