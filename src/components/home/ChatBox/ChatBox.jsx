@@ -379,7 +379,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
       },
       (res) => {
         if (res?.status) {
-          console.log("message deleted successfully message id", messageId, "previoud msgs", messages);
+         
           // Remove the message from local state
           setMessages((prevMessages) =>
             prevMessages.filter((msg) => {
@@ -494,7 +494,6 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
           id: item._id,
         })) || []
       );
-      console.log(res?.data?.data?.data, "suggestions");
     });
   };
   useEffect(() => {
