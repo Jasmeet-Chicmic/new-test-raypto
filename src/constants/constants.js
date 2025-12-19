@@ -10,6 +10,7 @@ export const TOAST_CONFIG = {
         PLACE_BET_ERROR: "Please place a bet first",
         LOGIN_REQUIRED: "Please login first",
         SOMETHING_WENT_WRONG: "Something went wrong, please refresh the page",
+        MESSAGE_UPDATED_SUCCESSFULLY: "Message updated successfully",
     }
 }
 
@@ -83,7 +84,23 @@ export const GAME_STRINGS = {
         
         // Warnings
         INSUFFICIENT_BALANCE_AUTO: "Insufficient balance to continue auto betting",
+        
     },
+    GAME_STATUS: {
+        // Loading
+        LOADING_TITLE: "Loading Game",
+        LOADING_MESSAGE: "Please wait while we prepare the game for you...",
+
+        // Maintenance
+        MAINTENANCE_TITLE: "Under Maintenance",
+        MAINTENANCE_MESSAGE:
+         "This game is currently under maintenance. Please check back later.",
+
+        // Disabled/Unavailable
+        UNAVAILABLE_TITLE: "Game Unavailable",
+        UNAVAILABLE_MESSAGE:
+         "This game is currently unavailable. Please try again later or choose another game.",
+       },
 };
 
 export const GAME_TYPES = {
@@ -155,6 +172,11 @@ export const SOCKET_EVENTS = {
     // Emit events (room management)
     JOIN_ROOM: "joinRoom",
     LEAVE_ROOM: "leaveRoom",
+    // Chat events
+    CHAT_SEND_MESSAGE: "chatSendMessage",
+    CHAT_MESSAGE_SENT: "chatMessageSent", // Listen event for new messages
+    CHAT_EDIT_MESSAGE: "chatEditMessage",
+    CHAT_DELETE_MESSAGE: "chatDeleteMessage",
 };
 
 // Socket Rooms

@@ -1,6 +1,7 @@
 import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react";
 import {clearAuthToken} from "../slices/authSlice";
 import {setLoggedIn} from "../slices/uiSlice";
+import {disconnectWallet} from "../../providers/AppKitProvider";
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL || "https://api.example.com";
 
@@ -25,6 +26,7 @@ const baseQueryWithInterceptor = async (args, api, extraOptions) => {
    console.log("Session expired. Please login again.");
    api.dispatch(clearAuthToken());
    api.dispatch(setLoggedIn(false));
+   disconnectWallet();
   } else {
    console.log(errorData?.message || errorData?.error || "An error occurred.");
   }

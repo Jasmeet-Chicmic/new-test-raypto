@@ -2,8 +2,12 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { GameHeaderBar } from "../../Pages/Casino/Mines/components";
 import GameInfoModal from "../GameInfoModal";
+import GameStatusOverlay from "./GameStatusOverlay";
+import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
 
 const StyledGameLayout = styled.div`
+  position: relative;
+
   &.fullscreen-mode {
      
 
@@ -54,6 +58,19 @@ const GameLayout = ({
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
+    // Fetch game config to check maintenance/enabled status
+    const { data: gameConfigResponse, isLoading } = useGetGameConfigForUserQuery(
+        { gameType },
+        { skip: !gameType }
+    );
+
+    const gameConfig = gameConfigResponse?.data;
+    const isMaintenance = gameConfig?.isMaintenance ?? false;
+    const isEnabled = gameConfig?.isEnabled ?? true;
+
+    // Show overlay if loading, in maintenance, or disabled
+    const showOverlay = isLoading || isMaintenance || !isEnabled;
+
     const handleFullscreenClick = () => {
         setIsFullscreen(!isFullscreen);
     };
@@ -64,7 +81,16 @@ const GameLayout = ({
 
     return (
         <StyledGameLayout className={isFullscreen ? "fullscreen-mode" : "normal-mode"}>
-            <section className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full`}>
+            <section className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full relative`}>
+                {/* Loading/Maintenance/Disabled Overlay */}
+                {showOverlay && (
+                    <GameStatusOverlay
+                        isLoading={isLoading}
+                        isMaintenance={isMaintenance}
+                        isDisabled={!isEnabled}
+                    />
+                )}
+
                 <div className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none p-4 md:p-8 lg:p-8 ${wrapperClassName}`}>
                     {/* Optional header content (e.g., payout table for Keno) */}
                     {headerContent}
