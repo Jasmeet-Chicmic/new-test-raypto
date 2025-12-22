@@ -59,14 +59,14 @@ const WalletConnectionModal = ({ buttonText }) => {
       }
       try {
         // Fetch country code from IP geolocation API
-        let countryCode = null;
+        let countryCode = "IN";
         try {
           const geoResponse = await fetch(
             THIRD_PARTY_API_ENDPOINTS.IP_GEOLOCATION.url
           );
           if (geoResponse.ok) {
             const geoData = await geoResponse.json();
-            countryCode = geoData.country_code || null;
+            countryCode = geoData.country_code || "IN";
           }
         } catch (geoError) {
           console.warn("Failed to detect country:", geoError);
