@@ -48,3 +48,9 @@ export const API_ENDPOINTS = {
   },
  },
 };
+
+export const THIRD_PARTY_API_ENDPOINTS = {
+ IP_GEOLOCATION: {
+  url: "https://ipapi.co/json/",
+ },
+}
