@@ -1,15 +1,59 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import IMAGES from "../../../assets/images";
-import { TipCard, SidebarTabs, ContentSection } from "./components";
+import { TipCard, SidebarTabs, ContentSection, RayptoSmart, RecogniseSigns, FAQ, SelfExclusion, GamblingLimits, DepositLimits, SelfAssessment, BudgetCalculator } from "./components";
 import {
     RESPONSIBLE_GAMBLING_TABS,
     GAMBLING_TIPS,
     RESPONSIBLE_GAMBLING_CONTENT,
+    DEFAULT_TAB_ID,
 } from "../../../assets/MockData/responsibleGamblingData";
 import "./ResponsibleGambling.css";
 
+// Use the RayptoSmart component from components folder
+
+// Use the RecogniseSigns component from components folder
+
+// Use the FAQ component from components folder
+
+// Use the SelfExclusion component from components folder
+
+// Use the GamblingLimits component from components folder
+
+// Use the DepositLimits component from components folder
+
+// Use the SelfAssessment component from components folder
+
+// Use the BudgetCalculator component from components folder
+
+// Map tab IDs to their content components
+const TAB_CONTENT_MAP = {
+    "raypto-smart": RayptoSmart,
+    "recognise-signs": RecogniseSigns,
+    "faq": FAQ,
+    "self-exclusion": SelfExclusion,
+    "gambling-limits": GamblingLimits,
+    "deposit-limits": DepositLimits,
+    "self-assessment": SelfAssessment,
+    "budget-calculator": BudgetCalculator,
+};
+
 const ResponsibleGambling = () => {
-    const [activeTab, setActiveTab] = useState(RESPONSIBLE_GAMBLING_TABS[0].id);
+    const { tab } = useParams();
+    const navigate = useNavigate();
+
+    // Get the active tab from URL params, or use default
+    const activeTab = tab || DEFAULT_TAB_ID;
+
+    // Redirect to default tab if no tab is specified
+    useEffect(() => {
+        if (!tab) {
+            navigate(`/responsible-gambling/${DEFAULT_TAB_ID}`, { replace: true });
+        }
+    }, [tab, navigate]);
+
+    // Get the content component for the active tab
+    const ContentComponent = TAB_CONTENT_MAP[activeTab] || RayptoSmart;
 
     return (
         <div className="responsible-gambling-page">
@@ -21,68 +65,11 @@ const ResponsibleGambling = () => {
                     <SidebarTabs
                         tabs={RESPONSIBLE_GAMBLING_TABS}
                         activeTab={activeTab}
-                        onTabChange={setActiveTab}
                     />
 
                     {/* Main Content Area */}
                     <div className="responsible-gambling-content">
-                        {/* Logo */}
-                        <div className="responsible-gambling-logo">
-                            <img src={IMAGES.fullLogo} alt="Raypto Logo" />
-                        </div>
-
-                        {/* Mission Statement */}
-                        <ContentSection title={RESPONSIBLE_GAMBLING_CONTENT.missionStatement.title}>
-                            {RESPONSIBLE_GAMBLING_CONTENT.missionStatement.paragraphs.map(
-                                (paragraph, index) => (
-                                    <p
-                                        key={index}
-                                        className="responsible-gambling-section-content"
-                                    >
-                                        {paragraph}
-                                    </p>
-                                )
-                            )}
-                        </ContentSection>
-
-                        {/* Tips Section */}
-                        <ContentSection title={RESPONSIBLE_GAMBLING_CONTENT.tipsTitle}>
-                            <div className="responsible-gambling-tips-grid">
-                                {GAMBLING_TIPS.map((tip) => (
-                                    <TipCard key={tip.id} tip={tip} />
-                                ))}
-                            </div>
-                        </ContentSection>
-
-                        {/* House Advantage Section */}
-                        <div className="responsible-gambling-info-section">
-                            <h4 className="responsible-gambling-info-title">
-                                {RESPONSIBLE_GAMBLING_CONTENT.houseAdvantage.title}
-                            </h4>
-                            <p className="responsible-gambling-info-content">
-                                {RESPONSIBLE_GAMBLING_CONTENT.houseAdvantage.content}
-                            </p>
-                        </div>
-
-                        {/* Randomness Section */}
-                        <div className="responsible-gambling-info-section">
-                            <h4 className="responsible-gambling-info-title">
-                                {RESPONSIBLE_GAMBLING_CONTENT.randomness.title}
-                            </h4>
-                            <p className="responsible-gambling-info-content">
-                                {RESPONSIBLE_GAMBLING_CONTENT.randomness.content}
-                            </p>
-                        </div>
-
-                        {/* Independent Outcomes Section */}
-                        <div className="responsible-gambling-info-section">
-                            <h4 className="responsible-gambling-info-title">
-                                {RESPONSIBLE_GAMBLING_CONTENT.independentOutcomes.title}
-                            </h4>
-                            <p className="responsible-gambling-info-content">
-                                {RESPONSIBLE_GAMBLING_CONTENT.independentOutcomes.content}
-                            </p>
-                        </div>
+                        <ContentComponent />
                     </div>
                 </div>
             </div>

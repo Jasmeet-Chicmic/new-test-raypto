@@ -1,18 +1,18 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./SidebarTabs.css";
 
-const SidebarTabs = ({ tabs, activeTab, onTabChange }) => {
+const SidebarTabs = ({ tabs, activeTab }) => {
     return (
         <div className="responsible-gambling-sidebar p-4 max-w-[302px]">
             {tabs.map((tab) => (
-                <button
+                <Link
                     key={tab.id}
-                    className={`responsible-gambling-tab ${activeTab === tab.id ? "active" : ""
-                        }`}
-                    onClick={() => onTabChange(tab.id)}
+                    to={tab.path}
+                    className={`responsible-gambling-tab ${activeTab === tab.id ? "active" : ""}`}
                 >
                     {tab.label}
-                </button>
+                </Link>
             ))}
         </div>
     );

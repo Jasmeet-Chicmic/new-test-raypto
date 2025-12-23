@@ -1,0 +1,364 @@
+/* GamblingLimits Page Styles */
+
+.gambling-limits-page {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.gambling-limits-hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.gambling-limits-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
+    pointer-events: none;
+}
+
+.gambling-limits-hero .hero-icon {
+    z-index: 1;
+}
+
+.gambling-limits-hero .hero-icon svg {
+    width: 64px;
+    height: 64px;
+}
+
+@media (max-width: 768px) {
+    .gambling-limits-hero {
+        padding: 32px;
+    }
+
+    .gambling-limits-hero .hero-icon svg {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Limits Card */
+.limits-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.limits-card .card-content {
+    padding: 24px;
+}
+
+.limits-card .card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.limits-card .card-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.text-link-bold {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.text-link-bold:hover {
+    color: #7ac753;
+}
+
+/* Divider */
+.limits-divider {
+    height: 1px;
+    background: #334155;
+    margin: 24px 0;
+}
+
+/* Form Styles */
+.limits-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    color: #97B588;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.required {
+    color: #f44336;
+}
+
+.amount-display {
+    color: #97B588;
+    font-size: 14px;
+}
+
+/* Custom Dropdown Override */
+.limits-dropdown {
+    width: 100%;
+}
+
+.limits-dropdown select {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%239CA3AF'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+}
+
+.limits-dropdown select:hover {
+    border-color: #475569;
+}
+
+.limits-dropdown select:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+/* Amount Input */
+.amount-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.amount-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 50px 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.amount-input::placeholder {
+    color: #64748b;
+}
+
+.amount-input:hover {
+    border-color: #475569;
+}
+
+.amount-input:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+.amount-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.currency-icon {
+    position: absolute;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: #2196F3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dollar-sign {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Error Message */
+.error-message {
+    color: #f44336;
+    font-size: 14px;
+    padding: 12px;
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: 8px;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: rgba(15, 23, 42, 0.5);
+    border-top: 1px solid #334155;
+}
+
+.footer-note {
+    color: #97B588;
+    font-size: 14px;
+}
+
+.btn-add-limit {
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-add-limit:hover {
+    background: #1976D2;
+}
+
+.btn-add-limit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .card-footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .btn-add-limit {
+        width: 100%;
+    }
+}
+
+/* Existing Limits Section */
+.existing-limits-section {
+    margin-top: 24px;
+}
+
+/* No Limits State */
+.no-limits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.no-limits-icon svg {
+    opacity: 0.5;
+}
+
+.no-limits-text {
+    color: #97B588;
+    font-size: 15px;
+    margin-top: 16px;
+}
+
+/* Loading State */
+.limits-loading {
+    display: flex;
+    justify-content: center;
+    padding: 32px;
+    color: #97B588;
+}
+
+/* Limits List */
+.limits-list {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.limits-list-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+}
+
+.limit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.limit-item:last-child {
+    margin-bottom: 0;
+}
+
+.limit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.limit-type {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.limit-details {
+    color: #97B588;
+    font-size: 14px;
+}
+
+.btn-remove-limit {
+    background: transparent;
+    color: #f44336;
+    border: 1px solid #f44336;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-limit:hover {
+    background: rgba(244, 67, 54, 0.1);
+}
