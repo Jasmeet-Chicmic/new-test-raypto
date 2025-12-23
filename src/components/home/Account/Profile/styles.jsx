@@ -316,6 +316,10 @@ export const StyledUserContainer = styled.div`
   flex-direction: column;
   -webkit-box-align: center;
   align-items: center;
+  background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+  border-radius: 12px;
+  border: 1px solid #336722;
+  // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
 
   .rank-logo {
     display: inline-flex;
@@ -341,29 +345,44 @@ export const StyledUserContainer = styled.div`
   }
 
   .user-name {
-    padding-bottom: 16px;
-    max-width: 100%;
-    color: rgb(255, 255, 255);
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-family: "Geogrotesque Wide", sans-serif;
-    font-weight: 800;
     font-style: normal;
-    font-size: 24px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 18px;
+    display: flex;
+    align-items: center;
+    color: #97B588;
+    margin-bottom: 8px;
   }
 
   .progress-bar {
     width: 100%;
-    height: 5px;
-    border-radius: 99px;
-    background: linear-gradient(
-      90deg,
-      rgb(229, 164, 128) 0%,
-      rgb(229, 164, 128) 0%,
-      rgba(203, 215, 255, 0.1) 0%,
-      rgba(203, 215, 255, 0.1) 100%
-    );
+    height: 14px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 30px;
+  }
+  .rank-title {
+    color: #7AC753;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 16px;
+  }
+
+  .rank-small-logo {
+    display: inline-flex;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+    min-width: 24px;
+    width: 24px;
+    min-height: 24px;
+    height: 24px;
+
+    img {
+      width: 72%;
+    }
   }
 
   .level-container {
@@ -373,7 +392,7 @@ export const StyledUserContainer = styled.div`
     -webkit-box-pack: justify;
     justify-content: space-between;
     flex-wrap: wrap;
-    padding-top: 8px;
+    // padding-top: 8px;
 
     .level-section {
       display: flex;
@@ -383,17 +402,16 @@ export const StyledUserContainer = styled.div`
       column-gap: 6px;
 
       .rank-info {
-        color: rgb(177, 182, 198);
-        font-weight: 500;
+        color: #97B588;
+        font-weight: 600;
         font-style: normal;
-        font-size: 12px;
+        font-size: 13px;
       }
       .rank-title {
-        text-transform: uppercase;
-        color: rgb(229, 164, 128);
-        font-weight: 700;
+        color: #7AC753;
+        font-weight: 600;
         font-style: normal;
-        font-size: 12px;
+        font-size: 13px;
       }
 
       .rank-small-logo {
