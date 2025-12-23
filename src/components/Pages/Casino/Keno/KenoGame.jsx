@@ -821,8 +821,8 @@ const KenoGame = () => {
 
                         visible={showResultModal}
                         data={{
-                          odds: gameResultData.odds,
-                          profit: gameResultData.profit,
+                          odds: gameResultData.profit,
+                          profit: gameResultData.odds,
                           currency: gameResultData.currency,
                         }}
                       />
@@ -913,7 +913,7 @@ const KenoGame = () => {
                             };
                             const difficultyLevel = difficultyMap[difficulty] || KENO_DIFFICULTY.EASY;
                             const payout = calculateKenoRewardMultiplier(hits, difficultyLevel);
-                            const multiplier = betAmount > 0 ? (payout / betAmount) : 0.00;
+                            const multiplier = payout
                             return (
                               <div key={`${hits}-${index}`}>
                                 <div key={`${hits}-${multiplier}`} className={styles.payoutCard}>
