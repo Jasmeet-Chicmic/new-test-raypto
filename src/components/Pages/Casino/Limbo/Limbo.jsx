@@ -131,7 +131,7 @@ const Limbo = () => {
 
   const profitOnWin = useMemo(() => {
     if (!betAmount || betAmount <= 0 || !targetMultiplier) return 0;
-    return parseFloat((betAmount * targetMultiplier - betAmount).toFixed(2));
+    return parseFloat((betAmount * targetMultiplier).toFixed(2));
   }, [betAmount, targetMultiplier]);
 
   const handleTargetMultiplierChange = useCallback((value) => {
