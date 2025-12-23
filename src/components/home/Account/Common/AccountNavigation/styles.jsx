@@ -8,6 +8,7 @@ export const StyleAccountNavigation = styled.div`
 
   a {
     width: 100%;
+    text-decoration: none;
   }
 
   .nav-link {
@@ -18,15 +19,29 @@ export const StyleAccountNavigation = styled.div`
     align-items: flex-start;
     gap: 10px;
     border-radius: 8px;
-    background: rgba(203, 215, 255, 0.03);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 19px;
 
     &:hover {
-      background: rgba(203, 215, 255, 0.075);
+      background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+      box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+      border-radius: 6px;
+      .nav-text{
+        color: #ffffff;
+      }
+      img, svg{
+        filter: brightness(100) contrast(100);
+      }
     }
   }
 
   .active-link {
-    background: rgba(203, 215, 255, 0.075);
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
   }
 
   .nav-item p {
@@ -36,11 +51,11 @@ export const StyleAccountNavigation = styled.div`
   .nav-icon {
     width: 19px;
     height: 19px;
-    color: #b1b6c6;
+    color: #97B588;
   }
 
   .nav-text {
-    color: #fff;
+    color: #97B588;
     font-size: 14px;
     margin: 0 15px;
     font-style: normal;
@@ -49,13 +64,13 @@ export const StyleAccountNavigation = styled.div`
   }
 
   .active {
-    color: rgb(255, 255, 193);
+    color: #ffffff;
     // text-shadow: rgb(255, 93, 0) 0px 0px 8px;
   }
 
   .active-icon {
-    filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
-    color: rgb(255, 255, 193);
+    // filter: drop-shadow(rgb(255, 93, 0) 0px 0px 6px);
+    color: #fff;
   }
 
   @media (min-width: 440px) {
@@ -66,11 +81,11 @@ export const StyleAccountNavigation = styled.div`
 
   @media (min-width: 800px) {
     flex-direction: column;
-    gap: 0;
+    gap: 8px;
 
     .nav-link {
-      width: 165px;
-      margin: 8px 0;
+      // width: 165px;
+      // margin: 8px 0;
     }
   }
 `;

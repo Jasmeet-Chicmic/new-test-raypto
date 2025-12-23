@@ -12,7 +12,7 @@ const ReferralBanner = () => {
         </div>
         <div>
           <div class="text">Total Commission</div>
-          <div class="value" style={{ color: "rgb(114, 242, 56)" }}>
+          <div class="value" style={{ color: "#7AC753" }}>
             $0.00
           </div>
         </div>
