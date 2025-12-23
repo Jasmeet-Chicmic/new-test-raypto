@@ -4,11 +4,13 @@ import {initReactI18next} from "react-i18next";
 // Import translation files
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import id from "./locales/id.json";
 
 // Available languages
 export const LANGUAGES = [
  {code: "en", label: "English", nativeLabel: "English"},
- {code: "fr", label: "French", nativeLabel: "Français"},
+ {code: "id", label: "Indonesian", nativeLabel: "Indonesian"},
+ {code: "fr", label: "French", nativeLabel: "French"},
 ];
 
 // Get saved language from localStorage or default to English
@@ -18,6 +20,7 @@ i18n.use(initReactI18next).init({
  resources: {
   en: {translation: en},
   fr: {translation: fr},
+  id: {translation: id},
  },
  lng: savedLanguage, // Default language
  fallbackLng: "en", // Fallback language

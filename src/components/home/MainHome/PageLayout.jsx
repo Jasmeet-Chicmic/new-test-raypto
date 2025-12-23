@@ -91,10 +91,10 @@ const PageLayout = ({ children }) => {
       isChatBoxCollapsed={isChatBoxCollapsed}
       className="page-layout"
     >
-      {isOnSportsPage ? <SportsHeader /> : null}
+      {/* {isOnSportsPage ? <SportsHeader /> : null} */}
       <>{children}</>
 
-      {isOnSportsPage ? <Betslip /> : null}
+      {/* {isOnSportsPage ? <Betslip /> : null} */}
       {!isOnSportsPage && <PageFooter />}
       {isTabletScreen && <MobileNavBar />}
     </StyledPageLayout>
