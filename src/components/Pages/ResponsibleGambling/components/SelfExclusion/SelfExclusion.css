@@ -1,0 +1,157 @@
+/* SelfExclusion Page Styles */
+
+.self-exclusion-page {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.self-exclusion-hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.self-exclusion-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
+    pointer-events: none;
+}
+
+.hero-icon {
+    width: 80px;
+    height: 80px;
+    background: #2196F3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    z-index: 1;
+}
+
+.hero-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+@media (max-width: 768px) {
+    .self-exclusion-hero {
+        padding: 32px;
+    }
+
+    .hero-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .hero-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Exclusion Cards */
+.exclusion-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.exclusion-card:last-child {
+    margin-bottom: 0;
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.card-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: rgba(15, 23, 42, 0.5);
+    border-top: 1px solid #334155;
+}
+
+.learn-more {
+    color: #97B588;
+    font-size: 14px;
+}
+
+.text-link-bold {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.text-link-bold:hover {
+    color: #7ac753;
+}
+
+/* Request Buttons */
+.btn-request {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #475569;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-request:hover {
+    background: #334155;
+    border-color: #64748b;
+}
+
+.btn-self-exclusion {
+    background: #1e293b;
+}
+
+.btn-self-exclusion:hover {
+    background: #334155;
+}
+
+@media (max-width: 600px) {
+    .card-footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .btn-request {
+        width: 100%;
+    }
+}
