@@ -11,9 +11,17 @@ import NumberDropdown from "../../Common/NumberDropdown/NumberDropdown";
 import useIsMobile from "../../../hooks/useIsMobile";
 import CustomTable from "../../Common/CustomTable";
 import CustomPagination from "../../Common/CustomPagination";
-import { useGetBetsHistoryQuery, GAME_HISTORY_TYPE } from "../../../store/api/gamesApi";
+import {
+  useGetBetsHistoryQuery,
+  GAME_HISTORY_TYPE,
+} from "../../../store/api/gamesApi";
 import useSocket from "../../../context/SocketContext";
-import { BET_FILTERS, GAME_TYPES, SOCKET_EVENTS, SOCKET_ROOMS } from "../../../constants/constants";
+import {
+  BET_FILTERS,
+  GAME_TYPES,
+  SOCKET_EVENTS,
+  SOCKET_ROOMS,
+} from "../../../constants/constants";
 
 const currencyIcons = [
   IMAGES.ethcurrency,
@@ -36,7 +44,6 @@ const NewTableView = () => {
     () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
     [isLoggedIn]
   );
-
 
   // Set default to MY BETS when logged in, otherwise first option
   const [activeOption, setActiveOption] = useState(
@@ -75,11 +82,16 @@ const NewTableView = () => {
 
   // Fetch bets history from API
   // refetchOnMountOrArgChange ensures fresh data when switching tabs
-  const { data: apiData, isLoading, isError, error } = useGetBetsHistoryQuery(
+  const {
+    data: apiData,
+    isLoading,
+    isError,
+    error,
+  } = useGetBetsHistoryQuery(
     {
       type: getHistoryType(),
       limit: itemsPerPage,
-      sortKey: 'createdAt',
+      sortKey: "createdAt",
       sortDirection: -1,
       page: currentPage, // 0-indexed page number
     },
@@ -90,7 +102,9 @@ const NewTableView = () => {
 
   // Socket room management - Join/Leave allBets room for ALL BETS and BIG WINS tabs
   useEffect(() => {
-    const shouldJoin = activeOption === BET_FILTERS.ALL_BETS || activeOption === BET_FILTERS.BIG_WINS;
+    const shouldJoin =
+      activeOption === BET_FILTERS.ALL_BETS ||
+      activeOption === BET_FILTERS.BIG_WINS;
 
     if (shouldJoin) {
       joinRoom(SOCKET_ROOMS.ALL_BETS);
@@ -109,9 +123,8 @@ const NewTableView = () => {
     if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
 
     const handleUserGameFinished = (payload) => {
-
       console.log("user game finished", payload);
-      
+
       // Transform socket payload to match API data structure
       const newBet = {
         _id: payload.gameId,
@@ -139,11 +152,13 @@ const NewTableView = () => {
   // Socket listener for ALL BETS and BIG WINS (gameFinished event)
   useEffect(() => {
     if (!socket) return;
-    if (activeOption !== BET_FILTERS.ALL_BETS && activeOption !== BET_FILTERS.BIG_WINS) return;
+    if (
+      activeOption !== BET_FILTERS.ALL_BETS &&
+      activeOption !== BET_FILTERS.BIG_WINS
+    )
+      return;
 
     const handleGameFinished = (payload) => {
-
-
       // For BIG WINS, only add if isHighWin is true
       if (activeOption === BET_FILTERS.BIG_WINS && !payload.isHighWin) {
         return;
@@ -181,8 +196,10 @@ const NewTableView = () => {
     // Prepend real-time bets to API data if available
     if (realtimeBets.length > 0) {
       // Filter out duplicates by gameId
-      const apiIds = new Set(apiData_data.map(bet => bet._id));
-      const uniqueRealtimeBets = realtimeBets.filter(bet => !apiIds.has(bet._id));
+      const apiIds = new Set(apiData_data.map((bet) => bet._id));
+      const uniqueRealtimeBets = realtimeBets.filter(
+        (bet) => !apiIds.has(bet._id)
+      );
       return [...uniqueRealtimeBets, ...apiData_data];
     }
 
@@ -195,26 +212,31 @@ const NewTableView = () => {
   // Map game type to game name
   const getGameName = (type) => {
     const gameNames = {
-     [GAME_TYPES.DICE]: 'Dice',
-      [GAME_TYPES.MINES]: 'Mines',
-      [GAME_TYPES.KENO]: 'Keno',
-      [GAME_TYPES.LIMBO]: 'Limbo',
-      [GAME_TYPES.DRAGON_TOWER]: 'Tower',
+      [GAME_TYPES.DICE]: "Dice",
+      [GAME_TYPES.MINES]: "Mines",
+      [GAME_TYPES.KENO]: "Keno",
+      [GAME_TYPES.LIMBO]: "Limbo",
+      [GAME_TYPES.DRAGON_TOWER]: "Tower",
+      [GAME_TYPES.CASES]: "Cases",
+      [GAME_TYPES.WHEEL]: "Wheel",
+      [GAME_TYPES.FLIP]: "Coin Flip",
+      [GAME_TYPES.ROCK_PAPER_SCISSORS]: "RPS",
+      [GAME_TYPES.SLIDE]: "Slide",
     };
-    return gameNames[type] ;
+    return gameNames[type];
   };
 
   // Define columns configuration
   const columns = useMemo(() => {
     const baseColumns = [
       {
-        header: t('table.game'),
-        className: 'th-collection',
-        tdClassName: 'game',
-        accessor: 'type',
+        header: t("table.game"),
+        className: "th-collection",
+        tdClassName: "game",
+        accessor: "type",
         render: (row) => (
           <>
-            <a href={`/casino/${getGameName(row.type).toLowerCase()}`}>
+            <a>
               <div className="game-icon">
                 <img loading="lazy" src={IMAGES.slotIcon} alt={getGameName(row.type)} />
               </div>
@@ -227,19 +249,22 @@ const NewTableView = () => {
     ];
 
     // Add User column only if NOT mobile AND NOT in MY BETS view
-    const shouldShowUserColumn = !isMobile && activeOption !== BET_FILTERS.MY_BETS;
+    const shouldShowUserColumn =
+      !isMobile && activeOption !== BET_FILTERS.MY_BETS;
 
     // Add User column conditionally
     if (shouldShowUserColumn) {
       baseColumns.push({
-        header: t('table.user'),
-        className: 'th-collection',
-        tdClassName: 'player',
-        accessor: 'user',
+        header: t("table.user"),
+        className: "th-collection",
+        tdClassName: "player",
+        accessor: "user",
         render: (row) => (
           <div className="icon-name" size="14">
             <div className="name" style={{ color: "white", fontWeight: "500" }}>
-              {row.user?.name || row.user?.wallet?.slice(0, 6) + '...' || t('table.anonymous')}
+              {row.user?.name ||
+                row.user?.wallet?.slice(0, 6) + "..." ||
+                t("table.anonymous")}
             </div>
           </div>
         ),
@@ -250,37 +275,49 @@ const NewTableView = () => {
     if (!isMobile) {
       baseColumns.push(
         {
-          header: t('table.betAmount'),
-          className: 'th-borrow',
-          tdClassName: 'table-value',
-          accessor: 'betAmount',
+          header: t("table.betAmount"),
+          className: "th-borrow",
+          tdClassName: "table-value",
+          accessor: "betAmount",
           render: (row) => (
             <div className="flex items-center gap-1">
-              <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
-              <span>{(row.betAmount).toFixed(2)}</span>
+              <img
+                loading="lazy"
+                src={currencyIcons[0]}
+                alt="currency"
+                className="w-[14px] h-[14px]"
+              />
+              <span>{row.betAmount.toFixed(2)}</span>
             </div>
           ),
         },
         {
-          header: t('table.multiplier'),
-          className: 'th-borrow',
-          tdClassName: 'table-value',
-          accessor: 'rewardMultiplier',
-          render: (row) => <span>{row.rewardMultiplier?.toFixed(2) || '0.00'}x</span>,
+          header: t("table.multiplier"),
+          className: "th-borrow",
+          tdClassName: "table-value",
+          accessor: "rewardMultiplier",
+          render: (row) => (
+            <span>{row.rewardMultiplier?.toFixed(2) || "0.00"}x</span>
+          ),
         }
       );
     }
 
     // Always add payout column
     baseColumns.push({
-      header: t('table.payout'),
-      className: 'th-borrow',
-      tdClassName: 'table-value',
-      accessor: 'rewardAmount',
+      header: t("table.payout"),
+      className: "th-borrow",
+      tdClassName: "table-value",
+      accessor: "rewardAmount",
       render: (row) => (
         <div className="flex items-center gap-1">
-          <img loading="lazy" src={currencyIcons[0]} alt="currency" className="w-[14px] h-[14px]" />
-          <span>{(row.rewardAmount).toFixed(2)}</span>
+          <img
+            loading="lazy"
+            src={currencyIcons[0]}
+            alt="currency"
+            className="w-[14px] h-[14px]"
+          />
+          <span>{row.rewardAmount.toFixed(2)}</span>
         </div>
       ),
     });
@@ -308,7 +345,7 @@ const NewTableView = () => {
         columns={columns}
         data={isError ? [] : betsData}
         rowKey={(row, index) => row._id || `${index}`}
-        noDataText={t('table.noBetsFound')}
+        noDataText={t("table.noBetsFound")}
         isLoading={isLoading}
         enableScrollAnimation={false}
         animationInterval={1000}
