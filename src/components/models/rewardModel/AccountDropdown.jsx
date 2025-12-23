@@ -20,6 +20,7 @@ import {useTranslation} from "react-i18next";
 const LABEL_TO_TRANSLATION_KEY = {
  Profile: "common.profile",
  Balances: "common.balances",
+ "My Bets": "common.myBets",
  Referrals: "common.referrals",
  Deposits: "common.deposits",
  Withdrawals: "common.withdrawals",

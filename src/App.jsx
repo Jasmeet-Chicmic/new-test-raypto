@@ -91,7 +91,9 @@ const AKBots = lazy(() => import("./components/Pages/NFT/AkBots"));
 
 // Sports Pages
 const Sports = lazy(() => import("./components/Pages/Sports/Sports"));
-const MyBets = lazy(() => import("./components/Pages/Sports/MyBets/MyBets"));
+
+// My Bets Page
+const MyBetsPage = lazy(() => import("./components/Pages/MyBets/MyBetsPage"));
 
 // Account Pages
 const Profile = lazy(() => import("./components/home/Account/Profile/Profile"));
@@ -171,7 +173,7 @@ const routesSportsLayout = [
  {path: "/nft/sportsbots/:tab", component: ManageSportsbots},
 ];
 
-const routesBets = [{path: "/my-bets", component: MyBets}];
+const routesBets = [{path: "/my-bets", component: MyBetsPage}];
 
 const CASINO_NAVIGATION_PATHS = new Set(CASINO_NAVIGATION_ROUTES);
 

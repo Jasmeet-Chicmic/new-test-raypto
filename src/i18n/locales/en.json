@@ -38,7 +38,8 @@
     "profile": "Profile",
     "referrals": "Referrals",
     "deposits": "Deposits",
-    "withdrawals": "Withdrawals"
+    "withdrawals": "Withdrawals",
+    "myBets": "My Bets"
   },
   "games": {
     "mines": "Mines",

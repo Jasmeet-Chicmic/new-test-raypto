@@ -38,7 +38,8 @@
     "profile": "Profil",
     "referrals": "Referral",
     "deposits": "Deposit",
-    "withdrawals": "Penarikan"
+    "withdrawals": "Penarikan",
+    "myBets": "Taruhan Saya"
   },
   "games": {
     "mines": "Ranjau",

@@ -122,7 +122,7 @@ const Settings = () => {
       </div>
 
       {/* PASSWORD */}
-      <div className="section-container">
+      {/* <div className="section-container">
         <h3 className="section-title">Change password</h3>
         <form onSubmit={passwordFormik.handleSubmit}>
           <div>
@@ -182,7 +182,7 @@ const Settings = () => {
             Change Password
           </button>
         </form>
-      </div>
+      </div> */}
 
       {/* 2FA */}
       <div className="section-container">
