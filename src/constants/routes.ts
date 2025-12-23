@@ -5,6 +5,7 @@ export const ROUTES = {
   DICE: "/games/casino/dice",
   LIMBO: "/games/casino/limbo",
   TOWER: "/games/casino/tower",
+  COIN_FLIP: "/games/casino/coin-flip",
   RAYPTO_ORIGINALS: "/raypto-originals",
   BONUS_BATTLES: "/bonus-battles",
   LIVE_CASINO: "/live-casino",
@@ -47,6 +48,7 @@ export const GAME_ROUTES = [
   ROUTES.DICE,
   ROUTES.LIMBO,
   ROUTES.TOWER,
+  ROUTES.COIN_FLIP,
 ];
 
 // @ts-expect-error - import.meta.env is available in Vite but TypeScript types may not be configured
