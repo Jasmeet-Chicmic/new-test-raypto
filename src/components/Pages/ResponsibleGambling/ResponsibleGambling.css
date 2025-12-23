@@ -274,3 +274,176 @@
   color: #97B588;
   margin: 0;
 }
+
+/* List Styles */
+.responsible-gambling-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.responsible-gambling-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 12px;
+  color: #97B588;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.responsible-gambling-list li::before {
+  content: "•";
+  position: absolute;
+  left: 8px;
+  color: #7ac753;
+  font-size: 18px;
+}
+
+/* FAQ Styles */
+.responsible-gambling-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.faq-item {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #355421;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.faq-question {
+  color: #7ac753;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.faq-answer {
+  color: #97B588;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Self Exclusion Styles */
+.self-exclusion-actions {
+  margin-top: 24px;
+}
+
+.btn-self-exclude {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
+    inset 0px 2px 4px #c9ffb1,
+    inset 0px -4px 0px #48ae25;
+}
+
+.btn-self-exclude:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(122, 199, 83, 0.3);
+}
+
+/* Limits Grid */
+.limits-grid,
+.deposit-limits-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .limits-grid,
+  .deposit-limits-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .limits-grid,
+  .deposit-limits-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.limit-card,
+.limit-option {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #355421;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.limit-card h4,
+.limit-option h4 {
+  color: #7ac753;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.limit-card p,
+.limit-option p {
+  color: #97B588;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Assessment Styles */
+.assessment-intro,
+.calculator-info {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #355421;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.assessment-intro p,
+.calculator-info p {
+  color: #97B588;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+}
+
+.btn-start-assessment,
+.btn-use-calculator {
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
+    inset 0px 2px 4px #c9ffb1,
+    inset 0px -4px 0px #48ae25;
+}
+
+.btn-start-assessment:hover,
+.btn-use-calculator:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(122, 199, 83, 0.3);
+}
+
+/* Link styling for sidebar tabs */
+.responsible-gambling-tab {
+  text-decoration: none;
+  display: block;
+}

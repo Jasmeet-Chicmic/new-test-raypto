@@ -52,7 +52,7 @@ const Settings = () => {
   });
 
   return (
-    <StyleProfile>
+    <StyleProfile className="profile-container">
       {/* SETTINGS TITLE */}
       <AccountPageTitle icon={GEAR} title="SETTINGS" />
 
@@ -91,7 +91,7 @@ const Settings = () => {
             <label htmlFor="rollbit-field-11414" className="input-label">
               Change Email
             </label>
-            <div>
+            <div className="mt-2">
               <div className="input-container">
                 <input
                   type="text"

@@ -40,15 +40,14 @@ const Withdrawals = () => {
       }}
      >
       <p
-       style={{
-        color: "#676D7C",
-        fontSize: "18px",
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "21.6px",
-        textTransform: "uppercase",
-       }}
-      >
+            style={{
+              color: "#97B588",
+              fontSize: "18px",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "21.6px",
+            }}
+          >
        No Entries
       </p>
      </div>
@@ -64,7 +63,7 @@ const Withdrawals = () => {
   <StyleProfile>
    <AccountPageTitle icon={BUGER} title="Withdrawals" />
 
-   <AccountTabs tabs={tabs} />
+   <AccountTabs tabs={tabs} className="account-tabs" />
 
    {renderTabContent()}
   </StyleProfile>

@@ -1,0 +1,324 @@
+/* BudgetCalculator Page Styles */
+
+.budget-calculator-page {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.budget-calculator-hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.budget-calculator-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
+    pointer-events: none;
+}
+
+.budget-calculator-hero .hero-icon {
+    z-index: 1;
+    color: #2196F3;
+}
+
+@media (max-width: 768px) {
+    .budget-calculator-hero {
+        padding: 32px;
+    }
+}
+
+/* Main Card */
+.budget-calculator-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.budget-calculator-card .card-content {
+    padding: 24px;
+}
+
+.budget-calculator-card .card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.budget-calculator-card .card-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 32px 0;
+}
+
+/* Calculator Grid */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #334155;
+}
+
+.column-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 24px 0;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.label-row label {
+    color: #97B588;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.value-display {
+    color: #97B588;
+    font-size: 14px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px 70px 12px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input:hover {
+    border-color: #475569;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: #2196F3;
+    background: rgba(15, 23, 42, 0.8);
+}
+
+/* Input Controls */
+.input-controls {
+    position: absolute;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spin-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.spin-btn {
+    background: #334155;
+    border: none;
+    width: 20px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #94a3b8;
+    border-radius: 2px;
+    transition: all 0.1s ease;
+    padding: 0;
+}
+
+.spin-btn:hover {
+    background: #475569;
+    color: #ffffff;
+}
+
+.spin-btn:active {
+    background: #2196F3;
+}
+
+.currency-symbol {
+    width: 24px;
+    height: 24px;
+    background: #7ac753;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+/* Total Rows */
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 8px;
+}
+
+.total-label {
+    color: #97B588;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.total-value-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.total-value {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.currency-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #7ac753;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.currency-badge.large {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+}
+
+/* Results Section */
+.results-section {
+    margin-bottom: 32px;
+}
+
+.disposable-income-card {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.disposable-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.disposable-value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.disposable-value.negative {
+    color: #ffffff;
+}
+
+/* Warning Card */
+.warning-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(255, 152, 0, 0.1);
+    border: 1px dashed #FF9800;
+    border-radius: 8px;
+}
+
+.warning-icon {
+    color: #FF9800;
+    flex-shrink: 0;
+}
+
+.warning-text {
+    color: #FF9800;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Actions */
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-save-budget {
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-save-budget:hover:not(:disabled) {
+    background: #1976D2;
+}
+
+.btn-save-budget:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}

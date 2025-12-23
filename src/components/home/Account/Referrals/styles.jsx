@@ -3,14 +3,19 @@ import BANNER from "../../../../assets/images/referrals-banner.jpg";
 
 export const StyleReferralBanner = styled.div`
   position: relative;
-  margin-bottom: 24px;
+  // margin-bottom: 24px;
   border-radius: 8px;
-  background-position: 100% 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-image: url(${BANNER});
+  // background-position: 100% 100%;
+  // background-size: cover;
+  // background-repeat: no-repeat;
+  // background-image: url(${BANNER});
   padding: 32px;
   color: #b1b6c6;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  margin-bottom: 12px;
 
   .banner-title {
     max-width: 400px;
@@ -51,22 +56,19 @@ export const StyleReferralBanner = styled.div`
     white-space: nowrap;
     transition: all 0.1s ease 0s;
     appearance: none;
-    border: none;
-    text-transform: uppercase;
+    border: none; 
     letter-spacing: 0.5px;
     cursor: pointer;
     user-select: none;
     height: 48px;
     padding: 0px 24px;
     border-radius: 8px;
-    font-weight: 800;
+    font-weight: 700;
     font-style: normal;
     font-size: 14px;
-    color: rgb(20, 23, 34);
-    background: rgb(134, 244, 84);
-    box-shadow: rgba(118, 255, 25, 0.4) 0px 0px 10px,
-      rgba(255, 255, 255, 0.2) 0px 1px 0px inset,
-      rgba(0, 0, 0, 0.15) 0px -3px 0px inset,
-      rgb(59, 198, 14) 0px 0px 15px inset;
+    color: #ffffff;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
   }
 `;
