@@ -26,6 +26,7 @@ const LABEL_TO_TRANSLATION_KEY = {
  Withdrawals: "common.withdrawals",
  Settings: "common.settings",
  "Log out": "common.logout",
+ "Live Support": "sidebar.liveSupport",
 };
 
 const AccountDropdown = ({placement = "top"}) => {
@@ -62,6 +63,14 @@ const AccountDropdown = ({placement = "top"}) => {
   handleClose();
   if (route) {
    navigate(route);
+  }
+ };
+
+ const handleLiveSupport = () => {
+  handleClose();
+  // Open Tidio chat widget
+  if (window.tidioChatApi) {
+   window.tidioChatApi.open();
   }
  };
 
@@ -119,6 +128,9 @@ const AccountDropdown = ({placement = "top"}) => {
       {renderOptionContent(option)}
      </button>
     ))}
+    <button type="button" className="menu-link" onClick={handleLiveSupport}>
+     {renderOptionContent({label: "Live Support", icon: IMAGES.LiveSupport})}
+    </button>
     <button
      type="button"
      className="menu-link logout-button"
