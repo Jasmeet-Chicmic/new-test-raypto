@@ -98,21 +98,9 @@ const CoinFlipGame = ({
    <div className={styles.manualMode}>
     <div className={styles.coinWrapper}>
      {/* Show prompt when in selecting phase */}
-     {isSelectingPhase && !canCashout && (
-      <div className={styles.selectingPrompt}>
-       <span className="text-yellow-400 text-lg font-bold animate-pulse">
-        👆 Click Heads or Tails below!
-       </span>
-      </div>
-     )}
+    
 
-     {canCashout && (
-      <div className={styles.continuePrompt}>
-       <span className="text-green-400 text-sm">
-        🎉 Win! Pick again or Cash Out
-       </span>
-      </div>
-     )}
+    
 
      <Coin
       side={selectedSide}
@@ -124,7 +112,7 @@ const CoinFlipGame = ({
      />
 
      {/* Show loss result */}
-     {hasResult && !isWin && !canCashout && (
+     {/* {hasResult && !isWin && !canCashout && (
       <div className={styles.resultDisplay}>
        <div className={`${styles.resultValue} ${styles.lose}`}>
         -{betAmount.toFixed(8)}
@@ -133,7 +121,7 @@ const CoinFlipGame = ({
         {gameResult.result === COIN_SIDE.HEADS ? "HEADS" : "TAILS"} - You Lose
        </div>
       </div>
-     )}
+     )} */}
     </div>
 
     {/* Side Selector */}

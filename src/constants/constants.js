@@ -34,6 +34,7 @@ export const GAME_STRINGS = {
   BET: "Bet",
   PLAY: "Play",
   NEXT: "Next",
+  SELECT_SIDE: "Select Side",
  },
 
  // Tab Labels

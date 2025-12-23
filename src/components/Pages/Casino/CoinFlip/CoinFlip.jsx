@@ -275,10 +275,6 @@ const CoinFlip = () => {
 
        // Store win in history
        addToFlipHistory(systemFlip, true);
-
-       toast.success(
-        `Win! ${newMultiplier.toFixed(2)}x - Continue or Cash Out`
-       );
       } else {
        // Lost - game over
        setManualResult({
@@ -292,9 +288,7 @@ const CoinFlip = () => {
        setCurrentGameId(null);
        setCurrentMultiplier(1);
        setRoundCount(0);
-
-       toast.error("You lost!");
-      }
+        }
      }, flipDuration);
     } else {
      setGamePhase(GamePhase.IDLE);
@@ -344,10 +338,6 @@ const CoinFlip = () => {
      currency,
     });
     setShowResultModal(true);
-
-    toast.success(
-     `Cashed out at ${currentMultiplier.toFixed(2)}x! +${profit.toFixed(8)}`
-    );
 
     // Reset game
     setGamePhase(GamePhase.IDLE);

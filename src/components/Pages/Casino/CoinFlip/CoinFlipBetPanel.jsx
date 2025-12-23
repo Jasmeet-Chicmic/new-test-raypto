@@ -265,11 +265,7 @@ const CoinFlipBetPanel = ({
         isSelectingPhase ? "text-yellow-400 animate-pulse" : "text-[#7AC753]"
        }`}
       >
-       {canCashout
-        ? `🎉 Round ${roundCount} Won! Pick next or Cash Out`
-        : isSelectingPhase
-        ? "👆 Pick Heads or Tails!"
-        : "Select Side"}
+       {GAME_STRINGS.BUTTONS.SELECT_SIDE}
       </span>
      </div>
      <div
@@ -337,9 +333,9 @@ const CoinFlipBetPanel = ({
     <PrimaryButton
      onClick={onCashout}
      disabled={disabled}
-     className="basic-green-button w-full !bg-gradient-to-r !from-green-500 !to-emerald-600"
+     className="basic-green-button w-full"
     >
-     💰 Cash Out ({currentMultiplier.toFixed(2)}x)
+     {GAME_STRINGS.BUTTONS.CASHOUT}
     </PrimaryButton>
    ) : (
     <PrimaryButton
