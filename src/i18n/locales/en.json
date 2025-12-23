@@ -90,5 +90,10 @@
     "disclaimer": "This site and the brand Raypto is operated by Raypto Entertainment Ltd. Raypto.com is committed to responsible gaming and employs industry-leading security measures to protect your data. We are licensed and regulated to provide a safe and fair gaming environment. For more information, please visit raypto.com.",
     "gamblingWarning": "Gambling can be addictive,",
     "playResponsibly": "please play responsibly."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "new": "New",
+    "markAllAsRead": "Mark all as read"
   }
 }

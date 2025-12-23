@@ -90,5 +90,10 @@
     "disclaimer": "Situs ini dan merek Raypto dioperasikan oleh Raypto Entertainment Ltd. Raypto.com berkomitmen untuk permainan yang bertanggung jawab dan menggunakan langkah-langkah keamanan terdepan di industri untuk melindungi data Anda. Kami berlisensi dan diatur untuk menyediakan lingkungan permainan yang aman dan adil. Untuk informasi lebih lanjut, silakan kunjungi raypto.com.",
     "gamblingWarning": "Perjudian bisa membuat ketagihan,",
     "playResponsibly": "silakan bermain dengan bertanggung jawab."
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "new": "Baru",
+    "markAllAsRead": "Tandai semua sudah dibaca"
   }
 }
