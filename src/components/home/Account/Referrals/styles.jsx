@@ -13,7 +13,7 @@ export const StyleReferralBanner = styled.div`
   color: #b1b6c6;
   background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
   border: 1px solid #355421;
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   border-radius: 6px;
   margin-bottom: 12px;
 
