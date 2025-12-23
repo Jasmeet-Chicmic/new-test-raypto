@@ -3,8 +3,12 @@ import styled from "styled-components";
 export const StyleAccountNavigation = styled.div`
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  // flex-wrap: wrap;
   gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 
   a {
     width: 100%;
@@ -79,7 +83,7 @@ export const StyleAccountNavigation = styled.div`
     }
   }
 
-  @media (min-width: 800px) {
+  @media (min-width: 991px) {
     flex-direction: column;
     gap: 8px;
 

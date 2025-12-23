@@ -8,7 +8,7 @@ const AccountTabs = ({ tabs }) => {
 
   return (
     <StyleAccountTabs>
-      <div class="container-tabs">
+      <div class="container-tabs ">
         {tabs.map((tab, index) => (
           <Link
             to={tab.url}

@@ -63,7 +63,7 @@ const Withdrawals = () => {
   <StyleProfile>
    <AccountPageTitle icon={BUGER} title="Withdrawals" />
 
-   <AccountTabs tabs={tabs} />
+   <AccountTabs tabs={tabs} className="account-tabs" />
 
    {renderTabContent()}
   </StyleProfile>

@@ -6,8 +6,15 @@ export const StyleAccountTabs = styled.div`
   align-items: center;
   column-gap: 6px;
   max-width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+  padding: 8px 8px;
 
+  
   .container-tabs {
     flex: 1 1 0%;
     display: flex;
@@ -16,6 +23,8 @@ export const StyleAccountTabs = styled.div`
     gap: 12px;
     white-space: nowrap;
     overflow: auto hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
   }
 
   .tab {

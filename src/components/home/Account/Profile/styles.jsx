@@ -5,9 +5,14 @@ export const StyleProfile = styled.div`
   flex-direction: column;
   width: 100%;
   max-width: 1170px;
-  gap: 12px;
+  gap: 15px;
   // background: #1a1d29;
   color: #b1b6c6;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1px solid #355421;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  padding: 24px;
 
   .register-button{
     background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
@@ -25,7 +30,7 @@ export const StyleProfile = styled.div`
   .section-container {
     background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
     border: 1px solid #355421;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(35px);
     border-radius: 10px;
     padding: 24px;
@@ -69,10 +74,10 @@ export const StyleProfile = styled.div`
       font-weight: 700;
       font-style: normal;
       cursor: pointer;
-      color: rgb(255, 176, 24);
+      color: #7AC753;
 
       &:hover {
-        color: rgb(255, 176, 24);
+        color: #7AC753;
         text-decoration: underline;
       }
     }

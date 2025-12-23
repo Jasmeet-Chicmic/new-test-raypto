@@ -52,7 +52,7 @@ const Settings = () => {
   });
 
   return (
-    <StyleProfile>
+    <StyleProfile className="profile-container">
       {/* SETTINGS TITLE */}
       <AccountPageTitle icon={GEAR} title="SETTINGS" />
 
