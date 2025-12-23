@@ -33,13 +33,13 @@ const BalancesPage = () => {
           style={{
             display: "flex",
             width: "100%",
-            padding: "40px 16px",
+            padding: "40px 25px",
             marginTop: "20px",
             flexDirection: "column",
             alignItems: "flex-start",
             gap: "10px",
             borderRadius: "10px",
-            background: "rgba(15, 17, 26, 0.55)",
+            background: "rgba(22, 21, 23, 0.5)",
             height: "20px",
           }}
         >
@@ -51,31 +51,30 @@ const BalancesPage = () => {
               margin: "-20px 0",
             }}
           >
-            <div>
+            {/* <div className="icon">
               <CIRCLE />
-            </div>
+            </div> */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "flex-start",
-                gap: "6px",
+                gap: "8px",
               }}
             >
               <p
                 style={{
-                  width: "32px",
                   color: "#fff",
-                  fontSize: "14px",
+                  fontSize: "16px",
                   fontStyle: "normal",
                   fontWeight: "400",
-                  lineHeight: "16.8px",
+                  lineHeight: "19px",
                 }}
               >
                 Main
               </p>
               <div
-                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+                style={{ display: "flex", alignItems: "center", gap: "8px" }}
               >
                 <img loading="lazy"
                   src={COIN}
@@ -84,13 +83,13 @@ const BalancesPage = () => {
                 />
                 <p
                   style={{
-                    width: "39px",
                     color: "#fff",
                     fontSize: "14px",
                     fontStyle: "normal",
                     fontWeight: "400",
-                    lineHeight: "16.8px",
+                    lineHeight: "19px",
                   }}
+
                 >
                   $0.00
                 </p>

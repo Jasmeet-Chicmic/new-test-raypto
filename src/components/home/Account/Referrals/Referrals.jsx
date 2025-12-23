@@ -77,18 +77,17 @@ const Referrals = () => {
             padding: "23px 32px",
             alignItems: "flex-start",
             gap: "10px",
-            borderRadius: "8px",
-            background: "rgba(15, 17, 26, 0.55)",
+            borderRadius: "6px",
+            background: "rgba(22, 21, 23, 0.5)",
           }}
         >
           <p
             style={{
-              color: "#676D7C",
+              color: "#97B588",
               fontSize: "18px",
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "21.6px",
-              textTransform: "uppercase",
             }}
           >
             No Referrals Found
@@ -107,18 +106,17 @@ const Referrals = () => {
         >
           <p
             style={{
-              width: "100%",
-              color: "#B1B6C6",
+              color: "#97B588",
               fontSize: "14px",
               fontStyle: "normal",
               fontWeight: "400",
-              lineHeight: "16.8px",
+              lineHeight: "21.6px",
             }}
           >
             If you're a content creator, make sure to check out our{" "}
             <span
               style={{
-                color: "#FFB018",
+                color: "#7AC753",
                 fontSize: "14px",
                 fontStyle: "normal",
                 fontWeight: "400",

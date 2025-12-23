@@ -6,7 +6,7 @@ export const StyleAccountLayout = styled.div`
   width: 100%;
   gap: 24px;
 
-  @media (min-width: 800px) {
+  @media (min-width: 991px) {
     flex-direction: row;
   }
 `;

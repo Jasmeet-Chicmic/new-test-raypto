@@ -112,7 +112,7 @@ const ProfileDetailsForm = ({
           <button
             type="submit"
             disabled={isSubmitting || isUpdating || formik.isSubmitting}
-            className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 whitespace-nowrap"
+            className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 !py-2 whitespace-nowrap"
           >
             {isSubmitting || isUpdating || formik.isSubmitting ? "Saving..." : submitLabel}
           </button>

@@ -124,7 +124,7 @@ const Profile = () => {
 
       <UserContainer />
       <div className="section-container">
-        <h3 className="section-title">Profile Details</h3>
+        <h3 className="section-title text-[#97B588]">Profile Details</h3>
         <ProfileDetailsForm
           initialValues={profileDetailsValues}
           onSubmit={handleProfileDetailsSubmit}
