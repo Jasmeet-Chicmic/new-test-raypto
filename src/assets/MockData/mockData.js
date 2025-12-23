@@ -97,7 +97,7 @@ export const SECTIONS = [
      {
       icon: IMAGES_ALIAS.MyBets,
       text: "My Bets",
-      sidebarUrl: "/with-sidebets",
+      sidebarUrl: ROUTES.MY_BETS,
      },
      // { icon: SLOTS, text: "Slots", sidebarUrl: "/slots" },
      // { icon: GAME_SHOWS, text: "Game Shows", sidebarUrl: "/game-shows" },
@@ -847,6 +847,12 @@ export const ACCOUNT_DROPDOWN_OPTIONS = [
   route: "/account/balances",
   icon: BAG,
   altText: "bag",
+ },
+ {
+  label: "My Bets",
+  route: "/my-bets",
+  icon: BUILD,
+  altText: "bets",
  },
  {
   label: "Referrals",

@@ -131,7 +131,7 @@ const Profile = () => {
           submitLabel="Save Details"
         />
       </div>
-      <div className="section-container">
+      {/* <div className="section-container">
         <h3 className="section-title">Profile Settings</h3>
         <form onSubmit={formik.handleSubmit}>
           <div>
@@ -192,7 +192,7 @@ const Profile = () => {
             ></path>
           </svg>
         </div>
-      </div>
+      </div> */}
 
       {/* <div className="section-container">
         <h3 className="section-title">Link Account</h3>

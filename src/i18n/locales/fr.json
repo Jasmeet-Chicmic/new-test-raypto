@@ -32,9 +32,14 @@
     "deposit": "Déposer",
     "withdraw": "Retirer",
     "balance": "Solde",
+    "balances": "Soldes",
     "wallet": "Portefeuille",
     "settings": "Paramètres",
-    "profile": "Profil"
+    "profile": "Profil",
+    "referrals": "Parrainages",
+    "deposits": "Dépôts",
+    "withdrawals": "Retraits",
+    "myBets": "Mes Paris"
   },
   "games": {
     "mines": "Mines",

@@ -32,9 +32,14 @@
     "deposit": "Deposit",
     "withdraw": "Withdraw",
     "balance": "Balance",
+    "balances": "Balances",
     "wallet": "Wallet",
     "settings": "Settings",
-    "profile": "Profile"
+    "profile": "Profile",
+    "referrals": "Referrals",
+    "deposits": "Deposits",
+    "withdrawals": "Withdrawals",
+    "myBets": "My Bets"
   },
   "games": {
     "mines": "Mines",
