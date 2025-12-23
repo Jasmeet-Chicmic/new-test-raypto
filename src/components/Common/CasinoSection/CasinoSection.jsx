@@ -34,12 +34,12 @@ const casinoImages = [
   src: IMAGES_ALIAS.KenoCover,
   route: ROUTES.KENO,
   disabled: false,
-  playingCount: 89,
+  playingCount: 10,
  },
  {
   src: IMAGES_ALIAS.LimboCover,
   route: ROUTES.LIMBO,
-  playingCount: 64,
+  playingCount: 15,
   disabled: false,
  },
  {
@@ -58,7 +58,7 @@ const casinoImages = [
   src: IMAGES_ALIAS.CoinFlipCover,
   route: ROUTES.COIN_FLIP,
   disabled: true,
-  playingCount: 42,
+  playingCount: 0,
  },
 ];
 
