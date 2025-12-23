@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 // assest
 
@@ -9,19 +10,20 @@ import AccountTabs from "../Common/AccountTabs/AccountTabs";
 import { StyleProfile } from "../Profile/styles";
 import ReferralBanner from "./ReferralBanner";
 
-const tabs = [
-  {
-    url: "/account/referrals/codes",
-    label: "Referral Codes",
-  },
-  {
-    url: "/account/referrals/users",
-    label: "Referred Users",
-  },
-];
-
 const Referrals = () => {
+  const { t } = useTranslation();
   const { tab } = useParams();
+
+  const tabs = useMemo(() => [
+    {
+      url: "/account/referrals/codes",
+      label: t("account.tabs.referralCodes"),
+    },
+    {
+      url: "/account/referrals/users",
+      label: t("account.tabs.referredUsers"),
+    },
+  ], [t]);
 
   // Depending on the selected tab, render the appropriate content
   const renderTabContent = () => {
@@ -52,7 +54,7 @@ const Referrals = () => {
                 <input
                   type="text"
                   name="name"
-                  placeholder="Create new referral code"
+                  placeholder={t("account.referrals.createPlaceholder")}
                   id="rollbit-field-62399"
                   value=""
                 />
@@ -62,7 +64,7 @@ const Referrals = () => {
                   type="submit"
                   style={{ marginRight: "4px" }}
                 >
-                  Create
+                  {t("account.referrals.create")}
                 </button>
               </div>
             </div>
@@ -90,7 +92,7 @@ const Referrals = () => {
               lineHeight: "21.6px",
             }}
           >
-            No Referrals Found
+            {t("account.referrals.noReferrals")}
           </p>
         </div>
       </div>
@@ -113,7 +115,7 @@ const Referrals = () => {
               lineHeight: "21.6px",
             }}
           >
-            If you're a content creator, make sure to check out our{" "}
+            {t("account.referrals.partnershipText")}{" "}
             <span
               style={{
                 color: "#7AC753",
@@ -123,7 +125,7 @@ const Referrals = () => {
                 lineHeight: "16.8px",
               }}
             >
-              Partnership Program
+              {t("account.referrals.partnershipLink")}
             </span>
             .
           </p>

@@ -95,5 +95,113 @@
     "title": "Notifications",
     "new": "Nouveau",
     "markAllAsRead": "Tout marquer comme lu"
+  },
+  "account": {
+    "profile": {
+      "title": "Profil",
+      "details": "Détails du profil",
+      "saveDetails": "Enregistrer les détails",
+      "saving": "Enregistrement...",
+      "fullName": "Nom complet",
+      "email": "E-mail ID",
+      "phone": "Téléphone",
+      "enterName": "Entrez votre nom",
+      "enterEmail": "user@example.com",
+      "skip": "Passer",
+      "save": "Sauvegarder",
+      "detailsSaved": "Détails du profil enregistrés.",
+      "usernameChanged": "Nom d'utilisateur modifié avec succès.",
+      "validation": {
+        "usernameMin": "Le nom d'utilisateur doit comporter au moins 3 caractères",
+        "usernameRequired": "Le nom d'utilisateur est requis",
+        "updateError": "Impossible de mettre à jour le profil. Veuillez réessayer."
+      },
+      "ranks": {
+        "bronze1": "Bronze 1",
+        "unranked": "Non classé"
+      }
+    },
+    "settings": {
+      "title": "PARAMÈTRES",
+      "emailAddress": "Adresse e-mail",
+      "changeEmail": "Changer l'e-mail",
+      "enterNewEmail": "Entrez la nouvelle adresse e-mail",
+      "change": "Changer",
+      "sendVerification": "Envoyer l'e-mail de vérification",
+      "unverified": "Non vérifié",
+      "verified": "Vérifié",
+      "2fa": {
+        "title": "Authentification à deux facteurs",
+        "disabled": "Désactivé",
+        "description1": "L'utilisation de l'authentification à deux facteurs est fortement recommandée car elle protège votre compte avec votre mot de passe et votre téléphone.",
+        "description2": "Tant que la 2FA est activée, vous ne pourrez pas vous connecter via Steam.",
+        "enable": "Activer la 2FA",
+        "enabledToast": "Authentification à deux facteurs activée !"
+      },
+      "kyc": {
+        "title": "Vérifiez votre identité (KYC)",
+        "verify": "Vérifier",
+        "verifiedToast": "Votre identité est vérifiée !"
+      },
+      "loginHistory": {
+        "title": "Historique de connexion",
+        "show": "Afficher",
+        "shownToast": "Historique de connexion !"
+      },
+      "tips": {
+        "title": "Conseils",
+        "show": "Afficher",
+        "shownToast": "Conseils !"
+      },
+      "toasts": {
+        "emailChanged": "E-mail modifié avec succès.",
+        "passwordChanged": "Mot de passe modifié avec succès.",
+        "moreShown": "Plus affiché !"
+      },
+      "validation": {
+        "emailInvalid": "E-mail invalide",
+        "emailRequired": "L'e-mail est requis",
+        "oldPasswordRequired": "L'ancien mot de passe est requis",
+        "newPasswordRequired": "Le nouveau mot de passe est requis"
+      }
+    },
+    "balances": {
+      "title": "Soldes",
+      "createReferral": "Créer un solde de parrainage",
+      "switchBalance": "Changer de solde",
+      "total": "Total",
+      "main": "Principal"
+    },
+    "referrals": {
+      "bannerTitle": "Parrainez des amis et soyez récompensé",
+      "totalWagered": "Total misé",
+      "totalCommission": "Commission totale",
+      "nothingToClaim": "Rien à réclamer",
+      "create": "Créer",
+      "createPlaceholder": "Créer un nouveau code de parrainage",
+      "noReferrals": "Aucun parrainage trouvé",
+      "partnershipText": "Si vous êtes un créateur de contenu, assurez-vous de consulter notre",
+      "partnershipLink": "Programme de partenariat"
+    },
+    "navigation": {
+      "profile": "Profil",
+      "balances": "Soldes",
+      "referrals": "Parrainages",
+      "deposits": "Dépôts",
+      "withdrawals": "Retraits",
+      "settings": "Paramètres",
+      "logout": "Déconnexion"
+    },
+    "tabs": {
+      "all": "Tout",
+      "allChains": "TOUTES LES CHAÎNES",
+      "deposits": "Dépôts",
+      "withdrawals": "Retraits",
+      "codes": "Codes",
+      "referralCodes": "Codes de parrainage",
+      "referredUsers": "Utilisateurs parrainés",
+      "friends": "Amis",
+      "earnings": "Gains"
+    }
   }
 }

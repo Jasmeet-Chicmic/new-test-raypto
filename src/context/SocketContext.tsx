@@ -33,6 +33,7 @@ export function SocketProvider({ children }) {
     const socketUrl = `${API_BASE_URL}`;
     const newSocket = io(socketUrl, {
       transports: ["polling", "websocket"],
+      autoConnect: true,
       forceNew: true,
       transportOptions: {
         polling: {
@@ -65,7 +66,7 @@ export function SocketProvider({ children }) {
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
-        console.log("Tab became visible",socket.connected);
+        console.log("Tab became visible", socket.connected);
         // Check if socket is disconnected
         if (!socket.connected) {
           console.log("Tab became visible and socket is disconnected. Reconnecting...");
