@@ -1,17 +1,26 @@
-
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import { useAppKitAccount } from "@reown/appkit/react";
-import { openAppKitModal, disconnectWallet } from "../../../providers/AppKitProvider";
+import {
+  openAppKitModal,
+  disconnectWallet,
+} from "../../../providers/AppKitProvider";
 import walletIcon from "../../../assets/images/wallet-icon.svg";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useLoginMutation } from "../../../store/api/authApi";
 import WalletProfileModal from "./WalletProfileModal";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
-import { clearWalletProfile, setWalletProfile } from "../../../store/slices/walletSlice";
+import {
+  clearWalletProfile,
+  setWalletProfile,
+} from "../../../store/slices/walletSlice";
 import { setLoggedIn } from "../../../store/slices/uiSlice";
 import { clearAuthToken } from "../../../store/slices/authSlice";
-import { isWalletProfileSkipped, markWalletProfileAsSkipped } from "../../../utils/walletProfileStorage";
+import {
+  isWalletProfileSkipped,
+  markWalletProfileAsSkipped,
+} from "../../../utils/walletProfileStorage";
 import { truncateAddress } from "../../../utils/formatters";
+import { THIRD_PARTY_API_ENDPOINTS } from "../../../store/constants/apiEndpoints";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount({});
@@ -49,7 +58,24 @@ const WalletConnectionModal = ({ buttonText }) => {
         return;
       }
       try {
-        const data = await login({ wallet: walletAddress }).unwrap();
+        // Fetch country code from IP geolocation API
+        let countryCode = "IN";
+        try {
+          const geoResponse = await fetch(
+            THIRD_PARTY_API_ENDPOINTS.IP_GEOLOCATION.url
+          );
+          if (geoResponse.ok) {
+            const geoData = await geoResponse.json();
+            countryCode = geoData.country_code || "IN";
+          }
+        } catch (geoError) {
+          console.warn("Failed to detect country:", geoError);
+        }
+
+        const data = await login({
+          wallet: walletAddress,
+          country: countryCode,
+        }).unwrap();
         console.log("login success", data);
 
         setWalletVerified(true);
@@ -133,7 +159,7 @@ const WalletConnectionModal = ({ buttonText }) => {
   //       lastWalletRef.current = address;
   //       return;
   //     }
-  //     
+  //
   //     // Only call login if wallet address has changed and no token exists
   //     if (lastWalletRef.current !== address) {
   //       lastWalletRef.current = address;
@@ -181,22 +207,32 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   return (
     <>
-      {!isLoggedIn && <StyledRegisterModal className="register-modal">
-        {!isConnected && <button
-          type="button"
-          className={`${address ? "address-connected-button" : "register-button uppercase"}`}
-          onClick={() => {
-            if (isConnected) {
-              return;
-            }
-            connectionInitiatedRef.current = true;
-            openAppKitModal();
-          }}
-        >
-          <img loading="lazy" src={walletIcon} alt="Wallet icon" className="wallet-icon mr-2 drop-shadow-lg" />
-          <span>{label}</span>
-        </button>}
-      </StyledRegisterModal>}
+      {!isLoggedIn && (
+        <StyledRegisterModal className="register-modal">
+          {!isConnected && (
+            <button
+              type="button"
+              className={`${address ? "address-connected-button" : "register-button uppercase"
+                }`}
+              onClick={() => {
+                if (isConnected) {
+                  return;
+                }
+                connectionInitiatedRef.current = true;
+                openAppKitModal();
+              }}
+            >
+              <img
+                loading="lazy"
+                src={walletIcon}
+                alt="Wallet icon"
+                className="wallet-icon mr-2 drop-shadow-lg"
+              />
+              <span>{label}</span>
+            </button>
+          )}
+        </StyledRegisterModal>
+      )}
 
       <WalletProfileModal
         className="register-modal"

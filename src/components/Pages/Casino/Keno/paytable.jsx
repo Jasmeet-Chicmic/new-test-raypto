@@ -1,20 +1,20 @@
 // Keno difficulty constants
 export const KENO_DIFFICULTY = {
-  EASY: 2,
-  MEDIUM: 3,
-  HARD: 4,
+ EASY: 2,
+ MEDIUM: 3,
+ HARD: 4,
 };
 
 // Keno game constants
 export const KENO = {
-  BOARD_SIZE: 40,
-  DRAW_COUNT: 10,
-  BASE_MULTIPLIER: 0.05,
-  DIFFICULTY_MULTIPLIER: {
-    [KENO_DIFFICULTY.EASY]: 0.9,
-    [KENO_DIFFICULTY.MEDIUM]: 0.8,
-    [KENO_DIFFICULTY.HARD]: 0.7,
-  },
+ BOARD_SIZE: 40,
+ DRAW_COUNT: 10,
+ BASE_MULTIPLIER: 1.2,
+ DIFFICULTY_MULTIPLIER: {
+  [KENO_DIFFICULTY.EASY]: 0.9,
+  [KENO_DIFFICULTY.MEDIUM]: 0.8,
+  [KENO_DIFFICULTY.HARD]: 0.7,
+ },
 };
 
 /**
@@ -24,8 +24,9 @@ export const KENO = {
  * @returns {number} The reward multiplier.
  */
 export function calculateKenoRewardMultiplier(hitCount, difficulty) {
-
-  return hitCount * KENO.DIFFICULTY_MULTIPLIER[difficulty] * KENO.BASE_MULTIPLIER;
+ return (
+  hitCount * KENO.DIFFICULTY_MULTIPLIER[difficulty] * KENO.BASE_MULTIPLIER
+ );
 }
 
 // Payout table display configuration
