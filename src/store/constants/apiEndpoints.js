@@ -48,6 +48,7 @@ export const API_ENDPOINTS = {
         },
     },
     RESPONSIBLE_GAMBLING: {
+        // Gambling Limits
         GET_LIMITS: {
             url: `${API_VERSION}/responsible-gambling/limits`,
         },
@@ -56,6 +57,33 @@ export const API_ENDPOINTS = {
         },
         DELETE_LIMIT: {
             url: (limitId) => `${API_VERSION}/responsible-gambling/limits/${limitId}`,
+        },
+        // Deposit Limits
+        GET_DEPOSIT_LIMITS: {
+            url: `${API_VERSION}/responsible-gambling/deposit-limits`,
+        },
+        ADD_DEPOSIT_LIMIT: {
+            url: `${API_VERSION}/responsible-gambling/deposit-limits`,
+        },
+        UPDATE_DEPOSIT_LIMIT: {
+            url: (limitId) => `${API_VERSION}/responsible-gambling/deposit-limits/${limitId}`,
+        },
+        DELETE_DEPOSIT_LIMIT: {
+            url: (limitId) => `${API_VERSION}/responsible-gambling/deposit-limits/${limitId}`,
+        },
+        // Self Assessment
+        GET_SELF_ASSESSMENT: {
+            url: `${API_VERSION}/responsible-gambling/self-assessment`,
+        },
+        SUBMIT_SELF_ASSESSMENT: {
+            url: `${API_VERSION}/responsible-gambling/self-assessment`,
+        },
+        // Budget Calculator
+        GET_BUDGET: {
+            url: `${API_VERSION}/responsible-gambling/budget`,
+        },
+        SAVE_BUDGET: {
+            url: `${API_VERSION}/responsible-gambling/budget`,
         },
     },
 };

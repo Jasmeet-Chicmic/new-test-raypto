@@ -1,0 +1,508 @@
+/* DepositLimits Page Styles */
+
+.deposit-limits-page {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.deposit-limits-hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.deposit-limits-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
+    pointer-events: none;
+}
+
+.deposit-limits-hero .hero-icon {
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .deposit-limits-hero {
+        padding: 32px;
+    }
+
+    .deposit-limits-hero .hero-icon svg {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Main Card */
+.deposit-limits-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.deposit-limits-card .card-content {
+    padding: 24px;
+}
+
+.deposit-limits-card .card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.deposit-limits-card .card-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 12px 0;
+}
+
+.text-link-bold {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.text-link-bold:hover {
+    color: #7ac753;
+}
+
+/* Limits Section */
+.limits-section {
+    margin-top: 32px;
+}
+
+.limits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.limits-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn-add-limit {
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-add-limit:hover {
+    background: #1976D2;
+}
+
+/* Limits Table */
+.limits-table-container {
+    overflow-x: auto;
+}
+
+.limits-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.limits-table thead {
+    background: rgba(15, 23, 42, 0.8);
+}
+
+.limits-table th {
+    color: #97B588;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #334155;
+    white-space: nowrap;
+}
+
+.limits-table th .info-icon {
+    display: inline-flex;
+    margin-left: 4px;
+    opacity: 0.6;
+    cursor: help;
+    vertical-align: middle;
+}
+
+.limits-table td {
+    padding: 16px;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: middle;
+}
+
+.limits-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.loading-cell,
+.empty-cell {
+    text-align: left;
+    color: #97B588;
+    padding: 24px !important;
+}
+
+/* Amount Value */
+.amount-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.currency-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #7ac753;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.currency-badge.small {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+}
+
+/* Progress Cell */
+.progress-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+}
+
+.progress-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.left-text {
+    color: #97B588;
+    margin-left: 4px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #48bb78, #7ac753);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.progress-percent {
+    color: #7ac753;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Actions Cell */
+.actions-cell {
+    position: relative;
+    text-align: right;
+}
+
+.btn-more {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: #97B588;
+    transition: color 0.2s ease;
+}
+
+.btn-more:hover {
+    color: #ffffff;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    min-width: 120px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    text-align: left;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-item.delete {
+    color: #f44336;
+}
+
+.dropdown-item.delete:hover {
+    background: rgba(244, 67, 54, 0.1);
+}
+
+/* Modal Styles */
+.limit-modal {
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #334155;
+}
+
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #97B588;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #97B588;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-body .form-group {
+    margin-bottom: 20px;
+}
+
+.modal-body .form-label {
+    display: block;
+    color: #97B588;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.modal-body .required {
+    color: #f44336;
+}
+
+/* Modal Dropdown Override */
+.modal-dropdown {
+    width: 100%;
+}
+
+.modal-dropdown select {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%239CA3AF'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+}
+
+.modal-dropdown select:hover {
+    border-color: #475569;
+}
+
+.modal-dropdown select:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+/* Amount Input */
+.amount-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.amount-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 50px 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.amount-input::placeholder {
+    color: #64748b;
+}
+
+.amount-input:hover {
+    border-color: #475569;
+}
+
+.amount-input:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+.amount-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.currency-icon {
+    position: absolute;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: #7ac753;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dollar-sign {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Error Message */
+.error-message {
+    color: #f44336;
+    font-size: 14px;
+    padding: 12px;
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.modal-note {
+    color: #97B588;
+    font-size: 14px;
+    margin: 0;
+}
+
+.modal-footer {
+    padding: 0 24px 24px;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: #1976D2;
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .limits-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .limits-table th,
+    .limits-table td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .progress-cell {
+        min-width: 100px;
+    }
+}

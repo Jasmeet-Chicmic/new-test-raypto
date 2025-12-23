@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import IMAGES from "../../../assets/images";
-import { TipCard, SidebarTabs, ContentSection, RayptoSmart, RecogniseSigns, FAQ, SelfExclusion, GamblingLimits } from "./components";
+import { TipCard, SidebarTabs, ContentSection, RayptoSmart, RecogniseSigns, FAQ, SelfExclusion, GamblingLimits, DepositLimits, SelfAssessment, BudgetCalculator } from "./components";
 import {
     RESPONSIBLE_GAMBLING_TABS,
     GAMBLING_TIPS,
@@ -20,57 +20,11 @@ import "./ResponsibleGambling.css";
 
 // Use the GamblingLimits component from components folder
 
-const DepositLimitsContent = () => (
-    <>
-        <ContentSection title="Deposit Limits">
-            <p className="responsible-gambling-section-content">
-                Control your spending by setting deposit limits. These limits help ensure you don't spend more than you intend to.
-            </p>
-            <div className="deposit-limits-form">
-                <div className="limit-option">
-                    <h4>Daily Deposit Limit</h4>
-                    <p>Maximum amount you can deposit in 24 hours.</p>
-                </div>
-                <div className="limit-option">
-                    <h4>Weekly Deposit Limit</h4>
-                    <p>Maximum amount you can deposit in 7 days.</p>
-                </div>
-                <div className="limit-option">
-                    <h4>Monthly Deposit Limit</h4>
-                    <p>Maximum amount you can deposit in 30 days.</p>
-                </div>
-            </div>
-        </ContentSection>
-    </>
-);
+// Use the DepositLimits component from components folder
 
-const SelfAssessmentContent = () => (
-    <>
-        <ContentSection title="Self-Assessment">
-            <p className="responsible-gambling-section-content">
-                Take our self-assessment test to evaluate your gambling habits and identify if you may need support.
-            </p>
-            <div className="assessment-intro">
-                <p>This questionnaire will help you understand your relationship with gambling. Answer honestly for the most accurate results.</p>
-                <button className="btn-start-assessment">Start Assessment</button>
-            </div>
-        </ContentSection>
-    </>
-);
+// Use the SelfAssessment component from components folder
 
-const BudgetCalculatorContent = () => (
-    <>
-        <ContentSection title="Budget Calculator">
-            <p className="responsible-gambling-section-content">
-                Use our budget calculator to determine how much you can afford to spend on entertainment, including gambling.
-            </p>
-            <div className="calculator-info">
-                <p>Enter your monthly income and expenses to calculate your disposable income for entertainment.</p>
-                <button className="btn-use-calculator">Open Budget Calculator</button>
-            </div>
-        </ContentSection>
-    </>
-);
+// Use the BudgetCalculator component from components folder
 
 // Map tab IDs to their content components
 const TAB_CONTENT_MAP = {
@@ -79,9 +33,9 @@ const TAB_CONTENT_MAP = {
     "faq": FAQ,
     "self-exclusion": SelfExclusion,
     "gambling-limits": GamblingLimits,
-    "deposit-limits": DepositLimitsContent,
-    "self-assessment": SelfAssessmentContent,
-    "budget-calculator": BudgetCalculatorContent,
+    "deposit-limits": DepositLimits,
+    "self-assessment": SelfAssessment,
+    "budget-calculator": BudgetCalculator,
 };
 
 const ResponsibleGambling = () => {

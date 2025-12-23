@@ -1,0 +1,452 @@
+/* SelfAssessment Page Styles */
+
+.self-assessment-page {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.self-assessment-hero {
+    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.self-assessment-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
+    pointer-events: none;
+}
+
+.self-assessment-hero .hero-icon {
+    z-index: 1;
+    color: #2196F3;
+}
+
+@media (max-width: 768px) {
+    .self-assessment-hero {
+        padding: 32px;
+    }
+}
+
+/* Main Card */
+.self-assessment-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.self-assessment-card .card-content {
+    padding: 24px;
+}
+
+.self-assessment-card .card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.self-assessment-card .card-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 24px 0;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-start-assessment {
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-start-assessment:hover {
+    background: #1976D2;
+    transform: translateY(-1px);
+}
+
+.btn-start-assessment:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Previous Results Card */
+.previous-results-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.previous-results-card .card-content {
+    padding: 24px;
+}
+
+.results-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+}
+
+.results-summary {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 8px;
+}
+
+.result-score,
+.result-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.score-label,
+.date-label {
+    color: #97B588;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.score-value {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.date-value {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.results-note {
+    color: #97B588;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Help Resources Card */
+.help-resources-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.help-resources-card .card-content {
+    padding: 24px;
+}
+
+.resources-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.resources-description {
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.text-link {
+    color: #2196F3;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.text-link:hover {
+    color: #64B5F6;
+    text-decoration: underline;
+}
+
+/* Assessment Modal Styles */
+.assessment-modal {
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #334155;
+    background: #1e293b;
+}
+
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2196F3;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #97B588;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+/* Progress Bar */
+.modal-progress {
+    padding: 16px 24px;
+    background: rgba(15, 23, 42, 0.3);
+    border-bottom: 1px solid #334155;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #97B588;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #2196F3;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 32px 24px;
+    overflow-y: auto;
+}
+
+.question-text {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 500;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.answer-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.btn-answer {
+    flex: 1;
+    max-width: 120px;
+    padding: 12px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid #334155;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-answer:hover {
+    border-color: #64748b;
+    background: rgba(51, 65, 85, 0.8);
+}
+
+.btn-answer.selected {
+    background: rgba(33, 150, 243, 0.15);
+    border-color: #2196F3;
+    color: #2196F3;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+}
+
+.btn-nav {
+    background: transparent;
+    border: none;
+    color: #97B588;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-nav:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.btn-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.question-counter {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Results View */
+.modal-body.results {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.result-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.result-badge.low {
+    background: rgba(76, 175, 80, 0.2);
+    border: 4px solid #4CAF50;
+    color: #4CAF50;
+}
+
+.result-badge.medium {
+    background: rgba(255, 152, 0, 0.2);
+    border: 4px solid #FF9800;
+    color: #FF9800;
+}
+
+.result-badge.high {
+    background: rgba(244, 67, 54, 0.2);
+    border: 4px solid #f44336;
+    color: #f44336;
+}
+
+.result-title {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+}
+
+.result-message {
+    color: #97B588;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.modal-footer.results {
+    justify-content: center;
+}
+
+.btn-submit-results {
+    background: #2196F3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit-results:hover {
+    background: #1976D2;
+}
+
+.btn-submit-results:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .results-summary {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    .btn-answer {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
