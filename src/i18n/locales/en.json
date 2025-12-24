@@ -90,5 +90,118 @@
     "disclaimer": "This site and the brand Raypto is operated by Raypto Entertainment Ltd. Raypto.com is committed to responsible gaming and employs industry-leading security measures to protect your data. We are licensed and regulated to provide a safe and fair gaming environment. For more information, please visit raypto.com.",
     "gamblingWarning": "Gambling can be addictive,",
     "playResponsibly": "please play responsibly."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "new": "New",
+    "markAllAsRead": "Mark all as read"
+  },
+  "account": {
+    "profile": {
+      "title": "Profile",
+      "details": "Profile Details",
+      "saveDetails": "Save Details",
+      "saving": "Saving...",
+      "fullName": "Full Name",
+      "email": "E-mail ID",
+      "phone": "Phone",
+      "enterName": "Enter your name",
+      "enterEmail": "user@example.com",
+      "skip": "Skip",
+      "save": "Save",
+      "detailsSaved": "Profile details saved.",
+      "usernameChanged": "Username changed successfully.",
+      "validation": {
+        "usernameMin": "Username must be at least 3 characters",
+        "usernameRequired": "Username is required",
+        "updateError": "Unable to update profile. Please try again."
+      },
+      "ranks": {
+        "bronze1": "Bronze 1",
+        "unranked": "Unranked"
+      }
+    },
+    "settings": {
+      "title": "SETTINGS",
+      "emailAddress": "Email Address",
+      "changeEmail": "Change Email",
+      "enterNewEmail": "Enter new email address",
+      "change": "Change",
+      "sendVerification": "Send verification email",
+      "unverified": "Unverified",
+      "verified": "Verified",
+      "2fa": {
+        "title": "Two-factor Authentication",
+        "disabled": "Disabled",
+        "description1": "Using two-factor authentication is highly recommended because it protects your account with both your password and your phone.",
+        "description2": "While 2FA is enabled, you will not be able to login via Steam.",
+        "enable": "Enable 2FA",
+        "enabledToast": "Two-Factor Authentication Enabled!"
+      },
+      "kyc": {
+        "title": "Verify your identity (KYC)",
+        "verify": "Verify",
+        "verifiedToast": "Your Identity is Verified!"
+      },
+      "loginHistory": {
+        "title": "Login History",
+        "show": "Show",
+        "shownToast": "Login History!"
+      },
+      "tips": {
+        "title": "Tips",
+        "show": "Show",
+        "shownToast": "Tips!"
+      },
+      "toasts": {
+        "emailChanged": "Email changed successfully.",
+        "passwordChanged": "Password changed successfully.",
+        "moreShown": "More Shown!"
+      },
+      "validation": {
+        "emailInvalid": "Invalid email",
+        "emailRequired": "Email is required",
+        "oldPasswordRequired": "Old Password is required",
+        "newPasswordRequired": "New Password is required"
+      }
+    },
+    "balances": {
+      "title": "Balances",
+      "createReferral": "Create Referral Balance",
+      "switchBalance": "Switch Balance",
+      "total": "Total",
+      "main": "Main"
+    },
+    "referrals": {
+      "bannerTitle": "Refer Friends And Get Rewarded",
+      "totalWagered": "Total Wagered",
+      "totalCommission": "Total Commission",
+      "nothingToClaim": "Nothing to Claim",
+      "create": "Create",
+      "createPlaceholder": "Create new referral code",
+      "noReferrals": "No Referrals Found",
+      "partnershipText": "If you're a content creator, make sure to check out our",
+      "partnershipLink": "Partnership Program"
+    },
+    "navigation": {
+      "profile": "Profile",
+      "balances": "Balances",
+      "referrals": "Referrals",
+      "deposits": "Deposits",
+      "withdrawals": "Withdrawals",
+      "settings": "Settings",
+      "logout": "Log Out"
+    },
+    "tabs": {
+      "all": "All",
+      "allChains": "ALL CHAINS",
+      "deposits": "Deposits",
+      "withdrawals": "Withdrawals",
+      "codes": "Codes",
+      "referralCodes": "Referral Codes",
+      "referredUsers": "Referred Users",
+      "friends": "Friends",
+      "earnings": "Earnings"
+    }
   }
 }

@@ -35,7 +35,7 @@ const currencyIcons = [
 const BASE_FILTER_OPTIONS = [BET_FILTERS.ALL_BETS, BET_FILTERS.BIG_WINS];
 const LOGGED_IN_FILTER_OPTIONS = [BET_FILTERS.MY_BETS, ...BASE_FILTER_OPTIONS];
 
-const NewTableView = ({showOnlyMyBets = false,showPagination = false}) => {
+const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
  const {t} = useTranslation();
  const {isTabletScreen, isLoggedIn} = useAppSelector((state) => state.ui);
  const isMobile = useIsMobile();
@@ -146,8 +146,8 @@ const NewTableView = ({showOnlyMyBets = false,showPagination = false}) => {
     isHighWin: payload.isHighWin,
    };
 
-   // Add new bet to the beginning of real-time bets array
-   setRealtimeBets((prev) => [newBet, ...prev]);
+   // Add new bet to the beginning and keep only latest 10
+   setRealtimeBets((prev) => [newBet, ...prev].slice(0, 10));
   };
 
   socket.on(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
@@ -186,8 +186,8 @@ const NewTableView = ({showOnlyMyBets = false,showPagination = false}) => {
     user: payload.user, // Include user data for ALL BETS and BIG WINS
    };
 
-   // Add new bet to the beginning of real-time bets array
-   setRealtimeBets((prev) => [newBet, ...prev]);
+   // Add new bet to the beginning and keep only latest 10
+   setRealtimeBets((prev) => [newBet, ...prev].slice(0, 10));
   };
 
   socket.on(SOCKET_EVENTS.GAME_FINISHED, handleGameFinished);
@@ -208,7 +208,7 @@ const NewTableView = ({showOnlyMyBets = false,showPagination = false}) => {
    const uniqueRealtimeBets = realtimeBets.filter(
     (bet) => !apiIds.has(bet._id)
    );
-   return [...uniqueRealtimeBets, ...apiData_data];
+   return [...uniqueRealtimeBets, ...apiData_data].slice(0, 10);
   }
 
   return apiData_data;

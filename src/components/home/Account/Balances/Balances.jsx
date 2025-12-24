@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 //assets
 import { ReactComponent as MONEY } from "../../../../assets/images/Frame (53).svg?react";
@@ -9,24 +10,25 @@ import AccountPageTitle from "../Common/AccountPageTitle";
 import { StyleProfile } from "../Profile/styles";
 
 const BalancesPage = () => {
+  const { t } = useTranslation();
   return (
     <StyleProfile>
-      <AccountPageTitle icon={MONEY} title="Balances" />
+      <AccountPageTitle icon={MONEY} title={t("account.balances.title")} />
 
       <div className="section-container">
         <div className="title-container">
           <h3 className="section-title" style={{ margin: "0" }}>
-            Balances
+            {t("account.balances.title")}
           </h3>
-          <button class="referral-button">Create Referral Balance</button>
+          <button class="referral-button">{t("account.balances.createReferral")}</button>
         </div>
         <div class="subtitle-container">
           <div class="text-icon">
             <SWITCH className="svg" style={{ width: "14px", height: "14px" }} />
-            Switch Balance
+            {t("account.balances.switchBalance")}
           </div>
           <div class="total">
-            Total:<span>$0.00</span>
+            {t("account.balances.total")}:<span>$0.00</span>
           </div>
         </div>
         <div
@@ -71,7 +73,7 @@ const BalancesPage = () => {
                   lineHeight: "19px",
                 }}
               >
-                Main
+                {t("account.balances.main")}
               </p>
               <div
                 style={{ display: "flex", alignItems: "center", gap: "8px" }}
