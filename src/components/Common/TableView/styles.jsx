@@ -173,10 +173,10 @@ export const StyleTableView = styled.div`
 
   tbody {
     > tr:nth-of-type(2n + 1) {
-      animation: 0.5s ease-out 0s 1 normal none running ${fadeAndSlideDown};
+      animation: ${({ enableAnimation }) => enableAnimation ? `0.5s ease-out 0s 1 normal none running ${fadeAndSlideDown}` : 'none'};
     }
     > tr:nth-of-type(2n) {
-      animation: 0.5s ease-out 0s 1 normal none running ${moveDown};
+      animation: ${({ enableAnimation }) => enableAnimation ? `0.5s ease-out 0s 1 normal none running ${moveDown}` : 'none'};
     }
     padding: 0 20px;
     // display: table;

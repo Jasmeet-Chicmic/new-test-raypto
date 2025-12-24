@@ -116,7 +116,7 @@ export default function CustomTable({
     return (
         <div className="leaderboard-lists">
             <div className="leaderboard-in">
-                <StyleTableView className={`table-leader ${className}`}>
+                <StyleTableView className={`table-leader ${className}`} enableAnimation={enableScrollAnimation}>
                     <table>
                         <thead>
                             <tr>
