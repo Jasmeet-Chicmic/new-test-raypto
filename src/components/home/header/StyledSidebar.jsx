@@ -79,6 +79,10 @@ export const StyledOpenedSidebar = styled.div`
       // background: rgba(203, 215, 255, 0.03);
       filter:brightness(110%);
     }
+    &.disabled{
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
   }
 
   .opened-dropdown {
