@@ -33,17 +33,21 @@ const BackLink = styled(Link)`
     width: 16px;
     height: 16px;
   }
+
+  .blog-description {
+    max-width: 860px;
+  }
 `;
 
 const Header = styled.div`
-  margin-bottom: 32px;
+  // margin-bottom: 24px;
 `;
 
 const Title = styled.h1`
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 16px 0;
+  color: #7ac753;
+  margin: 0 0 10px 0;
   line-height: 1.2;
 
   @media (max-width: 768px) {
@@ -60,10 +64,13 @@ const MetaRow = styled.div`
 `;
 
 const DateText = styled.p`
-  font-size: 14px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.7);
   margin: 0;
   font-weight: 500;
+  background: #16151780;
+  padding: 2px 16px;
+  border-radius: 20px;
 `;
 
 const SocialLinks = styled.div`
@@ -90,7 +97,7 @@ const SocialLinks = styled.div`
 
 const FeaturedImage = styled.div`
   width: 100%;
-  max-width: 400px;
+  // max-width: 400px;
   border-radius: 16px;
   overflow: hidden;
   margin: 0 auto 32px auto;
@@ -125,7 +132,7 @@ const Content = styled.div`
     color: #7ac753;
     font-size: 24px;
     font-weight: 600;
-    margin: 40px 0 20px 0;
+    margin: 0 0 0px 0;
 
     &:first-child {
       margin-top: 0;
@@ -134,9 +141,9 @@ const Content = styled.div`
 
   h3 {
     color: #7ac753;
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 600;
-    margin: 32px 0 16px 0;
+    margin: 0px 0 0px 0;
   }
 
   p {
@@ -157,6 +164,7 @@ const Content = styled.div`
 
   li {
     margin-bottom: 12px;
+    list-style-type: disc;
   }
 
   a {
@@ -172,7 +180,7 @@ const Content = styled.div`
   img {
     max-width: 100%;
     border-radius: 8px;
-    margin: 24px 0;
+    // margin: 24px 0;
   }
   
   .videobox {
