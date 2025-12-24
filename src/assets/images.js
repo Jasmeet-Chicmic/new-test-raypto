@@ -182,7 +182,21 @@ import gamblingtips from "./blogs/gambling-tips.jpg"
 import winterolympics from "./blogs/winter-olympics.jpg"
 import lineShopping from "./blogs/line-shopping.jpg"
 
+// Promotions
+import festiveRush from "./promotions/festive-rush.jpg"
+import christmasseries from "./promotions/christmas-series.jpg"
+import stakeraces from "./promotions/stake-races.jpg"
+import weeklygiveaway from "./promotions/weekly-giveaway.jpg"
+import foldjackpot from "./promotions/fold-jackpot.jpg"
+import holidayhunt from "./promotions/holiday-hunt.jpg" 
+
 const IMAGES = {
+    festiveRush,
+    christmasseries,
+    stakeraces,
+    weeklygiveaway,
+    foldjackpot,
+    holidayhunt,
     crashgames,
     gamblingtips,
     winterolympics,
