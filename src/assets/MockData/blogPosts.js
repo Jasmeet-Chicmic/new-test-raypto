@@ -7,7 +7,7 @@ export const BLOG_POSTS = [
     slug: "kick-drops-watch-streams-to-win",
     title: "What are KICK Drops? - Watch Streams to Win on Raypto",
     subtitle: "Earn Rewards for Watching Live Streams",
-    category: "how-to",
+    category: ["how-to", "news"],
     date: "December 23, 2024",
     image: IMAGES.MinesCover,
     content: `
@@ -52,7 +52,7 @@ export const BLOG_POSTS = [
     slug: "daily-top-3-trending-matches",
     title: "Daily Top 3 Trending Matches on Raypto!",
     subtitle: "Find the Hottest Sports Betting Action Every Day",
-    category: "other",
+    category: ["other", "news"],
     date: "December 23, 2024",
     image: IMAGES.MinesCover,
     content: `
@@ -113,7 +113,7 @@ export const BLOG_POSTS = [
     slug: "crash-game-strategies-tips-tricks",
     title: "Crash Game Strategies: Tips & Tricks to Win Big",
     subtitle: "Master the Art of Playing Crash Games on Raypto",
-    category: "casino",
+    category: ["casino", "how-to", "poker"],
     date: "December 23, 2024",
     image: IMAGES.MinesCover,
     content: `
@@ -206,7 +206,7 @@ export const BLOG_POSTS = [
     slug: "raypto-budget-calculator-responsible-gambling-tips",
     title: "Raypto Budget Calculator & Responsible Gambling Tips",
     subtitle: "Learn how you can gamble responsibly online with our safe betting tips!",
-    category: "crypto",
+    category: ["crypto", "how-to", "poker"],
     date: "October 30, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual calculator image manually
     content: `
@@ -294,7 +294,7 @@ export const BLOG_POSTS = [
     slug: "local-currency-guide",
     title: "Local Currency Guide",
     subtitle: "How to Deposit & Withdraw Local Currency on Raypto",
-    category: "crypto",
+    category: ["crypto", "how-to"],
     date: "October 2, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual local currency guide image manually
     content: `
@@ -361,7 +361,7 @@ export const BLOG_POSTS = [
     slug: "2026-horse-racing-major-events-calendar",
     title: "2026 Horse Racing Major Events Calendar",
     subtitle: "2026 World Horse Racing Calendar",
-    category: "crypto",
+    category: ["crypto", "news", "other"],
     date: "December 22, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual horse racing calendar image manually
     content: `
@@ -639,7 +639,7 @@ export const BLOG_POSTS = [
     slug: "2026-winter-olympics-betting-guide",
     title: "2026 Winter Olympics Betting Guide",
     subtitle: "How to Bet on the 2026 Winter Olympics on Raypto - Olympic Betting Odds & Tips",
-    category: "how-to",
+    category: ["how-to", "news", "other"],
     date: "December 8, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual winter olympics image manually
     content: `
@@ -705,7 +705,7 @@ export const BLOG_POSTS = [
     slug: "line-shopping-guide",
     title: "Line Shopping Guide - Compare & Get the Best Odds at Raypto",
     subtitle: "Line Shopping Guide - Compare & Get the Best Odds at Raypto",
-    category: "how-to",
+    category: ["how-to", "other"],
     date: "December 5, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual line shopping guide image manually
     content: `
@@ -799,7 +799,7 @@ export const BLOG_POSTS = [
     slug: "christmas-games-betting-promos-giveaways",
     title: "Christmas Games, Betting Promos & Xmas Giveaways!",
     subtitle: "Best Christmas Bonuses, Casino Games & Promotions on Raypto!",
-    category: "casino",
+    category: ["casino", "news", "poker"],
     date: "December 15, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual christmas games image manually
     content: `
@@ -881,7 +881,7 @@ export const BLOG_POSTS = [
     slug: "formula-1-picks-predictions",
     title: "Formula 1 Picks & Predictions",
     subtitle: "2026 Formula 1 Predictions - Driver Picks to Win & Race Betting Odds",
-    category: "casino",
+    category: ["casino", "news", "other"],
     date: "December 17, 2025",
     image: IMAGES.MinesCover, // TODO: Update this image path to the actual f1 image manually
     content: `
