@@ -10,6 +10,7 @@ const CardContainer = styled.div`
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
+  min-height: 300px;
   
   &:hover {
     transform: translateY(-4px);
@@ -31,8 +32,10 @@ const GameImage = styled.img`
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: max-content;
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+  // object-fit: cover;
+  object-fit: contain;
 `;
 
 const ContentContainer = styled.div`
@@ -44,6 +47,11 @@ const ContentContainer = styled.div`
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(35px);
   border-radius: var(--r-sm);
+  min-height: 165px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
 `;
 
 const Title = styled.h3`
@@ -79,11 +87,15 @@ const PromotionCard = ({ promotion, onClick }) => {
                 <GameImage src={promotion.image} alt={promotion.title} />
             </ImageContainer>
             <ContentContainer>
-                <Title>{promotion.title}</Title>
-                <p className="font-semibold text-[13px] leading-[16px] text-white/50">120k Prize Pool</p>
-                {/* <Subtitle>{promotion.subtitle}</Subtitle> */}
-                <p className="mt-4 font-semibold text-[13px] leading-[16px] text-white/50">Ends at</p>
-                <Date>{promotion.date}</Date>
+                <div>
+                  <Title>{promotion.title}</Title>
+                  <p className="font-semibold text-[13px] leading-[16px] text-white/50">120k Prize Pool</p>
+                </div>
+                <div>
+                  {/* <Subtitle>{promotion.subtitle}</Subtitle> */}
+                  <p className="mt-4 font-semibold text-[13px] leading-[16px] text-white/50">Ends at</p>
+                  <Date>{promotion.date}</Date>
+                </div>
             </ContentContainer>
         </CardContainer>
     );

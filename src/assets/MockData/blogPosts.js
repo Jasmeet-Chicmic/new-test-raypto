@@ -9,7 +9,7 @@ export const BLOG_POSTS = [
     subtitle: "Earn Rewards for Watching Live Streams",
     category: ["how-to", "news"],
     date: "December 23, 2024",
-    image: IMAGES.MinesCover,
+    image: IMAGES.kickdrops,
     content: `
       <h2>What are KICK Drops? - Earn Rewards for Watching Live Streams on Raypto</h2>
       <p>Enhance your live streaming experience with KICK Drops, which reward your on-site engagement by rewarding you for watching live streams on KICK.</p>
@@ -54,7 +54,7 @@ export const BLOG_POSTS = [
     subtitle: "Find the Hottest Sports Betting Action Every Day",
     category: ["other", "news"],
     date: "December 23, 2024",
-    image: IMAGES.MinesCover,
+    image: IMAGES.dailyTop,
     content: `
       <h2>Explore Daily Top 3 Hottest Betting Lines - Previews to Help Inform Smart Picks and Bets</h2>
       <p>Searching for the hottest action in sports and esports events? Look no further! Our daily trending picks are carefully curated, bringing you the most exciting games with the best odds served up for you to enjoy!</p>
@@ -115,7 +115,7 @@ export const BLOG_POSTS = [
     subtitle: "Master the Art of Playing Crash Games on Raypto",
     category: ["casino", "how-to", "poker"],
     date: "December 23, 2024",
-    image: IMAGES.MinesCover,
+    image: IMAGES.crashgames,
     content: `
       <h2>All About Crash Games - The Ultimate Guide to Winning Strategies</h2>
       <p>Crash games have become one of the most thrilling and popular casino games in the crypto gambling world. The concept is simple yet incredibly exciting - watch the multiplier rise and cash out before it crashes! But mastering the game requires strategy, timing, and a bit of luck.</p>
@@ -208,7 +208,7 @@ export const BLOG_POSTS = [
     subtitle: "Learn how you can gamble responsibly online with our safe betting tips!",
     category: ["crypto", "how-to", "poker"],
     date: "October 30, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual calculator image manually
+    image: IMAGES.gamblingtips, // TODO: Update this image path to the actual calculator image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual calculator image path manually -->
@@ -296,7 +296,7 @@ export const BLOG_POSTS = [
     subtitle: "How to Deposit & Withdraw Local Currency on Raypto",
     category: ["crypto", "how-to"],
     date: "October 2, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual local currency guide image manually
+    image: IMAGES.budgetcalculator, // TODO: Update this image path to the actual local currency guide image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual local currency guide image path manually -->
@@ -363,7 +363,7 @@ export const BLOG_POSTS = [
     subtitle: "2026 World Horse Racing Calendar",
     category: ["crypto", "news", "other"],
     date: "December 22, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual horse racing calendar image manually
+    image: IMAGES.horseracing, // TODO: Update this image path to the actual horse racing calendar image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual horse racing calendar image path manually -->
@@ -641,7 +641,7 @@ export const BLOG_POSTS = [
     subtitle: "How to Bet on the 2026 Winter Olympics on Raypto - Olympic Betting Odds & Tips",
     category: ["how-to", "news", "other"],
     date: "December 8, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual winter olympics image manually
+    image: IMAGES.winterolympics, // TODO: Update this image path to the actual winter olympics image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual winter olympics image path manually -->
@@ -707,7 +707,7 @@ export const BLOG_POSTS = [
     subtitle: "Line Shopping Guide - Compare & Get the Best Odds at Raypto",
     category: ["how-to", "other"],
     date: "December 5, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual line shopping guide image manually
+    image: IMAGES.lineShopping, // TODO: Update this image path to the actual line shopping guide image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual line shopping guide image path manually -->
@@ -801,7 +801,7 @@ export const BLOG_POSTS = [
     subtitle: "Best Christmas Bonuses, Casino Games & Promotions on Raypto!",
     category: ["casino", "news", "poker"],
     date: "December 15, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual christmas games image manually
+    image: IMAGES.christmas, // TODO: Update this image path to the actual christmas games image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual christmas games image path manually -->
@@ -883,7 +883,7 @@ export const BLOG_POSTS = [
     subtitle: "2026 Formula 1 Predictions - Driver Picks to Win & Race Betting Odds",
     category: ["casino", "news", "other"],
     date: "December 17, 2025",
-    image: IMAGES.MinesCover, // TODO: Update this image path to the actual f1 image manually
+    image: IMAGES.formula1, // TODO: Update this image path to the actual f1 image manually
     content: `
       <div class="featured-image-container">
         <!-- TODO: Update the src below to the actual f1 image path manually -->
