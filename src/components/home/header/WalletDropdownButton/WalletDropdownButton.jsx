@@ -9,9 +9,11 @@ import { useGetProfileQuery } from "../../../../store/api/userApi";
 import { formatCurrency } from "../../../../utils/formatters";
 import useWalletBalance from "../../../../hooks/useWalletBalance";
 import { CURRENCY, CURRENCY_INFO } from "../../../../constants/constants";
+import { useNavigate } from "react-router-dom";
 
 const WalletDropdownButton = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
   // Fetch user profile to get wallet details
@@ -176,7 +178,9 @@ const WalletDropdownButton = () => {
                 ))}
               </div>
 
-              <button type="button" className="wallet-settings">
+              <button type="button" className="wallet-settings" onClick={() => {dispatch(setOpenDropdown(""))
+                navigate('/account/balances')}
+              }>
                 <img loading="lazy" src={IMAGES.Settings} alt="settings" />
                 Wallet Settings
               </button>
