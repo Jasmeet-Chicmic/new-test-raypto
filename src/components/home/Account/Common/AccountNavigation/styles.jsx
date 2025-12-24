@@ -65,6 +65,8 @@ export const StyleAccountNavigation = styled.div`
     font-style: normal;
     font-weight: 400;
     line-height: 16.8px;
+    display:flex;
+    align-items: center;
   }
 
   .active {

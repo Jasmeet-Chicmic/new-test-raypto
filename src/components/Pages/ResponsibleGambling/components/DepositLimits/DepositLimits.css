@@ -1,35 +1,44 @@
 /* DepositLimits Page Styles */
 
 .deposit-limits-page {
-    color: #ffffff;
+    /* color: #ffffff; */
 }
 
 /* Hero Banner */
 .deposit-limits-hero {
-    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
-    border-radius: 12px;
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #2C4928;
     padding: 40px;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     overflow: hidden;
-}
+} 
 
-.deposit-limits-hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
-    pointer-events: none;
+
+.deposit-limits-hero .hero-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
+}
+.deposit-limits-hero .hero-icon svg {
+    width: 40px;
+    height: 40px;
 }
 
 .deposit-limits-hero .hero-icon {
-    z-index: 1;
+    font-size: 48px;
+    font-weight: 700;
+    color: #7ac753; 
 }
 
 @media (max-width: 768px) {
@@ -45,9 +54,13 @@
 
 /* Main Card */
 .deposit-limits-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid #334155;
-    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(87, 142, 74, 0.05) 0%, rgba(123, 130, 122, 0.05) 100%);
+    /* box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25); */
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    backdrop-filter: blur(35px);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
     overflow: hidden;
 }
 
@@ -56,7 +69,7 @@
 }
 
 .deposit-limits-card .card-title {
-    color: #ffffff;
+    color: #7ac753;
     font-size: 20px;
     font-weight: 700;
     margin: 0 0 16px 0;
@@ -70,7 +83,7 @@
 }
 
 .text-link-bold {
-    color: #ffffff;
+    color: #7ac753;
     font-weight: 600;
     text-decoration: underline;
     transition: color 0.2s ease;
@@ -93,27 +106,26 @@
 }
 
 .limits-title {
-    color: #ffffff;
+    color: #7ac753;
     font-size: 18px;
     font-weight: 600;
     margin: 0;
 }
 
 .btn-add-limit {
-    background: #2196F3;
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
     font-size: 14px;
+    color: #ffffff;
+    text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.btn-add-limit:hover {
-    background: #1976D2;
-}
+ 
 
 /* Limits Table */
 .limits-table-container {
@@ -123,13 +135,13 @@
 .limits-table {
     width: 100%;
     border-collapse: collapse;
-    background: rgba(15, 23, 42, 0.5);
+    background: #355421;
     border-radius: 8px;
     overflow: hidden;
 }
 
 .limits-table thead {
-    background: rgba(15, 23, 42, 0.8);
+    background: #355421;
 }
 
 .limits-table th {
@@ -138,7 +150,7 @@
     font-weight: 500;
     text-align: left;
     padding: 14px 16px;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid #355421;
     white-space: nowrap;
 }
 
@@ -152,7 +164,7 @@
 
 .limits-table td {
     padding: 16px;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #355421;
     vertical-align: middle;
 }
 
@@ -299,20 +311,24 @@
 
 /* Modal Styles */
 .limit-modal {
-    background: #1e293b;
-    border-radius: 12px;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    /* Note: backdrop-filter has minimal browser support */
+    border-radius: 10px;
     overflow: hidden;
 }
 
-.modal-header {
+.limit-modal .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid #355421;
 }
 
-.modal-title {
+.modal-title {  
     display: flex;
     align-items: center;
     gap: 10px;
@@ -326,6 +342,10 @@
     align-items: center;
     justify-content: center;
     color: #97B588;
+}
+.modal-icon svg{
+    width: 24px;
+    height: 24px;
 }
 
 .modal-close {
@@ -368,11 +388,12 @@
 
 .modal-dropdown select {
     width: 100%;
-    background: rgba(15, 23, 42, 0.8);
+    background: #00000033;
     border: 1px solid #334155;
     border-radius: 8px;
-    padding: 14px 16px;
-    color: #ffffff;
+    padding: 0px 16px;
+    min-height: 50px;
+    color: #97B588;
     font-size: 15px;
     cursor: pointer;
     appearance: none;
@@ -380,16 +401,13 @@
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 20px;
+
 }
 
 .modal-dropdown select:hover {
     border-color: #475569;
 }
-
-.modal-dropdown select:focus {
-    outline: none;
-    border-color: #2196F3;
-}
+ 
 
 /* Amount Input */
 .amount-input-wrapper {
@@ -400,11 +418,11 @@
 
 .amount-input {
     width: 100%;
-    background: rgba(15, 23, 42, 0.8);
+    background: #00000033;
     border: 1px solid #334155;
     border-radius: 8px;
     padding: 14px 50px 14px 16px;
-    color: #ffffff;
+    color: #97B588;
     font-size: 15px;
     transition: border-color 0.2s ease;
 }
@@ -419,7 +437,7 @@
 
 .amount-input:focus {
     outline: none;
-    border-color: #2196F3;
+    border-color: #334155;
 }
 
 .amount-input:disabled {
@@ -468,20 +486,16 @@
 
 .btn-submit {
     width: 100%;
-    background: #2196F3;
-    color: #ffffff;
-    border: none;
-    padding: 14px 24px;
-    border-radius: 8px;
-    font-size: 15px;
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
+    font-size: 14px;
+    text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-}
-
-.btn-submit:hover {
-    background: #1976D2;
-}
+} 
 
 .btn-submit:disabled {
     opacity: 0.6;
