@@ -6,7 +6,20 @@ import { PROMOTIONAL_GAMES } from "../../../assets/MockData/promotionalGames";
 import BackButton from "../../Common/BackButton/BackButton";
 import { ROUTES } from "../../../constants/routes";
 
-const PageContainer = styled.div``;
+const PageContainer = styled.div`
+table thead tr th{ 
+  background: #7ac75324 !important;
+}
+table tbody tr {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  // background: rgba(0,0,0,0.1) !important;
+}
+table tbody tr td {
+  background: none !important;
+}
+`;
 
 const BackLink = styled(Link)`
   display: inline-flex;

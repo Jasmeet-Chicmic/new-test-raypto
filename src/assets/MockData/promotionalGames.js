@@ -10,7 +10,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "hacksaws-holiday-hunt",
     title: "Hacksaw's Holiday Hunt",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.holidayhunt, // TODO: Update this image path manually
     date: "December 23, 2025 - December 29, 2025",
     category: ["all", "casino"],
     gameType: "slots",
@@ -61,7 +61,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "pragmatics-festive-rush",
     title: "Pragmatic's Festive Rush",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.festiveRush, // TODO: Update this image path manually
     date: "December 8, 2025 - December 29, 2025",
     category: ["all", "community"],
     gameType: "live-casino",
@@ -87,26 +87,26 @@ export const PROMOTIONAL_GAMES = [
       <table style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0; background: rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden;">
         <thead>
           <tr style="background: rgba(255,255,255,0.05);">
-            <th style="text-align: left; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1);">Event Stage</th>
-            <th style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1);">Prize Pool</th>
+            <th style="text-align: left; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.1);">Event Stage</th>
+            <th style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.1);">Prize Pool</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">Game Show Multiplier Tournament</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">$20,000 USD</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$20,000 USD</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">Blackjack Prize Drops</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">$35,000 USD</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$35,000 USD</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">Roulette Consecutive Wins</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">$20,000 USD</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$20,000 USD</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588;">Christmas Prize Drop</td>
-            <td style="text-align: right; padding: 15px; color: #fff;">$25,000 USD</td>
+            <td style="text-align: right; padding: 15px; color: #97b588;">$25,000 USD</td>
           </tr>
         </tbody>
       </table>
@@ -149,7 +149,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "rayptos-weekly-limbo",
     title: "Raypto's Weekly Limbo",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.weeklygiveaway, // TODO: Update this image path manually
     date: "December 31, 2025",
     category: ["all", "casino"],
     gameType: "casino",
@@ -192,7 +192,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "rayptos-daily-races",
     title: "Raypto's Daily Races",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.stakeraces, // TODO: Update this image path manually
     date: "December 31, 2023 - November 29, 2025",
     category: ["all", "community"],
     gameType: "casino",
@@ -215,7 +215,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "raypto-poker-christmas-series",
     title: "Raypto Poker - Christmas Series",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.christmasseries, // TODO: Update this image path manually
     date: "November 29, 2025 - December 29, 2025",
     category: ["all", "poker"],
     gameType: "poker",
@@ -261,7 +261,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "500000-all-in-or-fold-jackpot",
     title: "$500,000 All in or Fold Jackpot",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.foldjackpot, // TODO: Update this image path manually
     date: "October 6, 2025 - December 31, 2026",
     category: ["poker"],
     gameType: "poker",
@@ -283,35 +283,35 @@ export const PROMOTIONAL_GAMES = [
 
       <table style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0; background: rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden;">
         <thead>
-          <tr style="background: rgba(255,255,255,0.05);">
-            <th style="text-align: left; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1);">Blinds</th>
-            <th style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1);">Distribution of Jackpot</th>
+          <tr style="background: rgb(0 0 0 / 8%);">
+            <th style="text-align: left; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.1);">Blinds</th>
+            <th style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.1);">Distribution of Jackpot</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$0.05/$0.10</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">0.01%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">0.01%</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$0.25/$0.50</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">0.04%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">0.04%</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$0.50/$1.00</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">0.10%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">0.10%</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$1.00/$2.00</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">0.20%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">0.20%</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">$2.50/$5.00</td>
-            <td style="text-align: right; padding: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05);">0.50%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588; border-bottom: 1px solid rgba(255,255,255,0.05);">0.50%</td>
           </tr>
           <tr>
             <td style="padding: 15px; color: #97b588;">$5.00/$10.00</td>
-            <td style="text-align: right; padding: 15px; color: #fff;">1.00%</td>
+            <td style="text-align: right; padding: 15px; color: #97b588;">1.00%</td>
           </tr>
         </tbody>
       </table>
