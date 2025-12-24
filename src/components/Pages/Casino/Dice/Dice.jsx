@@ -100,7 +100,7 @@ const Dice = () => {
  const currentAutoGameIdRef = useRef(null);
 
  const multiplier = useMemo(() => {
-  const predictedRange = direction !== "over" ? "greater" : "less";
+  const predictedRange = direction === "over" ? "greater" : "less";
   return calculateMultiplierForDice(rangeValue, predictedRange);
  }, [direction, rangeValue]);
 
