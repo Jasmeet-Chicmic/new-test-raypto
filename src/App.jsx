@@ -138,6 +138,9 @@ const LimboPromotion = lazy(() =>
 const TowerPromotion = lazy(() =>
   import("./components/Pages/Promotions/TowerPromotion")
 );
+const PromotionDetail = lazy(() =>
+  import("./components/Pages/Promotions/PromotionDetail")
+);
 
 // Responsible Gambling Page
 const ResponsibleGambling = lazy(() =>
@@ -173,7 +176,7 @@ const routesSportsLayout = [
   { path: "/nft/sportsbots/:tab", component: ManageSportsbots },
 ];
 
-const routesBets = [{path: "/my-bets", component: MyBetsPage}];
+const routesBets = [{ path: "/my-bets", component: MyBetsPage }];
 
 const CASINO_NAVIGATION_PATHS = new Set(CASINO_NAVIGATION_ROUTES);
 
@@ -242,6 +245,7 @@ const routesAccountLayout = [
 
 const routesSimpleLayout = [
   { path: ROUTES.PROMOTIONS, component: Promotions },
+  { path: `${ROUTES.PROMOTIONS}/:slug`, component: PromotionDetail },
   { path: ROUTES.PROMOTIONS_MINES, component: MinesPromotion },
   { path: ROUTES.PROMOTIONS_DICE, component: DicePromotion },
   { path: ROUTES.PROMOTIONS_KENO, component: KenoPromotion },
