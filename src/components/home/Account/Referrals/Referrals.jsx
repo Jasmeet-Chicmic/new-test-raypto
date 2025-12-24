@@ -60,7 +60,7 @@ const Referrals = () => {
                 />
                 <button
                   className="change-button"
-                  disabled=""
+                  disabled="true"
                   type="submit"
                   style={{ marginRight: "4px" }}
                 >

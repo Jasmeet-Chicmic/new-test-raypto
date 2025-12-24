@@ -101,6 +101,7 @@ const SideBarClosedExpanded = () => {
         (!usesCasinoButton || isCasinoRoute);
 
        const handleClick = () => {
+        if (option.isDisabled) return;
         if (usesCasinoButton) {
          handleCasinoClick();
         } else if (hasSubOptions) {
@@ -113,8 +114,14 @@ const SideBarClosedExpanded = () => {
        return (
         <React.Fragment key={`${sectionIndex}-${optionIndex}`}>
          <div
-          className={`parent-option ${isActive ? "active" : ""}`}
+          className={`parent-option ${isActive ? "active" : ""} ${
+           option.isDisabled ? "disabled" : ""
+          }`}
           onClick={handleClick}
+          style={{
+           cursor: option.isDisabled ? "not-allowed" : "pointer",
+           opacity: option.isDisabled ? 0.5 : 1,
+          }}
           data-tooltip-id="sidebar-tooltip"
           data-tooltip-content={t(getTranslationKey(option.text))}
          >
