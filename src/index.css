@@ -3628,3 +3628,11 @@ html:has(w3m-modal.open) {
 .chat-msg-input {
     height: 16px;
 }
+
+.table-leader th.table-time-date > div, 
+.table-leader th.table-transaction-id > div,
+.table-leader td.table-time-date > div, 
+.table-leader td.table-transaction-id > div{
+    justify-content: flex-start !important;
+    text-align: left;
+}
