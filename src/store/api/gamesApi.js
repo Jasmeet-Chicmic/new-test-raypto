@@ -46,6 +46,14 @@ export const gamesApi = baseApi.injectEndpoints({
     {type: "GameConfig", id: gameType},
    ],
   }),
+  getGameConfigsListForUser: builder.query({
+   query: ({limit = 10, sortKey = "createdAt", sortDirection = -1} = {}) => ({
+    url: API_ENDPOINTS.GAME_CONFIGS.LIST_FOR_USER.url,
+    method: HTTP_METHODS.GET,
+    params: {limit, sortKey, sortDirection},
+   }),
+   providesTags: ["GameConfigsList"],
+  }),
  }),
  overrideExisting: false,
 });
@@ -55,4 +63,6 @@ export const {
  useLazyGetBetsHistoryQuery,
  useGetGameConfigForUserQuery,
  useLazyGetGameConfigForUserQuery,
+ useGetGameConfigsListForUserQuery,
+ useLazyGetGameConfigsListForUserQuery,
 } = gamesApi;

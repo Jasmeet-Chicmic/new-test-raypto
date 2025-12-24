@@ -275,6 +275,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.MinesCover,
   subcategories: ["Evolution", "Original"],
   path: ROUTES.MINES,
+  gameType: 1,
   isDisabled: false,
  },
  // {
@@ -290,6 +291,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.DiceCover,
   subcategories: ["Original"],
   path: ROUTES.DICE,
+  gameType: 3,
   isDisabled: false,
  },
  {
@@ -298,6 +300,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.KenoCover,
   subcategories: ["Original"],
   path: ROUTES.KENO,
+  gameType: 2,
   isDisabled: false,
  },
 
@@ -307,6 +310,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.LimboCover,
   subcategories: ["Original"],
   path: ROUTES.LIMBO,
+  gameType: 4,
   isDisabled: false,
  },
  {
@@ -315,6 +319,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.TowerCover,
   subcategories: ["Original"],
   path: ROUTES.TOWER,
+  gameType: 5,
   isDisabled: false,
  },
  {
@@ -323,6 +328,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.WheelCover,
   subcategories: ["Original"],
   path: ROUTES.CRASH,
+  gameType: 7,
   isDisabled: true,
  },
  {
@@ -331,6 +337,7 @@ const cardsArray = [
   img: IMAGES_ALIAS.CoinFlipCover,
   subcategories: ["Original"],
   path: ROUTES.PLINKO,
+  gameType: 8,
   isDisabled: true,
  },
 
