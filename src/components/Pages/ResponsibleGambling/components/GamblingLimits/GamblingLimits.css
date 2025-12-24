@@ -1,15 +1,16 @@
 /* GamblingLimits Page Styles */
 
 .gambling-limits-page {
-    color: #ffffff;
+    /* color: #ffffff; */
 }
 
 /* Hero Banner */
 .gambling-limits-hero {
-    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
-    border-radius: 12px;
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #2C4928;
     padding: 40px;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,24 +18,30 @@
     overflow: hidden;
 }
 
-.gambling-limits-hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
-    pointer-events: none;
+.gambling-limits-hero .hero-icon {
+    z-index: 1;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
+}
+.gambling-limits-hero .hero-icon svg {
+    width: 48px;
+    height: 48px;
 }
 
 .gambling-limits-hero .hero-icon {
-    z-index: 1;
+    font-size: 48px;
+    font-weight: 700;
+    color: #7ac753 !important; 
 }
-
-.gambling-limits-hero .hero-icon svg {
-    width: 64px;
-    height: 64px;
+.gambling-limits-hero .hero-icon svg path {
+    color: #7ac753 !important; 
 }
 
 @media (max-width: 768px) {
@@ -50,9 +57,11 @@
 
 /* Limits Card */
 .limits-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid #334155;
-    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(87, 142, 74, 0.05) 0%, rgba(123, 130, 122, 0.05) 100%);
+    /* box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25); */
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    backdrop-filter: blur(35px);
+    border-radius: 6px;
     overflow: hidden;
     margin-bottom: 24px;
 }
@@ -62,10 +71,10 @@
 }
 
 .limits-card .card-title {
-    color: #ffffff;
+    color: #7ac753;
     font-size: 20px;
     font-weight: 700;
-    margin: 0 0 16px 0;
+    margin: 0 0 5px 0;
 }
 
 .limits-card .card-description {
@@ -75,21 +84,21 @@
     margin: 0;
 }
 
-.text-link-bold {
-    color: #ffffff;
+.limits-card .card-description .text-link-bold {
+    color: #7ac753;
     font-weight: 600;
     text-decoration: underline;
     transition: color 0.2s ease;
 }
 
-.text-link-bold:hover {
+.limits-card .card-description .text-link-bold:hover {
     color: #7ac753;
 }
 
 /* Divider */
-.limits-divider {
+.limits-card .limits-divider {
     height: 1px;
-    background: #334155;
+    background: #ffffff27;
     margin: 24px 0;
 }
 
@@ -100,29 +109,29 @@
     gap: 20px;
 }
 
-.form-group {
+.limits-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.form-label {
+.limits-form .form-label {
     color: #97B588;
     font-size: 14px;
     font-weight: 500;
 }
 
-.form-label-row {
+.limits-form .form-label-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.required {
+.limits-form .required {
     color: #f44336;
 }
 
-.amount-display {
+.limits-form .amount-display {
     color: #97B588;
     font-size: 14px;
 }
@@ -134,11 +143,11 @@
 
 .limits-dropdown select {
     width: 100%;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid #334155;
+    background: #16151780;
+    /* border: 1px solid #334155; */
     border-radius: 8px;
-    padding: 14px 16px;
-    color: #ffffff;
+    padding: 0px 16px;
+    color: #97B588;
     font-size: 15px;
     cursor: pointer;
     appearance: none;
@@ -148,71 +157,67 @@
     background-size: 20px;
 }
 
-.limits-dropdown select:hover {
+/* .limits-dropdown select:hover {
     border-color: #475569;
-}
+} */
 
 .limits-dropdown select:focus {
     outline: none;
-    border-color: #2196F3;
+    /* border-color: #2196F3; */
 }
 
 /* Amount Input */
-.amount-input-wrapper {
+.limits-form .amount-input-wrapper {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.amount-input {
+.limits-form .amount-input {
     width: 100%;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid #334155;
+    background: #16151780;
     border-radius: 8px;
     padding: 14px 50px 14px 16px;
-    color: #ffffff;
+    color: #97B588;
     font-size: 15px;
     transition: border-color 0.2s ease;
 }
 
-.amount-input::placeholder {
+.limits-form .amount-input::placeholder {
     color: #64748b;
 }
 
-.amount-input:hover {
-    border-color: #475569;
-}
-
-.amount-input:focus {
+.limits-form .amount-input:focus {
     outline: none;
-    border-color: #2196F3;
+    border-color: #97B588;
 }
 
-.amount-input:disabled {
+.limits-form .amount-input:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.currency-icon {
+.limits-form .currency-icon {
     position: absolute;
     right: 12px;
     width: 32px;
     height: 32px;
-    background: #2196F3;
-    border-radius: 50%;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 3px rgba(132, 23, 201, 0.25), inset 0px 2px 2px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.dollar-sign {
+.limits-form .dollar-sign {
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
 }
 
 /* Error Message */
-.error-message {
+.limits-form .error-message {
     color: #f44336;
     font-size: 14px;
     padding: 12px;
@@ -222,13 +227,14 @@
 }
 
 /* Card Footer */
-.card-footer {
+.limits-card .card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 24px;
-    background: rgba(15, 23, 42, 0.5);
-    border-top: 1px solid #334155;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border-top: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 0px 0px 6px 6px;
 }
 
 .footer-note {
@@ -236,22 +242,18 @@
     font-size: 14px;
 }
 
-.btn-add-limit {
-    background: #2196F3;
-    color: #ffffff;
-    border: none;
+.limits-card .btn-add-limit {
     padding: 12px 24px;
-    border-radius: 8px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
     font-size: 14px;
+    text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
-
-.btn-add-limit:hover {
-    background: #1976D2;
-}
-
+ 
 .btn-add-limit:disabled {
     opacity: 0.6;
     cursor: not-allowed;

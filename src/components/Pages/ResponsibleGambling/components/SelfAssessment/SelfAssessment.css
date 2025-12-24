@@ -6,31 +6,42 @@
 
 /* Hero Banner */
 .self-assessment-hero {
-    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
-    border-radius: 12px;
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #2C4928;
     padding: 40px;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     overflow: hidden;
-}
-
-.self-assessment-hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
-    pointer-events: none;
-}
+} 
 
 .self-assessment-hero .hero-icon {
     z-index: 1;
-    color: #2196F3;
+    /* color: #2196F3; */
+}
+.self-assessment-hero .hero-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
+}
+.self-assessment-hero .hero-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+.self-assessment-hero .hero-icon {
+    font-size: 48px;
+    font-weight: 700;
+    color: #7ac753; 
 }
 
 @media (max-width: 768px) {
@@ -41,11 +52,14 @@
 
 /* Main Card */
 .self-assessment-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid #334155;
-    border-radius: 12px;
+     background: linear-gradient(90deg, rgba(87, 142, 74, 0.05) 0%, rgba(123, 130, 122, 0.05) 100%);
+    /* box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25); */
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    backdrop-filter: blur(35px);
+    border-radius: 6px;
     overflow: hidden;
     margin-bottom: 24px;
+    overflow: hidden;
 }
 
 .self-assessment-card .card-content {
@@ -53,7 +67,7 @@
 }
 
 .self-assessment-card .card-title {
-    color: #ffffff;
+    color: #7ac753;
     font-size: 20px;
     font-weight: 700;
     margin: 0 0 16px 0;
@@ -72,8 +86,9 @@
 }
 
 .btn-start-assessment {
-    background: #2196F3;
+    background: #7ac753;
     color: #ffffff;
+    text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
     border: none;
     padding: 12px 24px;
     border-radius: 8px;
@@ -81,12 +96,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-}
-
-.btn-start-assessment:hover {
-    background: #1976D2;
-    transform: translateY(-1px);
-}
+} 
 
 .btn-start-assessment:disabled {
     opacity: 0.6;
@@ -108,7 +118,7 @@
 }
 
 .results-title {
-    color: #ffffff;
+    color: #7ac753;
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 20px 0;
@@ -196,40 +206,41 @@
 
 /* Assessment Modal Styles */
 .assessment-modal {
-    background: #1e293b;
-    border-radius: 12px;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    /* Note: backdrop-filter has minimal browser support */
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     max-height: 90vh;
-}
+} 
 
-.modal-header {
+.assessment-modal .modal-header{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 24px;
-    border-bottom: 1px solid #334155;
-    background: #1e293b;
+    padding: 24px;
 }
-
-.modal-title {
+.assessment-modal .modal-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #ffffff;
+    color: #7ac753;
     font-size: 18px;
     font-weight: 600;
+} 
+.assessment-modal .modal-icon{
+    width: 30px;
+    height: 30px;
 }
-
-.modal-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #2196F3;
+.assessment-modal .modal-icon svg{
+    width: inherit;
+    height: inherit;
 }
-
-.modal-close {
+.assessment-modal .modal-close {
     background: transparent;
     border: none;
     padding: 4px;
@@ -243,90 +254,82 @@
 }
 
 /* Progress Bar */
-.modal-progress {
+.assessment-modal .modal-progress {
     padding: 16px 24px;
-    background: rgba(15, 23, 42, 0.3);
-    border-bottom: 1px solid #334155;
+    background: #00000033;
 }
 
-.progress-info {
+.assessment-modal .progress-info {
     display: flex;
     justify-content: space-between;
     color: #97B588;
     font-size: 13px;
-    margin-bottom: 8px;
+    margin-bottom: 8px; 
 }
 
-.progress-bar-container {
+.assessment-modal .progress-bar-container {
     width: 100%;
     height: 6px;
-    background: #334155;
-    border-radius: 3px;
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 6px;
     overflow: hidden;
 }
 
-.progress-bar {
+.assessment-modal .progress-bar {
     height: 100%;
-    background: #2196F3;
-    border-radius: 3px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -2px 0px #48AE25;
+    border-radius: 6px;
     transition: width 0.3s ease;
 }
 
 /* Modal Body */
-.modal-body {
+.assessment-modal .modal-body {
     padding: 32px 24px;
     overflow-y: auto;
 }
 
-.question-text {
-    color: #ffffff;
-    font-size: 18px;
-    line-height: 1.6;
+.assessment-modal .question-text {
+    color: #97B588;
+    font-size: 16px;
+    line-height: 1.5;
     font-weight: 500;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     text-align: center;
 }
 
-.answer-buttons {
+.assessment-modal .answer-buttons {
     display: flex;
     gap: 16px;
     justify-content: center;
 }
 
-.btn-answer {
+.assessment-modal .btn-answer {
     flex: 1;
     max-width: 120px;
-    padding: 12px;
-    background: rgba(30, 41, 59, 0.8);
-    border: 2px solid #334155;
-    border-radius: 8px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
+    padding: 12px;
 }
 
-.btn-answer:hover {
+.assessment-modal .btn-answer:hover {
     border-color: #64748b;
-    background: rgba(51, 65, 85, 0.8);
+    /* background: rgba(51, 65, 85, 0.8); */
+    transform: translateY(-2px);
 }
 
-.btn-answer.selected {
-    background: rgba(33, 150, 243, 0.15);
-    border-color: #2196F3;
-    color: #2196F3;
+.assessment-modal .btn-answer.selected {
+    /* background: rgba(33, 150, 243, 0.15); */
+    /* border-color: #2196F3; */
+    color: #7ac753;
 }
-
-/* Modal Footer */
-.modal-footer {
-    padding: 20px 24px;
-    border-top: 1px solid #334155;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #1e293b;
-}
+ 
 
 .btn-nav {
     background: transparent;

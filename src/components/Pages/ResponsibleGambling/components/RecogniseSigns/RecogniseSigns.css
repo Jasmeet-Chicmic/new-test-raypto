@@ -1,13 +1,13 @@
 /* RecogniseSigns Page Styles */
 
 .recognise-signs-page {
-    color: #ffffff;
+    /* color: #ffffff; */
 }
 
 /* Hero Banner */
 .recognise-signs-hero {
-    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
-    border-radius: 12px;
+    /* background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%); */
+    /* border-radius: 12px; */
     padding: 40px;
     margin-bottom: 32px;
     display: flex;
@@ -15,9 +15,12 @@
     align-items: center;
     position: relative;
     overflow: hidden;
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #2C4928;
 }
 
-.recognise-signs-hero::before {
+/* .recognise-signs-hero::before {
     content: "";
     position: absolute;
     top: 0;
@@ -26,21 +29,22 @@
     height: 100%;
     background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
     pointer-events: none;
-}
+} */
 
-.hero-icon {
+.recognise-signs-hero .hero-icon {
     width: 80px;
     height: 80px;
-    background: #2196F3;
-    border-radius: 12px;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: #7AC753 !important;
     z-index: 1;
 }
 
-.hero-icon svg {
+.recognise-signs-hero .hero-icon svg {
     width: 48px;
     height: 48px;
 }
@@ -50,12 +54,12 @@
         padding: 32px;
     }
 
-    .hero-icon {
+    .recognise-signs-hero .hero-icon {
         width: 64px;
         height: 64px;
     }
 
-    .hero-icon svg {
+    .recognise-signs-hero .hero-icon svg {
         width: 36px;
         height: 36px;
     }
@@ -70,21 +74,21 @@
     margin-bottom: 0;
 }
 
-.section-title {
-    color: #ffffff;
+.recognise-signs-section .section-title {
+    color: #7AC753;
     font-size: 20px;
     font-weight: 700;
-    margin: 0 0 16px 0;
+    margin: 0 0 5px 0;
 }
 
-.section-content {
+.recognise-signs-section .section-content {
     color: #97B588;
     font-size: 15px;
     line-height: 1.7;
-    margin: 0 0 12px 0;
+    margin: 0 0 5px 0;
 }
 
-.section-content:last-child {
+.recognise-signs-section .section-content:last-child {
     margin-bottom: 0;
 }
 
@@ -108,12 +112,7 @@
     text-decoration: none;
     transition: color 0.2s ease;
 }
-
-.text-link:hover {
-    color: #9ef837;
-    text-decoration: underline;
-}
-
+ 
 /* Contact Section */
 .contact-section {
     background: rgba(122, 199, 83, 0.05);
