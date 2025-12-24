@@ -170,7 +170,29 @@ import CopyIcon from "./icons/copy-icon.svg"
 import dragonegg from "./icons/egg.svg"
 import dragon from "./icons/dragon.svg"
 
+// Blog Images
+import kickdrops from "./blogs/kick-drops.jpg"
+import christmas from "./blogs/christmas-games.jpg"
+import dailyTop from "./blogs/daily-top.jpg"
+import formula1 from "./blogs/formula-1.jpg"
+import horseracing from "./blogs/horse-racing.jpg"
+import budgetcalculator from "./blogs/budget-calculator.jpg"
+import crashgames from "./blogs/winter-olympics.jpg"
+import gamblingtips from "./blogs/gambling-tips.jpg"
+import winterolympics from "./blogs/winter-olympics.jpg"
+import lineShopping from "./blogs/line-shopping.jpg"
+
 const IMAGES = {
+    crashgames,
+    gamblingtips,
+    winterolympics,
+    lineShopping,
+    kickdrops,
+    christmas,
+    dailyTop,
+    formula1,
+    horseracing,
+    budgetcalculator,
     dragon,
     Banner6,
     dragonegg,

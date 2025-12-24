@@ -50,8 +50,10 @@
   .responsible-gambling-sidebar {
     max-width: 100%;
     flex-direction: row;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 
