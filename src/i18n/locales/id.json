@@ -90,5 +90,118 @@
     "disclaimer": "Situs ini dan merek Raypto dioperasikan oleh Raypto Entertainment Ltd. Raypto.com berkomitmen untuk permainan yang bertanggung jawab dan menggunakan langkah-langkah keamanan terdepan di industri untuk melindungi data Anda. Kami berlisensi dan diatur untuk menyediakan lingkungan permainan yang aman dan adil. Untuk informasi lebih lanjut, silakan kunjungi raypto.com.",
     "gamblingWarning": "Perjudian bisa membuat ketagihan,",
     "playResponsibly": "silakan bermain dengan bertanggung jawab."
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "new": "Baru",
+    "markAllAsRead": "Tandai semua sudah dibaca"
+  },
+  "account": {
+    "profile": {
+      "title": "Profil",
+      "details": "Detail Profil",
+      "saveDetails": "Simpan Detail",
+      "saving": "Menyimpan...",
+      "fullName": "Nama Lengkap",
+      "email": "ID Email",
+      "phone": "Telepon",
+      "enterName": "Masukkan nama Anda",
+      "enterEmail": "pengguna@contoh.com",
+      "skip": "Lewati",
+      "save": "Simpan",
+      "detailsSaved": "Detail profil disimpan.",
+      "usernameChanged": "Nama pengguna berhasil diubah.",
+      "validation": {
+        "usernameMin": "Nama pengguna harus minimal 3 karakter",
+        "usernameRequired": "Nama pengguna wajib diisi",
+        "updateError": "Gagal memperbarui profil. Silakan coba lagi."
+      },
+      "ranks": {
+        "bronze1": "Bronze 1",
+        "unranked": "Belum Ada Peringkat"
+      }
+    },
+    "settings": {
+      "title": "PENGATURAN",
+      "emailAddress": "Alamat Email",
+      "changeEmail": "Ubah Email",
+      "enterNewEmail": "Masukkan alamat email baru",
+      "change": "Ubah",
+      "sendVerification": "Kirim email verifikasi",
+      "unverified": "Belum Diverifikasi",
+      "verified": "Terverifikasi",
+      "2fa": {
+        "title": "Otentikasi Dua Faktor",
+        "disabled": "Nonaktif",
+        "description1": "Menggunakan otentikasi dua faktor sangat disarankan karena melindungi akun Anda dengan kata sandi dan telepon Anda.",
+        "description2": "Saat 2FA diaktifkan, Anda tidak akan dapat masuk melalui Steam.",
+        "enable": "Aktifkan 2FA",
+        "enabledToast": "Otentikasi Dua Faktor Diaktifkan!"
+      },
+      "kyc": {
+        "title": "Verifikasi identitas Anda (KYC)",
+        "verify": "Verifikasi",
+        "verifiedToast": "Identitas Anda Terverifikasi!"
+      },
+      "loginHistory": {
+        "title": "Riwayat Masuk",
+        "show": "Tampilkan",
+        "shownToast": "Riwayat Masuk!"
+      },
+      "tips": {
+        "title": "Tips",
+        "show": "Tampilkan",
+        "shownToast": "Tips!"
+      },
+      "toasts": {
+        "emailChanged": "Email berhasil diubah.",
+        "passwordChanged": "Kata sandi berhasil diubah.",
+        "moreShown": "Lebih Banyak Ditampilkan!"
+      },
+      "validation": {
+        "emailInvalid": "Email tidak valid",
+        "emailRequired": "Email wajib diisi",
+        "oldPasswordRequired": "Kata sandi lama wajib diisi",
+        "newPasswordRequired": "Kata sandi baru wajib diisi"
+      }
+    },
+    "balances": {
+      "title": "Saldo",
+      "createReferral": "Buat Saldo Referral",
+      "switchBalance": "Ganti Saldo",
+      "total": "Total",
+      "main": "Utama"
+    },
+    "referrals": {
+      "bannerTitle": "Referensikan Teman Dan Dapatkan Hadiah",
+      "totalWagered": "Total Taruhan",
+      "totalCommission": "Total Komisi",
+      "nothingToClaim": "Tidak Ada untuk Diklaim",
+      "create": "Buat",
+      "createPlaceholder": "Buat kode referral baru",
+      "noReferrals": "Tidak Ada Referral Ditemukan",
+      "partnershipText": "Jika Anda adalah pembuat konten, pastikan untuk memeriksa kami",
+      "partnershipLink": "Program Kemitraan"
+    },
+    "navigation": {
+      "profile": "Profil",
+      "balances": "Saldo",
+      "referrals": "Referral",
+      "deposits": "Deposit",
+      "withdrawals": "Penarikan",
+      "settings": "Pengaturan",
+      "logout": "Keluar"
+    },
+    "tabs": {
+      "all": "Semua",
+      "allChains": "SEMUA RANTAI",
+      "deposits": "Deposit",
+      "withdrawals": "Penarikan",
+      "codes": "Kode",
+      "referralCodes": "Kode Referral",
+      "referredUsers": "Pengguna yang Dirujuk",
+      "friends": "Teman",
+      "earnings": "Pendapatan"
+    }
   }
 }

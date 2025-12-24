@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { ReactComponent as USER_COLORED } from "../../../../../assets/images/Frame (44).svg?react";
 import { ReactComponent as FLOW } from "../../../../../assets/images/Frame (49).svg?react";
@@ -11,45 +12,46 @@ import { StyleAccountNavigation } from "./styles";
 import { useAppDispatch } from "../../../../../store/hooks";
 import { setLoggedIn } from "../../../../../store/slices/uiSlice";
 
-const links = [
-    {
-        to: "/account/profile",
-        icon: USER_COLORED,
-        label: "Profile",
-    },
-    {
-        to: "/account/balances",
-        icon: MONEY,
-        label: "Balances",
-    },
-    {
-        to: "/account/referrals/codes",
-        icon: FLOW,
-        label: "Referrals",
-    },
-    {
-        to: "/account/deposits/ALL",
-        icon: BUGER,
-        label: "Deposits",
-    },
-    {
-        to: "/account/withdrawals/ALL",
-        icon: BUGER,
-        label: "Withdrawals",
-    },
-    {
-        to: "/account/settings",
-        icon: GEAR,
-        label: "Settings",
-    },
-    //  {
-    //   to: "/",
-    //   icon: OUT,
-    //   label: "Log Out",
-    //  },
-];
-
 const AccountNavigation = () => {
+    const { t } = useTranslation();
+
+    const links = useMemo(() => [
+        {
+            to: "/account/profile",
+            icon: USER_COLORED,
+            label: t("account.navigation.profile"),
+        },
+        {
+            to: "/account/balances",
+            icon: MONEY,
+            label: t("account.navigation.balances"),
+        },
+        {
+            to: "/account/referrals/codes",
+            icon: FLOW,
+            label: t("account.navigation.referrals"),
+        },
+        {
+            to: "/account/deposits/ALL",
+            icon: BUGER,
+            label: t("account.navigation.deposits"),
+        },
+        {
+            to: "/account/withdrawals/ALL",
+            icon: BUGER,
+            label: t("account.navigation.withdrawals"),
+        },
+        {
+            to: "/account/settings",
+            icon: GEAR,
+            label: t("account.navigation.settings"),
+        },
+        //  {
+        //   to: "/",
+        //   icon: OUT,
+        //   label: t("account.navigation.logout"),
+        //  },
+    ], [t]);
     const [selectedOption, setSelectedOption] = useState(links[0].to);
     const dispatch = useAppDispatch();
 

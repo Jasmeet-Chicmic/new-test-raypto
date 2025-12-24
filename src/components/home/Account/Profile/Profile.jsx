@@ -1,5 +1,6 @@
 import { useFormik } from "formik";
 import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
 
 // assest
@@ -29,6 +30,7 @@ const normalizeProfileDetails = (profile) => ({
 });
 
 const Profile = () => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const { address } = useAppKitAccount();
   const [toastMessage, setToastMessage] = useState("");
@@ -95,14 +97,13 @@ const Profile = () => {
       markWalletProfileAsSkipped(address);
     }
     setLocalProfileDetails(normalizedValues);
-    displayToast("Profile details saved.");
+    displayToast(t("account.profile.detailsSaved"));
   };
 
-  // Validation schema for the username field
   const usernameValidationSchema = Yup.object().shape({
     name: Yup.string()
-      .min(3, "Username must be at least 3 characters")
-      .required("Username is required"),
+      .min(3, t("account.profile.validation.usernameMin"))
+      .required(t("account.profile.validation.usernameRequired")),
   });
 
   // Formik hook for handling form state and validation
@@ -113,22 +114,22 @@ const Profile = () => {
     validationSchema: usernameValidationSchema,
     onSubmit: (values, { resetForm }) => {
       // Handle form submission logic here
-      displayToast("Username changed successfully.");
+      displayToast(t("account.profile.usernameChanged"));
       resetForm();
     },
   });
 
   return (
     <StyleProfile>
-      <AccountPageTitle icon={USER} title="Profile" />
+      <AccountPageTitle icon={USER} title={t("account.profile.title")} />
 
       <UserContainer />
       <div className="section-container">
-        <h3 className="section-title text-[#97B588]">Profile Details</h3>
+        <h3 className="section-title text-[#97B588]">{t("account.profile.details")}</h3>
         <ProfileDetailsForm
           initialValues={profileDetailsValues}
           onSubmit={handleProfileDetailsSubmit}
-          submitLabel="Save Details"
+          submitLabel={t("account.profile.saveDetails")}
         />
       </div>
       {/* <div className="section-container">

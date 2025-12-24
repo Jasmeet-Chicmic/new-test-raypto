@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFormik } from "formik";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -13,13 +14,17 @@ const DEFAULT_VALUES = {
 const ProfileDetailsForm = ({
   initialValues = DEFAULT_VALUES,
   onSubmit,
-  submitLabel = "Save",
+  submitLabel,
   isSubmitting = false,
   showSkip = false,
   onSkip,
   className = "",
-  skipLabel = "Skip",
+  skipLabel,
 }) => {
+  const { t } = useTranslation();
+  const finalSubmitLabel = submitLabel || t("account.profile.save");
+  const finalSkipLabel = skipLabel || t("account.profile.skip");
+
   const formInitialValues = useMemo(
     () => ({
       ...DEFAULT_VALUES,
@@ -43,7 +48,7 @@ const ProfileDetailsForm = ({
         const message =
           error?.data?.message ||
           error?.error ||
-          "Unable to update profile. Please try again.";
+          t("account.profile.validation.updateError");
         setSubmissionError(message);
         throw error;
       }
@@ -53,31 +58,31 @@ const ProfileDetailsForm = ({
   return (
     <form onSubmit={formik.handleSubmit} className={`space-y-4 ${className}`}>
       <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">Full Name</label>
+        <label className="text-[14px] text-[#97B588]">{t("account.profile.fullName")}</label>
         <input
           name="name"
           type="text"
           className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
-          placeholder="Enter your name"
+          placeholder={t("account.profile.enterName")}
           value={formik.values.name}
           onChange={formik.handleChange}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">E-mail ID</label>
+        <label className="text-[14px] text-[#97B588]">{t("account.profile.email")}</label>
         <input
           name="email"
           type="email"
           className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
-          placeholder="user@example.com"
+          placeholder={t("account.profile.enterEmail")}
           value={formik.values.email}
           onChange={formik.handleChange}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">Phone</label>
+        <label className="text-[14px] text-[#97B588]">{t("account.profile.phone")}</label>
         <div className="bg-black/20 border border-white/20 rounded-md focus-within:border-white/70 px-2 py-1">
           <PhoneInput
             international
@@ -106,7 +111,7 @@ const ProfileDetailsForm = ({
               onClick={onSkip}
               className="text-[1rem] text-[#C4C4C4] hover:text-white transition-colors whitespace-nowrap px-5"
             >
-              {skipLabel}
+              {finalSkipLabel}
             </button>
           )}
           <button
@@ -114,7 +119,7 @@ const ProfileDetailsForm = ({
             disabled={isSubmitting || isUpdating || formik.isSubmitting}
             className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 !py-2 whitespace-nowrap"
           >
-            {isSubmitting || isUpdating || formik.isSubmitting ? "Saving..." : submitLabel}
+            {isSubmitting || isUpdating || formik.isSubmitting ? t("account.profile.saving") : finalSubmitLabel}
           </button>
         </div>
       </div>
