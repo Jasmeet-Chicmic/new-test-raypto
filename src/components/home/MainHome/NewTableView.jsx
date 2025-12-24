@@ -284,8 +284,8 @@ const NewTableView = ({ showOnlyMyBets = false, showPagination = false }) => {
       baseColumns.push(
         {
           header: "Transaction ID",
-          className: "th-borrow",
-          tdClassName: "table-value",
+          className: "table-transaction-id th-borrow",
+          tdClassName: "table-transaction-id table-value",
           accessor: "_id",
           render: (row) => (
             <span>{row._id ? row._id : "-"}</span>
@@ -293,8 +293,8 @@ const NewTableView = ({ showOnlyMyBets = false, showPagination = false }) => {
         },
         {
           header: "Time & Date",
-          className: "th-borrow",
-          tdClassName: "table-value",
+          className: "table-time-date th-borrow",
+          tdClassName: "table-time-date table-value",
           accessor: "createdAt",
           render: (row) => (
             <span>
