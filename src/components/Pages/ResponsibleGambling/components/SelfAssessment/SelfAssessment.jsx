@@ -205,9 +205,9 @@ const SelfAssessment = () => {
             <div className="self-assessment-hero">
                 <div className="hero-icon">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
-                        <rect x="3" y="3" width="18" height="18" rx="3" fill="#1a3a52" opacity="0.5" />
-                        <rect x="5" y="5" width="14" height="14" rx="2" fill="#2196F3" opacity="0.6" />
-                        <path d="M9 12l2 2 4-4" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        <rect x="3" y="3" width="18" height="18" rx="3" fill="#7ac753" opacity="0.5" />
+                        {/* <rect x="5" y="5" width="14" height="14" rx="2" fill="#7ac753" opacity="0.6" /> */}
+                        <path d="M9 12l2 2 4-4" fill="none" stroke="#7ac753" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 </div>
             </div>

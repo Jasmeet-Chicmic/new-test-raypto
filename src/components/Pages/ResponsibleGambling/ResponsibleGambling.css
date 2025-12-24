@@ -1,7 +1,6 @@
 /* Responsible Gambling Page Styles */
 
 .responsible-gambling-page {
-  padding: 20px 0;
 }
 
 .responsible-gambling-page .page-title {
@@ -22,6 +21,11 @@
 .responsible-gambling-layout {
   display: flex;
   gap: 24px;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.05) 0%, rgba(123, 130, 122, 0.05) 100%);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+  padding:2em;
 }
 
 @media (max-width: 900px) {
@@ -35,12 +39,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
-  border: 1px solid #355421;
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(35px);
-  border-radius: 6px;
   max-height: max-content;
+  background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+  border: 1.19093px solid #355421;
+  box-shadow: 0px 4.76371px 17.8639px rgba(0, 0, 0, 0.25);
+  border-radius: 7.14556px;
 }
 
 @media (max-width: 900px) {
@@ -53,31 +56,39 @@
 }
 
 .responsible-gambling-tab {
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: left;
+  padding: 10px 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
+  white-space: nowrap;  
+  align-items: center;
+  text-align: left;
+  color: #97B588;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16.8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
 }
 
 .responsible-gambling-tab:hover {
-  background: rgba(122, 199, 83, 0.1);
-  color: #7ac753;
+  /* background: rgba(122, 199, 83, 0.1); */ 
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
+  color: #ffffff;
 }
 
 .responsible-gambling-tab.active {
-  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+  border-radius: 6px;
+  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
   color: #ffffff;
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
     inset 0px 2px 4px #c9ffb1,
     inset 0px -4px 0px #48ae25;
-  text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
 }
 
 @media (max-width: 900px) {
@@ -438,8 +449,18 @@
 
 .btn-start-assessment:hover,
 .btn-use-calculator:hover {
-  transform: translateY(-2px);
-  box-shadow: 0px 4px 12px rgba(122, 199, 83, 0.3);
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25),
+    inset 0px 2px 4px #c9ffb1,
+    inset 0px -4px 0px #48ae25;
 }
 
 /* Link styling for sidebar tabs */

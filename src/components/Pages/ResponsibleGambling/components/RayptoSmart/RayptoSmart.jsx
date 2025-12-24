@@ -89,7 +89,9 @@ const RAYPTO_SMART_TIPS = [
 
 const TipCard = ({ tip }) => (
     <div className="raypto-smart-tip-card">
-        <div className="tip-icon" style={{ backgroundColor: tip.color }}>
+        <div className="tip-icon"
+            // style={{ backgroundColor: tip.color }}
+        >
             {tip.icon}
         </div>
         <div className="tip-content">

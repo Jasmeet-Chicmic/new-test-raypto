@@ -97,21 +97,21 @@
     margin-bottom: 0;
 }
 
-.section-title {
-    color: #ffffff;
+.raypto-smart-section .section-title {
+    color: #7AC753;
     font-size: 20px;
     font-weight: 700;
-    margin: 0 0 16px 0;
+    margin: 0 0 5px 0;
 }
 
-.section-content {
+.raypto-smart-section .section-content {
     color: #97B588;
     font-size: 15px;
-    line-height: 1.7;
-    margin: 0 0 12px 0;
+    line-height: 1.5;
+    margin: 0 0 5px 0;
 }
 
-.tagline {
+.raypto-smart-section .tagline {
     color: #7ac753;
     font-size: 16px;
     font-weight: 600;
@@ -120,34 +120,34 @@
 }
 
 /* Info Sections */
-.info-title {
-    color: #ffffff;
+.raypto-smart-section .info-title {
+    color: #7ac753;
     font-size: 18px;
     font-weight: 700;
-    margin: 0 0 12px 0;
+    margin: 0 0 5px 0;
 }
 
-.info-content {
+.raypto-smart-section .info-content {
     color: #97B588;
     font-size: 15px;
-    line-height: 1.7;
-    margin: 0 0 12px 0;
+    line-height: 1.5;
+    margin: 0 0 5px 0;
 }
 
-.info-content:last-child {
+.raypto-smart-section .info-content:last-child {
     margin-bottom: 0;
 }
 
-.info-content em {
+.raypto-smart-section .info-content em {
     font-style: italic;
 }
 
-.info-content strong {
-    color: #ffffff;
+.raypto-smart-section .info-content strong {
+    color: #7ac753;
     font-weight: 600;
 }
 
-.info-note {
+.raypto-smart-section .info-note {
     color: #97B588;
     font-size: 14px;
     font-style: italic;
@@ -176,36 +176,37 @@
 
 /* Tip Card */
 .raypto-smart-tip-card {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid #334155;
-    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(87, 142, 74, 0.15) 0%, rgba(123, 130, 122, 0.15) 100%);
+    border: 1.19093px solid #355421;
+    box-shadow: 0px 4.76371px 17.8639px rgba(0, 0, 0, 0.25);
+    border-radius: 7.14556px;
     padding: 20px;
     display: flex;
     gap: 16px;
     align-items: flex-start;
     transition: all 0.3s ease;
+    flex-direction: column;
 }
 
 .raypto-smart-tip-card:hover {
-    background: rgba(30, 41, 59, 1);
-    border-color: #475569;
     transform: translateY(-2px);
 }
 
 .tip-icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    border-radius: 8px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: #7AC753 !important;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
 }
 
 .tip-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
 }
 
 .tip-content {
@@ -213,9 +214,9 @@
 }
 
 .tip-description {
-    color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #97B588;
+    font-size: 15px;
+    line-height: 1.5;
     margin: 0;
 }
 
@@ -225,11 +226,11 @@
     padding-left: 0;
 }
 
-.subsection-title {
-    color: #ffffff;
+.limit-subsection .subsection-title {
+    color: #7AC753;
     font-size: 17px;
     font-weight: 600;
-    margin: 0 0 12px 0;
+    margin: 0 0 5px 0;
 }
 
 /* Tools Intro */
@@ -253,7 +254,7 @@
 }
 
 .step-item strong {
-    color: #ffffff;
+    color: #7AC753;
 }
 
 .text-link {
@@ -272,7 +273,7 @@
 }
 
 .abilities-section>p {
-    color: #ffffff;
+    color: #7AC753;
     font-size: 15px;
     margin: 0 0 12px 0;
 }
@@ -295,7 +296,7 @@
 }
 
 .note-title {
-    color: #ffffff;
+    color: #7AC753;
     font-size: 16px;
     font-weight: 600;
     margin: 0 0 8px 0;
@@ -328,6 +329,13 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.help-org .subsection-title {
+    color: #7AC753;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
 .help-org:last-child {
     border-bottom: none;
     padding-bottom: 0;
@@ -341,6 +349,11 @@ a.text-link {
 }
 
 a.text-link:hover {
-    color: #9ef837;
+    color: #7ac753;
     text-decoration: underline;
+}
+
+.raypto-smart-section div{
+    color: #97B588;
+    font-weight: 600;
 }

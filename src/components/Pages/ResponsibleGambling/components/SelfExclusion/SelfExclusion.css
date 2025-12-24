@@ -1,13 +1,16 @@
 /* SelfExclusion Page Styles */
 
 .self-exclusion-page {
-    color: #ffffff;
+    /* color: #ffffff; */
 }
 
 /* Hero Banner */
 .self-exclusion-hero {
-    background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
-    border-radius: 12px;
+    /* background: linear-gradient(135deg, #1a3a52 0%, #0d2136 50%, #1a3a52 100%);
+    border-radius: 12px; */
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #2C4928;
     padding: 40px;
     margin-bottom: 24px;
     display: flex;
@@ -17,7 +20,7 @@
     overflow: hidden;
 }
 
-.self-exclusion-hero::before {
+/* .self-exclusion-hero::before {
     content: "";
     position: absolute;
     top: 0;
@@ -26,21 +29,22 @@
     height: 100%;
     background: linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.1) 100%);
     pointer-events: none;
-}
+} */
 
-.hero-icon {
+.self-exclusion-hero .hero-icon {
     width: 80px;
     height: 80px;
-    background: #2196F3;
-    border-radius: 50%;
+    background: linear-gradient(270.86deg, #201352 -34.88%, #2F522B 11.84%, #20241F 116.59%, #4B0F75 158.08%);
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    border-radius: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: #7AC753;
     z-index: 1;
 }
 
-.hero-icon svg {
+.self-exclusion-hero .hero-icon svg {
     width: 48px;
     height: 48px;
 }
@@ -50,12 +54,12 @@
         padding: 32px;
     }
 
-    .hero-icon {
+    .self-exclusion-hero .hero-icon {
         width: 64px;
         height: 64px;
     }
 
-    .hero-icon svg {
+    .self-exclusion-hero .hero-icon svg {
         width: 36px;
         height: 36px;
     }
@@ -63,43 +67,45 @@
 
 /* Exclusion Cards */
 .exclusion-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid #334155;
-    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(87, 142, 74, 0.05) 0%, rgba(123, 130, 122, 0.05) 100%);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    border-radius: 6px;
     margin-bottom: 20px;
     overflow: hidden;
+    border: 1px solid rgba(74, 175, 39, 0.5);
 }
 
 .exclusion-card:last-child {
     margin-bottom: 0;
 }
 
-.card-content {
+.exclusion-card .card-content {
     padding: 24px;
 }
 
-.card-title {
+.exclusion-card .card-title {
     color: #ffffff;
     font-size: 20px;
     font-weight: 700;
     margin: 0 0 16px 0;
 }
 
-.card-description {
+.exclusion-card .card-description {
     color: #97B588;
     font-size: 15px;
     line-height: 1.7;
     margin: 0;
 }
 
-/* Card Footer */
-.card-footer {
+.exclusion-card .card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 24px;
-    background: rgba(15, 23, 42, 0.5);
-    border-top: 1px solid #334155;
+    background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
+    border-radius: 0px 0px 6px 6px;
+    border-top: 1px solid rgba(74, 175, 39, 0.5);
 }
 
 .learn-more {
@@ -107,51 +113,41 @@
     font-size: 14px;
 }
 
-.text-link-bold {
-    color: #ffffff;
+.exclusion-card .text-link-bold {
+    color: #97B588;
     font-weight: 600;
     text-decoration: underline;
     transition: color 0.2s ease;
 }
 
-.text-link-bold:hover {
+.exclusion-card .text-link-bold:hover {
     color: #7ac753;
 }
 
-/* Request Buttons */
-.btn-request {
-    background: #1e293b;
-    color: #ffffff;
-    border: 1px solid #475569;
+.exclusion-card .btn-request {
     padding: 12px 20px;
-    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-}
-
-.btn-request:hover {
-    background: #334155;
-    border-color: #64748b;
-}
-
-.btn-self-exclusion {
-    background: #1e293b;
-}
-
-.btn-self-exclusion:hover {
-    background: #334155;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 19px;
+    color: #FFFFFF;
+    text-shadow: 0px 1.62069px 2.43103px rgba(45, 114, 13, 0.6);
 }
 
 @media (max-width: 600px) {
-    .card-footer {
+    .exclusion-card .card-footer {
         flex-direction: column;
         gap: 16px;
         text-align: center;
     }
 
-    .btn-request {
+    .exclusion-card .btn-request {
         width: 100%;
     }
 }

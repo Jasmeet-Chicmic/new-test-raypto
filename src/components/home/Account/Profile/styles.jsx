@@ -352,7 +352,7 @@ export const StyledUserContainer = styled.div`
     display: flex;
     align-items: center;
     color: #97B588;
-    margin-bottom: 8px;
+    // margin-bottom: 8px;
   }
 
   .progress-bar {
