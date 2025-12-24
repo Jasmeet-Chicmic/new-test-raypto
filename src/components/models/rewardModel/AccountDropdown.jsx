@@ -15,7 +15,7 @@ import {useLogoutMutation} from "../../../store/api/authApi";
 import {truncateAddress} from "../../../utils/formatters";
 import {ROUTES} from "../../../constants/routes";
 import {useTranslation} from "react-i18next";
-
+import {ReactComponent as LIVE_SUPPORT} from "../../../assets/icons/live-support.svg?react";
 // Map menu labels to translation keys
 const LABEL_TO_TRANSLATION_KEY = {
  Profile: "common.profile",
@@ -129,7 +129,7 @@ const AccountDropdown = ({placement = "top"}) => {
      </button>
     ))}
     <button type="button" className="menu-link" onClick={handleLiveSupport}>
-     {renderOptionContent({label: "Live Support", icon: IMAGES.LiveSupport})}
+     {renderOptionContent({label: "Live Support", icon: LIVE_SUPPORT})}
     </button>
     <button
      type="button"
