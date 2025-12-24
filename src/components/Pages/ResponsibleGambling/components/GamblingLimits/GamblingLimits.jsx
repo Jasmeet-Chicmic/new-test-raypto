@@ -173,10 +173,10 @@ const GamblingLimits = () => {
                 <div className="hero-icon">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
                         <path d="M4 9h4v11H4V9zm6-5h4v16h-4V4zm6 8h4v8h-4v-8z" opacity="0.5" />
-                        <path d="M4 9h4v11H4V9z" fill="#64B5F6" />
-                        <path d="M10 4h4v16h-4V4z" fill="#90CAF9" />
-                        <path d="M16 12h4v8h-4v-8z" fill="#BBDEFB" />
-                        <path d="M2 20h20v2H2v-2z" fill="#64B5F6" opacity="0.3" />
+                        <path d="M4 9h4v11H4V9z" fill="#71D200" />
+                        <path d="M10 4h4v16h-4V4z" fill="#71D200" />
+                        <path d="M16 12h4v8h-4v-8z" fill="#71D200" />
+                        <path d="M2 20h20v2H2v-2z" fill="#71D200" opacity="0.3" />
                     </svg>
                 </div>
             </div>
@@ -280,8 +280,8 @@ const GamblingLimits = () => {
                     <div className="no-limits">
                         <div className="no-limits-icon">
                             <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
-                                <path d="M4 9h4v11H4V9zm6-5h4v16h-4V4zm6 8h4v8h-4v-8z" fill="#4a5568" />
-                                <circle cx="20" cy="6" r="3" fill="#48bb78" />
+                                <path d="M4 9h4v11H4V9zm6-5h4v16h-4V4zm6 8h4v8h-4v-8z" fill="#71D200" />
+                                <circle cx="20" cy="6" r="3" fill="#71D200" />
                             </svg>
                         </div>
                         <p className="no-limits-text">No limits to show</p>

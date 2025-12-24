@@ -243,9 +243,9 @@ const DepositLimits = () => {
             <div className="deposit-limits-hero">
                 <div className="hero-icon">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#1a3a52" opacity="0.5" />
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10" fill="none" stroke="#2196F3" strokeWidth="3" strokeLinecap="round" />
-                        <path d="M12 6v6l4 2" fill="none" stroke="#64B5F6" strokeWidth="2" strokeLinecap="round" />
+                        {/* <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#7ac753" opacity="0.5" /> */}
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10" fill="none" stroke="#7ac753" strokeWidth="3" strokeLinecap="round" />
+                        <path d="M12 6v6l4 2" fill="none" stroke="#7ac753" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                 </div>
             </div>
