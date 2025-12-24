@@ -23,7 +23,12 @@ const Blog = () => {
         if (activeTab === "all") {
             return BLOG_POSTS;
         }
-        return BLOG_POSTS.filter((post) => post.category === activeTab);
+        return BLOG_POSTS.filter((post) => {
+            if (Array.isArray(post.category)) {
+                return post.category.includes(activeTab);
+            }
+            return post.category === activeTab;
+        });
     }, [activeTab]);
 
     const handleCardClick = (blog) => {
