@@ -10,7 +10,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "hacksaws-holiday-hunt",
     title: "Hacksaw's Holiday Hunt",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.holidayhunt, // TODO: Update this image path manually
     date: "December 23, 2025 - December 29, 2025",
     category: ["all", "casino"],
     gameType: "slots",
@@ -61,7 +61,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "pragmatics-festive-rush",
     title: "Pragmatic's Festive Rush",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.festiveRush, // TODO: Update this image path manually
     date: "December 8, 2025 - December 29, 2025",
     category: ["all", "community"],
     gameType: "live-casino",
@@ -149,7 +149,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "rayptos-weekly-limbo",
     title: "Raypto's Weekly Limbo",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.weeklygiveaway, // TODO: Update this image path manually
     date: "December 31, 2025",
     category: ["all", "casino"],
     gameType: "casino",
@@ -192,7 +192,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "rayptos-daily-races",
     title: "Raypto's Daily Races",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.stakeraces, // TODO: Update this image path manually
     date: "December 31, 2023 - November 29, 2025",
     category: ["all", "community"],
     gameType: "casino",
@@ -215,7 +215,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "raypto-poker-christmas-series",
     title: "Raypto Poker - Christmas Series",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.christmasseries, // TODO: Update this image path manually
     date: "November 29, 2025 - December 29, 2025",
     category: ["all", "poker"],
     gameType: "poker",
@@ -261,7 +261,7 @@ export const PROMOTIONAL_GAMES = [
     slug: "500000-all-in-or-fold-jackpot",
     title: "$500,000 All in or Fold Jackpot",
     subtitle: "Raypto Originals",
-    image: IMAGES.MinesCover, // TODO: Update this image path manually
+    image: IMAGES.foldjackpot, // TODO: Update this image path manually
     date: "October 6, 2025 - December 31, 2026",
     category: ["poker"],
     gameType: "poker",
