@@ -13,7 +13,7 @@ const DEFAULT_VALUES = {
   name: "",
   email: "",
   phoneNumber: "",
-  referralCode: "",
+  // referralCode: "",
 };
 
 const ProfileDetailsForm = ({
@@ -50,7 +50,7 @@ const ProfileDetailsForm = ({
       name: profileData?.name || initialValues?.name || "",
       email: profileData?.email || initialValues?.email || "",
       phoneNumber: profileData?.phoneNumber || initialValues?.phoneNumber || "",
-      referralCode: profileData?.referralCode || initialValues?.referralCode || "",
+      // referralCode: profileData?.referralCode || initialValues?.referralCode || "",
     }),
     [profileData, initialValues]
   );
@@ -144,7 +144,7 @@ const ProfileDetailsForm = ({
             </div>
           </div>
 
-          <div className="flex flex-col gap-1">
+          {/* <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <label className="text-[14px] text-[#97B588]">
                 {t("account.profile.referralCode")}
@@ -175,7 +175,7 @@ const ProfileDetailsForm = ({
                 {t("account.profile.referralCodeExpiry")}
               </p>
             )}
-          </div>
+          </div> */}
 
           {submissionError && (
             <p className="text-sm text-red-400 font-medium">{submissionError}</p>
