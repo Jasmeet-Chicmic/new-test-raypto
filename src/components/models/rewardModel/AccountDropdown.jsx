@@ -16,6 +16,7 @@ import {truncateAddress} from "../../../utils/formatters";
 import {ROUTES} from "../../../constants/routes";
 import {useTranslation} from "react-i18next";
 import {ReactComponent as LIVE_SUPPORT} from "../../../assets/icons/live-support.svg?react";
+
 // Map menu labels to translation keys
 const LABEL_TO_TRANSLATION_KEY = {
  Profile: "common.profile",
@@ -137,9 +138,39 @@ const AccountDropdown = ({placement = "top"}) => {
      onClick={handleLogout}
      disabled={isLogoutLoading}
     >
-     {renderOptionContent({label: "Log out", icon: IMAGES.Logout})}
+     {isLogoutLoading ? (
+      <div className="menu-option">
+       <span className="menu-icon">
+        <div
+         className="spinner"
+         style={{
+          width: "22px",
+          height: "22px",
+          border: "2px solid rgba(122, 199, 83, 0.3)",
+          borderTop: "2px solid #7AC753",
+          borderRadius: "50%",
+          animation: "spin 1s linear infinite",
+         }}
+        />
+       </span>
+       <span className="menu-label">{getTranslatedLabel("Log out")}</span>
+      </div>
+     ) : (
+      renderOptionContent({label: "Log out", icon: IMAGES.Logout})
+     )}
     </button>
    </div>
+
+   <style jsx>{`
+    @keyframes spin {
+     0% {
+      transform: rotate(0deg);
+     }
+     100% {
+      transform: rotate(360deg);
+     }
+    }
+   `}</style>
   </StyledAccountDropdown>
  );
 };
