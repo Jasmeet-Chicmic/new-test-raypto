@@ -1546,13 +1546,14 @@ body:has(.emoji-popover) #tidio-chat {
   filter: invert(74%) sepia(37%) saturate(676%) hue-rotate(66deg) brightness(92%) contrast(92%) drop-shadow(0px 2px 3px rgba(45, 114, 13, 0.6)) !important;
 }
 
+
 /* Slider */
-.swiper .slideritem-1 .desktop-layout .slider-0 .card-content,
+/* .swiper .slideritem-1 .desktop-layout .slider-0 .card-content,
 .swiper .slideritem-2 .desktop-layout .slider-0 .card-content,
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
   left: 30px;
   bottom: -20px;
-}
+} */
 
 .slider-wrapper {
   margin: 1.5rem auto;
@@ -1577,7 +1578,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 /* Slides Button Style */
-.swiper .slideritem-1 .desktop-layout .slider-3 .card-content .card-btn,
+/* .swiper .slideritem-1 .desktop-layout .slider-3 .card-content .card-btn,
 .swiper .slideritem-2 .desktop-layout .slider-0 .card-content .card-btn,
 .swiper .slideritem-3 .desktop-layout .slider-0 .card-content .card-btn,
 .swiper .slideritem-3 .desktop-layout .slider-1 .card-content .card-btn {
@@ -1596,10 +1597,10 @@ body:has(.emoji-popover) #tidio-chat {
   color: #ffffff;
   text-transform: uppercase;
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
-}
+} */
 
 /* Slider 1 */
-.swiper .slideritem-1 .desktop-layout .slider-0 .lady {
+/* .swiper .slideritem-1 .desktop-layout .slider-0 .lady {
   position: absolute;
   bottom: 0px;
   left: -20px;
@@ -1640,9 +1641,9 @@ body:has(.emoji-popover) #tidio-chat {
   text-transform: uppercase;
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
   margin-top: 15px;
-}
+} */
 
-.swiper .slideritem-1 .desktop-layout .slider-2 .card-content .card-btn {
+/* .swiper .slideritem-1 .desktop-layout .slider-2 .card-content .card-btn {
   background: linear-gradient(180deg, #febf0c 3.17%, #ffdd06 100%);
   box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
     inset 0px -2px 0px #48ae25;
@@ -1654,20 +1655,20 @@ body:has(.emoji-popover) #tidio-chat {
   color: #ffffff;
   text-transform: uppercase;
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
-}
+} */
 
 /* Slide 2 */
-.swiper .slideritem-2 .desktop-layout .slider-0 .card-content .card-btn {
+/* .swiper .slideritem-2 .desktop-layout .slider-0 .card-content .card-btn {
   height: 60px;
   width: 280px;
   text-transform: uppercase;
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
   margin-top: -150px;
   margin-left: -8px;
-}
+} */
 
 /* Slide 3 */
-.swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
+/* .swiper .slideritem-3 .desktop-layout .slider-0 .card-content {
   left: 15px;
   top: 0px;
 }
@@ -1691,19 +1692,19 @@ body:has(.emoji-popover) #tidio-chat {
   width: 165px;
   margin-top: -140px;
   margin-left: 12px;
-}
+} */
 
 /* Slider Mobile */
 /* Mobile Slide Buttons */
-.mainbanner.mobile-slider .slideritem-mobile-6 .card-content .card-btn {
+/* .mainbanner.mobile-slider .slideritem-mobile-6 .card-content .card-btn {
   height: 52px;
   width: 165px;
   margin-top: -20px;
   margin-left: 12px;
-}
+} */
 
 /* Mobile Slide Buttons */
-
+/* 
 .mainbanner.mobile-slider .slideritem-mobile-1 .card-content .card-btn,
 .mainbanner.mobile-slider .slideritem-mobile-3 .card-content .card-btn,
 .mainbanner.mobile-slider .slideritem-mobile-4 .card-content .card-btn,
@@ -1721,14 +1722,14 @@ body:has(.emoji-popover) #tidio-chat {
   color: #ffffff;
   text-transform: uppercase;
   text-shadow: 0px 2px 3px rgba(45, 114, 13, 0.6);
-}
+} */
 
 .swiper-wrapper {
   height: inherit !important;
 }
 
 /* Mobile Slide 1 */
-.mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content,
+/* .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content,
 .mainbanner.mobile-slider .slideritem-mobile-2 .mobile-layout .card-content,
 .mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content,
 .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content,
@@ -1772,18 +1773,18 @@ body:has(.emoji-popover) #tidio-chat {
 .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn,
 .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content .card-btn {
   margin-inline: 0px !important;
-}
+} */
 
 /* Mobile Slide 3 */
-.mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content {
+/* .mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content {
   top: 0px;
   position: absolute;
   left: 0;
   width: 65%;
-}
+} */
 
 /* Mobile Slide 4 */
-.mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
+/* .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
   top: auto;
   position: absolute;
   right: 0;
@@ -1791,26 +1792,26 @@ body:has(.emoji-popover) #tidio-chat {
   width: 58%;
   gap: 0;
   bottom: 18%;
-}
+} */
 
 /* Mobile Slide 5 */
-.mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content {
+/* .mainbanner.mobile-slider .slideritem-mobile-5 .mobile-layout .card-content {
   top: 20%;
   position: absolute;
   right: auto;
   left: 0;
-}
+} */
 
 /* Mobile Slide 6 */
-.mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
+/* .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
   top: 40%;
   position: absolute;
   right: auto;
   left: 5%;
-}
+} */
 
 /* Mobile Slide 7 */
-.mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
+/* .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
   top: auto;
   position: absolute;
   right: auto;
@@ -1820,7 +1821,7 @@ body:has(.emoji-popover) #tidio-chat {
 
 .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn {
   margin: 0;
-}
+} */
 
 .fullscreen-mode {
   max-width: 85vw;
@@ -1872,10 +1873,10 @@ body:has(.emoji-popover) #tidio-chat {
     aspect-ratio: 1280 / 500;
   } */
 
-  .timerbx {
+  /* .timerbx {
     transform: scale(0.8);
     margin-left: -20px;
-  }
+  } */
 }
 
 @media screen and (max-width: 1024px) {
@@ -1883,7 +1884,7 @@ body:has(.emoji-popover) #tidio-chat {
     max-width: 100vw;
   }
 
-  .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
+  /* .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
     top: 40%;
     position: absolute;
     right: auto;
@@ -1896,7 +1897,7 @@ body:has(.emoji-popover) #tidio-chat {
     right: auto;
     left: 7%;
     bottom: 25%;
-  }
+  } */
 
   .mobile-slider {
     aspect-ratio: 991 / 340;
@@ -2104,7 +2105,7 @@ body:has(.emoji-popover) #tidio-chat {
 
 @media screen and (max-width: 640px) {
 
-  .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn,
+  /* .mainbanner.mobile-slider .slideritem-mobile-1 .mobile-layout .card-content .card-btn,
   .mainbanner.mobile-slider .slideritem-mobile-2 .mobile-layout .card-content .card-btn,
   .mainbanner.mobile-slider .slideritem-mobile-3 .mobile-layout .card-content .card-btn,
   .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content .card-btn,
@@ -2121,7 +2122,7 @@ body:has(.emoji-popover) #tidio-chat {
 
   .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content .card-btn {
     margin: 0;
-  }
+  } */
 
   .payment-icons img {
     /* grid-template-columns: repeat(4, 1fr); */
@@ -2156,7 +2157,7 @@ body:has(.emoji-popover) #tidio-chat {
 }
 
 @media screen and (max-width: 480px) {
-  .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
+  /* .mainbanner.mobile-slider .slideritem-mobile-4 .mobile-layout .card-content {
     gap: 0px;
     top: auto;
     bottom: 22%;
@@ -2180,7 +2181,7 @@ body:has(.emoji-popover) #tidio-chat {
   .mainbanner.mobile-slider .slideritem-mobile-7 .mobile-layout .card-content {
     left: 6%;
     bottom: 28%;
-  }
+  } */
 
   .payment-icons {
     max-width: unset;

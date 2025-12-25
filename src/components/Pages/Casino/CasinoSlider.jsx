@@ -4,6 +4,7 @@ import styled from "styled-components";
 import {useState, useEffect, useRef, useCallback, useMemo, memo} from "react";
 import "swiper/css";
 import "swiper/css/pagination";
+import {toast} from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
 import useCountdown from "../../../hooks/useCountdown";
 import {
@@ -16,7 +17,7 @@ import {
 } from "./CasinoSliderSkeleton";
 import {useAppSelector} from "../../../store/hooks";
 import {API_BASE_URL} from "../../../constants/routes";
-
+import "./CasinoSlider.css";
 // Preload images to prevent reloading on view switch
 const preloadImages = (imageUrls) => {
  imageUrls.forEach((url) => {
@@ -179,22 +180,7 @@ const CardTag = styled.span`
  border: 1px solid rgba(255, 255, 255, 0.25);
 `;
 
-const CardCta = styled.button`
- align-self: flex-start;
- padding: 0.65rem 1.5rem;
- border-radius: 999px;
- font-size: 0.85rem;
- font-weight: 700;
- border: none;
- background: linear-gradient(135deg, #00ff85, #7cffc6);
- color: #020509;
- cursor: pointer;
- transition: transform 0.15s ease;
-
- &:hover {
-  transform: translateY(-1px) scale(1.01);
- }
-`;
+const CardCta = styled.button``;
 
 const layoutConfigs = {
  0: {
@@ -286,8 +272,13 @@ const CountdownTimer = ({expireAt}) => {
 // Transform API data to desktop promoSlides format
 const transformToPromoSlides = (apiData) => {
  if (!apiData?.data?.data) return [];
- const doubleData = apiData.data.data;
- return doubleData.map((slide, slideIndex) => ({
+
+ // Sort slides by number of bonuses in decreasing order
+ const sortedData = [...apiData.data.data].sort(
+  (a, b) => (b.bonuses?.length || 0) - (a.bonuses?.length || 0)
+ );
+
+ return apiData.data.data.map((slide, slideIndex) => ({
   id: `${slideIndex + 1}`, // Use index-based ID for CSS classNames (e.g., "1", "2", "3")
   slideId: slide._id, // Store the actual backend slide ID for API calls
   cards: slide.bonuses.map((bonus, cardIndex) => ({
@@ -438,7 +429,7 @@ const PromoSlide = memo(
          src={card.objectImage}
          width={100}
          height={100}
-         className={card.cssClass}
+         className={"left-image"}
          alt={card.headline || ""}
         />
        )}
@@ -456,7 +447,7 @@ const PromoSlide = memo(
         {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
 
         {card.headline ? <h3>{card.headline}</h3> : null}
-        {card.expireAt && <CountdownTimer expireAt={card.expireAt} />}
+
         {card.timerImage && (
          <img
           src={card.timerImage}
@@ -466,15 +457,19 @@ const PromoSlide = memo(
           className="timer-icon"
          />
         )}
-        {card.ctaLabel ? (
-         <CardCta
-          type="button"
-          className="card-btn"
-          onClick={() => onClaimBonus?.(card.bonusId)}
-         >
-          {card.ctaLabel}
-         </CardCta>
-        ) : null}
+        <div className="timer-cta">
+         {card.expireAt && <CountdownTimer expireAt={card.expireAt} />}
+         {card.ctaLabel ? (
+          <CardCta
+           type="button"
+           className="card-btn"
+           disabled={card.isClaimed}
+           onClick={() => onClaimBonus?.(card.bonusId)}
+          >
+           {card.isClaimed ? "Claimed" : card.ctaLabel}
+          </CardCta>
+         ) : null}
+        </div>
        </CardContent>
       </PromoCard>
      ))}
@@ -505,10 +500,12 @@ const CasinoSlider = () => {
    if (!bonusId || isClaiming) return;
    try {
     await claimBonus(bonusId).unwrap();
+    toast.success("Bonus claimed successfully!");
     // Refetch slides to update UI after claiming
     refetch();
    } catch (error) {
     console.error("Failed to claim bonus:", error);
+    toast.error(error?.data?.message || "Failed to claim bonus");
    }
   },
   [claimBonus, isClaiming, refetch]
@@ -607,10 +604,10 @@ const CasinoSlider = () => {
     ref={swiperRef}
     className="slider-view-in"
     {...swiperProps}
-    autoplay={{
-     delay: 2500,
-     disableOnInteraction: false,
-    }}
+    // autoplay={{
+    //  delay: 2500,
+    //  disableOnInteraction: false,
+    // }}
    >
     {transformedSlides.map((slide) => (
      <SwiperSlide
