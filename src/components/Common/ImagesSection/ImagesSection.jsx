@@ -7,7 +7,7 @@ import NotFound from "../NotFound/NotFound";
 import {StyledImageSection} from "./styles";
 import {useAppSelector} from "../../../store/hooks";
 import {useGetGameConfigsListForUserQuery} from "../../../store/api/gamesApi";
-import PageLoader from "../PageLoader/PageLoader";
+import {ImagesSectionSkeleton} from "../GameCardSkeleton";
 
 const ImagesSection = ({category, subcategory, images, onClick}) => {
  const searchState = useAppSelector((state) => state.search);
@@ -77,7 +77,7 @@ const ImagesSection = ({category, subcategory, images, onClick}) => {
  return (
   <StyledImageSection>
    {isConfigsLoading ? (
-    <PageLoader />
+    <ImagesSectionSkeleton />
    ) : (
     <>
      <div className="image-cards">
