@@ -15,7 +15,7 @@ import {
 import {useGetGameConfigsListForUserQuery} from "../../../store/api/gamesApi";
 import {useAppDispatch} from "../../../store/hooks";
 import {setGameConfigs} from "../../../store/slices/gameConfigsSlice";
-import PageLoader from "../PageLoader/PageLoader";
+import {CasinoSectionSkeleton} from "../GameCardSkeleton";
 
 const casinoImages = [
  {
@@ -170,7 +170,7 @@ const CasinoSection = ({
    />
 
    {isConfigsLoading ? (
-    <PageLoader />
+    <CasinoSectionSkeleton />
    ) : (
     <Slider
      className="game-slider-component"
