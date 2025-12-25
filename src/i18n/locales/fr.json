@@ -52,6 +52,54 @@
     "withdrawals": "Retraits",
     "myBets": "Mes Paris"
   },
+  "searchModal": {
+    "placeholder": "Recherchez votre jeu",
+    "selectGame": "Sélectionner un jeu"
+  },
+  "navigation": {
+    "lobby": "Lobby",
+    "raypto": "Raypto",
+    "slots": "Machines à sous",
+    "shows": "Spectacles",
+    "live": "En direct",
+    "sidebets": "Paris latéraux",
+    "battles": "Batailles",
+    "casino": "Casino",
+    "allGames": "Tous les jeux"
+  },
+  "searchAndFilters": {
+    "search": "Rechercher",
+    "provider": "Fournisseur",
+    "sortBy": "Trier par",
+    "collection": "Collection",
+    "traits": "Traits"
+  },
+  "dropdown": {
+    "searchPlaceholder": "Rechercher...",
+    "noResults": "Aucun résultat"
+  },
+  "dropdownOptions": {
+    "all": "Tout",
+    "duplicate": "Dupliquer",
+    "archive": "Archiver",
+    "move": "Déplacer",
+    "delete": "Supprimer",
+    "popular": "Populaire",
+    "newReleases": "Nouvelles sorties",
+    "alphabetical": "Alphabétique",
+    "alphabeticalZA": "Alphabétique Z-A",
+    "prizePool": "Cagnotte",
+    "today": "Aujourd'hui",
+    "forWeek": "Pour la semaine",
+    "forMonth": "Pour le mois",
+    "lastBets": "Derniers paris",
+    "custom": "Personnalisé",
+    "european": "Européen",
+    "american": "Américain",
+    "hongKong": "Hong Kong",
+    "malaysian": "Malaisien",
+    "fractional": "Fractionnaire"
+  },
   "games": {
     "mines": "Mines",
     "dice": "Dés",

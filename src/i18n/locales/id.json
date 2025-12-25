@@ -52,6 +52,54 @@
     "withdrawals": "Penarikan",
     "myBets": "Taruhan Saya"
   },
+  "searchModal": {
+    "placeholder": "Cari Permainan Anda",
+    "selectGame": "Pilih Permainan"
+  },
+  "navigation": {
+    "lobby": "Lobi",
+    "raypto": "Raypto",
+    "slots": "Slot",
+    "shows": "Pertunjukan",
+    "live": "Langsung",
+    "sidebets": "Taruhan Sampingan",
+    "battles": "Pertempuran",
+    "casino": "Kasino",
+    "allGames": "Semua Permainan"
+  },
+  "searchAndFilters": {
+    "search": "Cari",
+    "provider": "Penyedia",
+    "sortBy": "Urutkan berdasarkan",
+    "collection": "Koleksi",
+    "traits": "Sifat"
+  },
+  "dropdown": {
+    "searchPlaceholder": "Cari...",
+    "noResults": "Tidak ada hasil"
+  },
+  "dropdownOptions": {
+    "all": "Semua",
+    "duplicate": "Duplikat",
+    "archive": "Arsip",
+    "move": "Pindah",
+    "delete": "Hapus",
+    "popular": "Populer",
+    "newReleases": "Rilis Baru",
+    "alphabetical": "Abjad",
+    "alphabeticalZA": "Abjad Z-A",
+    "prizePool": "Hadiah",
+    "today": "Hari Ini",
+    "forWeek": "Untuk Minggu",
+    "forMonth": "Untuk Bulan",
+    "lastBets": "Taruhan Terakhir",
+    "custom": "Kustom",
+    "european": "Eropa",
+    "american": "Amerika",
+    "hongKong": "Hong Kong",
+    "malaysian": "Malaysia",
+    "fractional": "Pecahan"
+  },
   "games": {
     "mines": "Ranjau",
     "dice": "Dadu",

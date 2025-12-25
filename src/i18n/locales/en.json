@@ -52,6 +52,54 @@
     "withdrawals": "Withdrawals",
     "myBets": "My Bets"
   },
+  "searchModal": {
+    "placeholder": "Search Your Game",
+    "selectGame": "Select Game"
+  },
+  "navigation": {
+    "lobby": "Lobby",
+    "raypto": "Raypto",
+    "slots": "Slots",
+    "shows": "Shows",
+    "live": "Live",
+    "sidebets": "Sidebets",
+    "battles": "Battles",
+    "casino": "Casino",
+    "allGames": "All Games"
+  },
+  "searchAndFilters": {
+    "search": "Search",
+    "provider": "Provider",
+    "sortBy": "Sort by",
+    "collection": "Collection",
+    "traits": "Traits"
+  },
+  "dropdown": {
+    "searchPlaceholder": "Search...",
+    "noResults": "No results"
+  },
+  "dropdownOptions": {
+    "all": "All",
+    "duplicate": "Duplicate",
+    "archive": "Archive",
+    "move": "Move",
+    "delete": "Delete",
+    "popular": "Popular",
+    "newReleases": "New Releases",
+    "alphabetical": "Alphabetical",
+    "alphabeticalZA": "Alphabetical Z-A",
+    "prizePool": "Prize Pool",
+    "today": "Today",
+    "forWeek": "For Week",
+    "forMonth": "For Month",
+    "lastBets": "Last Bets",
+    "custom": "Custom",
+    "european": "European",
+    "american": "American",
+    "hongKong": "Hong Kong",
+    "malaysian": "Malaysian",
+    "fractional": "Fractional"
+  },
   "games": {
     "mines": "Mines",
     "dice": "Dice",
