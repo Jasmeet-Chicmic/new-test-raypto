@@ -278,7 +278,7 @@ const transformToPromoSlides = (apiData) => {
   (a, b) => (b.bonuses?.length || 0) - (a.bonuses?.length || 0)
  );
 
- return apiData.data.data.map((slide, slideIndex) => ({
+ return sortedData.map((slide, slideIndex) => ({
   id: `${slideIndex + 1}`, // Use index-based ID for CSS classNames (e.g., "1", "2", "3")
   slideId: slide._id, // Store the actual backend slide ID for API calls
   cards: slide.bonuses.map((bonus, cardIndex) => ({
