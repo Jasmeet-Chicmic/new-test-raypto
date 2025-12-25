@@ -44,6 +44,11 @@
     "tel": "Tel",
     "chat": "Obrolan",
     "step": "Langkah",
+    "betFilters": {
+      "myBets": "TARUHAN SAYA",
+      "allBets": "SEMUA TARUHAN",
+      "bigWins": "KEMENANGAN BESAR"
+    },
     "withdrawals": "Penarikan",
     "myBets": "Taruhan Saya"
   },
@@ -497,6 +502,8 @@
     "betAmount": "Jumlah Taruhan",
     "multiplier": "Pengganda",
     "payout": "Pembayaran",
+    "transactionId": "ID Transaksi",
+    "timeDate": "Waktu & Tanggal",
     "noBetsFound": "Tidak ada taruhan ditemukan",
     "anonymous": "Anonim",
     "unknownGame": "Permainan Tidak Dikenal"

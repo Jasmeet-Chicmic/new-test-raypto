@@ -44,6 +44,11 @@
     "tel": "Tel",
     "chat": "Chat",
     "step": "Step",
+    "betFilters": {
+      "myBets": "MY BETS",
+      "allBets": "ALL BETS",
+      "bigWins": "BIG WINS"
+    },
     "withdrawals": "Withdrawals",
     "myBets": "My Bets"
   },
@@ -498,6 +503,8 @@
     "betAmount": "Bet Amount",
     "multiplier": "Multiplier",
     "payout": "Payout",
+    "transactionId": "Transaction ID",
+    "timeDate": "Time & Date",
     "noBetsFound": "No bets found",
     "anonymous": "Anonymous",
     "unknownGame": "Unknown Game"
