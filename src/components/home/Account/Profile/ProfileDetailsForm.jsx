@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useFormik } from "formik";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-import { useUpdateProfileMutation } from "../../../../store/api/userApi";
+import {
+  useGetProfileQuery,
+  useUpdateProfileMutation,
+} from "../../../../store/api/userApi";
+import { useAppSelector } from "../../../../store/hooks";
 
 const DEFAULT_VALUES = {
   name: "",
@@ -25,12 +29,24 @@ const ProfileDetailsForm = ({
   const finalSubmitLabel = submitLabel || t("account.profile.save");
   const finalSkipLabel = skipLabel || t("account.profile.skip");
 
+  // Fetch profile data
+  const token = useAppSelector((state) => state.auth.token);
+  const { data: profileResponse, isLoading: isProfileLoading } =
+    useGetProfileQuery(undefined, {
+      skip: !token,
+      refetchOnMountOrArgChange: true,
+    });
+  const profileData = profileResponse?.data;
+
+  // Merge fetched profile data with initialValues (initialValues takes precedence if provided)
   const formInitialValues = useMemo(
     () => ({
       ...DEFAULT_VALUES,
-      ...initialValues,
+      name: profileData?.name || initialValues?.name || "",
+      email: profileData?.email || initialValues?.email || "",
+      phoneNumber: profileData?.phoneNumber || initialValues?.phoneNumber || "",
     }),
-    [initialValues]
+    [profileData, initialValues]
   );
 
   const [submissionError, setSubmissionError] = useState("");
@@ -57,76 +73,101 @@ const ProfileDetailsForm = ({
 
   return (
     <form onSubmit={formik.handleSubmit} className={`space-y-4 ${className}`}>
-      <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">{t("account.profile.fullName")}</label>
-        <input
-          name="name"
-          type="text"
-          className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
-          placeholder={t("account.profile.enterName")}
-          value={formik.values.name}
-          onChange={formik.handleChange}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">{t("account.profile.email")}</label>
-        <input
-          name="email"
-          type="email"
-          className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
-          placeholder={t("account.profile.enterEmail")}
-          value={formik.values.email}
-          onChange={formik.handleChange}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <label className="text-[14px] text-[#97B588]">{t("account.profile.phone")}</label>
-        <div className="bg-black/20 border border-white/20 rounded-md focus-within:border-white/70 px-2 py-1">
-          <PhoneInput
-            international
-            defaultCountry="ID"
-            name="phoneNumber"
-            value={formik.values.phoneNumber}
-            onChange={(value) => formik.setFieldValue("phoneNumber", value || "")}
-            className="phone-input-field text-white/90"
-            numberInputProps={{
-              className:
-                "bg-transparent border-none text-white/90 focus:outline-none text-sm w-full py-2",
-            }}
-          />
+      {isProfileLoading ? (
+        <div className="space-y-4 animate-pulse">
+          <div className="flex flex-col gap-1">
+            <div className="h-4 w-20 bg-white/10 rounded" />
+            <div className="h-12 bg-white/10 rounded-md" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <div className="h-4 w-16 bg-white/10 rounded" />
+            <div className="h-12 bg-white/10 rounded-md" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <div className="h-4 w-16 bg-white/10 rounded" />
+            <div className="h-12 bg-white/10 rounded-md" />
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-1">
+            <label className="text-[14px] text-[#97B588]">
+              {t("account.profile.fullName")}
+            </label>
+            <input
+              name="name"
+              type="text"
+              className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
+              placeholder={t("account.profile.enterName")}
+              value={formik.values.name}
+              onChange={formik.handleChange}
+            />
+          </div>
 
-      {submissionError && (
-        <p className="text-sm text-red-400 font-medium">{submissionError}</p>
-      )}
+          <div className="flex flex-col gap-1">
+            <label className="text-[14px] text-[#97B588]">
+              {t("account.profile.email")}
+            </label>
+            <input
+              name="email"
+              type="email"
+              className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
+              placeholder={t("account.profile.enterEmail")}
+              value={formik.values.email}
+              onChange={formik.handleChange}
+            />
+          </div>
 
-      <div className="flex flex-col gap-3 flex-wrap pt-2 items-end justify-center">
-        <div className="flex items-center justify-end gap-3 flex-nowrap">
-          {showSkip && (
-            <button
-              type="button"
-              onClick={onSkip}
-              className="text-[1rem] text-[#C4C4C4] hover:text-white transition-colors whitespace-nowrap px-5"
-            >
-              {finalSkipLabel}
-            </button>
+          <div className="flex flex-col gap-1">
+            <label className="text-[14px] text-[#97B588]">
+              {t("account.profile.phone")}
+            </label>
+            <div className="bg-black/20 border border-white/20 rounded-md focus-within:border-white/70 px-2 py-1">
+              <PhoneInput
+                international
+                defaultCountry="ID"
+                name="phoneNumber"
+                value={formik.values.phoneNumber}
+                onChange={(value) => formik.setFieldValue("phoneNumber", value || "")}
+                className="phone-input-field text-white/90"
+                numberInputProps={{
+                  className:
+                    "bg-transparent border-none text-white/90 focus:outline-none text-sm w-full py-2",
+                }}
+              />
+            </div>
+          </div>
+
+          {submissionError && (
+            <p className="text-sm text-red-400 font-medium">{submissionError}</p>
           )}
-          <button
-            type="submit"
-            disabled={isSubmitting || isUpdating || formik.isSubmitting}
-            className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 !py-2 whitespace-nowrap"
-          >
-            {isSubmitting || isUpdating || formik.isSubmitting ? t("account.profile.saving") : finalSubmitLabel}
-          </button>
-        </div>
-      </div>
+
+          <div className="flex flex-col gap-3 flex-wrap pt-2 items-end justify-center">
+            <div className="flex items-center justify-end gap-3 flex-nowrap">
+              {showSkip && (
+                <button
+                  type="button"
+                  onClick={onSkip}
+                  className="text-[1rem] text-[#C4C4C4] hover:text-white transition-colors whitespace-nowrap px-5"
+                >
+                  {finalSkipLabel}
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={isSubmitting || isUpdating || formik.isSubmitting}
+                className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 !py-2 whitespace-nowrap"
+              >
+                {isSubmitting || isUpdating || formik.isSubmitting
+                  ? t("account.profile.saving")
+                  : finalSubmitLabel}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
     </form>
   );
 };
 
 export default ProfileDetailsForm;
-
-

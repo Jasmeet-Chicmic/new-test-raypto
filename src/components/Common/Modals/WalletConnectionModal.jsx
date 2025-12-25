@@ -180,6 +180,9 @@ const WalletConnectionModal = ({ buttonText }) => {
   const handleSkipProfile = () => {
     setProfileModalOpen(false);
     setProfileCompleted(true);
+    if (address) {
+      markProfileAsSkipped(address);
+    }
   };
 
   const handleProfileSubmit = async (values) => {
