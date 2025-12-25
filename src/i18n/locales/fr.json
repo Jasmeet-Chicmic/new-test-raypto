@@ -109,6 +109,11 @@
       "enterEmail": "user@example.com",
       "skip": "Passer",
       "save": "Sauvegarder",
+      "referralCode": "Code de Parrainage",
+      "enterReferralCode": "Entrez le code de parrainage",
+      "claimed": "Réclamé",
+      "referralCodeApplied": "Le bonus de parrainage a été appliqué et ne peut pas être modifié.",
+      "referralCodeExpiry": "Le code de parrainage ne peut être appliqué que dans les 24 heures suivant la création du compte.",
       "detailsSaved": "Détails du profil enregistrés.",
       "usernameChanged": "Nom d'utilisateur modifié avec succès.",
       "validation": {

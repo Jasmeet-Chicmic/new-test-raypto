@@ -109,6 +109,11 @@
       "enterEmail": "user@example.com",
       "skip": "Skip",
       "save": "Save",
+      "referralCode": "Referral Code",
+      "enterReferralCode": "Enter referral code",
+      "claimed": "Claimed",
+      "referralCodeApplied": "Referral bonus has been applied and cannot be changed.",
+      "referralCodeExpiry": "Referral code can only be applied within 24 hours of account creation.",
       "detailsSaved": "Profile details saved.",
       "usernameChanged": "Username changed successfully.",
       "validation": {

@@ -13,6 +13,7 @@ const DEFAULT_VALUES = {
   name: "",
   email: "",
   phoneNumber: "",
+  referralCode: "",
 };
 
 const ProfileDetailsForm = ({
@@ -38,6 +39,10 @@ const ProfileDetailsForm = ({
     });
   const profileData = profileResponse?.data;
 
+  // Check if referral code entry is allowed (from API response)
+  // If isReferralAllowed is false, the field will be non-editable (referral already applied)
+  const isReferralAllowed = profileData?.isReferralAllowed ?? true;
+
   // Merge fetched profile data with initialValues (initialValues takes precedence if provided)
   const formInitialValues = useMemo(
     () => ({
@@ -45,6 +50,7 @@ const ProfileDetailsForm = ({
       name: profileData?.name || initialValues?.name || "",
       email: profileData?.email || initialValues?.email || "",
       phoneNumber: profileData?.phoneNumber || initialValues?.phoneNumber || "",
+      referralCode: profileData?.referralCode || initialValues?.referralCode || "",
     }),
     [profileData, initialValues]
   );
@@ -136,6 +142,39 @@ const ProfileDetailsForm = ({
                 }}
               />
             </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <label className="text-[14px] text-[#97B588]">
+                {t("account.profile.referralCode")}
+              </label>
+              {!isReferralAllowed && (
+                <span className="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">
+                  {t("account.profile.claimed")}
+                </span>
+              )}
+            </div>
+            <input
+              name="referralCode"
+              type="text"
+              disabled={!isReferralAllowed}
+              className={`bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3 ${!isReferralAllowed ? "opacity-60 cursor-not-allowed" : ""
+                }`}
+              placeholder={t("account.profile.enterReferralCode")}
+              value={formik.values.referralCode}
+              onChange={formik.handleChange}
+            />
+            {!isReferralAllowed && (
+              <p className="text-xs text-white/50">
+                {t("account.profile.referralCodeApplied")}
+              </p>
+            )}
+            {isReferralAllowed && (
+              <p className="text-xs text-yellow-400/80">
+                {t("account.profile.referralCodeExpiry")}
+              </p>
+            )}
           </div>
 
           {submissionError && (
