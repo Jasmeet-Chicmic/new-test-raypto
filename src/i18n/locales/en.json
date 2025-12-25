@@ -38,6 +38,12 @@
     "profile": "Profile",
     "referrals": "Referrals",
     "deposits": "Deposits",
+    "note": "Note",
+    "website": "Website",
+    "contact": "Contact",
+    "tel": "Tel",
+    "chat": "Chat",
+    "step": "Step",
     "withdrawals": "Withdrawals",
     "myBets": "My Bets"
   },
@@ -53,11 +59,425 @@
   },
   "responsibleGambling": {
     "title": "Responsible Gambling",
-    "missionStatement": "Mission Statement",
     "tipsTitle": "6 Tips For Effective Management Of Your Gambling Activities",
     "houseAdvantage": "House Advantage/House Edge",
     "randomness": "Randomness",
-    "independentOutcomes": "Independent Outcomes"
+    "independentOutcomes": "Independent Outcomes",
+    "tabs": {
+      "rayptoSmart": "RAYPTO Smart",
+      "recogniseSigns": "Recognise the Signs",
+      "faq": "Responsible Gambling FAQ's",
+      "selfExclusion": "Self Exclusion",
+      "gamblingLimits": "Gambling Limits",
+      "depositLimits": "Deposit Limits",
+      "selfAssessment": "Self-Assessment",
+      "budgetCalculator": "Budget Calculator"
+    },
+    "sections": {
+      "introducingTools": "Introducing Our Responsible Gambling Tools",
+      "gamblingLimits": "Gambling Limits",
+      "depositLimits": "Deposit Limits",
+      "howToSetLimit": "How to Set a Deposit Limit:",
+      "selfExclusion": "Self-Exclusion",
+      "breakInPlay": "Break in Play",
+      "applyingSelfExclusion": "Applying a Self-Exclusion on your Account",
+      "closingAccount": "Closing My Raypto Account",
+      "reactivatingAccount": "Reactivating Your Closed Account",
+      "helpOrganizations": "Help Organizations",
+      "minors": "Minors",
+      "tipsForParents": "Tips for Parents",
+      "gamblingBlocks": "Gambling Blocks",
+      "recogniseSigns": "Recognise The Signs of Gambling Dependency?",
+      "mentalHealth": "Is Gambling Affecting My Mental Health?",
+      "relationships": "Is Gambling Affecting My Relationships?",
+      "finances": "Is Gambling Affecting My Finances?",
+      "requestBreakInPlay": "Request Break In Play",
+      "requestSelfExclusion": "Request Self Exclusion",
+      "learnMoreAbout": "Learn more about",
+      "missionStatement": "Mission Statement",
+      "oddsProbability": "Odds and Probability"
+    },
+    "rayptoSmart": {
+      "missionStatement": {
+        "content": "Raypto is dedicated to fostering responsible gambling practices to all customers on our platform and within our community. We are committed to ensuring that our customers are educated on our various responsible gambling tools available for use, promote gambling as a form of entertainment and empowering individuals to make informed decisions about their gambling activities."
+      },
+      "tips": {
+        "title": "6 Tips For Effective Management Of Your Gambling Activities",
+        "tip1": { "title": "Prioritize Activities", "description": "Effective management of your gambling activities can be done by prioritizing other recreational activities too" },
+        "tip2": { "title": "Plan Your Session", "description": "Before a gambling session, have a plan in mind of how much you want to spend gambling, and how long you will be gambling for" },
+        "tip3": { "title": "Spend Wisely", "description": "Do not spend more than what you can afford to lose" },
+        "tip4": { "title": "Know the Risks", "description": "Understanding the odds and knowing the risks associated with gambling" },
+        "tip5": { "title": "Know When to Stop", "description": "Identify when you are no longer having fun or where gambling has become a problem for you, and stop" },
+        "tip6": { "title": "Set Limits", "description": "Set loss limits, wager limits to assist with managing your gambling activities" }
+      },
+      "info": {
+        "houseAdvantage": "Games have a house edge to ensure a percentage of the total amount wagered is returned to the House, which in this case is Raypto.",
+        "randomness": "All gambling has an element of randomness - there is no way to control the outcome of any casino game or sporting event.",
+        "independentOutcomes": "Games/Spins are not related. Their outcomes are not dependent on how much, or how long, you've previously played the game for.",
+        "oddsProbability": "Odds and probability are ways to describe your chances of winning. Whilst the odds can appear to be low, there are no certainties in betting."
+      },
+      "toolsIntro": {
+        "content": "Gambling should always be a form of entertainment. In order to assist you in keeping your gambling activities fun, Raypto has a range of responsible gambling tools which you are able to make use of at any point in time.",
+        "tagline": "Play for fun, not for funds."
+      },
+      "gamblingLimits": {
+        "lossLimits": {
+          "title": "Loss Limits",
+          "content": "A loss limit allows you to set a limit on how much you can afford to lose over your set period of time. The limit can be set over a period of one day, one week or one month. It is a net loss limit. Profits made during your set period will not count towards your limit amount. If you are profitable during the set period, you are able to use your profits to continue to wager and bet until you reach your loss limit. Unsettled bets count towards the limit. Please check your unsettled bets if you are unable to place bets, as these unsettled bets may be causing you to reach your limit."
+        },
+        "wagerLimits": {
+          "title": "Wager Limits",
+          "content": "A wager limit (or betting limit) allows you to set a limit on how much you can wager over your set period of time. The maximum bet limit can be set over a period of one day, one week or one month. The limit is not a net limit so profits are excluded. This means, if you are profitable during the period these profits are not offset against your maximum bet limit.",
+          "note": "Decreasing an existing limit(s) is effective immediately. When increasing your limit(s), your new limit(s) will be subject to a 24-hour cool off period before your new limit takes effect."
+        }
+      },
+      "depositLimits": {
+        "intro": "At Raypto, we are committed to promoting responsible gambling and giving you greater control over your gambling activities. That's why we offer deposit limits, a tool designed to help you manage how much money you can deposit and play with over a set period.",
+        "fiat": {
+          "title": "Deposit Limits - Fiat Currency",
+          "content": "Deposit limits allow you to cap the amount of money you can deposit daily. Once you reach your set deposit limit, you won't be able to deposit more funds until the daily limit has reset.",
+          "note": "Note: When setting your deposit limit, the limit is configured in USD (United States Dollar)."
+        },
+        "crypto": {
+          "title": "Deposit Limits - Cryptocurrency",
+          "content": "Withholding Crypto Balance: Your withholding balance refers to crypto deposits only, and are funds you have deposited in excess of your set deposit limit, which is temporarily held and unavailable for use. Once your daily deposit limit resets, an amount equal to your limit will be released from your withholding balance and made available in your account. Currently, it is important to note that Raypto supports daily deposit limits only."
+        }
+      },
+      "howToSet": {
+        "step1": "Go to Responsible Gambling Page > Select the Deposit Limits option",
+        "step2": "Select the option 'Add Limit'",
+        "step3": "Enter your desired amount you wish to set",
+        "step4": "Proceed by clicking on 'Add Limit' to process limit request",
+        "abilities": {
+          "title": "You have the ability to:",
+          "item1": "Set a deposit limit",
+          "item2": "Increase a deposit limit",
+          "item3": "Decrease a deposit limit",
+          "item4": "Remove a deposit limit"
+        },
+        "coolingOff": "Setting or decreasing your deposit limit is effective immediately. Increasing or removing your existing deposit limit is subject to a 24-hour cooling off period.",
+        "importantNote": "Important Notes: Deposit limits apply only to deposits, not to wagers or losses. To set a wager or loss limit, see here."
+      },
+      "selfExclusion": {
+        "intro": "A self-exclusion tool offers the ability to suspend all access to your account should you feel that you are at risk of developing a gambling problem, or in some cases, believe you currently have one.",
+        "periodsTitle": "The available periods are as follows:",
+        "periods": ["6 Months", "1 Year", "2 Years", "3 Years", "4 Years", "5 Years", "10 years", "Indefinite"],
+        "indefiniteNote": "In the event an indefinite exclusion is set, access to your account(s) will remain blocked until such time should you actively request to revoke the indefinite exclusion. The indefinite exclusion imposes a minimum exclusion period of at least 6 months, from the date of application. Once the 6 month period has lapsed, your account can be considered for reactivation subject to a formal return to play review.",
+        "contactSupport": "In order to initiate the review process, please contact our support team via email support@raypto.com"
+      },
+      "breakInPlay": {
+        "content": "Raypto also provides alternative options to suspend your account temporarily, known as Break in Play. Whether you would like to take a break from gambling to re-evaluate your personal goals, save some money or simply spend time on other activities, the option is made available to you.",
+        "periodsTitle": "The available periods are as follows:",
+        "periods": ["1 Day", "1 Week", "1 Month", "2 Months", "3 Months"],
+        "note": "Note: Raypto reserves the right to self-exclude a customers account should we determine that gambling may not be safe for you to continue."
+      },
+      "applyingSelfExclusion": {
+        "step1": "Navigate to our Raypto Smart Self-Exclusion page",
+        "step2": "Select the 'Request Self-Exclusion' option in the bottom right hand corner",
+        "step3": "Using the drop down options, select the applicable timeframe",
+        "step4": "Once you have selected the timeframe, proceed by clicking 'Next'",
+        "step5": "Confirm your self-exclusion by proceeding with clicking on the 'Confirm' option",
+        "notes": [
+          "It will not be possible to reactivate your account until the chosen time period has lapsed",
+          "Where a defined self-exclusion is in effect, your account will automatically reactivate once the chosen time period has lapsed",
+          "Where an indefinite self-exclusion is in effect, whether applied by the client or operator, a minimum of 6 months must pass before the account can be considered for review"
+        ]
+      },
+      "closingAccount": {
+        "content": "Raypto provides the option to close your account should you wish. An individual may opt to close their account for different reasons, perhaps does not find gambling entertaining anymore, or for any other personal reasons unrelated to problem gambling.",
+        "contact": "To close your account, a request must be made to our Customer Support Team via chat or email which is support@raypto.com",
+        "prohibitions": {
+          "title": "It is important to note that once your account has been closed, Raypto will prohibit you from:",
+          "item1": "Accessing your account",
+          "item2": "Receiving any further bonuses or promotional material"
+        }
+      },
+      "reactivatingAccount": {
+        "content": "In the event you wish to reactivate your account, a formal written request needs to be made via chat or email service (support@raypto.com) for the account to be reactivated. A minimum cool off period of 24 hours must lapse from the time the account was closed, before your account may be considered for reopening. In some instances, Raypto may, at our discretion, conduct internal checks prior to making a decision to reopen an account.",
+        "note": "Note: Raypto reserves the right to close a customers account at any point in time, at our sole discretion."
+      },
+      "helpOrgs": {
+        "intro": "If you are worried about yourself, or if someone you know is having problems managing their gambling, there are several external support agencies that can assist with providing advice.",
+        "orgs": [
+          {
+            "name": "Gamblers Anonymous",
+            "website": "https://gamblersanonymous.org/ga/"
+          },
+          {
+            "name": "Gambling Therapy",
+            "website": "https://www.gamblingtherapy.org/",
+            "email": "support@gamblingtherapy.org"
+          },
+          {
+            "name": "The National Council on Problem Gambling",
+            "content": "The National Council on Problem Gambling provides a range of resources, including answers to commonly asked questions, a gambling behavior self-assessment, information about treatment and the National Problem Gambling Helpline (1-800-GAMBLER) to connect you with help in your state (Canada).",
+            "tel": "+1 800 426 2537",
+            "chat": "https://www.ncpgambling.org/help-treatment/chat/"
+          },
+          {
+            "name": "Gamtalk",
+            "content": "Gamtalk provides information on helplines, treatment and online resources from organizations around the world dedicated to helping those struggling with problem gambling.",
+            "website": "https://www.gamtalk.org/treatment-support/"
+          }
+        ]
+      },
+      "minors": {
+        "content1": "Raypto.com does not support underage gambling.",
+        "content2": "Underage gambling is illegal, and is defined as anyone who is under the age of 18 years old at the time of account registration.",
+        "content3": "No winnings should be paid to such players if identified as someone who is underage."
+      },
+      "tipsForParents": {
+        "tips": [
+          "Do not leave your computer unattended when your casino software is running.",
+          "Password-protect your casino program.",
+          "Do not allow minors to participate in any gambling activity.",
+          "Keep your casino account number and payment card(s) out of reach of minors.",
+          "Do not save passwords onto your computer.",
+          "Limit the amount of time your children spend online and make use of software to prevent your children from accessing inappropriate material."
+        ]
+      },
+      "gamblingBlocks": {
+        "intro": "There are gambling site blocker apps available to help restrict access to gambling websites as a protective measure in safeguarding yourself, or in some instances, safeguarding the risk of gambling exposure to a minor.",
+        "blocks": [
+          {
+            "name": "Netnanny",
+            "content": "Netnanny offers protective measures which varies from website and app blocks to parental controls.",
+            "website": "https://www.netnanny.com"
+          },
+          {
+            "name": "Gamblock",
+            "content": "Gamblock is a software designed to block access to online gambling sites, providing a tool for individuals seeking to manage their gambling habits or protect others from gambling-related content.",
+            "website": "https://www.gamblock.com"
+          }
+        ],
+        "disclaimer": "Note: Raypto is not affiliated with any of the above-mentioned organizations and does not take responsibility for the effectiveness of their software."
+      }
+    },
+    "recogniseSigns": {
+      "intro": {
+        "content": "Often we find it is easier identifying problem gambling in others, but harder to recognise when this affects us as individuals. Although problem gambling often results in financial problems – the impact of problem gambling usually stretches much further than this. Recognizing the effects of gambling dependency is crucial in identifying and addressing the problem before it escalates further. Gambling dependency, also known as gambling addiction or gambling disorder, can have profound consequences on various aspects of an individual's life."
+      },
+      "mentalHealth": {
+        "content": "Problem gambling can have a serious impact on your mental health. Do any of these statements sound familiar to you?",
+        "signs": [
+          "I have extreme emotions or mood swings",
+          "I feel that gambling is the only thing I really enjoy",
+          "I have difficulty sleeping",
+          "I often feel depressed or anxious",
+          "I have suicidal thoughts",
+          "I use gambling to avoid difficulties"
+        ]
+      },
+      "relationships": {
+        "content1": "Gambling addiction can have a serious impact on relationships which can make it even harder on the gambler. Consider the following:",
+        "signs": [
+          "I'm arguing more with my partner or family – especially about money, budgeting and debt.",
+          "I'm preoccupied with gambling and finding it difficult to focus on other things.",
+          "I'm spending less time with my friends and more time gambling.",
+          "I'm not able to tell people the truth about how much I have lost.",
+          "I'm stealing money from friends and family to gamble with."
+        ],
+        "content2": "The impact of gambling on relationships is profound and multifaceted, affecting not only the individuals directly involved but also their loved ones, including children. Recognizing the signs of gambling addiction and seeking help early is crucial in mitigating its destructive effects on relationships. Counseling, therapy, support groups, and financial guidance can provide individuals and families with the tools they need to navigate the challenges posed by gambling addiction and rebuild their relationships on a foundation of trust, communication, and mutual support."
+      },
+      "finances": {
+        "content1": "One of the most obvious ways in which gambling can become problematic is when debt begins to mount or when savings or money meant for other things is being spent on gambling.",
+        "content2": "Do any of these statements describe your situation?",
+        "signs": [
+          "I am struggling to pay my bills on time.",
+          "I am juggling my credit card debt.",
+          "I have taken out a payday loan.",
+          "I am using business money to gamble with.",
+          "I have gambled with my savings.",
+          "I am hiding my financial situation from those close to me."
+        ],
+        "content3": "Recognizing the signs of gambling addiction and seeking professional help is paramount in mitigating the financial fallout and reclaiming control over one's financial future. Through counseling, support groups, and financial planning, individuals can break free from the grip of gambling addiction and embark on a path towards financial stability and recovery."
+      },
+      "contact": {
+        "commitment": "Raypto is committed to responsible gambling, for more information visit",
+        "info": "Raypto is committed to responsible gambling, for more information visit",
+        "contact": "Contact:",
+        "email": "support@raypto.com"
+      }
+    },
+    "faq": {
+      "q1": "Isn't problem gambling just a financial problem?",
+      "a1": "No. Problem gambling is a behavioural addiction that has financial and other consequences. Even if the person pays off their gambling debts, they can still have other problems caused by gambling.",
+      "q2": "Do you have to wager often to be considered as someone being affected by problem gambling?",
+      "a2": "It really doesn't matter how often a person wagers. If a person's gambling is causing emotional, physical, financial, relationship or other challenges for themselves and the people around them, then they are affected as a result of problem gambling.",
+      "q3": "How much money do you have to lose before gambling is a problem?",
+      "a3": "The amount of money lost or won does not determine when gambling becomes problematic. Problem gambling is a behavioural addiction, of which negatively affects ones finances simply as a direct result of the behavioural addiction. While gambling can cause financial problems, it is not the only warning sign of a gambling problem. When gambling affects an individual's relationships, job, mental, physical or financial well-being, it is problematic.",
+      "q4": "Who is at risk for problem gambling?",
+      "a4": "Problem gambling does not discriminate and can impact anyone who gambles regardless of economic, social, cultural or levels of education. Anyone who gambles can develop a gambling problem. Certain factors can increase your risk of developing a gambling addiction, genetics, environment, medical history and age may all play a role.",
+      "q5": "How can I protect myself from problem gambling?",
+      "a5": [
+        "Educate yourself on the risks associated to gambling",
+        "Understand that gambling is entertainment, not a source of income",
+        "Use of Responsible Gambling tools plays a critical role in managing your gambling activities",
+        "Budget for your gambling activities",
+        "Avoid chasing losses or wins, no bet outcome is guaranteed",
+        "When the fun stops, it is a clear indication that you need to stop"
+      ],
+      "q6": "What are responsible gambling interactions?",
+      "a6": "Responsible gambling interactions are communicated in the form of an email or software messaging. These interactions are aimed at promoting healthy gambling activity, assisting you in understanding the tools and resources available in order to manage your gambling activities. They typically include information about setting limits, recognising signs of problem gambling, and accessing support resources."
+    },
+    "selfExclusion": {
+      "breakInPlayDescription": "If you want to take a short break from betting and gaming with us, you can do so by taking a Time-Out for a period of 24 hours, 48 hours, 7 days, 30 days, 2 months, 3 months. Once you begin your Time-Out, you will not be able to use your account for betting and gaming, although you will still be able to log in to withdraw any remaining balance. It will not be possible to reactivate your account until your chosen period has ended.",
+      "selfExclusionDescription": "If you feel you are at risk of developing a gambling problem or believe you currently have a gambling problem, please consider using Self-Exclusion which prevents you gambling with Raypto for a specified period of 6 months, 1 year, 2 years, 3 years, 4 years, 5 years, 10 years or indefinitely. If you want to stop playing for other reasons, please consider a Time-Out or using Account Closure.",
+      "breakInPlay": {
+        "description": "If you want to take a short break from betting and gaming with us, you can do so by taking a Time-Out for a period of 24 hours, 48 hours, 7 days, 30 days, 2 months, 3 months. Once you begin your Time-Out, you will not be able to use your account for betting and gaming, although you will still be able to log in to withdraw any remaining balance. It will not be possible to reactivate your account until your chosen period has ended."
+      },
+      "selfExclusion": {
+        "description": "If you feel you are at risk of developing a gambling problem or believe you currently have a gambling problem, please consider using Self-Exclusion which prevents you gambling with Raypto for a specified period of 6 months, 1 year, 2 years, 3 years, 4 years, 5 years, 10 years or indefinitely. If you want to stop playing for other reasons, please consider a Time-Out or using Account Closure."
+      }
+    },
+    "gamblingLimits": {
+
+      "title": "Set Your Gambling Limits",
+      "description1": "Gain control over your play or betting by using loss or wagering limits. These limits allow you to control the maximum loss or wagered amount over a daily, weekly or monthly period. Your limit will apply immediately and will reset when that time is reached. E.g. If you set a $100 daily loss limit at 2pm today, the limit will reset at 2pm tomorrow. Any changes to remove your limits requires a 24-hour cool off period.",
+      "description2": "Further information and details about the limits can be found in",
+      "form": {
+        "limitType": "Limit Type",
+        "limitAmount": "Limit Amount",
+        "limitPeriod": "Limit Period",
+        "required": "*",
+        "placeholder": "0.00",
+        "addLimit": "Add Limit",
+        "adding": "Adding...",
+        "footerNote": "Please allow up to 30 seconds for update to take effect.",
+        "errorInvalidAmount": "Please enter a valid limit amount greater than 0",
+        "errorGeneric": "An error occurred",
+        "errorAddFailed": "Failed to add limit. Please try again.",
+        "errorDeleteFailed": "Failed to delete limit. Please try again."
+      },
+      "options": {
+        "loss": "Loss",
+        "wager": "Wager",
+        "day": "Day",
+        "week": "Week",
+        "month": "Month"
+      },
+      "list": {
+        "title": "Your Active Limits",
+        "loading": "Loading limits...",
+        "noLimits": "No limits to show",
+        "limitSuffix": "Limit",
+        "remove": "Remove",
+        "removing": "Removing..."
+      }
+    },
+    "budgetCalculator": {
+      "title": "Monthly Budget Calculator",
+      "description": "Your information is confidential and is not visible to Raypto.",
+      "income": {
+        "title": "Income",
+        "wages": "Wages after deductions",
+        "pensions": "Pensions",
+        "benefits": "Benefits",
+        "other": "Other income",
+        "total": "Total income"
+      },
+      "expenses": {
+        "title": "Expenses",
+        "rent": "Rent/mortgage",
+        "utilities": "Utility bills",
+        "loans": "Loans/credit",
+        "other": "Other expenses",
+        "total": "Total expenses"
+      },
+      "results": {
+        "disposable": "Disposable income",
+        "warning": "Your monthly expenses exceeds your monthly income. We strongly recommend that you implement and use Safer Gambling Tools."
+      },
+      "tooltips": {
+        "increase": "Increase by 0.01",
+        "decrease": "Decrease by 0.01"
+      }
+    },
+    "selfAssessment": {
+      "title": "Your Gambling Habits",
+      "description": "Complete the NODS Self-Assessment - a quick 3-minute quiz with 10 questions - to better understand your current gambling habits.",
+      "startBtn": "Start Self-Assessment",
+      "previousResults": {
+        "title": "Your Previous Assessment",
+        "score": "Score",
+        "completed": "Completed",
+        "note": "You can retake the assessment at any time to track changes in your gambling habits."
+      },
+      "modal": {
+        "title": "Self-Assessment",
+        "questionCount": "Question {{current}} of {{total}}",
+        "yes": "Yes",
+        "no": "No",
+        "previous": "Previous",
+        "resultsTitle": "Your Results",
+        "saveAndClose": "Save & Close",
+        "saving": "Saving...",
+        "results": {
+          "lowRiskTitle": "No Problem Gambling Indicated",
+          "lowRiskMessage": "Based on your answers, you don't appear to have any indicators of problem gambling. Continue to gamble responsibly!",
+          "lowRiskTitle2": "Low Risk",
+          "lowRiskMessage2": "You show some signs that could develop into problem gambling. Consider setting limits on your gambling activity.",
+          "mediumRiskTitle": "Moderate Risk",
+          "mediumRiskMessage": "Your answers indicate moderate risk for problem gambling. We recommend using our responsible gambling tools and considering professional support.",
+          "highRiskTitle": "High Risk",
+          "highRiskMessage": "Your answers suggest you may be experiencing problem gambling. We strongly encourage you to seek professional help and consider using our self-exclusion tools."
+        }
+      },
+      "questions": [
+        "Have there ever been periods lasting 2 weeks or longer when you spent a lot of time thinking about your gambling experiences or planning future gambling ventures or bets?",
+        "Have there ever been periods lasting 2 weeks or longer when you spent a lot of time thinking about ways of getting money to gamble with?",
+        "Have there ever been periods when you needed to gamble with increasing amounts of money or with larger bets than before in order to get the same feeling of excitement?",
+        "Have you ever tried to stop, cut down, or control your gambling?",
+        "On one or more of the times when you tried to stop, cut down, or control your gambling, were you restless or irritable?",
+        "Have you ever tried but not succeeded in stopping, cutting down, or controlling your gambling?",
+        "Have you ever gambled as a way to escape from personal problems?",
+        "Have you ever gambled to relieve uncomfortable feelings such as guilt, anxiety, helplessness, or depression?",
+        "Has there ever been a period when, if you lost money gambling one day, you would often return another day to try to win back money you lost?",
+        "Have you ever lied to family members, friends, or others about how much you gamble or how much money you lost on gambling?"
+      ]
+    },
+    "depositLimits": {
+      "title": "Set Your Deposit Limits",
+      "description1": "Stay in control by setting a deposit limit—the maximum amount you can add to your account within a set time period. For example, if you set a daily limit and make your deposit at 2:45 PM, your limit will reset at 2:45 PM the next day.",
+      "description2": "If you deposit more than your limit, the extra amount will be withheld and only released when your limit resets.",
+      "description3": "To increase or remove your limit, a 24-hour waiting period applies before the change takes effect. Learn more in",
+      "sectionTitle": "Your Deposit Limits",
+      "addLimit": "Add Limit",
+      "table": {
+        "amount": "Amount",
+        "progress": "Progress",
+        "period": "Period",
+        "resetsAt": "Resets at",
+        "withholding": "Withholding",
+        "withholdingTooltip": "Amount withheld when limit is exceeded",
+        "loading": "Loading limits...",
+        "empty": "You have no limits set",
+        "left": "left"
+      },
+      "options": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "modal": {
+        "addTitle": "Add Limit",
+        "editTitle": "Edit Limit",
+        "limitPeriod": "Limit Period",
+        "limitAmount": "Limit Amount",
+        "required": "*",
+        "placeholder": "0",
+        "note": "Please allow for up to 30 seconds for the update to take effect.",
+        "processing": "Processing...",
+        "update": "Update",
+        "add": "Add Limit",
+        "errorInvalidAmount": "Please enter a valid limit amount greater than 0",
+        "errorSaveFailed": "Failed to save limit. Please try again."
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    }
   },
   "home": {
     "liveWins": "Live wins",
@@ -208,5 +628,33 @@
       "friends": "Friends",
       "earnings": "Earnings"
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "tabs": {
+      "all": "All Blogs",
+      "crypto": "Crypto",
+      "howTo": "How to Guides",
+      "casino": "Casino",
+      "news": "Raypto News",
+      "poker": "Poker",
+      "other": "Other"
+    },
+    "emptyMessage": "No blog posts available in this category.",
+    "backToBlog": "Back to Blog",
+    "notFound": "Blog post not found."
+  },
+  "promotions": {
+    "title": "Promotions",
+    "tabs": {
+      "all": "All Promotions",
+      "casino": "Casino",
+      "poker": "Poker",
+      "community": "Community"
+    },
+    "emptyMessage": "No promotions available in this category.",
+    "backToPromotions": "Back to Promotions",
+    "notFound": "Promotion not found.",
+    "otherPopularArticles": "Other Popular Articles"
   }
 }

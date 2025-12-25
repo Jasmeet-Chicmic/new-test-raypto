@@ -38,6 +38,12 @@
     "profile": "Profil",
     "referrals": "Parrainages",
     "deposits": "Dépôts",
+    "note": "Note",
+    "website": "Site Web",
+    "contact": "Contact",
+    "tel": "Tél",
+    "chat": "Chat",
+    "step": "Étape",
     "withdrawals": "Retraits",
     "myBets": "Mes Paris"
   },
@@ -53,11 +59,424 @@
   },
   "responsibleGambling": {
     "title": "Jeu Responsable",
-    "missionStatement": "Déclaration de Mission",
     "tipsTitle": "6 Conseils pour une Gestion Efficace de vos Activités de Jeu",
     "houseAdvantage": "Avantage de la Maison",
     "randomness": "Hasard",
-    "independentOutcomes": "Résultats Indépendants"
+    "independentOutcomes": "Résultats Indépendants",
+    "tabs": {
+      "rayptoSmart": "RAYPTO Smart",
+      "recogniseSigns": "Reconnaître les Signes",
+      "faq": "FAQ sur le Jeu Responsable",
+      "selfExclusion": "Auto-exclusion",
+      "gamblingLimits": "Limites de Jeu",
+      "depositLimits": "Limites de Dépôt",
+      "selfAssessment": "Auto-évaluation",
+      "budgetCalculator": "Calculateur de Budget"
+    },
+    "sections": {
+      "introducingTools": "Présentation de nos Outils de Jeu Responsable",
+      "gamblingLimits": "Limites de Jeu",
+      "depositLimits": "Limites de Dépôt",
+      "howToSetLimit": "Comment définir une limite de dépôt :",
+      "selfExclusion": "Auto-exclusion",
+      "breakInPlay": "Pause dans le Jeu",
+      "applyingSelfExclusion": "Appliquer une auto-exclusion sur votre compte",
+      "closingAccount": "Fermeture de mon compte Raypto",
+      "reactivatingAccount": "Réactivation de votre compte fermé",
+      "helpOrganizations": "Organismes d'aide",
+      "minors": "Mineurs",
+      "tipsForParents": "Conseils pour les parents",
+      "gamblingBlocks": "Blocages de Jeu",
+      "recogniseSigns": "Reconnaître les signes de dépendance au jeu ?",
+      "mentalHealth": "Le jeu affecte-t-il ma santé mentale ?",
+      "relationships": "Le jeu affecte-t-il mes relations ?",
+      "finances": "Le jeu affecte-t-il mes finances ?",
+      "requestBreakInPlay": "Demander une pause dans le jeu",
+      "requestSelfExclusion": "Demander l'auto-exclusion",
+      "learnMoreAbout": "En savoir plus sur",
+      "missionStatement": "Énoncé de mission",
+      "oddsProbability": "Cotes et probabilités"
+    },
+    "rayptoSmart": {
+      "missionStatement": {
+        "content": "Raypto se consacre à promouvoir des pratiques de jeu responsable auprès de tous ses clients sur notre plateforme et au sein de notre communauté. Nous nous engageons à veiller à ce que nos clients soient informés sur nos différents outils de jeu responsable disponibles, à promouvoir le jeu comme une forme de divertissement et à donner aux individus les moyens de prendre des décisions éclairées concernant leurs activités de jeu."
+      },
+      "tips": {
+        "title": "6 Conseils pour une Gestion Efficace de vos Activités de Jeu",
+        "tip1": { "title": "Prioriser les Activités", "description": "Une gestion efficace de vos activités de jeu peut se faire en priorisant également d'autres activités récréatives" },
+        "tip2": { "title": "Planifier votre Session", "description": "Avant une session de jeu, ayez un plan en tête de combien vous voulez dépenser et combien de temps vous allez jouer" },
+        "tip3": { "title": "Dépenser Judicieusement", "description": "Ne dépensez pas plus que ce que vous pouvez vous permettre de perdre" },
+        "tip4": { "title": "Connaître les Risques", "description": "Comprendre les probabilités et connaître les risques associés au jeu" },
+        "tip5": { "title": "Savoir quand s'arrêter", "description": "Identifiez quand vous ne vous amusez plus ou quand le jeu est devenu un problème pour vous, et arrêtez-vous" },
+        "tip6": { "title": "Fixer des Limites", "description": "Fixez des limites de perte, des limites de mise pour vous aider à gérer vos activités de jeu" }
+      },
+      "info": {
+        "houseAdvantage": "Les jeux ont un avantage de la maison pour garantir qu'un pourcentage du montant total misé soit retourné à la Maison, qui dans ce cas est Raypto.",
+        "randomness": "Tout jeu de hasard comporte un élément de hasard - il n'y a aucun moyen de contrôler le résultat d'un jeu de casino ou d'un événement sportif.",
+        "independentOutcomes": "Les jeux/tours ne sont pas liés. Leurs résultats ne dépendent pas de combien, ou depuis combien de temps, vous avez précédemment joué au jeu.",
+        "oddsProbability": "Les cotes et la probabilité sont des moyens de décrire vos chances de gagner. Bien que les cotes puissent paraître faibles, il n'y a aucune certitude dans les paris."
+      },
+      "toolsIntro": {
+        "content": "Le jeu doit toujours être une forme de divertissement. Afin de vous aider à garder vos activités de jeu amusantes, Raypto dispose d'une gamme d'outils de jeu responsable que vous pouvez utiliser à tout moment.",
+        "tagline": "Jouez pour le plaisir, pas pour l'argent."
+      },
+      "gamblingLimits": {
+        "lossLimits": {
+          "title": "Limites de Perte",
+          "content": "Une limite de perte vous permet de fixer une limite sur ce que vous pouvez vous permettre de perdre sur une période donnée. La limite peut être fixée sur une période d'un jour, d'une semaine ou d'un mois. Il s'agit d'une limite de perte nette. Les bénéfices réalisés pendant votre période définie ne compteront pas dans le montant de votre limite. Si vous êtes bénéficiaire pendant la période définie, vous pouvez utiliser vos bénéfices pour continuer à miser et parier jusqu'à ce que vous atteigniez votre limite de perte. Les paris non réglés comptent dans la limite. Veuillez vérifier vos paris non réglés si vous ne pouvez pas placer de paris, car ces paris non réglés peuvent vous faire atteindre votre limite."
+        },
+        "wagerLimits": {
+          "title": "Limites de Mise",
+          "content": "Une limite de mise (ou limite de pari) vous permet de fixer une limite sur ce que vous pouvez miser sur une période donnée. La limite de mise maximale peut être fixée sur une période d'un jour, d'une semaine ou d'un mois. La limite n'est pas une limite nette, donc les bénéfices sont exclus. Cela signifie que si vous êtes bénéficiaire pendant la période, ces bénéfices ne sont pas déduits de votre limite de mise maximale.",
+          "note": "La diminution d'une ou plusieurs limites existantes est effective immédiatement. Lors de l'augmentation de votre ou vos limites, votre nouvelle limite sera soumise à une période de réflexion de 24 heures avant de prendre effet."
+        }
+      },
+      "depositLimits": {
+        "intro": "Chez Raypto, nous nous engageons à promouvoir le jeu responsable et à vous donner un meilleur contrôle sur vos activités de jeu. C'est pourquoi nous proposons des limites de dépôt, un outil conçu pour vous aider à gérer combien d'argent vous pouvez déposer et jouer sur une période définie.",
+        "fiat": {
+          "title": "Limites de Dépôt - Devise Fiat",
+          "content": "Les limites de dépôt vous permettent de plafonner le montant d'argent que vous pouvez déposer quotidiennement. Une fois que vous atteignez votre limite de dépôt définie, vous ne pourrez plus déposer de fonds jusqu'à ce que la limite quotidienne soit réinitialisée.",
+          "note": "Note : Lors de la configuration de votre limite de dépôt, la limite est configurée en USD (Dollar américain)."
+        },
+        "crypto": {
+          "title": "Limites de Dépôt - Crypto-monnaie",
+          "content": "Solde Crypto Retenu : Votre solde retenu concerne uniquement les dépôts en crypto, et correspond aux fonds que vous avez déposés au-delà de votre limite de dépôt définie, qui sont temporairement conservés et indisponibles. Une fois que votre limite de dépôt quotidienne est réinitialisée, un montant égal à votre limite sera libéré de votre solde retenu et mis à disposition sur votre compte. Actuellement, il est important de noter que Raypto ne prend en charge que les limites de dépôt quotidiennes."
+        }
+      },
+      "howToSet": {
+        "step1": "Allez sur la page Jeu Responsable > Sélectionnez l'option Limites de Dépôt",
+        "step2": "Sélectionnez l'option 'Ajouter une limite'",
+        "step3": "Entrez le montant souhaité que vous souhaitez définir",
+        "step4": "Procédez en cliquant sur 'Ajouter une limite' pour traiter la demande de limite",
+        "abilities": {
+          "title": "Vous avez la possibilité de :",
+          "item1": "Fixer une limite de dépôt",
+          "item2": "Augmenter une limite de dépôt",
+          "item3": "Diminuer une limite de dépôt",
+          "item4": "Supprimer une limite de dépôt"
+        },
+        "coolingOff": "La définition ou la diminution de votre limite de dépôt est effective immédiatement. L'augmentation ou la suppression de votre limite de dépôt existante est soumise à une période de réflexion de 24 heures.",
+        "importantNote": "Notes importantes : Les limites de dépôt s'appliquent uniquement aux dépôts, pas aux mises ou aux pertes. Pour fixer une limite de mise ou de perte, voir ici."
+      },
+      "selfExclusion": {
+        "intro": "Un outil d'auto-exclusion offre la possibilité de suspendre tout accès à votre compte si vous estimez que vous risquez de développer un problème de jeu ou, dans certains cas, si vous pensez en avoir déjà un.",
+        "periodsTitle": "Les périodes disponibles sont les suivantes :",
+        "periods": ["6 Mois", "1 An", "2 Ans", "3 Ans", "4 Ans", "5 Ans", "10 Ans", "Indéfini"],
+        "indefiniteNote": "En cas d'exclusion indéfinie, l'accès à votre ou vos comptes restera bloqué jusqu'à ce que vous demandiez activement la révocation de l'exclusion indéfinie. L'exclusion indéfinie impose une période d'exclusion minimale d'au moins 6 mois à compter de la date de demande. Une fois le délai de 6 mois écoulé, votre compte pourra être envisagé pour une réactivation sous réserve d'un examen formel de retour au jeu.",
+        "contactSupport": "Afin d'initier le processus d'examen, veuillez contacter notre équipe d'assistance par e-mail à support@raypto.com"
+      },
+      "breakInPlay": {
+        "content": "Raypto propose également des options alternatives pour suspendre temporairement votre compte, appelées Pause dans le Jeu. Que vous souhaitiez faire une pause dans le jeu pour réévaluer vos objectifs personnels, économiser de l'argent ou simplement consacrer du temps à d'autres activités, l'option est mise à votre disposition.",
+        "periodsTitle": "Les périodes disponibles sont les suivantes :",
+        "periods": ["1 Jour", "1 Semaine", "1 Mois", "2 Mois", "3 Mois"],
+        "note": "Note : Raypto se réserve le droit d'auto-exclure le compte d'un client si nous déterminons que le jeu n'est peut-être plus sûr pour vous."
+      },
+      "applyingSelfExclusion": {
+        "step1": "Accédez à notre page d'auto-exclusion Raypto Smart",
+        "step2": "Sélectionnez l'option 'Demander une auto-exclusion' dans le coin inférieur droit",
+        "step3": "À l'aide des options déroulantes, sélectionnez le délai applicable",
+        "step4": "Une fois que vous avez sélectionné le délai, cliquez sur 'Suivant'",
+        "step5": "Confirmez votre auto-exclusion en cliquant sur l'option 'Confirmer'",
+        "notes": [
+          "Il ne sera pas possible de réactiver votre compte avant la fin de la période choisie",
+          "Lorsqu'une auto-exclusion définie est en vigueur, votre compte se réactivera automatiquement une fois la période choisie écoulée",
+          "Lorsqu'une auto-exclusion indéfinie est en vigueur, qu'elle soit appliquée par le client ou l'opérateur, un minimum de 6 mois doit s'écouler avant que le compte puisse être examiné"
+        ]
+      },
+      "closingAccount": {
+        "content": "Raypto offre la possibilité de fermer votre compte si vous le souhaitez. Un individu peut choisir de fermer son compte pour différentes raisons, peut-être parce qu'il ne trouve plus le jeu divertissant, ou pour toute autre raison personnelle non liée au jeu compulsif.",
+        "contact": "Pour fermer votre compte, une demande doit être faite à notre équipe de support client via chat ou e-mail à support@raypto.com",
+        "prohibitions": {
+          "title": "Il est important de noter qu'une fois votre compte fermé, Raypto vous interdira de :",
+          "item1": "Accéder à votre compte",
+          "item2": "Recevoir d'autres bonus ou matériel promotionnel"
+        }
+      },
+      "reactivatingAccount": {
+        "content": "Si vous souhaitez réactiver votre compte, une demande écrite formelle doit être faite via le service de chat ou par e-mail (support@raypto.com) pour que le compte soit réactivé. Une période de réflexion minimale de 24 heures doit s'écouler à partir du moment où le compte a été fermé avant que sa réouverture puisse être envisagée. Dans certains cas, Raypto peut, à sa discrétion, effectuer des vérifications internes avant de prendre la décision de rouvrir un compte.",
+        "note": "Note : Raypto se réserve le droit de fermer le compte d'un client à tout moment, à sa seule discrétion."
+      },
+      "helpOrgs": {
+        "intro": "Si vous vous inquiétez pour vous-même ou si vous connaissez quelqu'un qui a des difficultés à gérer son jeu, il existe plusieurs organismes de soutien externes qui peuvent vous conseiller.",
+        "orgs": [
+          {
+            "name": "Gamblers Anonymous",
+            "website": "https://gamblersanonymous.org/ga/"
+          },
+          {
+            "name": "Gambling Therapy",
+            "website": "https://www.gamblingtherapy.org/",
+            "email": "support@gamblingtherapy.org"
+          },
+          {
+            "name": "The National Council on Problem Gambling",
+            "content": "Le National Council on Problem Gambling fournit une gamme de ressources, notamment des réponses aux questions fréquemment posées, une auto-évaluation du comportement de jeu, des informations sur le traitement et la National Problem Gambling Helpline (1-800-GAMBLER) pour vous mettre en contact avec de l'aide dans votre État (Canada).",
+            "tel": "+1 800 426 2537",
+            "chat": "https://www.ncpgambling.org/help-treatment/chat/"
+          },
+          {
+            "name": "Gamtalk",
+            "content": "Gamtalk fournit des informations sur les lignes d'assistance, les traitements et les ressources en ligne d'organisations du monde entier dédiées à aider ceux qui luttent contre le jeu compulsif.",
+            "website": "https://www.gamtalk.org/treatment-support/"
+          }
+        ]
+      },
+      "minors": {
+        "content1": "Raypto.com ne soutient pas le jeu des mineurs.",
+        "content2": "Le jeu des mineurs est illégal et est défini comme toute personne âgée de moins de 18 ans au moment de l'inscription du compte.",
+        "content3": "Aucun gain ne doit être versé à ces joueurs s'ils sont identifiés comme mineurs."
+      },
+      "tipsForParents": {
+        "tips": [
+          "Ne laissez pas votre ordinateur sans surveillance lorsque votre logiciel de casino est en cours d'exécution.",
+          "Protégez votre programme de casino par un mot de passe.",
+          "Ne permettez pas aux mineurs de participer à une quelconque activité de jeu.",
+          "Gardez votre numéro de compte de casino et votre ou vos cartes de paiement hors de portée des mineurs.",
+          "N'enregistrez pas de mots de passe sur votre ordinateur.",
+          "Limitez le temps que vos enfants passent en ligne et utilisez des logiciels pour empêcher vos enfants d'accéder à des contenus inappropriés."
+        ]
+      },
+      "gamblingBlocks": {
+        "intro": "Il existe des applications de blocage de sites de jeux pour aider à restreindre l'accès aux sites de jeux comme mesure de protection pour vous-même ou, dans certains cas, pour protéger un mineur du risque d'exposition au jeu.",
+        "blocks": [
+          {
+            "name": "Netnanny",
+            "content": "Netnanny propose des mesures de protection allant du blocage de sites et d'applications au contrôle parental.",
+            "website": "https://www.netnanny.com"
+          },
+          {
+            "name": "Gamblock",
+            "content": "Gamblock est un logiciel conçu pour bloquer l'accès aux sites de jeux en ligne, fournissant un outil aux personnes cherchant à gérer leurs habitudes de jeu ou à protéger les autres des contenus liés au jeu.",
+            "website": "https://www.gamblock.com"
+          }
+        ],
+        "disclaimer": "Note : Raypto n'est affilié à aucune des organisations mentionnées ci-dessus et n'assume aucune responsabilité quant à l'efficacité de leurs logiciels."
+      }
+    },
+    "recogniseSigns": {
+      "intro": {
+        "content": "Souvent, nous trouvons qu'il est plus facile d'identifier le jeu compulsif chez les autres, mais plus difficile de reconnaître quand cela nous affecte en tant qu'individus. Bien que le jeu compulsif entraîne souvent des problèmes financiers, l'impact du jeu compulsif s'étend généralement bien au-delà. Reconnaître les effets de la dépendance au jeu est crucial pour identifier et traiter le problème avant qu'il ne s'aggrave davantage. La dépendance au jeu, également connue sous le nom d'addiction au jeu ou de trouble du jeu, peut avoir des conséquences profondes sur divers aspects de la vie d'un individu."
+      },
+      "mentalHealth": {
+        "content": "Le jeu compulsif peut avoir un impact sérieux sur votre santé mentale. L'une de ces affirmations vous semble-t-elle familière ?",
+        "signs": [
+          "J'ai des émotions extrêmes ou des sautes d'humeur",
+          "J'ai l'impression que le jeu est la seule chose que j'apprécie vraiment",
+          "J'ai des difficultés à dormir",
+          "Je me sens souvent déprimé ou anxieux",
+          "J'ai des pensées suicidaires",
+          "J'utilise le jeu pour éviter les difficultés"
+        ]
+      },
+      "relationships": {
+        "content1": "L'addiction au jeu peut avoir un impact sérieux sur les relations, ce qui peut rendre les choses encore plus difficiles pour le joueur. Considérez ce qui suit :",
+        "signs": [
+          "Je me dispute davantage avec mon partenaire ou ma famille – surtout à propos de l'argent, du budget et des dettes.",
+          "Je suis préoccupé par le jeu et j'ai du mal à me concentrer sur d'autres choses.",
+          "Je passe moins de temps avec mes amis et plus de temps à jouer.",
+          "Je ne suis pas capable de dire la vérité aux gens sur combien j'ai perdu.",
+          "Je vole de l'argent à mes amis et à ma famille pour jouer."
+        ],
+        "content2": "L'impact du jeu sur les relations est profond et multiforme, affectant non seulement les individus directement impliqués mais aussi leurs proches, y compris les enfants. Reconnaître les signes de l'addiction au jeu et chercher de l'aide tôt est crucial pour atténuer ses effets destructeurs sur les relations. Le conseil, la thérapie, les groupes de soutien et les conseils financiers peuvent fournir aux individus et aux familles les outils dont ils ont besoin pour naviguer dans les défis posés par l'addiction au jeu et reconstruire leurs relations sur une base de confiance, de communication et de soutien mutuel."
+      },
+      "finances": {
+        "content1": "L'une des façons les plus évidentes dont le jeu peut devenir problématique est lorsque les dettes commencent à s'accumuler ou lorsque les économies ou l'argent destiné à d'autres choses sont dépensés dans le jeu.",
+        "content2": "L'une de ces affirmations décrit-elle votre situation ?",
+        "signs": [
+          "J'ai du mal à payer mes factures à temps.",
+          "Je jongle avec mes dettes de carte de crédit.",
+          "J'ai contracté un prêt sur salaire.",
+          "J'utilise l'argent de mon entreprise pour jouer.",
+          "J'ai joué avec mes économies.",
+          "Je cache ma situation financière à mes proches."
+        ],
+        "content3": "Reconnaître les signes de l'addiction au jeu et chercher une aide professionnelle est primordial pour atténuer les retombées financières et reprendre le contrôle de son avenir financier. Grâce au conseil, aux groupes de soutien et à la planification financière, les individus peuvent se libérer de l'emprise de l'addiction au jeu et s'engager sur la voie de la stabilité financière et du rétablissement."
+      },
+      "contact": {
+        "commitment": "Raypto s'engage en faveur du jeu responsable, pour plus d'informations visitez",
+        "info": "Raypto s'engage en faveur du jeu responsable, pour plus d'informations visitez",
+        "contact": "Contact :",
+        "email": "support@raypto.com"
+      }
+    },
+    "faq": {
+      "q1": "Le jeu compulsif n'est-il pas simplement un problème financier ?",
+      "a1": "Non. Le jeu compulsif est une addiction comportementale qui a des conséquences financières et autres. Même si la personne rembourse ses dettes de jeu, elle peut toujours avoir d'autres problèmes causés par le jeu.",
+      "q2": "Faut-il parier souvent pour être considéré comme affecté par le jeu compulsif ?",
+      "a2": "Peu importe la fréquence à laquelle une personne parie. Si le jeu d'une personne cause des défis émotionnels, physiques, financiers, relationnels ou autres pour elle-même et les personnes qui l'entourent, alors elle est affectée par le jeu compulsif.",
+      "q3": "Combien d'argent faut-il perdre avant que le jeu ne devienne un problème ?",
+      "a3": "Le montant d'argent perdu ou gagné ne détermine pas quand le jeu devient problématique. Le jeu compulsif est une addiction comportementale qui affecte négativement les finances d'une personne simplement comme résultat direct de l'addiction comportementale. Bien que le jeu puisse causer des problèmes financiers, ce n'est pas le seul signe d'alerte d'un problème de jeu. Lorsque le jeu affecte les relations, le travail, le bien-être mental, physique ou financier d'un individu, il est problématique.",
+      "q4": "Qui est à risque de jeu compulsif ?",
+      "a4": "Le jeu compulsif ne fait pas de discrimination et peut toucher n'importe qui, quels que soient son niveau économique, social, culturel ou d'éducation. Toute personne qui joue peut développer un problème de jeu. Certains facteurs peuvent augmenter votre risque de développer une addiction au jeu : la génétique, l'environnement, les antécédents médicaux et l'âge peuvent tous jouer un rôle.",
+      "q5": "Comment puis-je me protéger du jeu compulsif ?",
+      "a5": [
+        "Informez-vous sur les risques associés au jeu",
+        "Comprenez que le jeu est un divertissement, pas une source de revenus",
+        "L'utilisation des outils de jeu responsable joue un rôle critique dans la gestion de vos activités de jeu",
+        "Budgétisez vos activités de jeu",
+        "Évitez de courir après les pertes ou les gains, aucun résultat de pari n'est garanti",
+        "Quand le plaisir s'arrête, c'est une indication claire que vous devez arrêter"
+      ],
+      "q6": "Que sont les interactions de jeu responsable ?",
+      "a6": "Les interactions de jeu responsable sont communiquées sous la forme d'un e-mail ou d'une messagerie logicielle. Ces interactions visent à promouvoir une activité de jeu saine, en vous aidant à comprendre les outils et ressources disponibles afin de gérer vos activités de jeu. Elles comprennent généralement des informations sur la fixation de limites, la reconnaissance des signes de jeu compulsif et l'accès aux ressources de soutien."
+    },
+    "selfExclusion": {
+      "breakInPlayDescription": "Si vous souhaitez faire une courte pause dans vos paris et jeux avec nous, vous pouvez le faire en prenant un temps d'arrêt pour une période de 24 heures, 48 heures, 7 jours, 30 jours, 2 mois, 3 mois. Une fois votre temps d'arrêt commencé, vous ne pourrez plus utiliser votre compte pour parier et jouer, bien que vous puissiez toujours vous connecter pour retirer tout solde restant. Il ne sera pas possible de réactiver votre compte avant la fin de la période choisie.",
+      "selfExclusionDescription": "Si vous estimez que vous risquez de développer un problème de jeu ou si vous pensez en avoir déjà un, veuillez envisager l'auto-exclusion qui vous empêche de jouer avec Raypto pendant une période déterminée de 6 mois, 1 an, 2 ans, 3 ans, 4 ans, 5 ans, 10 ans ou indéfiniment. Si vous souhaitez arrêter de jouer pour d'autres raisons, veuillez envisager un temps d'arrêt ou la fermeture de votre compte.",
+      "breakInPlay": {
+        "description": "Si vous souhaitez faire une courte pause dans vos paris et jeux avec nous, vous pouvez le faire en prenant un temps d'arrêt pour une période de 24 heures, 48 heures, 7 jours, 30 jours, 2 mois, 3 mois. Une fois votre temps d'arrêt commencé, vous ne pourrez plus utiliser votre compte pour parier et jouer, bien que vous puissiez toujours vous connecter pour retirer tout solde restant. Il ne sera pas possible de réactiver votre compte avant la fin de la période choisie."
+      },
+      "selfExclusion": {
+        "description": "Si vous estimez que vous risquez de développer un problème de jeu ou si vous pensez en avoir déjà un, veuillez envisager l'auto-exclusion qui vous empêche de jouer avec Raypto pendant une période déterminée de 6 mois, 1 an, 2 ans, 3 ans, 4 ans, 5 ans, 10 ans ou indéfiniment. Si vous souhaitez arrêter de jouer pour d'autres raisons, veuillez envisager un temps d'arrêt ou la fermeture de votre compte."
+      }
+    },
+    "gamblingLimits": {
+      "title": "Définissez vos limites de jeu",
+      "description1": "Prenez le contrôle de votre jeu ou de vos paris en utilisant des limites de perte ou de mise. Ces limites vous permettent de contrôler la perte maximale ou le montant misé sur une période quotidienne, hebdomadaire ou mensuelle. Votre limite s'appliquera immédiatement et sera réinitialisée lorsque ce moment sera atteint. Par exemple, si vous définissez une limite de perte quotidienne de 100 $ à 14h aujourd'hui, la limite sera réinitialisée à 14h demain. Toute modification visant à supprimer vos limites nécessite une période de réflexion de 24 heures.",
+      "description2": "De plus amples informations et détails sur les limites peuvent être trouvés dans",
+      "form": {
+        "limitType": "Type de limite",
+        "limitAmount": "Montant de la limite",
+        "limitPeriod": "Période de limite",
+        "required": "*",
+        "placeholder": "0.00",
+        "addLimit": "Ajouter une limite",
+        "adding": "Ajout...",
+        "footerNote": "Veuillez prévoir jusqu'à 30 secondes pour que la mise à jour prenne effet.",
+        "errorInvalidAmount": "Veuillez saisir un montant de limite valide supérieur à 0",
+        "errorGeneric": "Une erreur est survenue",
+        "errorAddFailed": "Échec de l'ajout de la limite. Veuillez réessayer.",
+        "errorDeleteFailed": "Échec de la suppression de la limite. Veuillez réessayer."
+      },
+      "options": {
+        "loss": "Perte",
+        "wager": "Mise",
+        "day": "Jour",
+        "week": "Semaine",
+        "month": "Mois"
+      },
+      "list": {
+        "title": "Vos limites actives",
+        "loading": "Chargement des limites...",
+        "noLimits": "Aucune limite à afficher",
+        "limitSuffix": "Limite",
+        "remove": "Supprimer",
+        "removing": "Suppression..."
+      }
+    },
+    "budgetCalculator": {
+      "title": "Calculateur de budget mensuel",
+      "description": "Vos informations sont confidentielles et ne sont pas visibles par Raypto.",
+      "income": {
+        "title": "Revenus",
+        "wages": "Salaires après déductions",
+        "pensions": "Pensions",
+        "benefits": "Prestations",
+        "other": "Autres revenus",
+        "total": "Revenu total"
+      },
+      "expenses": {
+        "title": "Dépenses",
+        "rent": "Loyer/hypothèque",
+        "utilities": "Factures de services publics",
+        "loans": "Prêts/crédit",
+        "other": "Autres dépenses",
+        "total": "Total des dépenses"
+      },
+      "results": {
+        "disposable": "Revenu disponible",
+        "warning": "Vos dépenses mensuelles dépassent vos revenus mensuels. Nous vous recommandons vivement de mettre en œuvre et d'utiliser les outils de jeu plus sûr."
+      },
+      "tooltips": {
+        "increase": "Augmenter de 0,01",
+        "decrease": "Diminuer de 0,01"
+      }
+    },
+    "selfAssessment": {
+      "title": "Vos habitudes de jeu",
+      "description": "Complétez l'auto-évaluation NODS - un quiz rapide de 3 minutes avec 10 questions - pour mieux comprendre vos habitudes de jeu actuelles.",
+      "startBtn": "Démarrer l'auto-évaluation",
+      "previousResults": {
+        "title": "Votre évaluation précédente",
+        "score": "Score",
+        "completed": "Terminé le",
+        "note": "Vous pouvez refaire l'évaluation à tout moment pour suivre l'évolution de vos habitudes de jeu."
+      },
+      "modal": {
+        "title": "Auto-évaluation",
+        "questionCount": "Question {{current}} sur {{total}}",
+        "yes": "Oui",
+        "no": "Non",
+        "previous": "Précédent",
+        "resultsTitle": "Vos résultats",
+        "saveAndClose": "Enregistrer et fermer",
+        "saving": "Enregistrement...",
+        "results": {
+          "lowRiskTitle": "Aucun problème de jeu indiqué",
+          "lowRiskMessage": "D'après vos réponses, vous ne semblez présenter aucun indicateur de jeu compulsif. Continuez à jouer de manière responsable !",
+          "lowRiskTitle2": "Risque faible",
+          "lowRiskMessage2": "Vous montrez certains signes qui pourraient évoluer vers un jeu problématique. Envisagez de fixer des limites à votre activité de jeu.",
+          "mediumRiskTitle": "Risque modéré",
+          "mediumRiskMessage": "Vos réponses indiquent un risque modéré de jeu compulsif. Nous vous recommandons d'utiliser nos outils de jeu responsable et d'envisager un soutien professionnel.",
+          "highRiskTitle": "Risque élevé",
+          "highRiskMessage": "Vos réponses suggèrent que vous pourriez rencontrer des problèmes de jeu. Nous vous encourageons vivement à demander l'aide d'un professionnel et à envisager d'utiliser nos outils d'auto-exclusion."
+        }
+      },
+      "questions": [
+        "Y a-t-il déjà eu des périodes de 2 semaines ou plus pendant lesquelles vous avez passé beaucoup de temps à réfléchir à vos expériences de jeu ou à planifier de futurs projets ou paris de jeu ?",
+        "Y a-t-it déjà eu des périodes de 2 semaines ou plus pendant lesquelles vous avez passé beaucoup de temps à réfléchir à des moyens d'obtenir de l'argent pour jouer ?",
+        "Y a-t-il déjà eu des périodes où vous avez eu besoin de jouer avec des sommes d'argent croissantes ou avec des paris plus importants qu'auparavant pour obtenir la même sensation d'excitation ?",
+        "Avez-vous déjà essayé d'arrêter, de réduire ou de contrôler votre jeu ?",
+        "Lors d'une ou plusieurs des fois où vous avez essayé d'arrêter, de réduire ou de contrôler votre jeu, étiez-vous agité ou irritable ?",
+        "Avez-vous déjà essayé mais sans succès d'arrêter, de réduire ou de contrôler votre jeu ?",
+        "Avez-vous déjà joué pour échapper à des problèmes personnels ?",
+        "Avez-vous déjà joué pour soulager des sentiments inconfortables tels que la culpabilité, l'anxiété, l'impuissance ou la dépression ?",
+        "Y a-t-il déjà eu une période où, si vous perdiez de l'argent au jeu un jour, vous reveniez souvent un autre jour pour essayer de regagner l'argent que vous aviez perdu ?",
+        "Avez-vous déjà menti à des membres de votre famille, à des amis ou à d'autres personnes sur la fréquence de vos jeux ou sur la somme d'argent que vous avez perdue au jeu ?"
+      ]
+    },
+    "depositLimits": {
+      "title": "Définissez vos limites de dépôt",
+      "description1": "Gardez le contrôle en définissant une limite de dépôt — le montant maximum que vous pouvez ajouter à votre compte dans une période de temps définie. Par exemple, si vous définissez une limite quotidienne et effectuez votre dépôt à 14h45, votre limite sera réinitialisée à 14h45 le lendemain.",
+      "description2": "Si vous déposez plus que votre limite, le montant supplémentaire sera retenu et ne sera libéré que lorsque votre limite sera réinitialisée.",
+      "description3": "Pour augmenter ou supprimer votre limite, une période d'attente de 24 heures s'applique avant que le changement ne prenne effet. En savoir plus dans",
+      "sectionTitle": "Vos limites de dépôt",
+      "addLimit": "Ajouter une limite",
+      "table": {
+        "amount": "Montant",
+        "progress": "Progression",
+        "period": "Période",
+        "resetsAt": "Réinitialisation à",
+        "withholding": "Retenue",
+        "withholdingTooltip": "Montant retenu lorsque la limite est dépassée",
+        "loading": "Chargement des limites...",
+        "empty": "Vous n'avez aucune limite définie",
+        "left": "restant"
+      },
+      "options": {
+        "daily": "Quotidien",
+        "weekly": "Hebdomadaire",
+        "monthly": "Mensuel"
+      },
+      "modal": {
+        "addTitle": "Ajouter une limite",
+        "editTitle": "Modifier la limite",
+        "limitPeriod": "Période de limite",
+        "limitAmount": "Montant de la limite",
+        "required": "*",
+        "placeholder": "0",
+        "note": "Veuillez prévoir jusqu'à 30 secondes pour que la mise à jour prenne effet.",
+        "processing": "Traitement...",
+        "update": "Mettre à jour",
+        "add": "Ajouter une limite",
+        "errorInvalidAmount": "Veuillez saisir un montant de limite valide supérieur à 0",
+        "errorSaveFailed": "Échec de l'enregistrement de la limite. Veuillez réessayer."
+      },
+      "actions": {
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      }
+    }
   },
   "home": {
     "liveWins": "Gains en direct",
@@ -208,5 +627,33 @@
       "friends": "Amis",
       "earnings": "Gains"
     }
+  },
+  "blog": {
+    "title": "Blogue",
+    "tabs": {
+      "all": "Tous les Blogs",
+      "crypto": "Crypto",
+      "howTo": "Guides Pratiques",
+      "casino": "Casino",
+      "news": "Actualités Raypto",
+      "poker": "Poker",
+      "other": "Autre"
+    },
+    "emptyMessage": "Aucun article de blog disponible dans cette catégorie.",
+    "backToBlog": "Retour au Blog",
+    "notFound": "Article de blog introuvable."
+  },
+  "promotions": {
+    "title": "Promotions",
+    "tabs": {
+      "all": "Toutes les Promotions",
+      "casino": "Casino",
+      "poker": "Poker",
+      "community": "Communauté"
+    },
+    "emptyMessage": "Aucune promotion disponible dans cette catégorie.",
+    "backToPromotions": "Retour aux Promotions",
+    "notFound": "Promotion introuvable.",
+    "otherPopularArticles": "Autres Articles Populaires"
   }
 }
