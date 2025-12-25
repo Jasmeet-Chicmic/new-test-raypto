@@ -221,7 +221,7 @@ const Settings = () => {
       </div>
 
       {/* VERIFY IDENTITY */}
-      <div className="section-container">
+      {/* <div className="section-container">
         <div className="title-status">
           <h3 className="section-title" style={{ margin: "0px auto 0px 0px" }}>
             {t("account.settings.kyc.title")}
@@ -246,7 +246,7 @@ const Settings = () => {
         >
           {t("account.settings.kyc.verify")}
         </button>
-      </div>
+      </div> */}
 
       {/* LOGIN HISTORY */}
       <div className="section-container">

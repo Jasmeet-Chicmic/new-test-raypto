@@ -6,8 +6,7 @@ import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
 
 const queryClient = new QueryClient();
 
-const projectId =
-  import.meta.env.VITE_REOWN_PROJECT_ID?.trim();
+const projectId = import.meta.env.VITE_REOWN_PROJECT_ID?.trim();
 
 const metadata = {
   name: "Casino Betting",
@@ -34,6 +33,8 @@ if (!runtimeScope.__APP_KIT__) {
     metadata,
     features: {
       analytics: true,
+      email: false,
+      socials: false,
     },
   });
 }
@@ -59,4 +60,3 @@ export function AppKitProvider({ children }) {
     </WagmiProvider>
   );
 }
-

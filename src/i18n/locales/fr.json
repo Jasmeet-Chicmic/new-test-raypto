@@ -2,8 +2,8 @@
   "sidebar": {
     "casino": "Casino",
     "sports": "Sports",
-    "promotions": "Promotions",
-    "blog": "Blog",
+    "promotions": "promos",
+    "blog": "Blogue",
     "responsibleGambling": "Jeu Responsable",
     "vipClub": "Club VIP",
     "language": "Langue",
@@ -22,7 +22,7 @@
     "crashInstantWin": "Crash & Gain Instantané",
     "predictiveMarkets": "Marchés Prédictifs",
     "sponsorships": "Parrainages",
-    "forum": "Forum",
+    "forum": "formulaire",
     "liveSupport": "Support en Direct"
   },
   "common": {

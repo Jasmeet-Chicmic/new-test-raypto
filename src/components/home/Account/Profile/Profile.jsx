@@ -22,6 +22,7 @@ import { setWalletProfile } from "../../../../store/slices/walletSlice";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { markWalletProfileAsSkipped } from "../../../../utils/walletProfileStorage";
 import { useGetProfileQuery } from "../../../../store/api/userApi";
+import { toast } from "react-toastify";
 
 const normalizeProfileDetails = (profile) => ({
   name: profile?.name ?? "",
@@ -42,16 +43,18 @@ const Profile = () => {
   const token = useAppSelector((state) => state.auth.token);
   const { data: profileResponse } = useGetProfileQuery(undefined, {
     skip: !token,
+    refetchOnMountOrArgChange: true,
   });
   const serverProfile = profileResponse?.data;
 
   const displayToast = (message) => {
-    setToastMessage(message);
+    // setToastMessage(message);
 
-    // Clear the toast after a delay (e.g., 3000ms or 3 seconds)
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
+    // // Clear the toast after a delay (e.g., 3000ms or 3 seconds)
+    // setTimeout(() => {
+    //   setToastMessage("");
+    // }, 3000);
+    toast.success(message);
   };
 
   const [useRollbotAsAvatar, setUseRollbotAsAvatar] = useState(false);
