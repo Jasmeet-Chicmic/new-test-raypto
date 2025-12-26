@@ -601,10 +601,10 @@ const CasinoSlider = () => {
         ref={swiperRef}
         className="slider-view-in"
         {...swiperProps}
-      // autoplay={{
-      //  delay: 2500,
-      //  disableOnInteraction: false,
-      // }}
+      autoplay={{
+       delay: 2500,
+       disableOnInteraction: false,
+      }}
       >
         {transformedSlides.map((slide) => (
           <SwiperSlide
