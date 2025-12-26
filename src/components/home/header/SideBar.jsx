@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from "react";
+import React, { Fragment, useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SECTIONS } from "../../../assets/MockData/mockData";
@@ -15,6 +15,7 @@ import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
 import { getTranslationKey } from "../../../i18n/sidebarTranslations";
 import { useCasinoSections } from "../../../hooks/useCasinoSections";
 import { ROUTE_CONSTANTS } from "../../../constants/routes.constants";
+import { useClickOutside } from "../../../hooks/useClickOutside";
 
 /**
  * Helper to update all options in a group to a given expanded state.
@@ -39,11 +40,30 @@ const SideBar = () => {
     (state) => state.ui
   );
 
+  // Ref for click outside detection
+  const sidebarRef = useRef(null);
+
   // Casino expansion state from hook
   const { isCasinoExpanded, isCasinoRoute, expandCasino } = useCasinoSections();
 
   // Local sections state
   const [sections, setSections] = useState(SECTIONS);
+
+  // Check if sidebar should close (mobile/tablet or overlay breakpoint)
+  const shouldCloseSidebarOnNavigate = useCallback(() => {
+    const width = window.innerWidth;
+    // Close on tablet/mobile OR on the 1025-1440px breakpoint where overlay is shown
+    return isTabletScreen || (width >= 1025 && width <= 1440);
+  }, [isTabletScreen]);
+
+  // Handle click outside sidebar - close on mobile/tablet or overlay breakpoint
+  const handleClickOutside = useCallback(() => {
+    if (isSidebarOpen && shouldCloseSidebarOnNavigate()) {
+      dispatch(setSidebarOpen(false));
+    }
+  }, [isSidebarOpen, shouldCloseSidebarOnNavigate, dispatch]);
+
+  useClickOutside(sidebarRef, handleClickOutside);
 
   // Sync all options in "casino" group with expansion state
   useEffect(() => {
@@ -62,6 +82,10 @@ const SideBar = () => {
   const handleOptionClick = (sidebarUrl) => {
     dispatch(setSelectedOption(sidebarUrl));
     navigate(sidebarUrl);
+    // Close sidebar on mobile/tablet or overlay breakpoint when option is clicked
+    if (shouldCloseSidebarOnNavigate()) {
+      dispatch(setSidebarOpen(false));
+    }
   };
 
   const handleCasinoClick = () => {
@@ -74,13 +98,17 @@ const SideBar = () => {
     if (casinoOption?.sidebarUrl) {
       dispatch(setSelectedOption(casinoOption.sidebarUrl));
       navigate(casinoOption.sidebarUrl);
+      // Close sidebar on mobile/tablet or overlay breakpoint when casino is clicked
+      if (shouldCloseSidebarOnNavigate()) {
+        dispatch(setSidebarOpen(false));
+      }
     }
   };
 
   if (isTabletScreen && !isSidebarOpen) return null;
 
   return isSidebarOpen ? (
-    <StyledOpenedSidebar className="sidebar-container">
+    <StyledOpenedSidebar ref={sidebarRef} className="sidebar-container">
       <div className="main-logo-container justify-between items-center flex">
         <button
           className="menu-btn mobile-menubtn"
