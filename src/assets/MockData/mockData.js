@@ -275,103 +275,18 @@ export const SECTIONS = [
   },
 ];
 
-const cardsArray = [
-  {
-    id: 1,
-    name: "Mines",
-    img: IMAGES_ALIAS.MinesCover,
-    subcategories: ["Evolution", "Original"],
-    path: ROUTES.MINES,
-    gameType: 1,
-    isDisabled: false,
-  },
-  {
-    id: 2,
-    name: "Dice",
-    img: IMAGES_ALIAS.DiceCover,
-    subcategories: ["Original"],
-    path: ROUTES.DICE,
-    gameType: 3,
-    isDisabled: false,
-  },
-  {
-    id: 3,
-    name: "Keno",
-    img: IMAGES_ALIAS.KenoCover,
-    subcategories: ["Original"],
-    path: ROUTES.KENO,
-    gameType: 2,
-    isDisabled: false,
-  },
+import { GAMES_CONFIG } from "../../constants/gamesConfig.js";
 
-  {
-    id: 4,
-    name: "Limbo",
-    img: IMAGES_ALIAS.LimboCover,
-    subcategories: ["Original"],
-    path: ROUTES.LIMBO,
-    gameType: 4,
-    isDisabled: false,
-  },
-  {
-    id: 5,
-    name: "Tower",
-    img: IMAGES_ALIAS.TowerCover,
-    subcategories: ["Original"],
-    path: ROUTES.TOWER,
-    gameType: 5,
-    isDisabled: false,
-  },
-  {
-    id: 6,
-    name: "Wheel",
-    img: IMAGES_ALIAS.WheelCover,
-    subcategories: ["Original"],
-    path: ROUTES.CRASH,
-    gameType: 7,
-    isDisabled: true,
-  },
-  {
-    id: 7,
-    name: "Coin Flip",
-    img: IMAGES_ALIAS.CoinFlipCover,
-    subcategories: ["Original"],
-    path: ROUTES.PLINKO,
-    gameType: 8,
-    isDisabled: true,
-  },
-
-  // {
-  //   id: 2,
-  //   name: "Wanted Dead or a Wild",
-  //   img: CASINO_IMG_2,
-  //   subcategories: ["Original"],
-  // },
-  // {
-  //   id: 3,
-  //   name: "Gates of Olympus",
-  //   img: CASINO_IMG_3,
-  //   subcategories: ["Evolution"],
-  // },
-  // {
-  //   id: 4,
-  //   name: "Fruit Party",
-  //   img: CASINO_IMG_4,
-  //   subcategories: ["Belatra", "Original"],
-  // },
-  // {
-  //   id: 5,
-  //   name: "Sugar Rush",
-  //   img: CASINO_IMG_5,
-  //   subcategories: ["Evolution", "Belatra"],
-  // },
-  // {
-  //   id: 6,
-  //   name: "Plinko",
-  //   img: CASINO_IMG_6,
-  //   subcategories: ["Original"],
-  // },
-];
+// Generate cardsArray from GAMES_CONFIG for backward compatibility
+const cardsArray = GAMES_CONFIG.map((game, index) => ({
+  id: index + 1,
+  name: game.name,
+  img: game.coverImage,
+  subcategories: ["Original"],
+  path: game.route,
+  gameType: game.gameType,
+  isDisabled: game.disabled,
+}));
 
 const cardsArray1 = [...cardsArray];
 for (let i = 0; i < 5; i++) {

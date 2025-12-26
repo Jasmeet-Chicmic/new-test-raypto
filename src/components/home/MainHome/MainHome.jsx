@@ -5,29 +5,21 @@ import { useTranslation } from "react-i18next";
 
 import CasinoSection from "../../Common/CasinoSection/CasinoSection";
 import LiveWinsSection from "../../Common/WinnerCard/LiveWinsSection";
-import { ROUTES } from "../../../constants/routes.constants";
-import IMAGES from "../../../assets/images";
 import PaymentMethodStrip from "../../Common/PaymentMethodStrip/PaymentMethodStrip";
-import CasinoPageLayout from "../../Pages/Casino/CasinoPageLayout";
 import LazyRender from "../../Common/LazyRender/LazyRender";
 import { GAME_TYPES } from "../../../constants/constants";
 
 const MainHome = ({ update }) => {
   const { t } = useTranslation();
 
-  const steps = [
-    {
-      number: "01",
-      text: t("home.registerAccount"),
-    },
-    {
-      number: "02",
-      text: t("home.makeDeposit"),
-    },
-    {
-      number: "03",
-      text: t("home.receiveRewards"),
-    },
+  // Define game types for "Recently Played" section
+  // This can be made dynamic based on user's actual recent games in the future
+  const recentlyPlayedGameTypes = [
+    GAME_TYPES.MINES,
+    GAME_TYPES.KENO,
+    GAME_TYPES.DICE,
+    GAME_TYPES.LIMBO,
+    GAME_TYPES.DRAGON_TOWER,
   ];
 
   return (
@@ -52,38 +44,7 @@ const MainHome = ({ update }) => {
             title={t("home.recentlyPlayed")}
             showRecommended={false}
             showArrows={false}
-            casinoGames={[
-              {
-                src: IMAGES.MinesCover,
-                route: ROUTES.MINES,
-                gameType: GAME_TYPES.MINES,
-                playingCount: 100,
-              },
-              {
-                src: IMAGES.KenoCover,
-                route: ROUTES.KENO,
-                gameType: GAME_TYPES.KENO,
-                playingCount: 10,
-              },
-              {
-                src: IMAGES.DiceCover,
-                route: ROUTES.DICE,
-                gameType: GAME_TYPES.DICE,
-                playingCount: 89,
-              },
-              {
-                src: IMAGES.LimboCover,
-                route: ROUTES.LIMBO,
-                gameType: GAME_TYPES.LIMBO,
-                playingCount: 15,
-              },
-              {
-                src: IMAGES.TowerCover,
-                route: ROUTES.TOWER,
-                gameType: GAME_TYPES.DRAGON_TOWER,
-                playingCount: 64,
-              },
-            ]}
+            gameTypes={recentlyPlayedGameTypes}
           />
 
           {/* Below-the-fold sections - lazy rendered for better FCP */}

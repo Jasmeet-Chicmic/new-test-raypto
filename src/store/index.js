@@ -8,7 +8,6 @@ import authReducer from "./slices/authSlice";
 import loaderReducer from "./slices/loaderSlice";
 import walletReducer from "./slices/walletSlice";
 import gameSettingsReducer from "./slices/gameSettingsSlice";
-import gameConfigsReducer from "./slices/gameConfigsSlice";
 import { baseApi } from "./api/baseApi";
 
 const rootReducer = combineReducers({
@@ -18,7 +17,6 @@ const rootReducer = combineReducers({
     loader: loaderReducer,
     wallet: walletReducer,
     gameSettings: gameSettingsReducer,
-    gameConfigs: gameConfigsReducer,
     [baseApi.reducerPath]: baseApi.reducer,
 });
 
