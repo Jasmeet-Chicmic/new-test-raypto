@@ -285,13 +285,6 @@ const cardsArray = [
     gameType: 1,
     isDisabled: false,
   },
-  // {
-  //   id: 2,
-  //   name: "Keno",
-  //   img: KENO_COVER_IMG,
-  //   subcategories: ["Original"],
-  //   path: ROUTES.KENO,
-  // },
   {
     id: 2,
     name: "Dice",
@@ -394,86 +387,86 @@ export const DATA_CONTENT = {
           name: "AK_ORIGINALS",
           cards: cardsArray1,
         },
-        {
-          name: "SLOTS",
-          cards: cardsArray1,
-        },
-        {
-          name: "GAME_SHOWS",
-          cards: cardsArray1,
-        },
-        {
-          name: "LIVE_CASINO",
-          cards: cardsArray1,
-        },
-        {
-          name: "ROULETTE",
-          cards: cardsArray1,
-        },
-        {
-          name: "BLACKJACK",
-          cards: cardsArray1,
-        },
-        {
-          name: "WITH_SIDEBETS",
-          cards: cardsArray1,
-        },
-        {
-          name: "WITH_CHALLENGES",
-          cards: cardsArray1,
-        },
-        {
-          name: "CHALLENGES",
-          cards: cardsArray1,
-        },
-        {
-          name: "ROLLERCOASTER",
-          cards: cardsArray1,
-        },
+        // {
+        //   name: "SLOTS",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "GAME_SHOWS",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "LIVE_CASINO",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "ROULETTE",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "BLACKJACK",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "WITH_SIDEBETS",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "WITH_CHALLENGES",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "CHALLENGES",
+        //   cards: cardsArray1,
+        // },
+        // {
+        //   name: "ROLLERCOASTER",
+        //   cards: cardsArray1,
+        // },
       ],
     },
-    {
-      name: "Sports",
-      subcategories: [
-        {
-          name: "SPORTS",
-          cards: cardsArray1,
-        },
-        {
-          name: "MY_BETS",
-          cards: cardsArray1,
-        },
-      ],
-    },
-    {
-      name: "Nft",
-      subcategories: [
-        {
-          name: "NFTS",
-          cards: cardsArray1,
-        },
-        {
-          name: "NFT_LOANS",
-          cards: cardsArray1,
-        },
-        {
-          name: "MARKETPLACE",
-          cards: cardsArray1,
-        },
-        {
-          name: "NFT_LOOTBOXES",
-          cards: cardsArray1,
-        },
-        {
-          name: "MANAGE_BOTS",
-          cards: cardsArray1,
-        },
-        {
-          name: "MANAGE_SPORSBOTS",
-          cards: cardsArray1,
-        },
-      ],
-    },
+    // {
+    //   name: "Sports",
+    //   subcategories: [
+    //     {
+    //       name: "SPORTS",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "MY_BETS",
+    //       cards: cardsArray1,
+    //     },
+    //   ],
+    // },
+    // {
+    //   name: "Nft",
+    //   subcategories: [
+    //     {
+    //       name: "NFTS",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "NFT_LOANS",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "MARKETPLACE",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "NFT_LOOTBOXES",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "MANAGE_BOTS",
+    //       cards: cardsArray1,
+    //     },
+    //     {
+    //       name: "MANAGE_SPORSBOTS",
+    //       cards: cardsArray1,
+    //     },
+    //   ],
+    // },
   ],
 };
 

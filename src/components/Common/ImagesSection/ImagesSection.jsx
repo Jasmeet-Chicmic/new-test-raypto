@@ -46,7 +46,7 @@ const ImagesSection = ({category, subcategory, images, onClick}) => {
    const passesSearchQuery = image.name
     ?.toLowerCase()
     ?.includes(searchState.searchQuery?.toLowerCase());
-   const passesProviderFilter =
+   const passesProviderFilter = 
     searchState.selectedProvider === "All" ||
     image.provider === searchState.selectedProvider;
    const passesSortFilter =
@@ -112,13 +112,13 @@ const ImagesSection = ({category, subcategory, images, onClick}) => {
        );
       })}
      </div>
-     {sortedImages?.length >= visibleCards && (
+     {/* {sortedImages?.length >= visibleCards && (
       <div className="btn-wrapper">
        <Button className="button-load-more" onClick={loadMoreImages}>
         Load More
        </Button>
       </div>
-     )}
+     )} */}
      {sortedImages?.length === 0 ? <NotFound text="NO GAMES FOUND" /> : null}
     </>
    )}
