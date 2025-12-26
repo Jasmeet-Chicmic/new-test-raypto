@@ -19,7 +19,6 @@ const LazyRender = ({
     className = "",
 }) => {
     const [ref, isVisible] = useLazyRender(rootMargin);
-    console.log(isVisible, "isvisible called");
     return (
         <div
             ref={ref}

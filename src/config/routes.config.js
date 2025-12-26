@@ -31,24 +31,24 @@ const CryptoPortfolio = lazy(() => import("../components/Pages/Casino/CryptoPort
 const Clans = lazy(() => import("../components/Pages/Casino/Clans"));
 
 // NFT Pages
-const NFTMainPage = lazy(() => import("../components/Pages/NFT/NFTMainPage"));
-const Marketplace = lazy(() => import("../components/Pages/NFT/Marketplace"));
-const MyNFTs = lazy(() => import("../components/Pages/NFT/MyNfts"));
-const NFTLoans = lazy(() => import("../components/Pages/NFT/NFTLoans"));
-const NFTLootboxes = lazy(() => import("../components/Pages/NFT/NFTLootboxes"));
-const NFTMyLootboxes = lazy(() => import("../components/Pages/NFT/NFTMyLootboxes"));
-const NFTMyLoans = lazy(() => import("../components/Pages/NFT/NFTMyLoans"));
-const NFTMyPurchases = lazy(() => import("../components/Pages/NFT/NFTMyPurchases"));
-const NFTMySales = lazy(() => import("../components/Pages/NFT/NFTMySales"));
-const NFTBox = lazy(() => import("../components/Pages/NFT/NFTBox"));
-const NFTExternal = lazy(() => import("../components/Pages/NFT/NFTExternal"));
-const NFTDetails = lazy(() => import("../components/Common/NFTDetails/NFTDetails"));
-const ManageRollbots = lazy(() => import("../components/Pages/NFT/ManageRollbots"));
-const ManageSportsbots = lazy(() => import("../components/Pages/NFT/ManageSportsbots"));
-const AKBots = lazy(() => import("../components/Pages/NFT/AkBots"));
+// const NFTMainPage = lazy(() => import("../components/Pages/NFT/NFTMainPage"));
+// const Marketplace = lazy(() => import("../components/Pages/NFT/Marketplace"));
+// const MyNFTs = lazy(() => import("../components/Pages/NFT/MyNfts"));
+// const NFTLoans = lazy(() => import("../components/Pages/NFT/NFTLoans"));
+// const NFTLootboxes = lazy(() => import("../components/Pages/NFT/NFTLootboxes"));
+// const NFTMyLootboxes = lazy(() => import("../components/Pages/NFT/NFTMyLootboxes"));
+// const NFTMyLoans = lazy(() => import("../components/Pages/NFT/NFTMyLoans"));
+// const NFTMyPurchases = lazy(() => import("../components/Pages/NFT/NFTMyPurchases"));
+// const NFTMySales = lazy(() => import("../components/Pages/NFT/NFTMySales"));
+// const NFTBox = lazy(() => import("../components/Pages/NFT/NFTBox"));
+// const NFTExternal = lazy(() => import("../components/Pages/NFT/NFTExternal"));
+// const NFTDetails = lazy(() => import("../components/Common/NFTDetails/NFTDetails"));
+// const ManageRollbots = lazy(() => import("../components/Pages/NFT/ManageRollbots"));
+// const ManageSportsbots = lazy(() => import("../components/Pages/NFT/ManageSportsbots"));
+// const AKBots = lazy(() => import("../components/Pages/NFT/AkBots"));
 
 // Sports Pages
-const Sports = lazy(() => import("../components/Pages/Sports/Sports"));
+// const Sports = lazy(() => import("../components/Pages/Sports/Sports"));
 
 // My Bets Page
 const MyBetsPage = lazy(() => import("../components/Pages/MyBets/MyBetsPage"));
@@ -62,10 +62,10 @@ const Referrals = lazy(() => import("../components/home/Account/Referrals/Referr
 const Settings = lazy(() => import("../components/home/Account/Settings/Settings"));
 
 // Other Pages
-const AKLottery = lazy(() => import("../components/Pages/Other/AKLottery"));
-const Jackpot = lazy(() => import("../components/Pages/Other/Jackpot"));
-const Race25K = lazy(() => import("../components/Pages/Other/Race25k"));
-const Streams = lazy(() => import("../components/Pages/Other/Streams"));
+// const AKLottery = lazy(() => import("../components/Pages/Other/AKLottery"));
+// const Jackpot = lazy(() => import("../components/Pages/Other/Jackpot"));
+// const Race25K = lazy(() => import("../components/Pages/Other/Race25k"));
+// const Streams = lazy(() => import("../components/Pages/Other/Streams"));
 
 // Promotion Pages
 const Promotions = lazy(() => import("../components/Pages/Promotions/Promotions"));
@@ -158,34 +158,34 @@ export const PUBLIC_ROUTES = [
     { path: ROUTE_CONSTANTS.CASINO18, component: Casino, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
 
     // NFT Routes
-    { path: ROUTE_CONSTANTS.NFT, component: NFTMainPage, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.NFT_LOBBY, component: AKBots, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.NFT_LOANS, component: NFTLoans, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.NFT_DETAILS_ID, component: NFTDetails, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.NFT, component: NFTMainPage, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.NFT_LOBBY, component: AKBots, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.NFT_LOANS, component: NFTLoans, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.NFT_DETAILS_ID, component: NFTDetails, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
 
     // Sports Layout NFT Routes
-    { path: ROUTE_CONSTANTS.SPORTS, component: Sports, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_MARKETPLACE, component: Marketplace, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_MY_SALES, component: NFTMySales, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_MY_PURCHASES, component: NFTMyPurchases, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_BOX, component: NFTBox, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_PORTFOLIO, component: MyNFTs, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_MY_LOANS, component: NFTMyLoans, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_EXTERNAL, component: NFTExternal, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_LOOTBOXES_PLAY, component: NFTLootboxes, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_LOOTBOXES_MANAGE, component: NFTMyLootboxes, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_DETAILS, component: NFTDetails, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_ROLLBOT, component: ManageRollbots, layout: LAYOUT_TYPES.SPORTS },
-    { path: ROUTE_CONSTANTS.NFT_SPORTSBOTS, component: ManageSportsbots, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.SPORTS, component: Sports, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_MARKETPLACE, component: Marketplace, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_MY_SALES, component: NFTMySales, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_MY_PURCHASES, component: NFTMyPurchases, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_MARKETPLACE_BOX, component: NFTBox, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_PORTFOLIO, component: MyNFTs, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_MY_LOANS, component: NFTMyLoans, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_EXTERNAL, component: NFTExternal, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_LOOTBOXES_PLAY, component: NFTLootboxes, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_LOOTBOXES_MANAGE, component: NFTMyLootboxes, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_DETAILS, component: NFTDetails, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_ROLLBOT, component: ManageRollbots, layout: LAYOUT_TYPES.SPORTS },
+    // { path: ROUTE_CONSTANTS.NFT_SPORTSBOTS, component: ManageSportsbots, layout: LAYOUT_TYPES.SPORTS },
 
     // My Bets
     { path: ROUTE_CONSTANTS.MY_BETS, component: MyBetsPage, layout: LAYOUT_TYPES.BETS },
 
     // Other Routes
-    { path: ROUTE_CONSTANTS.LOTTERY, component: AKLottery, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.JACKPOT, component: Jackpot, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.STREAMS, component: Streams, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
-    { path: ROUTE_CONSTANTS.RACE_25K, component: Race25K, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.LOTTERY, component: AKLottery, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.JACKPOT, component: Jackpot, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.STREAMS, component: Streams, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
+    // { path: ROUTE_CONSTANTS.RACE_25K, component: Race25K, layout: LAYOUT_TYPES.CONTENT, showCasinoNav: true },
 
     // Promotions Routes
     { path: ROUTE_CONSTANTS.PROMOTIONS, component: Promotions, layout: LAYOUT_TYPES.SIMPLE },
