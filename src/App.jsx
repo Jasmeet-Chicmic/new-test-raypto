@@ -14,6 +14,7 @@ import NavBar from "./components/home/header/NavBar/NavBar";
 import SideBar from "./components/home/header/SideBar";
 import CasinoNavigationLayout from "./components/Pages/Casino/CasinoNavigationLayout";
 import PageLoader from "./components/Common/PageLoader/PageLoader";
+import Loader from "./components/common/Loader/Loader";
 import NetworkStatusModal from "./components/Common/NetworkStatusModal/NetworkStatusModal";
 
 // Providers and utilities
@@ -102,6 +103,7 @@ function App() {
       <AppKitProvider>
         <NetworkStatusModal />
         <SocketProvider>
+          <Loader />
           <ScrollToTop />
           <SideBar className="main-sidebar" />
           <PageLayout className="main-page-layout">
