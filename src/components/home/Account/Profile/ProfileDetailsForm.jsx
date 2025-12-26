@@ -32,10 +32,10 @@ const ProfileDetailsForm = ({
 
   // Fetch profile data
   const token = useAppSelector((state) => state.auth.token);
-  const { data: profileResponse, isLoading: isProfileLoading } =
+  const { data: profileResponse, isLoading: isProfileLoading ,refetch} =
     useGetProfileQuery(undefined, {
       skip: !token,
-      refetchOnMountOrArgChange: true,
+      
     });
   const profileData = profileResponse?.data;
 
@@ -65,6 +65,7 @@ const ProfileDetailsForm = ({
       setSubmissionError("");
       try {
         const response = await updateProfile(values).unwrap();
+        refetch();
         await onSubmit?.(values, response, formikHelpers);
       } catch (error) {
         const message =
@@ -194,7 +195,7 @@ const ProfileDetailsForm = ({
               )}
               <button
                 type="submit"
-                disabled={isSubmitting || isUpdating || formik.isSubmitting}
+                disabled={isSubmitting || isUpdating || formik.isSubmitting || !formik.dirty}
                 className="text-[1rem] register-button disabled:opacity-60 disabled:cursor-not-allowed !px-6 !py-2 whitespace-nowrap"
               >
                 {isSubmitting || isUpdating || formik.isSubmitting
