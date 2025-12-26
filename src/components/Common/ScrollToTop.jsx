@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { CASINO_NAVIGATION_ROUTES, GAME_ROUTES, ROUTES } from "../../constants/routes";
+import { CASINO_NAVIGATION_ROUTES, GAME_ROUTES, ROUTES } from "../../constants/routes.constants";
 
 const ScrollToTop = () => {
   const location = useLocation();

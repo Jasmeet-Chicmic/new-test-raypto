@@ -1,12 +1,12 @@
 import React from "react";
-import {useParams, Link} from "react-router-dom";
-import {useTranslation} from "react-i18next";
+import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import DOMPurify from "dompurify";
-import {Facebook, Twitter} from "lucide-react";
-import {BLOG_POSTS} from "../../../assets/MockData/blogPosts";
+import { Facebook, Twitter } from "lucide-react";
+import { BLOG_POSTS } from "../../../assets/MockData/blogPosts";
 import BackButton from "../../Common/BackButton/BackButton";
-import {ROUTES} from "../../../constants/routes";
+import { ROUTES } from "../../../constants/routes.constants";
 
 const PageContainer = styled.div``;
 
@@ -201,49 +201,49 @@ const NotFound = styled.div`
 `;
 
 const BlogDetail = () => {
- const {slug} = useParams();
- const {t} = useTranslation();
+    const { slug } = useParams();
+    const { t } = useTranslation();
 
- // Find the blog post by slug
- const blog = BLOG_POSTS.find((post) => post.slug === slug);
+    // Find the blog post by slug
+    const blog = BLOG_POSTS.find((post) => post.slug === slug);
 
- if (!blog) {
-  return (
-   <PageContainer className="custom-container">
-    <BackLink to="/blog">
-     <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
-     </svg>
-     {t("blog.backToBlog")}
-    </BackLink>
-    <NotFound>{t("blog.notFound")}</NotFound>
-   </PageContainer>
-  );
- }
+    if (!blog) {
+        return (
+            <PageContainer className="custom-container">
+                <BackLink to="/blog">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                    </svg>
+                    {t("blog.backToBlog")}
+                </BackLink>
+                <NotFound>{t("blog.notFound")}</NotFound>
+            </PageContainer>
+        );
+    }
 
- // Sanitize HTML content
- const sanitizedContent = DOMPurify.sanitize(blog.content);
+    // Sanitize HTML content
+    const sanitizedContent = DOMPurify.sanitize(blog.content);
 
- return (
-  <PageContainer className="custom-container blog-description">
-   <BackButton to={ROUTES.BLOG} title={blog.title} />
+    return (
+        <PageContainer className="custom-container blog-description">
+            <BackButton to={ROUTES.BLOG} title={blog.title} />
 
-   <Content className="stake-card">
-    <Header>
-     <Title>{blog.title}</Title>
-     <MetaRow>
-      <DateText>Raypto - {blog.date}</DateText>
-     </MetaRow>
-    </Header>
+            <Content className="stake-card">
+                <Header>
+                    <Title>{blog.title}</Title>
+                    <MetaRow>
+                        <DateText>Raypto - {blog.date}</DateText>
+                    </MetaRow>
+                </Header>
 
-    <FeaturedImage>
-     <img src={blog.image} alt={blog.title} />
-    </FeaturedImage>
+                <FeaturedImage>
+                    <img src={blog.image} alt={blog.title} />
+                </FeaturedImage>
 
-    <div dangerouslySetInnerHTML={{__html: sanitizedContent}} />
-   </Content>
-  </PageContainer>
- );
+                <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
+            </Content>
+        </PageContainer>
+    );
 };
 
 export default BlogDetail;

@@ -9,7 +9,7 @@ import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
 import { setChatBoxOpen, setSidebarOpen, openModalExclusively } from "../../../../store/slices/uiSlice";
 import IMAGES from "../../../../assets/images";
 import NotificationButton from "../NotificationButton/NotificationButton";
-import { ROUTES } from "../../../../constants/routes";
+import { ROUTES } from "../../../../constants/routes.constants";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const MobileNavBar = () => {

@@ -2,7 +2,7 @@ import React from "react";
 import KenoDescription from "../Casino/Keno/components/KenoDescription";
 import BackButton from "../../Common/BackButton/BackButton";
 import OtherPopularArticles from "../../Common/OtherPopularArticles/OtherPopularArticles";
-import { ROUTES } from "../../../constants/routes";
+import { ROUTES } from "../../../constants/routes.constants";
 import { GAMES_NAMES } from "../../../constants/constants";
 
 const KenoPromotion = () => {

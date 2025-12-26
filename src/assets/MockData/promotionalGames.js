@@ -1,4 +1,4 @@
-import { ROUTES } from "../../constants/routes";
+import { ROUTES } from "../../constants/routes.constants";
 import IMAGES from "../images";
 
 // Promotional Games Data

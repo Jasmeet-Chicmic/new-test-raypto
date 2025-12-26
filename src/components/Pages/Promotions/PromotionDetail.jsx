@@ -1,11 +1,11 @@
 import React from "react";
-import {useParams, Link} from "react-router-dom";
-import {useTranslation} from "react-i18next";
+import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import DOMPurify from "dompurify";
-import {PROMOTIONAL_GAMES} from "../../../assets/MockData/promotionalGames";
+import { PROMOTIONAL_GAMES } from "../../../assets/MockData/promotionalGames";
 import BackButton from "../../Common/BackButton/BackButton";
-import {ROUTES} from "../../../constants/routes";
+import { ROUTES } from "../../../constants/routes.constants";
 
 const PageContainer = styled.div`
  table thead tr th {
@@ -191,49 +191,49 @@ const NotFound = styled.div`
 `;
 
 const PromotionDetail = () => {
- const {slug} = useParams();
- const {t} = useTranslation();
+    const { slug } = useParams();
+    const { t } = useTranslation();
 
- // Find the promotion by slug
- const promotion = PROMOTIONAL_GAMES.find((promo) => promo.slug === slug);
+    // Find the promotion by slug
+    const promotion = PROMOTIONAL_GAMES.find((promo) => promo.slug === slug);
 
- if (!promotion) {
-  return (
-   <PageContainer className="custom-container">
-    <BackLink to={ROUTES.PROMOTIONS}>
-     <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
-     </svg>
-     {t("promotions.backToPromotions")}
-    </BackLink>
-    <NotFound>{t("promotions.notFound")}</NotFound>
-   </PageContainer>
-  );
- }
+    if (!promotion) {
+        return (
+            <PageContainer className="custom-container">
+                <BackLink to={ROUTES.PROMOTIONS}>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                    </svg>
+                    {t("promotions.backToPromotions")}
+                </BackLink>
+                <NotFound>{t("promotions.notFound")}</NotFound>
+            </PageContainer>
+        );
+    }
 
- // Sanitize HTML content
- const sanitizedContent = DOMPurify.sanitize(promotion.content);
+    // Sanitize HTML content
+    const sanitizedContent = DOMPurify.sanitize(promotion.content);
 
- return (
-  <PageContainer className="custom-container blog-description">
-   <BackButton to={ROUTES.PROMOTIONS} title={promotion.title} />
+    return (
+        <PageContainer className="custom-container blog-description">
+            <BackButton to={ROUTES.PROMOTIONS} title={promotion.title} />
 
-   <Content className="stake-card">
-    <Header>
-     <Title>{promotion.title}</Title>
-     <MetaRow>
-      <DateText>Raypto - {promotion.date}</DateText>
-     </MetaRow>
-    </Header>
+            <Content className="stake-card">
+                <Header>
+                    <Title>{promotion.title}</Title>
+                    <MetaRow>
+                        <DateText>Raypto - {promotion.date}</DateText>
+                    </MetaRow>
+                </Header>
 
-    <FeaturedImage>
-     <img src={promotion.image} alt={promotion.title} />
-    </FeaturedImage>
+                <FeaturedImage>
+                    <img src={promotion.image} alt={promotion.title} />
+                </FeaturedImage>
 
-    <div dangerouslySetInnerHTML={{__html: sanitizedContent}} />
-   </Content>
-  </PageContainer>
- );
+                <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
+            </Content>
+        </PageContainer>
+    );
 };
 
 export default PromotionDetail;

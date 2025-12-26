@@ -6,6 +6,7 @@ import SideBarClosedExpanded from "./SideBarClosedExpanded";
 import IMAGES from "../../../assets/images";
 import { useNavigate } from "react-router-dom";
 import LanguageSwitcher from "../../Common/LanguageSwitcher/LanguageSwitcher";
+import { ROUTE_CONSTANTS } from "../../../constants/routes.constants";
 
 const SideBarClosed = ({ toggleSideBar }) => {
   const dispatch = useAppDispatch();
@@ -21,7 +22,7 @@ const SideBarClosed = ({ toggleSideBar }) => {
         <img loading="lazy" src={IMAGES.hamburgerIcon} width={18} height={24} alt="open menu" />
       </button>
       <div className="site-logo w-full flex justify-center items-center p-4">
-        <button className="logo" onClick={() => navigate("/")}>
+        <button className="logo" onClick={() => navigate(ROUTE_CONSTANTS.HOME)}>
           <img loading="lazy" src={IMAGES.smallLogo} width={40} height={30} alt="treasure" />
         </button>
       </div>

@@ -2,7 +2,7 @@ import React from "react";
 import { MinesDescription } from "../Casino/Mines/components";
 import BackButton from "../../Common/BackButton/BackButton";
 import OtherPopularArticles from "../../Common/OtherPopularArticles/OtherPopularArticles";
-import { ROUTES } from "../../../constants/routes";
+import { ROUTES } from "../../../constants/routes.constants";
 import { GAMES_NAMES } from "../../../constants/constants";
 
 const MinesPromotion = () => {
