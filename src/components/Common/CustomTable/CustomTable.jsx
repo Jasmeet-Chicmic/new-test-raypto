@@ -25,6 +25,7 @@ export const SortDirections = {
  * @param {boolean} [props.enableScrollAnimation=false] - Enable automatic row scrolling animation
  * @param {number} [props.animationInterval=1000] - Interval in ms for scroll animation
  * @param {(data: T[]) => void} [props.onDataChange] - Callback when data changes due to animation
+ * @param {boolean} [props.hideOverlay=false] - Hide the bottom gradient overlay
  */
 export default function CustomTable({
     columns,
@@ -38,6 +39,7 @@ export default function CustomTable({
     enableScrollAnimation = false,
     animationInterval = 1000,
     onDataChange,
+    hideOverlay = false,
 }) {
     const [sortDirection, setSortDirection] = useState(SortDirections.ASC);
     const [data, setData] = useState(initialData);
@@ -115,7 +117,7 @@ export default function CustomTable({
 
     return (
         <div className="leaderboard-lists">
-            <div className="leaderboard-in">
+            <div className={`leaderboard-in ${hideOverlay ? 'no-overlay' : ''}`}>
                 <StyleTableView className={`table-leader ${className}`} enableAnimation={enableScrollAnimation}>
                     <table>
                         <thead>

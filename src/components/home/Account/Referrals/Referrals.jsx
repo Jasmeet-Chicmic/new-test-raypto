@@ -1,40 +1,94 @@
-import React, { useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Copy, Check, User } from "lucide-react";
 
-// assest
-
-import { useParams } from "react-router-dom";
+// assets
 import { ReactComponent as FLOW } from "../../../../assets/images/Frame (49).svg?react";
 import AccountPageTitle from "../Common/AccountPageTitle";
-import AccountTabs from "../Common/AccountTabs/AccountTabs";
 import { StyleProfile } from "../Profile/styles";
 import ReferralBanner from "./ReferralBanner";
+import CustomTable from "../../../Common/CustomTable/CustomTable";
+import "./Referrals.css";
+
+// Dummy referral code
+const DUMMY_REFERRAL_CODE = "RAYPTO-REF-2024XYZ";
+
+// Dummy referred users data
+const DUMMY_REFERRED_USERS = [
+  {
+    id: 1,
+    username: "CryptoKing123",
+    joinedDate: "2024-12-15",
+    totalWagered: "$1,250.00",
+    commission: "$12.50",
+  },
+  {
+    id: 2,
+    username: "LuckyPlayer99",
+    joinedDate: "2024-12-18",
+    totalWagered: "$850.00",
+    commission: "$8.50",
+  },
+  {
+    id: 3,
+    username: "GamerPro2024",
+    joinedDate: "2024-12-20",
+    totalWagered: "$2,100.00",
+    commission: "$21.00",
+  },
+  {
+    id: 4,
+    username: "BlockchainBet",
+    joinedDate: "2024-12-22",
+    totalWagered: "$450.00",
+    commission: "$4.50",
+  },
+];
 
 const Referrals = () => {
   const { t } = useTranslation();
-  const { tab } = useParams();
+  const [copied, setCopied] = useState(false);
 
-  const tabs = useMemo(() => [
-    {
-      url: "/account/referrals/codes",
-      label: t("account.tabs.referralCodes"),
-    },
-    {
-      url: "/account/referrals/users",
-      label: t("account.tabs.referredUsers"),
-    },
-  ], [t]);
-
-  // Depending on the selected tab, render the appropriate content
-  const renderTabContent = () => {
-    if (tab === "codes") {
-      // console.log("Content for Referral Codes tab");
-    } else if (tab === "users") {
-      // console.log("Content for Referred Users tab");
-    } else {
-      // console.log("Invalid tab selected");
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(DUMMY_REFERRAL_CODE);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
     }
   };
+
+  // Column configuration for CustomTable
+  const columns = useMemo(() => [
+    {
+      header: "User",
+      accessor: "username",
+      render: (row) => (
+        <div className="referral-user-cell">
+          <div className="referral-user-avatar">
+            <User size={16} />
+          </div>
+          <span>{row.username}</span>
+        </div>
+      ),
+    },
+    {
+      header: "Joined Date",
+      accessor: "joinedDate",
+    },
+    {
+      header: "Total Wagered",
+      accessor: "totalWagered",
+    },
+    {
+      header: "Your Commission",
+      accessor: "commission",
+      render: (row) => (
+        <span className="referral-commission">{row.commission}</span>
+      ),
+    },
+  ], []);
 
   return (
     <StyleProfile>
@@ -42,62 +96,53 @@ const Referrals = () => {
 
       <ReferralBanner />
 
-      <AccountTabs tabs={tabs} />
-
-      {renderTabContent()}
-
-      <div className="section-container">
-        <form>
-          <div>
-            <div>
-              <div className="input-container">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder={t("account.referrals.createPlaceholder")}
-                  id="rollbit-field-62399"
-                  value=""
-                />
-                <button
-                  className="change-button"
-                  disabled="true"
-                  type="submit"
-                  style={{ marginRight: "4px" }}
-                >
-                  {t("account.referrals.create")}
-                </button>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <div style={{ margin: "0 auto", padding: "24px 0px" }}>
-        <div
-          style={{
-            display: "inline-flex",
-            padding: "23px 32px",
-            alignItems: "flex-start",
-            gap: "10px",
-            borderRadius: "6px",
-            background: "rgba(22, 21, 23, 0.5)",
-          }}
-        >
-          <p
-            style={{
-              color: "#97B588",
-              fontSize: "18px",
-              fontStyle: "normal",
-              fontWeight: "400",
-              lineHeight: "21.6px",
-            }}
+      {/* Referral Code Section */}
+      <div className="referral-code-section">
+        <h3 className="referral-section-title">Your Referral Code</h3>
+        <div className="referral-code-container">
+          <input
+            type="text"
+            className="referral-code-input"
+            value={DUMMY_REFERRAL_CODE}
+            readOnly
+          />
+          <button
+            type="button"
+            className="referral-copy-button"
+            onClick={handleCopyCode}
           >
-            {t("account.referrals.noReferrals")}
-          </p>
+            {copied ? (
+              <>
+                <Check size={18} />
+                <span>Copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy size={18} />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* DIVIDER */}
+      {/* Referred Users Section */}
+      <div className="referral-users-section">
+        <h3 className="referral-section-title">
+          Referred Users ({DUMMY_REFERRED_USERS.length})
+        </h3>
+
+        <CustomTable
+          columns={columns}
+          data={DUMMY_REFERRED_USERS}
+          rowKey={(row) => row.id}
+          noDataText="No referred users yet. Share your referral code to earn commissions!"
+          isLoading={false}
+          hideOverlay={true}
+        />
+      </div>
+
+      {/* Partnership Info */}
       <div className="section-divider">
         <div
           style={{
