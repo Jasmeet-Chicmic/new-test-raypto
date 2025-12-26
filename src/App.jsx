@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 
 // Layout components 
@@ -26,6 +26,7 @@ import { TOAST_CONFIG } from "./constants/constants";
 
 // Route configuration
 import { PUBLIC_ROUTES, PRIVATE_ROUTES, LAYOUT_TYPES } from "./config/routes.config";
+import { ROUTE_CONSTANTS } from "./constants/routes.constants";
 
 // Background Animation (lazy loaded)
 const BackgroundAnimation = lazy(() =>
@@ -119,6 +120,8 @@ function App() {
                   element={<LayoutWrapper route={route} isTabletScreen={isTabletScreen} />}
                 />
               ))}
+              {/* Fallback route for unknown paths - redirect to home */}
+              <Route path="*" element={<Navigate to={ROUTE_CONSTANTS.HOME} replace />} />
             </Routes>
 
             <ToastContainer

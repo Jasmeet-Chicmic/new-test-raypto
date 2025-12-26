@@ -4,9 +4,9 @@ import { useAppSelector } from "../../store/hooks";
 import { ROUTE_CONSTANTS } from "../../constants/routes.constants";
 
 const ProtectedRoute = ({ children }) => {
-  const isLoggedIn = useAppSelector((state) => state.ui.isLoggedIn);
+  const token = useAppSelector((state) => state.auth.token);
 
-  if (!isLoggedIn) {
+  if (!token) {
     return <Navigate to={ROUTE_CONSTANTS.HOME} replace />;
   }
 

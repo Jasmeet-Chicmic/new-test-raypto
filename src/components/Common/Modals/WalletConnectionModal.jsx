@@ -36,7 +36,7 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (!address) return null;
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+
   const [profileSkipped, setProfileSkipped] = useState(false);
 
   // Check if profile was skipped for current wallet address
@@ -210,7 +210,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   return (
     <>
-      {!isLoggedIn && (
+      {!token && (
         <StyledRegisterModal className="register-modal">
           {!isConnected && (
             <button
