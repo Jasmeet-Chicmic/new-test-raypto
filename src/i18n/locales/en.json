@@ -108,6 +108,12 @@
   "games": {
     "mines": {
       "title": "Mines",
+      "rules": [
+        "Reveal mines to increase payout multiplier.",
+        "Cash out at any point to win at the last recorded multiplier.",
+        "Once a bomb is revealed the game is ended and wager is lost.",
+        "Increase of configured bombs will increase multipliers on reveal."
+      ],
       "bombCount": "Bomb Count",
       "mines": "Mines",
       "safeTiles": "Safe tiles",
@@ -122,6 +128,87 @@
       "failedToCashout": "Failed to cash out",
       "invalidResponse": "Invalid response from server",
       "gameNotStarted": "Game not started. Please start a new game."
+    },
+    "dice": {
+      "title": "Dice",
+      "rules": [
+        "Set your target multiplier and predict if the roll will be higher or lower.",
+        "The higher your target multiplier, the lower your win chance.",
+        "Win amount equals bet amount multiplied by the payout multiplier.",
+        "Results are provably fair and can be verified."
+      ],
+      "multiplier": "Multiplier",
+      "roll": "Roll",
+      "winChance": "Win Chance",
+      "youRolled": "You Rolled",
+      "profitOnWin": "Profit on Win"
+    },
+    "keno": {
+      "title": "Keno",
+      "rules": [
+        "Select up to 10 numbers from the 40 available tiles.",
+        "Choose your difficulty level to adjust potential payouts.",
+        "10 numbers will be drawn randomly each game.",
+        "Payouts increase based on how many of your picks are hit."
+      ],
+      "difficulty": "Difficulty",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "randomPick": "Random Pick",
+      "clearTable": "Clear Table",
+      "selectAtLeastOne": "Please select at least one number.",
+      "payouts": "Keno Payouts",
+      "spotsHit": "# Spots Hit",
+      "spotsSelected": "# Spots Selected"
+    },
+    "limbo": {
+      "title": "Limbo",
+      "rules": [
+        "Set your target multiplier before each round.",
+        "If the result is equal to or higher than your target, you win.",
+        "Higher target multipliers have lower win chances but bigger payouts.",
+        "Maximum potential win is 1,000,000x your Raypto."
+      ],
+      "profitOnWin": "Profit on Win",
+      "targetMultiplier": "Target Multiplier",
+      "targetCashout": "Target cashout",
+      "awaitingBet": "Awaiting Bet",
+      "roundInProgress": "Round in Progress",
+      "roundComplete": "Round Complete"
+    },
+    "tower": {
+      "title": "Dragon Tower",
+      "rules": [
+        "Work your way up the tower by selecting tiles with dragon eggs.",
+        "Each correct selection increases your multiplier.",
+        "Cash out anytime to secure your winnings.",
+        "Selecting a tile without an egg ends the game and you lose your wager."
+      ],
+      "difficulty": "Difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "selectTileForPath": "Please select at least one tile for auto betting path"
+    },
+    "coinflip": {
+      "title": "Coin Flip",
+      "rules": [
+        "Select Heads or Tails and place your bet.",
+        "If your prediction matches the flip result, you win 1.98x.",
+        "In Auto mode, select multiple coins and predict each outcome.",
+        "All results are provably fair and can be verified."
+      ]
+    },
+    "info": {
+      "title": "Game Info",
+      "tabs": {
+        "rules": "Rules",
+        "limits": "Max Betting Limits"
+      },
+      "maxBet": "Max Bet",
+      "maxProfit": "Max Profit",
+      "failedToLoad": "Failed to load betting limits. Please try again later."
     },
     "header": {
       "fairness": "Fairness",
@@ -245,44 +332,6 @@
       "numberOfBets": "Number of Bets",
       "close": "Close",
       "reset": "Reset"
-    },
-    "dice": {
-      "title": "Dice",
-      "multiplier": "Multiplier",
-      "roll": "Roll",
-      "winChance": "Win Chance",
-      "youRolled": "You Rolled",
-      "profitOnWin": "Profit on Win"
-    },
-    "keno": {
-      "title": "Keno",
-      "difficulty": "Difficulty",
-      "easy": "Easy",
-      "medium": "Medium",
-      "hard": "Hard",
-      "randomPick": "Random Pick",
-      "clearTable": "Clear Table",
-      "selectAtLeastOne": "Please select at least one number.",
-      "payouts": "Keno Payouts",
-      "spotsHit": "# Spots Hit",
-      "spotsSelected": "# Spots Selected"
-    },
-    "limbo": {
-      "title": "Limbo",
-      "profitOnWin": "Profit on Win",
-      "targetMultiplier": "Target Multiplier",
-      "targetCashout": "Target cashout",
-      "awaitingBet": "Awaiting bet",
-      "roundInProgress": "Round in progress",
-      "roundComplete": "Round complete"
-    },
-    "tower": {
-      "title": "Tower",
-      "difficulty": "Difficulty",
-      "easy": "Easy",
-      "normal": "Normal",
-      "hard": "Hard",
-      "selectTileForPath": "Please select at least one tile for auto betting path"
     },
     "slots": "Slots",
     "liveCasino": "Live Casino",

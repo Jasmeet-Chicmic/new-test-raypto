@@ -108,6 +108,12 @@
   "games": {
     "mines": {
       "title": "Ranjau",
+      "rules": [
+        "Ungkap permata untuk meningkatkan pengganda pembayaran.",
+        "Cairkan kapan saja untuk menang pada pengganda terakhir yang tercatat.",
+        "Setelah bom terungkap, permainan berakhir dan taruhan hilang.",
+        "Peningkatan jumlah bom yang dikonfigurasi akan meningkatkan pengganda saat terungkap."
+      ],
       "bombCount": "Jumlah Bom",
       "mines": "Ranjau",
       "safeTiles": "Ubin aman",
@@ -122,6 +128,87 @@
       "failedToCashout": "Gagal mencairkan",
       "invalidResponse": "Respons tidak valid dari server",
       "gameNotStarted": "Permainan belum dimulai. Silakan mulai permainan baru."
+    },
+    "dice": {
+      "title": "Dadu",
+      "rules": [
+        "Tetapkan pengganda target Anda dan prediksi apakah lemparan akan lebih tinggi atau lebih rendah.",
+        "Semakin tinggi pengganda target Anda, semakin rendah peluang menang Anda.",
+        "Jumlah kemenangan sama dengan jumlah taruhan dikalikan dengan pengganda pembayaran.",
+        "Hasil terbukti adil dan dapat diverifikasi."
+      ],
+      "multiplier": "Pengali",
+      "roll": "Lemparan",
+      "winChance": "Peluang Menang",
+      "youRolled": "Anda Melempar",
+      "profitOnWin": "Keuntungan saat Menang"
+    },
+    "keno": {
+      "title": "Keno",
+      "rules": [
+        "Pilih hingga 10 angka dari 40 ubin yang tersedia.",
+        "Pilih tingkat kesulitan Anda untuk menyesuaikan potensi pembayaran.",
+        "10 angka akan diundi secara acak setiap permainan.",
+        "Pembayaran meningkat berdasarkan berapa banyak pilihan Anda yang kena."
+      ],
+      "difficulty": "Tingkat Kesulitan",
+      "easy": "Mudah",
+      "medium": "Sedang",
+      "hard": "Sulit",
+      "randomPick": "Pilihan Acak",
+      "clearTable": "Hapus Tabel",
+      "selectAtLeastOne": "Silakan pilih setidaknya satu angka.",
+      "payouts": "Pembayaran Keno",
+      "spotsHit": "# Spot Terkena",
+      "spotsSelected": "# Spot Dipilih"
+    },
+    "limbo": {
+      "title": "Limbo",
+      "rules": [
+        "Tetapkan pengganda target Anda sebelum setiap putaran.",
+        "Jika hasilnya sama dengan atau lebih tinggi dari target Anda, Anda menang.",
+        "Pengganda target yang lebih tinggi memiliki peluang menang yang lebih rendah tetapi pembayaran lebih besar.",
+        "Kemenangan potensial maksimum adalah 1.000.000x Raypto Anda."
+      ],
+      "profitOnWin": "Keuntungan saat Menang",
+      "targetMultiplier": "Pengali Target",
+      "targetCashout": "Target penarikan",
+      "awaitingBet": "Menunggu taruhan",
+      "roundInProgress": "Ronde sedang berlangsung",
+      "roundComplete": "Ronde selesai"
+    },
+    "tower": {
+      "title": "Menara Naga",
+      "rules": [
+        "Naiki menara dengan memilih ubin dengan telur naga.",
+        "Setiap pilihan yang benar meningkatkan pengganda Anda.",
+        "Cairkan kapan saja untuk mengamankan kemenangan Anda.",
+        "Memilih ubin tanpa telur mengakhiri permainan dan Anda kehilangan taruhan."
+      ],
+      "difficulty": "Tingkat Kesulitan",
+      "easy": "Mudah",
+      "normal": "Normal",
+      "hard": "Sulit",
+      "selectTileForPath": "Silakan pilih setidaknya satu ubin untuk jalur taruhan otomatis"
+    },
+    "coinflip": {
+      "title": "Lempar Koin",
+      "rules": [
+        "Pilih Kepala atau Ekor dan pasang taruhan Anda.",
+        "If your prediction matches the flip result, you win 1.98x.",
+        "In Auto mode, select multiple coins and predict each outcome.",
+        "Semua hasil terbukti adil dan dapat diverifikasi."
+      ]
+    },
+    "info": {
+      "title": "Info Permainan",
+      "tabs": {
+        "rules": "Aturan",
+        "limits": "Batas Taruhan"
+      },
+      "maxBet": "Taruhan Maks",
+      "maxProfit": "Keuntungan Maks",
+      "failedToLoad": "Gagal memuat batas taruhan. Silakan coba lagi nanti."
     },
     "header": {
       "fairness": "Keadilan",
@@ -245,44 +332,6 @@
       "numberOfBets": "Jumlah Taruhan",
       "close": "Tutup",
       "reset": "Atur Ulang"
-    },
-    "dice": {
-      "title": "Dadu",
-      "multiplier": "Pengali",
-      "roll": "Lemparan",
-      "winChance": "Peluang Menang",
-      "youRolled": "Anda Melempar",
-      "profitOnWin": "Keuntungan saat Menang"
-    },
-    "keno": {
-      "title": "Keno",
-      "difficulty": "Tingkat Kesulitan",
-      "easy": "Mudah",
-      "medium": "Sedang",
-      "hard": "Sulit",
-      "randomPick": "Pilihan Acak",
-      "clearTable": "Hapus Tabel",
-      "selectAtLeastOne": "Silakan pilih setidaknya satu angka.",
-      "payouts": "Pembayaran Keno",
-      "spotsHit": "# Spot Terkena",
-      "spotsSelected": "# Spot Dipilih"
-    },
-    "limbo": {
-      "title": "Limbo",
-      "profitOnWin": "Keuntungan saat Menang",
-      "targetMultiplier": "Pengali Target",
-      "targetCashout": "Target penarikan",
-      "awaitingBet": "Menunggu taruhan",
-      "roundInProgress": "Ronde sedang berlangsung",
-      "roundComplete": "Ronde selesai"
-    },
-    "tower": {
-      "title": "Menara",
-      "difficulty": "Tingkat Kesulitan",
-      "easy": "Mudah",
-      "normal": "Normal",
-      "hard": "Sulit",
-      "selectTileForPath": "Silakan pilih setidaknya satu ubin untuk jalur taruhan otomatis"
     },
     "slots": "Slot",
     "liveCasino": "Kasino Langsung",

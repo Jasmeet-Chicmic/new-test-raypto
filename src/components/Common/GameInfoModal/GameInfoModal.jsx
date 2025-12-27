@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import Modal from "../../Modals/Modal";
 import { StyledGameInfoModal } from "./styles";
 import IMAGES from "../../../assets/images";
-import { CURRENCY_CONFIG, GAME_INFO, GAME_TYPES, CURRENCY_INFO, CURRENCY } from "../../../constants/constants";
+import { CURRENCY_CONFIG, GAME_INFO, GAME_TYPES, CURRENCY_INFO, CURRENCY, GAMES_NAMES } from "../../../constants/constants";
 import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
+import { useTranslation } from "react-i18next";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -20,6 +21,7 @@ const TABS = {
  * @param {number} gameType - Game type from GAME_TYPES (1=MINES, 2=KENO, 3=DICE, etc.)
  */
 const GameInfoModal = ({ isOpen, onClose, gameType }) => {
+    const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState(TABS.RULES);
 
     // Fetch game config from API
@@ -30,6 +32,22 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
 
     // Get game info from constants using numeric gameType
     const gameInfo = GAME_INFO[gameType] || GAME_INFO[GAME_TYPES.MINES];
+
+    // Get game name for translation path
+    const getGameKey = (type) => {
+        switch (type) {
+            case GAME_TYPES.MINES: return "mines";
+            case GAME_TYPES.KENO: return "keno";
+            case GAME_TYPES.DICE: return "dice";
+            case GAME_TYPES.LIMBO: return "limbo";
+            case GAME_TYPES.DRAGON_TOWER: return "tower";
+            case GAME_TYPES.FLIP: return "coinflip";
+            default: return "mines";
+        }
+    };
+
+    const gameKey = getGameKey(gameType);
+    const rules = t(`games.${gameKey}.rules`, { returnObjects: true }) || gameInfo.rules;
 
     // Parse betting limits from API response
     const getBettingLimits = () => {
@@ -55,7 +73,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
     // Render Rules tab content
     const renderRulesContent = () => (
         <ol className="rules-list">
-            {gameInfo.rules.map((rule, index) => (
+            {Array.isArray(rules) && rules.map((rule, index) => (
                 <li key={index}>
                     <span className="rule-number">{index + 1}.</span>
                     <span>{rule}</span>
@@ -68,8 +86,8 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
     const renderLimitsSkeleton = () => (
         <>
             <div className="limits-header">
-                <span>Max Bet</span>
-                <span>Max Profit</span>
+                <span>{t("games.info.maxBet")}</span>
+                <span>{t("games.info.maxProfit")}</span>
             </div>
             <div className="limits-list">
                 {CURRENCY_CONFIG.map((currency) => (
@@ -105,7 +123,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
         if (isError || !bettingLimits) {
             return (
                 <div className="limits-error">
-                    <p>Failed to load betting limits. Please try again later.</p>
+                    <p>{t("games.info.failedToLoad")}</p>
                 </div>
             );
         }
@@ -113,8 +131,8 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
         return (
             <>
                 <div className="limits-header">
-                    <span>Max Bet</span>
-                    <span>Max Profit</span>
+                    <span>{t("games.info.maxBet")}</span>
+                    <span>{t("games.info.maxProfit")}</span>
                 </div>
                 <div className="limits-list">
                     {CURRENCY_CONFIG.map((currency) => {
@@ -163,7 +181,7 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                             <rect x="3" y="3" width="18" height="18" rx="2" />
                             <path d="M9 9h6M9 13h6M9 17h4" />
                         </svg>
-                        <span>Game Info</span>
+                        <span>{t("games.info.title")}</span>
                     </div>
                     <div className="close-btn" onClick={onClose}>
                         <img loading="lazy" src={IMAGES.CloseIcon} width={16} height={16} alt="close" />
@@ -178,13 +196,13 @@ const GameInfoModal = ({ isOpen, onClose, gameType }) => {
                             className={`tab-button ${activeTab === TABS.RULES ? "active" : ""}`}
                             onClick={() => setActiveTab(TABS.RULES)}
                         >
-                            Rules
+                            {t("games.info.tabs.rules")}
                         </button>
                         <button
                             className={`tab-button ${activeTab === TABS.LIMITS ? "active" : ""}`}
                             onClick={() => setActiveTab(TABS.LIMITS)}
                         >
-                            Max Betting Limits
+                            {t("games.info.tabs.limits")}
                         </button>
                     </div>
 

@@ -108,6 +108,12 @@
   "games": {
     "mines": {
       "title": "Mines",
+      "rules": [
+        "Révélez les mines pour augmenter le multiplicateur de gain.",
+        "Encaissez à n'importe quel moment pour gagner au dernier multiplicateur enregistré.",
+        "Lorsqu'une bombe est révélée, le jeu se termine et la mise est perdue.",
+        "L'augmentation des bombes configurées augmentera les multiplicateurs lors de la révélation."
+      ],
       "bombCount": "Nombre de bombes",
       "mines": "Mines",
       "safeTiles": "Cases sûres",
@@ -122,6 +128,87 @@
       "failedToCashout": "Échec du retrait",
       "invalidResponse": "Réponse invalide du serveur",
       "gameNotStarted": "Jeu non démarré. Veuillez commencer une nouvelle partie."
+    },
+    "dice": {
+      "title": "Dés",
+      "rules": [
+        "Définissez votre multiplicateur cible et prédisez si le jet sera plus élevé ou plus bas.",
+        "Plus votre multiplicateur cible est élevé, plus vos chances de gagner sont faibles.",
+        "Le montant du gain est égal au montant de la mise multiplié par le multiplicateur de gain.",
+        "Les résultats sont prouvables et peuvent être vérifiés."
+      ],
+      "multiplier": "Multiplicateur",
+      "roll": "Lancer",
+      "winChance": "Chance de gain",
+      "youRolled": "Vous avez lancé",
+      "profitOnWin": "Gain en cas de victoire"
+    },
+    "keno": {
+      "title": "Keno",
+      "rules": [
+        "Sélectionnez jusqu'à 10 numéros parmi les 40 cases disponibles.",
+        "Choisissez votre niveau de difficulté pour ajuster les gains potentiels.",
+        "10 numéros seront tirés au sort à chaque partie.",
+        "Les gains augmentent en fonction du nombre de vos sélections qui sont touchées."
+      ],
+      "difficulty": "Difficulté",
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "randomPick": "Choix aléatoire",
+      "clearTable": "Effacer la table",
+      "selectAtLeastOne": "Veuillez sélectionner au moins un numéro.",
+      "payouts": "Gains Keno",
+      "spotsHit": "# Numéros trouvés",
+      "spotsSelected": "# Numéros sélectionnés"
+    },
+    "limbo": {
+      "title": "Limbo",
+      "rules": [
+        "Définissez votre multiplicateur cible avant chaque tour.",
+        "Si le résultat est égal ou supérieur à votre cible, vous gagnez.",
+        "Les multiplicateurs cibles plus élevés ont des chances de gain plus faibles mais des gains plus importants.",
+        "Le gain potentiel maximum est de 1 000 000x votre Raypto."
+      ],
+      "profitOnWin": "Gain en cas de victoire",
+      "targetMultiplier": "Multiplicateur cible",
+      "targetCashout": "Retrait cible",
+      "awaitingBet": "En attente de pari",
+      "roundInProgress": "Manche en cours",
+      "roundComplete": "Manche terminée"
+    },
+    "tower": {
+      "title": "Tour du Dragon",
+      "rules": [
+        "Montez dans la tour en sélectionnant les cases avec des œufs de dragon.",
+        "Chaque sélection correcte augmente votre multiplicateur.",
+        "Encaissez à tout moment pour sécuriser vos gains.",
+        "Sélectionner une case sans œuf termine le jeu et vous perdez votre mise."
+      ],
+      "difficulty": "Difficulté",
+      "easy": "Facile",
+      "normal": "Normal",
+      "hard": "Difficile",
+      "selectTileForPath": "Veuillez sélectionner au moins une tuile pour le chemin de pari automatique"
+    },
+    "coinflip": {
+      "title": "Pile ou Face",
+      "rules": [
+        "Sélectionnez Pile ou Face et placez votre pari.",
+        "Si votre prédiction correspond au résultat du lancer, vous gagnez 1.98x.",
+        "En mode Auto, sélectionnez plusieurs pièces et prédisez chaque résultat.",
+        "Tous les résultats sont prouvables et peuvent être vérifiés."
+      ]
+    },
+    "info": {
+      "title": "Info du Jeu",
+      "tabs": {
+        "rules": "Règles",
+        "limits": "Limites de mise"
+      },
+      "maxBet": "Mise max",
+      "maxProfit": "Gain max",
+      "failedToLoad": "Échec du chargement des limites de mise. Veuillez réessayer plus tard."
     },
     "header": {
       "fairness": "Équité",
@@ -245,44 +332,6 @@
       "numberOfBets": "Nombre de paris",
       "close": "Fermer",
       "reset": "Réinitialiser"
-    },
-    "dice": {
-      "title": "Dés",
-      "multiplier": "Multiplicateur",
-      "roll": "Lancer",
-      "winChance": "Chance de gagner",
-      "youRolled": "Vous avez lancé",
-      "profitOnWin": "Profit en cas de gain"
-    },
-    "keno": {
-      "title": "Keno",
-      "difficulty": "Difficulté",
-      "easy": "Facile",
-      "medium": "Moyen",
-      "hard": "Difficile",
-      "randomPick": "Sélection aléatoire",
-      "clearTable": "Effacer le tableau",
-      "selectAtLeastOne": "Veuillez sélectionner au moins un numéro.",
-      "payouts": "Gains Keno",
-      "spotsHit": "# Cases touchées",
-      "spotsSelected": "# Cases sélectionnées"
-    },
-    "limbo": {
-      "title": "Limbo",
-      "profitOnWin": "Profit en cas de gain",
-      "targetMultiplier": "Multiplicateur cible",
-      "targetCashout": "Encaissement cible",
-      "awaitingBet": "En attente du pari",
-      "roundInProgress": "Tour en cours",
-      "roundComplete": "Tour terminé"
-    },
-    "tower": {
-      "title": "Tour",
-      "difficulty": "Difficulté",
-      "easy": "Facile",
-      "normal": "Normal",
-      "hard": "Difficile",
-      "selectTileForPath": "Veuillez sélectionner au moins une tuile pour le chemin de pari automatique"
     },
     "slots": "Machines à sous",
     "liveCasino": "Casino en Direct",
