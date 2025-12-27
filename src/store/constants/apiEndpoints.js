@@ -42,6 +42,14 @@ export const API_ENDPOINTS = {
    url: `${API_VERSION}/games/bets-history`,
   },
  },
+ BONUS: {
+  SLIDES_FETCH_FOR_USER: {
+   url: `${API_VERSION}/bonus/slides/fetch-for-user`,
+  },
+  CLAIM: {
+   url: `${API_VERSION}/bonus/claim`,
+  },
+ },
  GAME_CONFIGS: {
   FETCH_FOR_USER: {
    url: `${API_VERSION}/game-configs/fetch-for-user`,

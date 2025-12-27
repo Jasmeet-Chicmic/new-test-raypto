@@ -10,10 +10,13 @@ import { formatCurrency } from "../../../../utils/formatters";
 import useWalletBalance from "../../../../hooks/useWalletBalance";
 import { CURRENCY, CURRENCY_INFO } from "../../../../constants/constants";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { ROUTE_CONSTANTS } from "../../../../constants/routes.constants";
 
 const WalletDropdownButton = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { openDropdown } = useAppSelector((state) => state.ui);
 
   // Fetch user profile to get wallet details
@@ -151,7 +154,7 @@ const WalletDropdownButton = () => {
             <div className="wallet-bg-blur">
               <div className="search-bar">
                 <input
-                  placeholder="Search Currencies"
+                  placeholder={t('wallet.searchCurrencies')}
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                 />
@@ -178,11 +181,13 @@ const WalletDropdownButton = () => {
                 ))}
               </div>
 
-              <button type="button" className="wallet-settings" onClick={() => {dispatch(setOpenDropdown(""))
-                navigate('/account/balances')}
+              <button type="button" className="wallet-settings" onClick={() => {
+                dispatch(setOpenDropdown(""))
+                navigate(ROUTE_CONSTANTS.ACCOUNT_BALANCES)
+              }
               }>
                 <img loading="lazy" src={IMAGES.Settings} alt="settings" />
-                Wallet Settings
+                {t('common.walletSettings')}
               </button>
             </div>
           </StyledWalletPanel>

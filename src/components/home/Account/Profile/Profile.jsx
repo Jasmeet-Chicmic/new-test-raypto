@@ -23,6 +23,7 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import { markWalletProfileAsSkipped } from "../../../../utils/walletProfileStorage";
 import { useGetProfileQuery } from "../../../../store/api/userApi";
 import { toast } from "react-toastify";
+import VipProgress from "../../../Common/VipProgress/VipProgress";
 
 const normalizeProfileDetails = (profile) => ({
   name: profile?.name ?? "",
@@ -126,7 +127,8 @@ const Profile = () => {
     <StyleProfile>
       <AccountPageTitle icon={USER} title={t("account.profile.title")} />
 
-      <UserContainer />
+      {/* <UserContainer /> */}
+      <VipProgress></VipProgress>
       <div className="section-container">
         <h3 className="section-title text-[#97B588]">{t("account.profile.details")}</h3>
         <ProfileDetailsForm

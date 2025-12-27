@@ -1,34 +1,55 @@
-import   AK_ORIGINALS  from "../assets/images/AK Originals.svg";
-import   BONUS_BATTLES  from "../assets/images/Bonus_Battle.svg";
-import   CASINO_IMG  from "../assets/images/Frame (9).svg";
-import  GAME_SHOWS  from "../assets/images/Hat.svg";
-import  LIVE_CASINO  from "../assets/images/Live Casino.svg";
-import  WITH_SIDEBETS  from "../assets/images/WithSidebets.svg";
+import AK_ORIGINALS from "../assets/images/AK Originals.svg";
+import BONUS_BATTLES from "../assets/images/Bonus_Battle.svg";
+import CASINO_IMG from "../assets/images/Frame (9).svg";
+import GAME_SHOWS from "../assets/images/Hat.svg";
+import LIVE_CASINO from "../assets/images/Live Casino.svg";
+import WITH_SIDEBETS from "../assets/images/WithSidebets.svg";
+import { ROUTE_CONSTANTS } from "./routes.constants";
+
+// Translation keys for navigation labels
+export const NAV_KEYS = {
+    LOBBY: "navigation.lobby",
+    RAYPTO: "navigation.raypto",
+    SLOTS: "navigation.slots",
+    SHOWS: "navigation.shows",
+    LIVE: "navigation.live",
+    SIDEBETS: "navigation.sidebets",
+    BATTLES: "navigation.battles",
+};
 
 export const BUTTONS_CASINO = [
-  { icon: CASINO_IMG, label: "Lobby", url: "/casino" },
-  { icon: AK_ORIGINALS, label: "Raypto", url: "/raypto-originals" },
-  { icon: CASINO_IMG, label: "Slots", url: "/slots" },
-  { icon: GAME_SHOWS, label: "Shows", url: "/game-shows" },
-  { icon: LIVE_CASINO, label: "Live", url: "/live-casino" },
-  { icon: WITH_SIDEBETS, label: "Sidebets", url: "/with-sidebets" },
-  { icon: BONUS_BATTLES, label: "Battles", url: "/bonus-battles" },
+    { icon: CASINO_IMG, labelKey: NAV_KEYS.LOBBY, url: ROUTE_CONSTANTS.CASINO },
+    { icon: AK_ORIGINALS, labelKey: NAV_KEYS.RAYPTO, url: ROUTE_CONSTANTS.RAYPTO_ORIGINALS },
+    { icon: CASINO_IMG, labelKey: NAV_KEYS.SLOTS, url: ROUTE_CONSTANTS.SLOTS },
+    { icon: GAME_SHOWS, labelKey: NAV_KEYS.SHOWS, url: ROUTE_CONSTANTS.GAME_SHOWS },
+    { icon: LIVE_CASINO, labelKey: NAV_KEYS.LIVE, url: ROUTE_CONSTANTS.LIVE_CASINO },
+    { icon: WITH_SIDEBETS, labelKey: NAV_KEYS.SIDEBETS, url: ROUTE_CONSTANTS.WITH_SIDEBETS },
+    { icon: BONUS_BATTLES, labelKey: NAV_KEYS.BATTLES, url: ROUTE_CONSTANTS.BONUS_BATTLES },
 ];
 
 export const BUTTONS_NFT = [
-  { label: "Lobby", url: "/casino" },
-  { label: "Raypto", url: "/raypto-originals" },
-  { label: "Slots", url: "/slots" },
-  { label: "Shows", url: "/game-shows" },
-  { label: "Live", url: "/live-casino" },
-  { label: "Sidebets", url: "/with-sidebets" },
-  { label: "Battles", url: "/bonus-battles" },
+    { labelKey: NAV_KEYS.LOBBY, url: ROUTE_CONSTANTS.CASINO },
+    { labelKey: NAV_KEYS.RAYPTO, url: ROUTE_CONSTANTS.RAYPTO_ORIGINALS },
+    { labelKey: NAV_KEYS.SLOTS, url: ROUTE_CONSTANTS.SLOTS },
+    { labelKey: NAV_KEYS.SHOWS, url: ROUTE_CONSTANTS.GAME_SHOWS },
+    { labelKey: NAV_KEYS.LIVE, url: ROUTE_CONSTANTS.LIVE_CASINO },
+    { labelKey: NAV_KEYS.SIDEBETS, url: ROUTE_CONSTANTS.WITH_SIDEBETS },
+    { labelKey: NAV_KEYS.BATTLES, url: ROUTE_CONSTANTS.BONUS_BATTLES },
 ];
 
-export const NAVIGATION_LABEL_MAP = [...BUTTONS_CASINO, ...BUTTONS_NFT].reduce(
-  (acc, { url, label }) => {
-    acc[url] = label;
-    return acc;
-  },
-  {}
-);
+// Helper function to get label from translation key
+export const getLabelFromKey = (t, labelKey) => {
+    return t(labelKey);
+};
+
+// Legacy export for backward compatibility
+// This maps URLs to their English label keys for components that still use it
+export const NAVIGATION_LABEL_MAP = {
+    [ROUTE_CONSTANTS.CASINO]: "Lobby",
+    [ROUTE_CONSTANTS.RAYPTO_ORIGINALS]: "Raypto",
+    [ROUTE_CONSTANTS.SLOTS]: "Slots",
+    [ROUTE_CONSTANTS.GAME_SHOWS]: "Shows",
+    [ROUTE_CONSTANTS.LIVE_CASINO]: "Live",
+    [ROUTE_CONSTANTS.WITH_SIDEBETS]: "Sidebets",
+    [ROUTE_CONSTANTS.BONUS_BATTLES]: "Battles",
+};

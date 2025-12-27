@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 
 const StyledGameBetPanel = styled.div`
   
@@ -54,42 +55,44 @@ const StyledGameBetPanel = styled.div`
  * @param {boolean} disabled - Disable tab switching
  */
 const GameBetPanel = ({
-    activeTab = "manual",
-    onTabChange,
-    manualContent,
-    autoContent,
-    disabled = false,
-    showManual = true,
-    showAuto = true,
+  activeTab = "manual",
+  onTabChange,
+  manualContent,
+  autoContent,
+  disabled = false,
+  showManual = true,
+  showAuto = true,
 }) => {
-    return (
-        <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
-            <div className="tab-switcher">
-                {showManual && (
-                <button
-                    className={activeTab === "manual" ? "active" : ""}
-                    onClick={() => !disabled && onTabChange("manual")}
-                    disabled={disabled}
-                >
-                    Manual
-                </button>
-                )}
-                {showAuto && (
-                <button
-                    className={activeTab === "auto" ? "active" : ""}
-                    onClick={() => !disabled && onTabChange("auto")}
-                    disabled={disabled}
-                >
-                    Auto
-                </button>
-                )}
-            </div>
+  const { t } = useTranslation();
 
-            <div className="panel-content mt-0">
-                {activeTab === "manual" ? manualContent : autoContent}
-            </div>
-        </StyledGameBetPanel>
-    );
+  return (
+    <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
+      <div className="tab-switcher">
+        {showManual && (
+          <button
+            className={activeTab === "manual" ? "active" : ""}
+            onClick={() => !disabled && onTabChange("manual")}
+            disabled={disabled}
+          >
+            {t("games.common.manual")}
+          </button>
+        )}
+        {showAuto && (
+          <button
+            className={activeTab === "auto" ? "active" : ""}
+            onClick={() => !disabled && onTabChange("auto")}
+            disabled={disabled}
+          >
+            {t("games.common.auto")}
+          </button>
+        )}
+      </div>
+
+      <div className="panel-content mt-0">
+        {activeTab === "manual" ? manualContent : autoContent}
+      </div>
+    </StyledGameBetPanel>
+  );
 };
 
 export default GameBetPanel;

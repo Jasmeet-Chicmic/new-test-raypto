@@ -1,7 +1,7 @@
 // @ts-nocheck
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import io from "socket.io-client"; // v2.4.0 default import
-import { API_BASE_URL, SOCKET_EVENTS } from "../constants/routes";
+import { API_BASE_URL, SOCKET_EVENTS } from "../constants/routes.constants";
 import { useAppSelector } from "../store/hooks";
 
 export const SocketContext = createContext({

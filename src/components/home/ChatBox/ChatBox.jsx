@@ -28,21 +28,8 @@ import { Mention, MentionsInput } from "react-mentions";
 import { format } from "date-fns";
 import { useClickOutside } from "../../../hooks/useClickOutside";
 import { SOCKET_EVENTS, TOAST_CONFIG } from "../../../constants/constants";
+import { useTranslation } from "react-i18next";
 
-const CHAT_RULES = [
-  "Don't spam or use excessive capital letters when chatting.",
-  "Don't harass or be offensive to other users or staff.",
-  "Don't share personal information (including socials) of you or other players.",
-  "Don't beg or ask for loans, rains, or tips.",
-  "Don't use alternative accounts on chat. This is forbidden.",
-  "No suspicious behavior that can be seen as potential scams.",
-  "Don't engage in advertising, trading, selling, buying, or offering services.",
-  "No discussion of streamers, Twitch, or any other similar platforms.",
-  "Don't use URL shortening services. Always submit the full link.",
-  "Don't share codes, scripts, or any other bot service.",
-  "Only use the language specified in the chat channel.",
-  "No politics or religion talk in chat. This is strictly forbidden.",
-];
 
 export const CUSTOM_EMOJIS = [
   {
@@ -128,6 +115,7 @@ export const CUSTOM_EMOJIS = [
 const DEFAULT_COUNTRY = "India";
 const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
   const { isTabletScreen, isChatBoxCollapsed } = useAppSelector(
     (state) => state.ui
   );
@@ -296,7 +284,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     const messageToSend = message.trim();
     setMessage(""); // Clear input immediately
     setIsSending(true); // Block further sends
-
+    console.log("chat: send message");
     socket?.emit(
       SOCKET_EVENTS.CHAT_SEND_MESSAGE,
       {
@@ -304,6 +292,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         message: messageToSend,
       },
       (res) => {
+         console.log("chat: send message success", res);
         setIsSending(false); // Re-enable sending
         if (res?.status) {
           scrollableDivRef.current?.scrollTo({
@@ -379,7 +368,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
       },
       (res) => {
         if (res?.status) {
-         
+
           // Remove the message from local state
           setMessages((prevMessages) =>
             prevMessages.filter((msg) => {
@@ -547,9 +536,11 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   useEffect(() => {
     if (!socket) return;
     socket.on(SOCKET_EVENTS.CHAT_MESSAGE_SENT, (data) => {
+      console.log("chat: message sent", data);
       setMessages((prev) => [data, ...prev]);
     });
     return () => {
+      console.log("chat: message sent off");
       socket.off(SOCKET_EVENTS.CHAT_MESSAGE_SENT);
     };
   }, [socket]);
@@ -749,7 +740,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                       forceSuggestionsAboveCursor
                       aria-multiline="true"
                       aria-label="Chat message input"
-                      placeholder="Type a message..."
+                      placeholder={t('chatbox.placeholder')}
                       allowSpaceInQuery
                       onKeyDown={handleEditorKeyDown}
                       onPaste={handleEditorPaste}
@@ -822,7 +813,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                                     <span role="img" aria-hidden="true">
                                       📜
                                     </span>
-                                    <h2>Chat Rules</h2>
+                                    <h2>{t('chatbox.chatRules')}</h2>
                                   </div>
                                   <button
                                     type="button"
@@ -841,8 +832,8 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
                                 </header>
                                 <div className="rules-modal-content">
                                   <ol className="rules-list">
-                                    {CHAT_RULES.map((rule, index) => (
-                                      <li key={rule}>
+                                    {t('chatbox.rules', { returnObjects: true }).map((rule, index) => (
+                                      <li key={index}>
                                         <span className="rule-index">{index + 1}.</span>
                                         <span className="rule-text">{rule}</span>
                                       </li>

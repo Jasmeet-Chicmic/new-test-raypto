@@ -21,6 +21,7 @@ import {
 } from "../../../utils/walletProfileStorage";
 import { truncateAddress } from "../../../utils/formatters";
 import { THIRD_PARTY_API_ENDPOINTS } from "../../../store/constants/apiEndpoints";
+import { setLoader } from "../../../store/slices/loaderSlice";
 
 const WalletConnectionModal = ({ buttonText }) => {
   const { address, isConnected } = useAppKitAccount({});
@@ -36,7 +37,7 @@ const WalletConnectionModal = ({ buttonText }) => {
     if (!address) return null;
     return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
   });
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+
   const [profileSkipped, setProfileSkipped] = useState(false);
 
   // Check if profile was skipped for current wallet address
@@ -57,6 +58,7 @@ const WalletConnectionModal = ({ buttonText }) => {
       if (!walletAddress) {
         return;
       }
+      dispatch(setLoader(true));
       try {
         // Fetch country code from IP geolocation API
         let countryCode = "IN";
@@ -77,7 +79,7 @@ const WalletConnectionModal = ({ buttonText }) => {
           country: countryCode,
         }).unwrap();
         console.log("login success", data);
-
+        dispatch(setLoader(false));
         setWalletVerified(true);
         dispatch(setLoggedIn(true));
       } catch (error) {
@@ -88,6 +90,7 @@ const WalletConnectionModal = ({ buttonText }) => {
         connectionInitiatedRef.current = false;
         disconnectWallet();
       }
+      dispatch(setLoader(false));
     },
     [dispatch, login]
   );
@@ -210,7 +213,7 @@ const WalletConnectionModal = ({ buttonText }) => {
 
   return (
     <>
-      {!isLoggedIn && (
+      {!token && (
         <StyledRegisterModal className="register-modal">
           {!isConnected && (
             <button

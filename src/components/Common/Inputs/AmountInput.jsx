@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
@@ -22,6 +23,7 @@ const AmountInput = ({
   // Read max bet enabled state from Redux for this specific game
   const gameSettings = useAppSelector((state) => selectGameSettings(state, gameType));
   const { isMaxBetEnabled } = gameSettings;
+  const { t } = useTranslation();
 
   // Read wallet details from Redux to get balance for current currency
   const walletDetails = useAppSelector((state) => state.wallet.walletDetails);
@@ -114,7 +116,7 @@ const AmountInput = ({
       <div className="bet-bxout p-4">
         <div className="flex justify-between gap-3 mb-3">
           <p className={`whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753] ${disabled ? "text-text_1" : ""}`}>
-            {label || "Bet Amount"}
+            {label || t("games.common.betAmount")}
           </p>
           {/* <div className="text-ms font-bold text-[15px] leading-[18px] flex items-center text-white">${amount || 0}</div> */}
           {isMaxBetEnabled && (
@@ -124,7 +126,7 @@ const AmountInput = ({
 
               className="bet-badge-bg cursor-pointer hover:opacity-80 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Max
+              {t("games.common.max")}
             </button>
           )}
         </div>

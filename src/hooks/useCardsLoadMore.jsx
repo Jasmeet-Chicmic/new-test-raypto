@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SUBCATEGORY_TYPES } from "../constants/searchFilters.constants";
 
 const useCardsLoadMore = (category, subcategory, images) => {
   const [visibleCards, setVisibleCards] = useState(35);
@@ -11,16 +12,25 @@ const useCardsLoadMore = (category, subcategory, images) => {
       const categoryData = images.categories.find(
         (cat) => cat.name === category
       );
+
       if (categoryData) {
-        const subcategoryData = categoryData.subcategories.find(
-          (subcat) => subcat.name === subcategory
-        );
-        if (subcategoryData) {
-          localFilteredImages = subcategoryData.cards.map((card) => card);
+        // Handle ALL_GAMES case - show all cards from all subcategories
+        if (subcategory === SUBCATEGORY_TYPES.ALL_GAMES) {
+          localFilteredImages = categoryData.subcategories.flatMap(
+            (subcat) => subcat.cards
+          );
+        } else {
+          // Find specific subcategory
+          const subcategoryData = categoryData.subcategories.find(
+            (subcat) => subcat.name === subcategory
+          );
+          if (subcategoryData) {
+            localFilteredImages = subcategoryData.cards.map((card) => card);
+          }
         }
       }
     } else {
-      localFilteredImages = images.CASINO_IMAGES;
+      localFilteredImages = images.CASINO_IMAGES || [];
     }
 
     setFilteredImages(localFilteredImages);

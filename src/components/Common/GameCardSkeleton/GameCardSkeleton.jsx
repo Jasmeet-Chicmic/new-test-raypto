@@ -1,21 +1,92 @@
-import React from "react";
-import {
- StyledGameCardSkeleton,
- StyledGameCardSkeletonMainHome,
- StyledSkeletonPlayingCount,
- StyledSkeletonContainer,
-} from "./styles";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import styled from "styled-components";
+
+// Wrapper with custom skeleton colors
+const SkeletonWrapper = styled.div`
+ .react-loading-skeleton {
+  --base-color: rgb(39, 49, 37);
+  --highlight-color: rgb(45, 55, 43);
+ }
+`;
+
+/**
+ * Skeleton styles for regular game cards (used in ImagesSection)
+ */
+const StyledGameCardSkeleton = styled.div`
+ position: relative;
+ display: flex;
+ width: 100%;
+ height: 0;
+ padding-bottom: 140%;
+ border-radius: 8px;
+ overflow: hidden;
+
+ .skeleton-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ }
+`;
+
+/**
+ * Skeleton styles for main home game cards (used in CasinoSection slider)
+ */
+const StyledGameCardSkeletonMainHome = styled.div`
+ position: relative;
+ display: flex;
+ width: 100%;
+ height: 100%;
+ padding-top: 20px;
+ border-radius: 8px;
+ overflow: hidden;
+
+ .skeleton-inner {
+  border-radius: 8px;
+  width: 100%;
+  min-width: 140px;
+  height: 186px;
+
+  @media screen and (max-width: 500px) {
+   min-width: 95px;
+   height: 140px;
+  }
+ }
+`;
+
+/**
+ * Container for skeleton cards in slider
+ */
+const StyledSkeletonContainer = styled.div`
+ display: flex;
+ gap: 16px;
+ overflow-x: hidden;
+ padding: 0 4px;
+
+ .game-slider {
+  flex-shrink: 0;
+  width: 140px;
+
+  @media screen and (max-width: 500px) {
+   width: 95px;
+  }
+ }
+`;
 
 /**
  * Skeleton component for game cards in ImagesSection
  */
 export const GameCardSkeleton = () => {
  return (
-  <div className="casino-section">
+  <SkeletonWrapper className="casino-section">
    <StyledGameCardSkeleton className="casion-section-image">
-    <div className="skeleton-card" />
+    <div className="skeleton-inner">
+     <Skeleton height="100%" borderRadius={8} />
+    </div>
    </StyledGameCardSkeleton>
-  </div>
+  </SkeletonWrapper>
  );
 };
 
@@ -24,15 +95,13 @@ export const GameCardSkeleton = () => {
  */
 export const GameCardSkeletonMainHome = () => {
  return (
-  <div className="game-slider">
+  <SkeletonWrapper className="game-slider">
    <StyledGameCardSkeletonMainHome>
-    <div className="skeleton-card" />
+    <div className="skeleton-inner">
+     <Skeleton height="100%" borderRadius={8} />
+    </div>
    </StyledGameCardSkeletonMainHome>
-   {/* <StyledSkeletonPlayingCount>
-    <span className="skeleton-indicator" />
-    <span className="skeleton-text" />
-   </StyledSkeletonPlayingCount> */}
-  </div>
+  </SkeletonWrapper>
  );
 };
 

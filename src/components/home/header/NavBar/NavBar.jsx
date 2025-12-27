@@ -26,6 +26,7 @@ import IMAGES from "../../../../assets/images";
 import { useNavigate } from "react-router-dom";
 import ChatBox from "../../ChatBox/ChatBox";
 import { useGetChatRoomsQuery } from "../../../../store/api/chatApi";
+import { ROUTE_CONSTANTS } from "../../../../constants/routes.constants";
 const NavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -103,7 +104,7 @@ const NavBar = () => {
 
             <div className="top-navbar flex justify-between items-center py-0 w-full" style={{ display: "flex", alignItems: "center" }}>
               <div className="logo-container lg:!hidden ">
-                <button className="logo mobile-logo" onClick={() => navigate("/")}>
+                <button className="logo mobile-logo" onClick={() => navigate(ROUTE_CONSTANTS.HOME)}>
                   <img loading="lazy" src={SMALL_LOGO_NO_BG} height={35} width={50} alt="logo" />
                 </button>
               </div>

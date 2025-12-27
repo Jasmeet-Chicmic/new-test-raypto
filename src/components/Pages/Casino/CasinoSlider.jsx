@@ -4,30 +4,20 @@ import styled from "styled-components";
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
+import { toast } from "react-toastify";
 import useIsMobile from "../../../hooks/useIsMobile";
-import CONTAINER_IMG_1 from "../../../assets/images/casinoslider/container1.webp";
-import CONTAINER_IMG_2 from "../../../assets/images/casinoslider/container2.webp";
-import CONTAINER_IMG_3 from "../../../assets/images/casinoslider/container3.webp";
-import CONTAINER_IMG_4 from "../../../assets/images/casinoslider/container4.webp";
-import CONTAINER_IMG_5 from "../../../assets/images/casinoslider/container5.webp";
-
-import BANNER_IMG_1 from "../../../assets/banners/banner1.webp";
-import BANNER_IMG_2 from "../../../assets/banners/banner2.webp";
-import BANNER_IMG_3 from "../../../assets/banners/banner3.webp";
-import BANNER_IMG_4 from "../../../assets/banners/banner4.webp";
-import BANNER_IMG_5 from "../../../assets/banners/banner-lady.webp";
-import MOBILE_BANNER_IMG_1 from "../../../assets/banners/mobile-banner1.webp";
-import MOBILE_BANNER_IMG_2 from "../../../assets/banners/mobile-banner2.webp";
-import MOBILE_BANNER_IMG_3 from "../../../assets/banners/mobile-banner3.webp";
-import MOBILE_BANNER_IMG_4 from "../../../assets/banners/mobile-banner4.webp";
-import MOBILE_BANNER_IMG_5 from "../../../assets/banners/mobile-banner5.webp";
-import MOBILE_BANNER_IMG_6 from "../../../assets/banners/mobile-banner6.webp";
-import MOBILE_BANNER_IMG_7 from "../../../assets/banners/mobile-banner7.webp";
-
-
-import IMAGES from "../../../assets/images";
+import useCountdown from "../../../hooks/useCountdown";
+import {
+  useGetBonusSlidesForUserQuery,
+  useClaimBonusMutation,
+} from "../../../store/api/bonusApi";
+import {
+  CasinoSliderSkeleton,
+  CasinoSliderMobileSkeleton,
+} from "./CasinoSliderSkeleton";
 import { useAppSelector } from "../../../store/hooks";
-
+import { API_BASE_URL } from "../../../constants/routes.constants";
+import "./CasinoSlider.css";
 // Preload images to prevent reloading on view switch
 const preloadImages = (imageUrls) => {
   imageUrls.forEach((url) => {
@@ -37,170 +27,160 @@ const preloadImages = (imageUrls) => {
 };
 
 const SliderWrapper = styled.section`
-  width: 100%;
-  // margin: 1.5rem auto 2rem;
-  // max-width: 1221px;
-  // aspect-ratio: 1171 / 395;
-  // .swiper {
-  //   width: 100%;
-  //   height: 100%;
-  // }
+ width: 100%;
+ // margin: 1.5rem auto 2rem;
+ // max-width: 1221px;
+ // aspect-ratio: 1171 / 395;
+ // .swiper {
+ //   width: 100%;
+ //   height: 100%;
+ // }
 
-  // .swiper-slide {
-  //   height: 100%;
-  // }
+ // .swiper-slide {
+ //   height: 100%;
+ // }
 
-  .swiper-pagination-bullet {
-    background: #3e536d;
-    opacity: 0;
-  }
+ .swiper-pagination-bullet {
+  background: #3e536d;
+  opacity: 0;
+ }
 
-  .swiper-pagination-bullet-active {
-    background: #f7f24a;
-  }
+ .swiper-pagination-bullet-active {
+  background: #f7f24a;
+ }
 
-  /* Mobile-specific styles */
-  // &.mobile-slider {
-  //   margin: 1rem auto 1.5rem;
+ /* Mobile-specific styles */
+ // &.mobile-slider {
+ //   margin: 1rem auto 1.5rem;
 
-  //   .swiper-pagination {
-  //     bottom: 0.5rem;
-  //   }
+ //   .swiper-pagination {
+ //     bottom: 0.5rem;
+ //   }
 
-  //   .swiper-pagination-bullet {
-  //     width: 8px;
-  //     height: 8px;
-  //     margin: 0 4px;
-  //   }
-  // }
+ //   .swiper-pagination-bullet {
+ //     width: 8px;
+ //     height: 8px;
+ //     margin: 0 4px;
+ //   }
+ // }
 
-  // /* Desktop-specific styles */
-  // &.desktop-slider {
-  //   .swiper-pagination-bullet {
-  //     width: 12px;
-  //     height: 12px;
-  //     margin: 0 6px;
-  //   }
-  // }
+ // /* Desktop-specific styles */
+ // &.desktop-slider {
+ //   .swiper-pagination-bullet {
+ //     width: 12px;
+ //     height: 12px;
+ //     margin: 0 6px;
+ //   }
+ // }
 `;
 
 const PromoGrid = styled.div`
-  display: grid;
-  column-gap: 1%;
-  row-gap: 3%;
-  width: 100%;
-  height: 100%;
-  grid-template-columns: ${({ $columns }) => $columns};
-  grid-template-rows: ${({ $rows }) => $rows};
-  grid-template-areas: ${({ $areas }) => $areas.map((row) => `"${row}"`).join(" ")};
-  transition: opacity 0.2s ease;
-  // margin-left: 20px;
+ display: grid;
+ column-gap: 1%;
+ row-gap: 3%;
+ width: 100%;
+ height: 100%;
+ grid-template-columns: ${({ $columns }) => $columns};
+ grid-template-rows: ${({ $rows }) => $rows};
+ grid-template-areas: ${({ $areas }) =>
+    $areas.map((row) => `"${row}"`).join(" ")};
+ transition: opacity 0.2s ease;
+ // margin-left: 20px;
 
-  /* Mobile-specific grid adjustments */
-  &.mobile-layout {
-    column-gap: 0;
-    row-gap: 1rem;
-    min-height: auto;
-  }
+ /* Mobile-specific grid adjustments */
+ &.mobile-layout {
+  column-gap: 0;
+  row-gap: 1rem;
+  min-height: auto;
+ }
 `;
 
 const PromoCard = styled.article`
-  position: relative;
-  // overflow: hidden;
-  border-radius: 22px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  // max-height: calc(100% - 24px);
-  // max-height: calc(444px - 24px);
-  // background: #00ff85;
-  grid-area: ${({ $area }) => $area};
-  color: #fff;
-  isolation: isolate;
-  // width: calc(100% - 24px);
-  // margin: 0 auto;
-  // min-height: 200px;
+ position: relative;
+ // overflow: hidden;
+ border-radius: 22px;
+ padding: 1.5rem;
+ display: flex;
+ flex-direction: column;
+ justify-content: flex-end;
+ height: 100%;
+ // max-height: calc(100% - 24px);
+ // max-height: calc(444px - 24px);
+ // background: #00ff85;
+ grid-area: ${({ $area }) => $area};
+ color: #fff;
+ isolation: isolate;
+ // width: calc(100% - 24px);
+ // margin: 0 auto;
+ // min-height: 200px;
 
-  &::after {
-    // content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(7, 12, 19, 0.2) 0%, rgba(4, 7, 12, 0.85) 100%);
-    z-index: 0;
-  }
+ &::after {
+  // content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+   180deg,
+   rgba(7, 12, 19, 0.2) 0%,
+   rgba(4, 7, 12, 0.85) 100%
+  );
+  z-index: 0;
+ }
 
-  /* Mobile-specific card adjustments */
-  @media (max-width: 768px) {
-    padding: 1rem;
-    border-radius: 16px;
-    // min-height: 320px;
-  }
-  @media (max-width: 500px) {
-    padding: 1rem;
-    border-radius: 16px;
-    // min-height: 220px;
-  }
+ /* Mobile-specific card adjustments */
+ @media (max-width: 768px) {
+  padding: 1rem;
+  border-radius: 16px;
+  // min-height: 320px;
+ }
+ @media (max-width: 500px) {
+  padding: 1rem;
+  border-radius: 16px;
+  // min-height: 220px;
+ }
 `;
 
 const CardImage = styled.img`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 20px;
-  z-index: -1;
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center;
+ border-radius: 20px;
+ z-index: -1;
 `;
 
 const CardContent = styled.div`
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+ position: relative;
+ z-index: 1;
+ display: flex;
+ flex-direction: column;
+ gap: 0.65rem;
 
-  h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
+ h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+ }
 
-  p {
-    font-size: 0.95rem;
-    color: #e1e5f3;
-  }
+ p {
+  font-size: 0.95rem;
+  color: #e1e5f3;
+ }
 `;
 
 const CardTag = styled.span`
-  align-self: flex-start;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: rgba(4, 7, 12, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+ align-self: flex-start;
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.75rem;
+ font-weight: 600;
+ background: rgba(4, 7, 12, 0.45);
+ border: 1px solid rgba(255, 255, 255, 0.25);
 `;
 
-const CardCta = styled.button`
-  align-self: flex-start;
-  padding: 0.65rem 1.5rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  border: none;
-  background: linear-gradient(135deg, #00ff85, #7cffc6);
-  color: #020509;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-
-  &:hover {
-    transform: translateY(-1px) scale(1.01);
-  }
-`;
+const CardCta = styled.button``;
 
 const layoutConfigs = {
   0: {
@@ -259,288 +239,277 @@ const mobileLayoutConfigs = {
   },
 };
 
-const FALLBACK_BACKGROUNDS = ["linear-gradient(135deg, #1d2b55, #162037)", "linear-gradient(135deg, #1f5135, #122721)", "linear-gradient(135deg, #1b1f4b, #0e111c)", "linear-gradient(135deg, #4c1e30, #1a0b11)"];
-
-const promoSlides = [
-  {
-    id: "1",
-    cards: [
-      {
-        id: "lady",
-        image: BANNER_IMG_1,
-        // image: IMAGES.BANNER_IMG_5,
-        // image: CONTAINER_IMG_4,
-        objectImage: BANNER_IMG_5,
-        // timerImage:IMAGES.TIMER_ICON,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left",
-        subline2: " 08",
-        subline3: " 45",
-        subline4: " 12",
-        ctaLabel: "Claim Bonus",
-      },
-      {
-        id: "coin",
-        image: BANNER_IMG_2,
-        // image: IMAGES.Banner2,
-        // objectImage:IMAGES.COIN,
-        // headline: "Need help?",
-        // subline: "Get all info you need",
-        // ctaLabel: "Learn more",
-      },
-      {
-        id: "chest",
-        image: BANNER_IMG_3,
-        // image:  IMAGES.Banner3,
-        // objectImage:IMAGES.CHEST,
-        // headline: "Check our selected bonuses",
-        ctaLabel: "Claim",
-      },
-      {
-        id: "panda",
-        image: BANNER_IMG_4,
-        // image: IMAGES.Banner4,
-        // objectImage:IMAGES.PANDA,
-        // headline: "Rank board",
-        // subline: "Play games and get 1st",
-        ctaLabel: "Play now",
-      },
-    ],
-  },
-
-  {
-    id: "3",
-    cards: [
-      {
-        id: "third-slider",
-        image: IMAGES.Banner6,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left",
-        subline2: " 08",
-        subline3: " 45",
-        subline4: " 12",
-        ctaLabel: "CLAIM BONUS",
-      },
-      {
-        id: "fourth-slider",
-        image: IMAGES.Banner7,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        // subline: "Time left 08 : 45 : 12",
-        ctaLabel: "Play Now",
-      }
-
-    ],
-  },
-  {
-    id: "2",
-    cards: [
-      {
-        id: "second-slider",
-        image: IMAGES.Banner5,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        // subline: "Time left 08 : 45 : 12",
-        ctaLabel: "Register Now",
-      }
-
-    ],
-  },
-
-
+const FALLBACK_BACKGROUNDS = [
+  "linear-gradient(135deg, #1d2b55, #162037)",
+  "linear-gradient(135deg, #1f5135, #122721)",
+  "linear-gradient(135deg, #1b1f4b, #0e111c)",
+  "linear-gradient(135deg, #4c1e30, #1a0b11)",
 ];
-const promoSlidesForMobile = [
-  {
-    id: "mobile-1",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_1,
-        // image: IMAGES.BANNER_IMG_5,
-        // image: CONTAINER_IMG_4,
-        // objectImage:BANNER_IMG_5,
-        // timerImage:IMAGES.TIMER_ICON,
-        // tag: "Featured",
-        // headline: "Play with $5000 Bonus + Free Spins",
-        subline: "Time left",
-        subline2: " 08",
-        subline3: " 45",
-        subline4: " 12",
-        ctaLabel: "Claim Bonus",
-      }]
 
-  },
-  {
-    id: "mobile-2",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_2,
-        // ctaLabel: "Claim Bonus",
-      }]
+// Card ID mappings for CSS classNames (to maintain UI styles)
+const cardIdMappings = ["lady", "coin", "chest", "panda"];
 
-  },
-  {
-    id: "mobile-3",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_3,
-        ctaLabel: "Claim",
-      }]
+// CountdownTimer component - uses useCountdown hook for live updates
+const CountdownTimer = ({ expireAt }) => {
+  const timeRemaining = useCountdown(expireAt);
 
-  },
-  {
-    id: "mobile-4",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_4,
-        ctaLabel: "Claim",
-      }]
-
-  },
-  {
-    id: "mobile-5",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_5,
-        ctaLabel: "Register Now",
-      }]
-  },
-  {
-    id: "mobile-6",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_6,
-        ctaLabel: "Claim Bonus",
-      }]
-  },
-  {
-    id: "mobile-7",
-    cards: [
-      {
-        id: "lady",
-        image: MOBILE_BANNER_IMG_7,
-        ctaLabel: "Play Now",
-      }]
-  },
-]
-
-const PromoSlide = memo(({ cards, isMobile = false, swiperRef }) => {
-  const gridRef = useRef(null);
-
-  useEffect(() => {
-    if (!isMobile || !gridRef.current) return;
-
-    const updateSwiperHeight = () => {
-      // Trigger Swiper to recalculate height
-      if (swiperRef?.current?.swiper) {
-        swiperRef.current.swiper.updateAutoHeight();
-      }
-    };
-
-    // Check if images are loaded
-    const images = gridRef.current.querySelectorAll('img');
-    let loadedCount = 0;
-    const totalImages = images.length;
-
-    if (totalImages === 0) {
-      // No images, update immediately
-      updateSwiperHeight();
-    } else {
-      // Wait for all images to load
-      images.forEach((img) => {
-        if (img.complete) {
-          loadedCount++;
-        } else {
-          img.onload = () => {
-            loadedCount++;
-            if (loadedCount === totalImages) {
-              setTimeout(updateSwiperHeight, 100);
-            }
-          };
-          img.onerror = () => {
-            loadedCount++;
-            if (loadedCount === totalImages) {
-              setTimeout(updateSwiperHeight, 100);
-            }
-          };
-        }
-      });
-
-      // If all images were already loaded
-      if (loadedCount === totalImages) {
-        setTimeout(updateSwiperHeight, 100);
-      }
-    }
-
-    // Re-measure on resize
-    const resizeObserver = new ResizeObserver(() => {
-      updateSwiperHeight();
-    });
-
-    if (gridRef.current) {
-      resizeObserver.observe(gridRef.current);
-    }
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, [cards, isMobile, swiperRef]);
-
-  if (!cards?.length) {
+  if (!timeRemaining || timeRemaining.isExpired) {
     return null;
   }
 
-  const limitedCards = cards.slice(0, 4);
-  const configs = isMobile ? mobileLayoutConfigs : layoutConfigs;
-  const config = configs[limitedCards.length] ?? configs[1];
-
   return (
     <>
-
-      <PromoGrid
-        ref={gridRef}
-        className={`slider-main ${isMobile ? 'mobile-layout' : 'desktop-layout'}`}
-        $columns={config.columns}
-        $rows={config.rows}
-        $areas={config.areas}
-      >
-        {limitedCards.map((card, index) => (
-          <PromoCard className={`slider-item slider-${index}`} key={card.id ?? index} $area={`card${index}`}>
-            {card.objectImage && <img fetchPriority="high" src={card.objectImage} width={100} height={100} className={card.id} alt={card.headline || ""} />}
-            {card.image && <CardImage fetchpriority="high" src={card.image} width={100} height={100} className="bg" alt={card.headline || ""} />}
-            <CardContent className="card-content">
-              {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
-
-              {card.headline ? <h3>{card.headline}</h3> : null}
-              {card.subline ? <p>{card.subline}</p> : null}
-              <div className="timerbx">
-                {card.subline2 ? <p className="timer">{card.subline2}</p> : null}
-                {card.subline3 ? <p className="timer">{card.subline3}</p> : null}
-                {card.subline4 ? <p className="timer">{card.subline4}</p> : null}
-              </div>
-              {card.timerImage && <img  src={card.timerImage} width={100} height={100} alt="timer" className="timer-icon" />}
-              {card.ctaLabel ? <CardCta type="button" className="card-btn">{card.ctaLabel}</CardCta> : null}
-            </CardContent>
-          </PromoCard>
-        ))}
-      </PromoGrid>
-
+      <p>Time left</p>
+      <div className="timerbx">
+        <p className="timer"> {timeRemaining.hours}</p>
+        <p className="timer"> {timeRemaining.minutes}</p>
+        <p className="timer"> {timeRemaining.seconds}</p>
+      </div>
     </>
   );
-}
-)
+};
+
+// Transform API data to desktop promoSlides format
+const transformToPromoSlides = (apiData) => {
+  if (!apiData?.data?.data) return [];
+
+  // Sort slides by number of bonuses in decreasing order
+  const sortedData = [...apiData.data.data].sort(
+    (a, b) => (b.bonuses?.length || 0) - (a.bonuses?.length || 0)
+  );
+
+  return sortedData.map((slide, slideIndex) => ({
+    id: `${slideIndex + 1}`, // Use index-based ID for CSS classNames (e.g., "1", "2", "3")
+    slideId: slide._id, // Store the actual backend slide ID for API calls
+    cards: slide.bonuses.map((bonus, cardIndex) => ({
+      id: bonus._id, // Use backend ID for React key
+      cssClass: cardIdMappings[cardIndex] || `card-${cardIndex}`, // CSS className for styling
+      bonusId: bonus._id, // Store the actual bonus ID for API calls
+      image: bonus.backgroundImageUrl
+        ? `${API_BASE_URL}/${bonus.backgroundImageUrl}`
+        : undefined,
+      objectImage: bonus.objectImageUrl
+        ? `${API_BASE_URL}/${bonus.objectImageUrl}`
+        : undefined,
+      expireAt: bonus.expireAt, // Pass expireAt for CountdownTimer component
+      ctaLabel: bonus.buttonText || undefined,
+      isClaimed: bonus.isClaimed,
+    })),
+  }));
+};
+
+// Transform API data to mobile promoSlidesForMobile format
+// For mobile, each bonus becomes its own slide (one card per slide)
+const transformToMobileSlides = (apiData) => {
+  if (!apiData?.data?.data) return [];
+
+  const mobileSlides = [];
+  let slideCounter = 1;
+
+  apiData.data.data.forEach((slide) => {
+    slide.bonuses.forEach((bonus) => {
+      mobileSlides.push({
+        id: `mobile-${slideCounter}`,
+        cards: [
+          {
+            id: bonus._id, // Use backend ID for React key
+            cssClass: "lady", // CSS className for styling
+            bonusId: bonus._id, // Store the actual bonus ID for API calls
+            image: bonus.mobileBackgroundImageUrl
+              ? `${API_BASE_URL}/${bonus.mobileBackgroundImageUrl}`
+              : undefined,
+            expireAt: bonus.expireAt, // Pass expireAt for CountdownTimer component
+            ctaLabel: bonus.buttonText || undefined,
+            isClaimed: bonus.isClaimed,
+          },
+        ],
+      });
+      slideCounter++;
+    });
+  });
+
+  return mobileSlides;
+};
+
+// Handler for button click - prints bonus ID (to be integrated with API later)
+const handleBonusClick = (bonusId) => {
+  console.log("Bonus clicked, ID:", bonusId);
+  // TODO: Call API with bonusId when backend is ready
+};
+
+const PromoSlide = memo(
+  ({ cards, isMobile = false, swiperRef, onClaimBonus }) => {
+    const gridRef = useRef(null);
+
+    useEffect(() => {
+      if (!isMobile || !gridRef.current) return;
+
+      const updateSwiperHeight = () => {
+        // Trigger Swiper to recalculate height
+        if (swiperRef?.current?.swiper) {
+          swiperRef.current.swiper.updateAutoHeight();
+        }
+      };
+
+      // Check if images are loaded
+      const images = gridRef.current.querySelectorAll("img");
+      let loadedCount = 0;
+      const totalImages = images.length;
+
+      if (totalImages === 0) {
+        // No images, update immediately
+        updateSwiperHeight();
+      } else {
+        // Wait for all images to load
+        images.forEach((img) => {
+          if (img.complete) {
+            loadedCount++;
+          } else {
+            img.onload = () => {
+              loadedCount++;
+              if (loadedCount === totalImages) {
+                setTimeout(updateSwiperHeight, 100);
+              }
+            };
+            img.onerror = () => {
+              loadedCount++;
+              if (loadedCount === totalImages) {
+                setTimeout(updateSwiperHeight, 100);
+              }
+            };
+          }
+        });
+
+        // If all images were already loaded
+        if (loadedCount === totalImages) {
+          setTimeout(updateSwiperHeight, 100);
+        }
+      }
+
+      // Re-measure on resize
+      const resizeObserver = new ResizeObserver(() => {
+        updateSwiperHeight();
+      });
+
+      if (gridRef.current) {
+        resizeObserver.observe(gridRef.current);
+      }
+
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }, [cards, isMobile, swiperRef]);
+
+    if (!cards?.length) {
+      return null;
+    }
+
+    const limitedCards = cards.slice(0, 4);
+    const configs = isMobile ? mobileLayoutConfigs : layoutConfigs;
+    const config = configs[limitedCards.length] ?? configs[1];
+
+    return (
+      <>
+        <PromoGrid
+          ref={gridRef}
+          className={`slider-main ${isMobile ? "mobile-layout" : "desktop-layout"}`}
+          $columns={config.columns}
+          $rows={config.rows}
+          $areas={config.areas}
+        >
+          {limitedCards.map((card, index) => (
+            <PromoCard
+              className={`slider-item slider-${index}`}
+              key={card.id ?? index}
+              $area={`card${index}`}
+            >
+              {card.objectImage && (
+                <img
+                  fetchPriority="high"
+                  src={card.objectImage}
+                  width={100}
+                  height={100}
+                  className={"left-image"}
+                  alt={card.headline || ""}
+                />
+              )}
+              {card.image && (
+                <CardImage
+                  fetchpriority="high"
+                  src={card.image}
+                  width={100}
+                  height={100}
+                  className="bg"
+                  alt={card.headline || ""}
+                />
+              )}
+              <CardContent className="card-content">
+                {/* {card.tag ? <CardTag>{card.tag}</CardTag> : null} */}
+
+                {card.headline ? <h3>{card.headline}</h3> : null}
+
+                {card.timerImage && (
+                  <img
+                    src={card.timerImage}
+                    width={100}
+                    height={100}
+                    alt="timer"
+                    className="timer-icon"
+                  />
+                )}
+                <div className="timer-cta">
+                  {card.expireAt && <CountdownTimer expireAt={card.expireAt} />}
+                  {card.ctaLabel ? (
+                    <CardCta
+                      type="button"
+                      className="card-btn"
+                      disabled={card.isClaimed}
+                      onClick={() => onClaimBonus?.(card.bonusId)}
+                    >
+                      {card.isClaimed ? "Claimed" : card.ctaLabel}
+                    </CardCta>
+                  ) : null}
+                </div>
+              </CardContent>
+            </PromoCard>
+          ))}
+        </PromoGrid>
+      </>
+    );
+  }
+);
 
 const CasinoSlider = () => {
   const isChatBoxOpen = useAppSelector((state) => state.ui.isChatBoxOpen);
   const isSidebarOpen = useAppSelector((state) => state.ui.isSidebarOpen);
   const swiperRef = useRef(null);
+
+  // Fetch bonus slides from API
+  const {
+    data: apiResponse,
+    isLoading,
+    refetch,
+  } = useGetBonusSlidesForUserQuery();
+
+  // Claim bonus mutation
+  const [claimBonus, { isLoading: isClaiming }] = useClaimBonusMutation();
+
+  // Handler for claiming bonus
+  const handleClaimBonus = useCallback(
+    async (bonusId) => {
+      if (!bonusId || isClaiming) return;
+      try {
+        await claimBonus(bonusId).unwrap();
+        toast.success("Bonus claimed successfully!");
+        // Refetch slides to update UI after claiming
+        refetch();
+      } catch (error) {
+        console.error("Failed to claim bonus:", error);
+        toast.error(error?.data?.message || "Failed to claim bonus");
+      }
+    },
+    [claimBonus, isClaiming, refetch]
+  );
 
   // Calculate breakpoint based on sidebar and chat box states
   const breakpoint = useMemo(() => {
@@ -557,12 +526,14 @@ const CasinoSlider = () => {
   }, [isChatBoxOpen, isSidebarOpen]);
 
   const isMobile = useIsMobile(breakpoint);
-  console.log("ismobile", isMobile);
 
-
+  // Transform API data based on viewport
   const transformedSlides = useMemo(() => {
-    return isMobile ? promoSlidesForMobile : promoSlides;
-  }, [isMobile]);
+    if (!apiResponse?.data) return [];
+    return isMobile
+      ? transformToMobileSlides(apiResponse)
+      : transformToPromoSlides(apiResponse);
+  }, [isMobile, apiResponse]);
 
   // Force Swiper to update when slides data changes
   useEffect(() => {
@@ -579,7 +550,6 @@ const CasinoSlider = () => {
 
   // Mobile-specific slider configuration
   const mobileSwiperProps = {
-
     slidesPerView: 1,
     spaceBetween: 16,
     watchSlidesProgress: true,
@@ -593,7 +563,6 @@ const CasinoSlider = () => {
 
   // Desktop slider configuration
   const desktopSwiperProps = {
-
     slidesPerView: 1,
     spaceBetween: 24,
     pagination: {
@@ -604,20 +573,38 @@ const CasinoSlider = () => {
 
   const swiperProps = isMobile ? mobileSwiperProps : desktopSwiperProps;
 
+  // Show skeleton loader while fetching data
+  if (isLoading) {
+    return (
+      <SliderWrapper
+        className={`slider-wrapper mainbanner ${isMobile ? "mobile-slider" : "desktop-slider"
+          }`}
+      >
+        {isMobile ? <CasinoSliderMobileSkeleton /> : <CasinoSliderSkeleton />}
+      </SliderWrapper>
+    );
+  }
+
+  // Don't render if no slides
+  if (!transformedSlides.length) {
+    return null;
+  }
+
   return (
     <SliderWrapper
-      className={`slider-wrapper mainbanner ${isMobile ? 'mobile-slider' : 'desktop-slider'}`}
+      className={`slider-wrapper mainbanner ${isMobile ? "mobile-slider" : "desktop-slider"
+        }`}
     >
       <Swiper
-        key={`swiper-${isMobile ? 'mobile' : 'desktop'}-${transformedSlides.length}`}
+        key={`swiper-${isMobile ? "mobile" : "desktop"}-${transformedSlides.length
+          }`}
         ref={swiperRef}
         className="slider-view-in"
         {...swiperProps}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-
+      autoplay={{
+       delay: 2500,
+       disableOnInteraction: false,
+      }}
       >
         {transformedSlides.map((slide) => (
           <SwiperSlide
@@ -629,6 +616,7 @@ const CasinoSlider = () => {
               isMobile={isMobile}
               className={`slider-slide-inner`}
               swiperRef={swiperRef}
+              onClaimBonus={handleClaimBonus}
             />
           </SwiperSlide>
         ))}

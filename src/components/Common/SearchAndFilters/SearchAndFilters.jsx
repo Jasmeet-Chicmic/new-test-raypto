@@ -20,8 +20,8 @@ import {
   setSelectedTrait,
   resetSearchState,
 } from "../../../store/slices/searchSlice";
-import { NAVIGATION_LABEL_MAP } from "../../../constants/navigationButtons";
 import IMAGES from "../../../assets/images";
+import { useTranslation } from "react-i18next";
 
 const SearchAndFilters = ({
   hasSwitchToggle = false,
@@ -35,20 +35,36 @@ const SearchAndFilters = ({
   collectionOptions = COLLECTION_OPTIONS,
   traitsOptions = TRAITS_OPTIONS,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const selectedOption = useAppSelector((state) => state.ui.selectedOption);
 
   const placeholderLabel = useMemo(() => {
-    if (selectedOption && NAVIGATION_LABEL_MAP[selectedOption]) {
-      return NAVIGATION_LABEL_MAP[selectedOption];
+    // Map of route paths to translation keys
+    const NAVIGATION_KEY_MAP = {
+      '/casino': 'navigation.lobby',
+      '/raypto-originals': 'navigation.raypto',
+      '/slots': 'navigation.slots',
+      '/game-shows': 'navigation.shows',
+      '/live-casino': 'navigation.live',
+      '/with-sidebets': 'navigation.sidebets',
+      '/bonus-battles': 'navigation.battles',
+    };
+
+    if (selectedOption && NAVIGATION_KEY_MAP[selectedOption]) {
+      return t(NAVIGATION_KEY_MAP[selectedOption]);
     }
 
     if (selectedOption) {
-      return selectedOption.replace(/[^a-zA-Z]/g, " ").split("-").join(" ").trim();
+      return selectedOption
+        .replace(/[^a-zA-Z]/g, " ")
+        .split("-")
+        .join(" ")
+        .trim();
     }
 
-    return "option";
-  }, [selectedOption]);
+    return t("searchAndFilters.option");
+  }, [selectedOption, t]);
   const searchState = useAppSelector((state) => state.search);
 
   const navigate = useNavigate();
@@ -109,7 +125,13 @@ const SearchAndFilters = ({
       dispatch(setSelectedCollection(collectionOptions?.[0].label));
       dispatch(setSelectedTrait(traitsOptions?.[0].label));
     };
-  }, [dispatch, providerOptions, sortByOptions, collectionOptions, traitsOptions]);
+  }, [
+    dispatch,
+    providerOptions,
+    sortByOptions,
+    collectionOptions,
+    traitsOptions,
+  ]);
 
   return (
     <StyledSearchFilters className="search-filters flex flex-wrap gap-2">
@@ -117,13 +139,19 @@ const SearchAndFilters = ({
         <SearchInput
           className="search-filters-input"
           type="text"
-          placeholder={`Search ${placeholderLabel}`}
+          placeholder={`${t("searchAndFilters.search")} ${placeholderLabel}`}
           // placeholder="Search"
           value={searchState.searchQuery}
           onChange={(e) => dispatch(setSearchQuery(e.target.value))}
         />
         <div className="searchbar-icon">
-          <img loading="lazy" src={IMAGES.SearchIcon} width={16} height={16} alt="search" />
+          <img
+            loading="lazy"
+            src={IMAGES.SearchIcon}
+            width={16}
+            height={16}
+            alt="search"
+          />
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -137,7 +165,7 @@ const SearchAndFilters = ({
         {hasProviderOptions && (
           <Dropdown
             options={providerOptions}
-            label="Provider"
+            label={t("searchAndFilters.provider")}
             selectedOption={searchState.selectedProvider}
             onSelectOption={(value) => dispatch(setSelectedProvider(value))}
             hasSearchInput={true}
@@ -146,7 +174,7 @@ const SearchAndFilters = ({
         {hasSortByOptions && (
           <Dropdown
             options={sortByOptions}
-            label="Sort by"
+            label={t("searchAndFilters.sortBy")}
             selectedOption={searchState.selectedSort}
             onSelectOption={(value) => dispatch(setSelectedSort(value))}
           />
@@ -154,7 +182,7 @@ const SearchAndFilters = ({
         {hasCollectionOptions && (
           <Dropdown
             options={collectionOptions}
-            label="Collection"
+            label={t("searchAndFilters.collection")}
             selectedOption={searchState.selectedCollection}
             onSelectOption={(value) => dispatch(setSelectedCollection(value))}
           />
@@ -162,7 +190,7 @@ const SearchAndFilters = ({
         {hasTraitsOptions && (
           <Dropdown
             options={traitsOptions}
-            label="Traits"
+            label={t("searchAndFilters.traits")}
             selectedOption={searchState.selectedTrait}
             onSelectOption={(value) => dispatch(setSelectedTrait(value))}
           />

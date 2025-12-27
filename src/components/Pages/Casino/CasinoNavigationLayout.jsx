@@ -3,9 +3,9 @@ import { Outlet, useLocation } from "react-router-dom";
 import NavigationHeader from "../../Common/NavigationHeader/NavigationHeader";
 import CasinoPageLayout from "./CasinoPageLayout";
 import { StyledPageContainer } from "./styles";
-import { GAME_ROUTES } from "../../../constants/routes";
+import { GAME_ROUTES } from "../../../constants/routes.constants";
 
-const CasinoNavigationLayout = () => {
+const CasinoNavigationLayout = ({ children }) => {
   const location = useLocation();
   const isGameRoute = useMemo(
     () => GAME_ROUTES.includes(location.pathname),
@@ -18,20 +18,21 @@ const CasinoNavigationLayout = () => {
 
   return (
     <>
-    <div className="game-play">
+      <div className="game-play">
         <StyledPageContainer>
           <CasinoPageLayout
             showVipProgress={isGameRoute}
             showCasinoSlider={!isGameRoute}
           >
-            {isHomeRoute||!isGameRoute && <NavigationHeader isNftPage={false} />}
-            <Outlet />
+            {isHomeRoute || !isGameRoute && <NavigationHeader isNftPage={false} />}
+            {children || <Outlet />}
           </CasinoPageLayout>
         </StyledPageContainer>
-    </div>
+      </div>
     </>
   );
 };
 
 export default memo(CasinoNavigationLayout);
+
 

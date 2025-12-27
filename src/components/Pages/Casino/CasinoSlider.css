@@ -1,0 +1,88 @@
+/* CasinoSlider Styles */
+:root {
+    --grad-green: linear-gradient(135deg, #00ff85, #7cffc6);
+    --r-sm: 12px;
+    --grad-yellow: linear-gradient(180deg,#febf0c 3.17%,#ffdd06);
+}
+.timer-cta {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+img.left-image {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    height: 100%;
+    width: auto;
+    position: absolute;
+    left: -20px;
+    bottom: 0px;
+}
+.card-btn:disabled{
+    cursor: not-allowed;
+    /* opacity: 1;
+    background: #54813F !important;
+    box-shadow: none !important;
+    text-shadow: none;
+    border: none !important;
+    color: #8cac7d !important; */
+}
+.card-btn {
+    background: var(--grad-green) !important;
+    padding: 12px 23px;
+    box-shadow: 0 0 6px #8417c940,inset 0 2px 4px #c9ffb1,inset 0 -2px #48ae25;
+    border-radius: var(--r-sm);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: normal;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0px 2px 3px rgba(45,114,13,.6);
+    margin-top: 15px;
+}
+@media screen and (max-width: 1024px) { 
+    .timer-cta{
+        bottom: 30px;
+        right: 10px;
+        gap: 5px;
+    } 
+    .timerbx .timer{
+        padding: 12px;
+    }
+}
+@media screen and (max-width: 991px) {
+    .card-btn {
+        padding: 10px 20px;
+    }
+    .timer-cta{
+        bottom: 30px;
+        right: 10px;
+        gap: 5px;
+    } 
+}
+@media screen and (max-width: 640px) {
+    .card-btn {
+        padding: 10px 20px;
+    }
+    .timer-cta{
+        bottom: 30px;
+        right: 10px;
+        gap: 5px;
+    } 
+}
+@media screen and (max-width: 480px) {
+    .card-btn {
+        padding: 6px 12px;
+        font-size: 0.75em;
+    }
+    .timer-cta{
+        bottom: 20px;
+        right: 20px;
+        gap: 5px;
+    }
+}

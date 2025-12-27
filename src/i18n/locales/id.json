@@ -37,13 +37,124 @@
     "settings": "Pengaturan",
     "profile": "Profil",
     "referrals": "Referral",
-    "deposits": "Deposit",
+    "deposits": "Setoran",
+    "note": "Catatan",
+    "website": "Situs Web",
+    "contact": "Kontak",
+    "tel": "Tel",
+    "chat": "Obrolan",
+    "step": "Langkah",
+    "betFilters": {
+      "myBets": "TARUHAN SAYA",
+      "allBets": "SEMUA TARUHAN",
+      "bigWins": "KEMENANGAN BESAR"
+    },
     "withdrawals": "Penarikan",
-    "myBets": "Taruhan Saya"
+    "myBets": "Taruhan Saya",
+    "walletSettings": "Pengaturan Dompet"
+  },
+  "wallet": {
+    "searchCurrencies": "Cari Mata Uang"
+  },
+  "searchModal": {
+    "placeholder": "Cari Permainan Anda",
+    "selectGame": "Pilih Permainan"
+  },
+  "navigation": {
+    "lobby": "Lobi",
+    "raypto": "Raypto",
+    "slots": "Slot",
+    "shows": "Pertunjukan",
+    "live": "Langsung",
+    "sidebets": "Taruhan Sampingan",
+    "battles": "Pertempuran",
+    "casino": "Kasino",
+    "allGames": "Semua Permainan"
+  },
+  "searchAndFilters": {
+    "search": "Cari",
+    "provider": "Penyedia",
+    "sortBy": "Urutkan berdasarkan",
+    "collection": "Koleksi",
+    "traits": "Sifat",
+    "option": "opsi"
+  },
+  "dropdown": {
+    "searchPlaceholder": "Cari...",
+    "noResults": "Tidak ada hasil"
+  },
+  "dropdownOptions": {
+    "all": "Semua",
+    "duplicate": "Duplikat",
+    "archive": "Arsip",
+    "move": "Pindah",
+    "delete": "Hapus",
+    "popular": "Populer",
+    "newReleases": "Rilis Baru",
+    "alphabetical": "Abjad",
+    "alphabeticalZA": "Abjad Z-A",
+    "prizePool": "Hadiah",
+    "today": "Hari Ini",
+    "forWeek": "Untuk Minggu",
+    "forMonth": "Untuk Bulan",
+    "lastBets": "Taruhan Terakhir",
+    "custom": "Kustom",
+    "european": "Eropa",
+    "american": "Amerika",
+    "hongKong": "Hong Kong",
+    "malaysian": "Malaysia",
+    "fractional": "Pecahan"
   },
   "games": {
-    "mines": "Ranjau",
-    "dice": "Dadu",
+    "mines": {
+      "title": "Ranjau",
+      "bombCount": "Jumlah Bom",
+      "mines": "Ranjau",
+      "safeTiles": "Ubin aman",
+      "randomPick": "Pilih Acak",
+      "stopOnProfit": "Berhenti saat Untung",
+      "stopOnLoss": "Berhenti saat Rugi",
+      "onWin": "Saat Menang",
+      "onLoss": "Saat Kalah",
+      "autoBetCompleted": "Taruhan otomatis selesai",
+      "failedToStart": "Gagal memulai permainan",
+      "failedToStartAuto": "Gagal memulai taruhan otomatis",
+      "failedToCashout": "Gagal mencairkan",
+      "invalidResponse": "Respons tidak valid dari server",
+      "gameNotStarted": "Permainan belum dimulai. Silakan mulai permainan baru."
+    },
+    "common": {
+      "betAmount": "Jumlah Taruhan",
+      "max": "Maks",
+      "min": "Min",
+      "maxWin": "Kemenangan Maks",
+      "manual": "Manual",
+      "auto": "Otomatis",
+      "bet": "Taruhan",
+      "cashout": "Tarik",
+      "startAutobet": "Mulai Taruhan Otomatis",
+      "stopAutobet": "Hentikan Taruhan Otomatis",
+      "placeBetError": "Silakan tempatkan taruhan terlebih dahulu",
+      "socketNotAvailable": "Koneksi socket tidak tersedia",
+      "enterValidWager": "Masukkan taruhan yang valid.",
+      "gameFailed": "Permainan gagal",
+      "failedToStartAuto": "Gagal memulai taruhan otomatis",
+      "insufficientBalanceAuto": "Saldo tidak cukup untuk melanjutkan taruhan otomatis",
+      "autoBetCompleted": "Taruhan otomatis selesai",
+      "stopOnProfit": "Berhenti saat Untung",
+      "stopOnLoss": "Berhenti saat Rugi",
+      "onWin": "Saat Menang",
+      "onLoss": "Saat Kalah",
+      "numberOfBets": "Jumlah Taruhan"
+    },
+    "dice": {
+      "title": "Dadu",
+      "multiplier": "Pengali",
+      "roll": "Lemparan",
+      "winChance": "Peluang Menang",
+      "youRolled": "Anda Melempar",
+      "profitOnWin": "Keuntungan saat Menang"
+    },
     "keno": "Keno",
     "limbo": "Limbo",
     "tower": "Menara",
@@ -53,15 +164,462 @@
   },
   "responsibleGambling": {
     "title": "Perjudian Bertanggung Jawab",
-    "missionStatement": "Pernyataan Misi",
     "tipsTitle": "6 Tips Untuk Manajemen Aktivitas Perjudian Anda yang Efektif",
     "houseAdvantage": "Keuntungan Rumah/Tepi Rumah",
     "randomness": "Keacakan",
-    "independentOutcomes": "Hasil Independen"
+    "independentOutcomes": "Hasil Independen",
+    "tabs": {
+      "rayptoSmart": "RAYPTO Smart",
+      "recogniseSigns": "Kenali Tanda-tandanya",
+      "faq": "FAQ Perjudian Bertanggung Jawab",
+      "selfExclusion": "Pengecualian Diri",
+      "gamblingLimits": "Batas Perjudian",
+      "depositLimits": "Batas Deposit",
+      "selfAssessment": "Penilaian Diri",
+      "budgetCalculator": "Kalkulator Anggaran"
+    },
+    "sections": {
+      "introducingTools": "Memperkenalkan Alat Perjudian Bertanggung Jawab Kami",
+      "gamblingLimits": "Batas Perjudian",
+      "depositLimits": "Batas Deposit",
+      "howToSetLimit": "Cara Mengatur Batas Deposit:",
+      "selfExclusion": "Pengecualian Diri",
+      "breakInPlay": "Istirahat dalam Bermain",
+      "applyingSelfExclusion": "Menerapkan Pengecualian Diri pada Akun Anda",
+      "closingAccount": "Menutup Akun Raypto Saya",
+      "reactivatingAccount": "Mengaktifkan Kembali Akun Anda yang Ditutup",
+      "helpOrganizations": "Organisasi Bantuan",
+      "minors": "Anak di Bawah Umur",
+      "tipsForParents": "Tips untuk Orang Tua",
+      "gamblingBlocks": "Blokir Perjudian",
+      "recogniseSigns": "Kenali Tanda-tanda Ketergantungan Judi?",
+      "mentalHealth": "Apakah Judi Mempengaruhi Kesehatan Mental Saya?",
+      "relationships": "Apakah Judi Mempengaruhi Hubungan Saya?",
+      "finances": "Apakah Judi Mempengaruhi Keuangan Saya?",
+      "requestBreakInPlay": "Minta Istirahat dalam Bermain",
+      "requestSelfExclusion": "Minta Pengecualian Diri",
+      "learnMoreAbout": "Pelajari lebih lanjut tentang",
+      "missionStatement": "Pernyataan Misi",
+      "oddsProbability": "Peluang dan Probabilitas"
+    },
+    "rayptoSmart": {
+      "missionStatement": {
+        "content": "Raypto berdedikasi untuk membina praktik perjudian yang bertanggung jawab kepada semua pelanggan di platform kami dan di dalam komunitas kami. Kami berkomitmen untuk memastikan bahwa pelanggan kami teredukasi tentang berbagai alat perjudian yang bertanggung jawab yang tersedia untuk digunakan, mempromosikan perjudian sebagai bentuk hiburan, dan memberdayakan individu untuk membuat keputusan yang tepat tentang aktivitas perjudian mereka."
+      },
+      "tips": {
+        "title": "6 Tips Untuk Pengelolaan Aktivitas Perjudian Anda Yang Efektif",
+        "tip1": {
+          "title": "Prioritaskan Aktivitas",
+          "description": "Pengelolaan aktivitas perjudian Anda yang efektif dapat dilakukan dengan memprioritaskan aktivitas rekreasi lainnya juga"
+        },
+        "tip2": {
+          "title": "Rencanakan Sesi Anda",
+          "description": "Sebelum sesi perjudian, miliki rencana tentang berapa banyak yang ingin Anda habiskan untuk berjudi, dan berapa lama Anda akan berjudi"
+        },
+        "tip3": {
+          "title": "Belanja Dengan Bijak",
+          "description": "Jangan menghabiskan lebih dari apa yang Anda mampu untuk kehilangan"
+        },
+        "tip4": {
+          "title": "Ketahui Risikonya",
+          "description": "Memahami peluang dan mengetahui risiko yang terkait dengan perjudian"
+        },
+        "tip5": {
+          "title": "Tahu Kapan Harus Berhenti",
+          "description": "Identifikasi kapan Anda tidak lagi bersenang-senang atau di mana perjudian telah menjadi masalah bagi Anda, dan berhentilah"
+        },
+        "tip6": {
+          "title": "Tetapkan Batasan",
+          "description": "Tetapkan batas kerugian, batas taruhan untuk membantu mengelola aktivitas perjudian Anda"
+        }
+      },
+      "info": {
+        "houseAdvantage": "Permainan memiliki keunggulan rumah (house edge) untuk memastikan persentase dari total jumlah yang dipertaruhkan dikembalikan ke Rumah, yang dalam hal ini adalah Raypto.",
+        "randomness": "Semua perjudian memiliki elemen keacakan - tidak ada cara untuk mengontrol hasil dari permainan kasino atau acara olahraga apa pun.",
+        "independentOutcomes": "Permainan/Putaran tidak terkait. Hasilnya tidak bergantung pada seberapa banyak, atau seberapa lama, Anda sebelumnya memainkan permainan tersebut.",
+        "oddsProbability": "Peluang dan probabilitas adalah cara untuk menggambarkan peluang Anda untuk menang. Meskipun peluangnya tampak rendah, tidak ada kepastian dalam taruhan."
+      },
+      "toolsIntro": {
+        "content": "Perjudian harus selalu menjadi bentuk hiburan. Untuk membantu Anda menjaga aktivitas perjudian Anda tetap menyenangkan, Raypto memiliki berbagai alat perjudian yang bertanggung jawab yang dapat Anda gunakan kapan saja.",
+        "tagline": "Bermain untuk kesenangan, bukan untuk dana."
+      },
+      "gamblingLimits": {
+        "lossLimits": {
+          "title": "Batas Kerugian",
+          "content": "Batas kerugian memungkinkan Anda menetapkan batas seberapa banyak Anda mampu menanggung kerugian selama periode waktu yang Anda tetapkan. Batas tersebut dapat ditetapkan untuk periode satu hari, satu minggu, atau satu bulan. Ini adalah batas kerugian bersih. Keuntungan yang diperoleh selama periode yang Anda tetapkan tidak akan dihitung dalam jumlah batas Anda. Jika Anda mendapat untung selama periode tersebut, Anda dapat menggunakan keuntungan Anda untuk terus bertaruh sampai Anda mencapai batas kerugian Anda. Taruhan yang belum diselesaikan dihitung dalam batas. Harap periksa taruhan Anda yang belum diselesaikan jika Anda tidak dapat memasang taruhan, karena taruhan tersebut mungkin menyebabkan Anda mencapai batas Anda."
+        },
+        "wagerLimits": {
+          "title": "Batas Taruhan",
+          "content": "Batas taruhan memungkinkan Anda menetapkan batas seberapa banyak Anda dapat bertaruh selama periode waktu yang Anda tetapkan. Batas taruhan maksimum dapat ditetapkan untuk periode satu hari, satu minggu, atau satu bulan. Batas ini bukan batas bersih sehingga keuntungan tidak termasuk. Ini berarti, jika Anda mendapat untung selama periode tersebut, keuntungan ini tidak dikurangi dari batas taruhan maksimum Anda.",
+          "note": "Pengurangan batas yang ada akan segera berlaku. Saat meningkatkan batas Anda, batas baru Anda akan tunduk pada periode pendinginan (cool off) selama 24 jam sebelum batas baru tersebut berlaku."
+        }
+      },
+      "depositLimits": {
+        "intro": "Di Raypto, kami berkomitmen untuk mempromosikan perjudian yang bertanggung jawab dan memberi Anda kontrol yang lebih besar atas aktivitas perjudian Anda. Itulah sebabnya kami menawarkan batas deposit, alat yang dirancang untuk membantu Anda mengelola berapa banyak uang yang dapat Anda depositkan dan gunakan untuk bermain selama periode tertentu.",
+        "fiat": {
+          "title": "Batas Deposit - Mata Uang Fiat",
+          "content": "Batas deposit memungkinkan Anda membatasi jumlah uang yang dapat Anda depositkan setiap hari. Setelah Anda mencapai batas deposit yang ditetapkan, Anda tidak akan dapat mendepositkan dana lagi sampai batas harian disetel ulang.",
+          "note": "Catatan: Saat menetapkan batas deposit Anda, batas tersebut dikonfigurasi dalam USD (Dolar Amerika Serikat)."
+        },
+        "crypto": {
+          "title": "Batas Deposit - Mata Uang Kripto",
+          "content": "Saldo Kripto yang Ditahan: Saldo penahanan Anda hanya merujuk pada deposit kripto, dan merupakan dana yang telah Anda depositkan melebihi batas deposit yang Anda tetapkan, yang ditahan sementara dan tidak tersedia untuk digunakan. Setelah batas deposit harian Anda disetel ulang, jumlah yang setara dengan batas Anda akan dilepaskan dari saldo penahanan Anda dan tersedia di akun Anda. Saat ini, penting untuk dicatat bahwa Raypto hanya mendukung batas deposit harian."
+        }
+      },
+      "howToSet": {
+        "step1": "Buka Halaman Perjudian yang Bertanggung Jawab > Pilih opsi Batas Deposit",
+        "step2": "Pilih opsi 'Tambah Batas'",
+        "step3": "Masukkan jumlah yang Anda inginkan untuk ditetapkan",
+        "step4": "Lanjutkan dengan mengklik 'Tambah Batas' untuk memproses permintaan batas",
+        "abilities": {
+          "title": "Anda memiliki kemampuan untuk:",
+          "item1": "Menetapkan batas deposit",
+          "item2": "Meningkatkan batas deposit",
+          "item3": "Mengurangi batas deposit",
+          "item4": "Menghapus batas deposit"
+        },
+        "coolingOff": "Menetapkan atau mengurangi batas deposit Anda akan segera berlaku. Meningkatkan atau menghapus batas deposit Anda yang ada tunduk pada periode pendinginan selama 24 jam.",
+        "importantNote": "Catatan Penting: Batas deposit hanya berlaku untuk deposit, bukan untuk taruhan atau kerugian. Untuk menetapkan batas taruhan atau kerugian, lihat di sini."
+      },
+      "selfExclusion": {
+        "intro": "Alat pengecualian diri menawarkan kemampuan untuk menangguhkan semua akses ke akun Anda jika Anda merasa berisiko mengalami masalah perjudian, atau dalam beberapa kasus, merasa sudah memilikinya.",
+        "periodsTitle": "Periode yang tersedia adalah sebagai berikut:",
+        "periods": [
+          "6 Bulan",
+          "1 Tahun",
+          "2 Tahun",
+          "3 Tahun",
+          "4 Tahun",
+          "5 Tahun",
+          "10 Tahun",
+          "Tanpa Batas"
+        ],
+        "indefiniteNote": "Jika pengecualian tanpa batas ditetapkan, akses ke akun Anda akan tetap diblokir sampai Anda secara aktif meminta untuk mencabut pengecualian tersebut. Pengecualian tanpa batas memberlakukan periode pengecualian minimum setidaknya 6 bulan sejak tanggal pengajuan. Setelah periode 6 bulan berlalu, akun Anda dapat dipertimbangkan untuk diaktifkan kembali dengan tunduk pada tinjauan formal kembali bermain.",
+        "contactSupport": "Untuk memulai proses peninjauan, silakan hubungi tim dukungan kami melalui email support@raypto.com"
+      },
+      "breakInPlay": {
+        "content": "Raypto juga menyediakan opsi alternatif untuk menangguhkan akun Anda sementara, yang dikenal sebagai Istirahat dalam Bermain. Apakah Anda ingin beristirahat sejenak dari perjudian untuk mengevaluasi kembali tujuan pribadi Anda, menabung uang, atau sekadar menghabiskan waktu untuk aktivitas lain, opsi ini tersedia untuk Anda.",
+        "periodsTitle": "Periode yang tersedia adalah sebagai berikut:",
+        "periods": [
+          "1 Hari",
+          "1 Minggu",
+          "1 Bulan",
+          "2 Bulan",
+          "3 Bulan"
+        ],
+        "note": "Catatan: Raypto berhak untuk mengecualikan sendiri akun pelanggan jika kami menentukan bahwa perjudian mungkin tidak aman bagi Anda untuk dilanjutkan."
+      },
+      "applyingSelfExclusion": {
+        "step1": "Navigasikan ke halaman Pengecualian Diri Raypto Smart kami",
+        "step2": "Pilih opsi 'Minta Pengecualian Diri' di pojok kanan bawah",
+        "step3": "Menggunakan opsi drop down, pilih jangka waktu yang berlaku",
+        "step4": "Setelah Anda memilih jangka waktu, lanjutkan dengan mengklik 'Berikutnya'",
+        "step5": "Konfirmasikan pengecualian diri Anda dengan mengklik opsi 'Konfirmasi'",
+        "notes": [
+          "Tidak mungkin untuk mengaktifkan kembali akun Anda sampai jangka waktu yang dipilih telah berlalu",
+          "Jika pengecualian diri yang ditentukan berlaku, akun Anda akan diaktifkan kembali secara otomatis setelah jangka waktu yang dipilih berlalu",
+          "Jika pengecualian diri tanpa batas berlaku, baik yang diterapkan oleh klien atau operator, minimal 6 bulan harus berlalu sebelum akun dapat dipertimbangkan untuk ditinjau"
+        ]
+      },
+      "closingAccount": {
+        "content": "Raypto menyediakan opsi untuk menutup akun Anda jika Anda menginginkannya. Seseorang dapat memilih untuk menutup akun mereka karena alasan yang berbeda, mungkin tidak lagi menganggap perjudian itu menghibur, atau karena alasan pribadi lainnya yang tidak terkait dengan masalah perjudian.",
+        "contact": "Untuk menutup akun Anda, permintaan harus diajukan ke Tim Dukungan Pelanggan kami melalui obrolan atau email di support@raypto.com",
+        "prohibitions": {
+          "title": "Penting untuk dicatat bahwa setelah akun Anda ditutup, Raypto akan melarang Anda dari:",
+          "item1": "Mengakses akun Anda",
+          "item2": "Menerima bonus atau materi promosi lebih lanjut"
+        }
+      },
+      "reactivatingAccount": {
+        "content": "Jika Anda ingin mengaktifkan kembali akun Anda, permintaan tertulis formal harus diajukan melalui layanan obrolan atau email (support@raypto.com) agar akun diaktifkan kembali. Periode pendinginan minimum selama 24 jam harus berlalu sejak akun ditutup sebelum akun Anda dapat dipertimbangkan untuk dibuka kembali. Dalam beberapa kasus, Raypto dapat, atas kebijakan kami, melakukan pemeriksaan internal sebelum membuat keputusan untuk membuka kembali akun.",
+        "note": "Catatan: Raypto berhak untuk menutup akun pelanggan kapan saja, atas kebijakan kami sendiri."
+      },
+      "helpOrgs": {
+        "intro": "Jika Anda khawatir tentang diri Anda sendiri, atau jika seseorang yang Anda kenal memiliki masalah dalam mengelola perjudian mereka, ada beberapa agen pendukung eksternal yang dapat membantu memberikan saran.",
+        "orgs": [
+          {
+            "name": "Gamblers Anonymous",
+            "website": "https://gamblersanonymous.org/ga/"
+          },
+          {
+            "name": "Gambling Therapy",
+            "website": "https://www.gamblingtherapy.org/",
+            "email": "support@gamblingtherapy.org"
+          },
+          {
+            "name": "The National Council on Problem Gambling",
+            "content": "Dewan Nasional untuk Masalah Perjudian menyediakan berbagai sumber daya, termasuk jawaban atas pertanyaan yang umum diajukan, penilaian mandiri perilaku perjudian, informasi tentang pengobatan, dan Saluran Bantuan Masalah Perjudian Nasional (1-800-GAMBLER) untuk menghubungkan Anda dengan bantuan di negara bagian Anda (Kanada).",
+            "tel": "+1 800 426 2537",
+            "chat": "https://www.ncpgambling.org/help-treatment/chat/"
+          },
+          {
+            "name": "Gamtalk",
+            "content": "Gamtalk menyediakan informasi tentang saluran bantuan, pengobatan, dan sumber daya online dari organisasi di seluruh dunia yang berdedikasi untuk membantu mereka yang berjuang dengan masalah perjudian.",
+            "website": "https://www.gamtalk.org/treatment-support/"
+          }
+        ]
+      },
+      "minors": {
+        "content1": "Raypto.com tidak mendukung perjudian di bawah umur.",
+        "content2": "Perjudian di bawah umur adalah ilegal, dan didefinisikan sebagai siapa pun yang berusia di bawah 18 tahun pada saat pendaftaran akun.",
+        "content3": "Tidak ada kemenangan yang harus dibayarkan kepada pemain tersebut jika diidentifikasi sebagai seseorang yang di bawah umur."
+      },
+      "tipsForParents": {
+        "tips": [
+          "Jangan tinggalkan komputer Anda tanpa pengawasan saat perangkat lunak kasino Anda sedang berjalan.",
+          "Lindungi program kasino Anda dengan kata sandi.",
+          "Jangan biarkan anak di bawah umur berpartisipasi dalam aktivitas perjudian apa pun.",
+          "Simpan nomor akun kasino dan kartu pembayaran Anda jauh dari jangkauan anak di bawah umur.",
+          "Jangan simpan kata sandi di komputer Anda.",
+          "Batasi jumlah waktu yang dihabiskan anak-anak Anda secara daring dan manfaatkan perangkat lunak untuk mencegah anak-anak Anda mengakses materi yang tidak pantas."
+        ]
+      },
+      "gamblingBlocks": {
+        "intro": "Ada aplikasi pemblokir situs perjudian yang tersedia untuk membantu membatasi akses ke situs web perjudian sebagai tindakan perlindungan dalam menjaga diri Anda sendiri, atau dalam beberapa kasus, menjaga risiko paparan perjudian kepada anak di bawah umur.",
+        "blocks": [
+          {
+            "name": "Netnanny",
+            "content": "Netnanny menawarkan tindakan perlindungan yang bervariasi dari pemblokiran situs web dan aplikasi hingga kontrol orang tua.",
+            "website": "https://www.netnanny.com"
+          },
+          {
+            "name": "Gamblock",
+            "content": "Gamblock adalah perangkat lunak yang dirancang untuk memblokir akses ke situs perjudian daring, menyediakan alat bagi individu yang ingin mengelola kebiasaan perjudian mereka atau melindungi orang lain dari konten terkait perjudian.",
+            "website": "https://www.gamblock.com"
+          }
+        ],
+        "disclaimer": "Catatan: Raypto tidak berafiliasi dengan organisasi mana pun yang disebutkan di atas dan tidak bertanggung jawab atas efektivitas perangkat lunak mereka."
+      }
+    },
+    "recogniseSigns": {
+      "intro": {
+        "content": "Seringkali kita merasa lebih mudah mengidentifikasi masalah perjudian pada orang lain, tetapi lebih sulit untuk mengenali kapan hal ini memengaruhi kita sebagai individu. Meskipun masalah perjudian sering kali mengakibatkan masalah keuangan – dampak dari masalah perjudian biasanya jauh lebih luas dari ini. Mengenali efek ketergantungan judi sangat penting dalam mengidentifikasi dan menangani masalah sebelum berkembang lebih jauh. Ketergantungan judi, juga dikenal sebagai kecanduan judi atau gangguan judi, dapat memiliki konsekuensi mendalam pada berbagai aspek kehidupan seseorang."
+      },
+      "mentalHealth": {
+        "content": "Masalah perjudian dapat berdampak serius pada kesehatan mental Anda. Apakah ada dari pernyataan ini yang terdengar akrab bagi Anda?",
+        "signs": [
+          "Saya memiliki emosi ekstrem atau perubahan suasana hati",
+          "Saya merasa bahwa berjudi adalah satu-satunya hal yang benar-benar saya nikmati",
+          "Saya kesulitan tidur",
+          "Saya sering merasa depresi atau cemas",
+          "Saya memiliki pikiran untuk bunuh diri",
+          "Saya menggunakan judi untuk menghindari kesulitan"
+        ]
+      },
+      "relationships": {
+        "content1": "Kecanduan judi dapat berdampak serius pada hubungan yang dapat membuatnya lebih sulit bagi penjudi. Pertimbangkan hal berikut:",
+        "signs": [
+          "Saya lebih sering bertengkar dengan pasangan atau keluarga saya – terutama tentang uang, anggaran, dan utang.",
+          "Saya asyik dengan judi dan merasa sulit untuk fokus pada hal-hal lain.",
+          "Saya menghabiskan lebih sedikit waktu dengan teman-teman saya dan lebih banyak waktu berjudi.",
+          "Saya tidak dapat mengatakan yang sebenarnya kepada orang-orang tentang seberapa banyak saya telah kalah.",
+          "Saya mencuri uang dari teman dan keluarga untuk berjudi."
+        ],
+        "content2": "Dampak perjudian pada hubungan sangat mendalam dan multifaset, memengaruhi tidak hanya individu yang terlibat langsung tetapi juga orang-orang terkasih mereka, termasuk anak-anak. Mengenali tanda-kecanduan judi dan mencari bantuan sejak dini sangat penting dalam memitigasi efek destruktifnya pada hubungan. Konseling, terapi, kelompok pendukung, dan panduan keuangan dapat memberikan individu dan keluarga alat yang mereka butuhkan untuk menavigasi tantangan yang ditimbulkan oleh kecanduan judi dan membangun kembali hubungan mereka di atas landasan kepercayaan, komunikasi, dan dukungan timbal balik."
+      },
+      "finances": {
+        "content1": "Salah satu cara yang paling jelas di mana perjudian dapat menjadi masalah adalah ketika utang mulai menumpuk atau ketika tabungan atau uang yang dimaksudkan untuk hal-hal lain dihabiskan untuk berjudi.",
+        "content2": "Apakah ada dari pernyataan ini yang menggambarkan situasi Anda?",
+        "signs": [
+          "Saya kesulitan membayar tagihan tepat waktu.",
+          "Saya sedang mengelola utang kartu kredit saya.",
+          "Saya telah mengambil pinjaman jangka pendek (payday loan).",
+          "Saya menggunakan uang bisnis untuk berjudi.",
+          "Saya telah berjudi dengan tabungan saya.",
+          "Saya menyembunyikan situasi keuangan saya dari orang-orang terdekat saya."
+        ],
+        "content3": "Mengenali tanda-tanda kecanduan judi dan mencari bantuan profesional sangat penting dalam memitigasi dampak keuangan dan merebut kembali kendali atas masa depan keuangan seseorang. Melalui konseling, kelompok pendukung, dan perencanaan keuangan, individu dapat membebaskan diri dari cengkeraman kecanduan judi dan memulai jalan menuju stabilitas keuangan dan pemulihan."
+      },
+      "contact": {
+        "commitment": "Raypto berkomitmen pada perjudian yang bertanggung jawab, untuk informasi lebih lanjut kunjungi",
+        "info": "Raypto berkomitmen pada perjudian yang bertanggung jawab, untuk informasi lebih lanjut kunjungi",
+        "contact": "Kontak:",
+        "email": "support@raypto.com"
+      }
+    },
+    "faq": {
+      "q1": "Bukankah masalah judi hanyalah masalah keuangan?",
+      "a1": "Tidak. Masalah perjudian adalah kecanduan perilaku yang memiliki konsekuensi finansial dan lainnya. Meskipun orang tersebut melunasi utang judinya, mereka tetap dapat memiliki masalah lain yang disebabkan oleh perjudian.",
+      "q2": "Apakah Anda harus sering bertaruh untuk dianggap sebagai seseorang yang terkena dampak masalah judi?",
+      "a2": "Sama sekali tidak masalah seberapa sering seseorang bertaruh. Jika perjudian seseorang menyebabkan tantangan emosional, fisik, finansial, hubungan, atau tantangan lainnya bagi diri mereka sendiri dan orang-orang di sekitar mereka, maka mereka terkena dampak sebagai akibat dari masalah perjudian.",
+      "q3": "Berapa banyak uang yang harus Anda hilangkan sebelum judi menjadi masalah?",
+      "a3": "Jumlah uang yang kalah atau menang tidak menentukan kapan perjudian menjadi bermasalah. Masalah perjudian adalah kecanduan perilaku, yang memengaruhi keuangan seseorang secara negatif hanya sebagai hasil langsung dari kecanduan perilaku tersebut. Meskipun perjudian dapat menyebabkan masalah keuangan, itu bukan satu-satunya tanda peringatan masalah perjudian. Ketika perjudian memengaruhi hubungan, pekerjaan, kesejahteraan mental, fisik, atau finansial seseorang, itu bermasalah.",
+      "q4": "Siapa yang berisiko terkena masalah judi?",
+      "a4": "Masalah perjudian tidak mendiskriminasi dan dapat berdampak pada siapa saja yang berjudi terlepas dari tingkat ekonomi, sosial, budaya, atau pendidikan. Siapa pun yang berjudi dapat mengembangkan masalah perjudian. Faktor-faktor tertentu dapat meningkatkan risiko Anda mengembangkan kecanduan judi, genetika, lingkungan, riwayat medis, dan usia semuanya dapat berperan.",
+      "q5": "Bagaimana saya bisa melindungi diri saya dari masalah judi?",
+      "a5": [
+        "Edukasi diri Anda tentang risiko yang terkait dengan perjudian",
+        "Pahami bahwa perjudian adalah hiburan, bukan sumber pendapatan",
+        "Penggunaan alat Perjudian yang Bertanggung Jawab memainkan peran penting dalam mengelola aktivitas perjudian Anda",
+        "Anggarkan untuk aktivitas perjudian Anda",
+        "Hindari mengejar kekalahan atau kemenangan, tidak ada hasil taruhan yang dijamin",
+        "Ketika kesenangan berhenti, itu adalah indikasi jelas bahwa Anda harus berhenti"
+      ],
+      "q6": "Apa itu interaksi perjudian yang bertanggung jawab?",
+      "a6": "Interaksi perjudian yang bertanggung jawab dikomunikasikan dalam bentuk email atau pesan perangkat lunak. Interaksi ini bertujuan untuk mempromosikan aktivitas perjudian yang sehat, membantu Anda memahami alat dan sumber daya yang tersedia untuk mengelola aktivitas perjudian Anda. Biasanya mencakup informasi tentang menetapkan batasan, mengenali tanda-tanda masalah perjudian, dan mengakses sumber daya pendukung."
+    },
+    "selfExclusion": {
+      "breakInPlayDescription": "Jika Anda ingin beristirahat sejenak dari taruhan dan permainan bersama kami, Anda dapat melakukannya dengan mengambil Waktu Istirahat (Time-Out) untuk periode 24 jam, 48 jam, 7 hari, 30 hari, 2 bulan, 3 bulan. Setelah Anda memulai Waktu Istirahat, Anda tidak akan dapat menggunakan akun Anda untuk bertaruh dan bermain, meskipun Anda masih dapat masuk untuk menarik saldo yang tersisa. Tidak mungkin untuk mengaktifkan kembali akun Anda sampai periode yang Anda pilih berakhir.",
+      "selfExclusionDescription": "Jika Anda merasa berisiko mengalami masalah perjudian atau yakin Anda saat ini memiliki masalah perjudian, harap pertimbangkan untuk menggunakan Pengecualian Diri yang mencegah Anda berjudi dengan Raypto untuk periode tertentu selama 6 bulan, 1 tahun, 2 tahun, 3 tahun, 4 tahun, 5 tahun, 10 tahun, atau tanpa batas. Jika Anda ingin berhenti bermain karena alasan lain, harap pertimbangkan Waktu Istirahat atau menggunakan Penutupan Akun.",
+      "breakInPlay": {
+        "description": "Jika Anda ingin beristirahat sejenak dari taruhan dan permainan bersama kami, Anda dapat melakukannya dengan mengambil Waktu Istirahat (Time-Out) untuk periode 24 jam, 48 jam, 7 hari, 30 hari, 2 bulan, 3 bulan. Setelah Anda memulai Waktu Istirahat, Anda tidak akan dapat menggunakan akun Anda untuk bertaruh dan bermain, meskipun Anda masih dapat masuk untuk menarik saldo yang tersisa. Tidak mungkin untuk mengaktifkan kembali akun Anda sampai periode yang Anda pilih berakhir."
+      },
+      "selfExclusion": {
+        "description": "Jika Anda merasa berisiko mengalami masalah perjudian atau yakin Anda saat ini memiliki masalah perjudian, harap pertimbangkan untuk menggunakan Pengecualian Diri yang mencegah Anda berjudi dengan Raypto untuk periode tertentu selama 6 bulan, 1 tahun, 2 tahun, 3 tahun, 4 tahun, 5 tahun, 10 tahun, atau tanpa batas. Jika Anda ingin berhenti bermain karena alasan lain, harap pertimbangkan Waktu Istirahat atau menggunakan Penutupan Akun."
+      }
+    },
+    "gamblingLimits": {
+      "title": "Atur Batasan Perjudian Anda",
+      "description1": "Kendalikan permainan atau taruhan Anda dengan menggunakan batasan kerugian atau taruhan. Batasan ini memungkinkan Anda untuk mengontrol kerugian maksimum atau jumlah taruhan selama periode harian, mingguan, atau bulanan. Batasan Anda akan segera berlaku dan akan diatur ulang saat waktu tersebut tercapai. Contoh: Jika Anda menetapkan batasan kerugian harian sebesar $100 pada jam 2 siang hari ini, batasan tersebut akan diatur ulang pada jam 2 siang besok. Setiap perubahan untuk menghapus batasan Anda memerlukan periode pendinginan selama 24 jam.",
+      "description2": "Informasi lebih lanjut dan detail tentang batasan dapat ditemukan di",
+      "form": {
+        "limitType": "Jenis Batasan",
+        "limitAmount": "Jumlah Batasan",
+        "limitPeriod": "Periode Batasan",
+        "required": "*",
+        "placeholder": "0.00",
+        "addLimit": "Tambah Batasan",
+        "adding": "Menambahkan...",
+        "footerNote": "Harap tunggu hingga 30 detik agar pembaruan berlaku.",
+        "errorInvalidAmount": "Harap masukkan jumlah batasan yang valid lebih dari 0",
+        "errorGeneric": "Terjadi kesalahan",
+        "errorAddFailed": "Gagal menambahkan batasan. Silakan coba lagi.",
+        "errorDeleteFailed": "Gagal menghapus batasan. Silakan coba lagi."
+      },
+      "options": {
+        "loss": "Kerugian",
+        "wager": "Taruhan",
+        "day": "Hari",
+        "week": "Minggu",
+        "month": "Bulan"
+      },
+      "list": {
+        "title": "Batasan Aktif Anda",
+        "loading": "Memuat batasan...",
+        "noLimits": "Tidak ada batasan untuk ditampilkan",
+        "limitSuffix": "Batasan",
+        "remove": "Hapus",
+        "removing": "Menghapus..."
+      }
+    },
+    "budgetCalculator": {
+      "title": "Kalkulator Anggaran Bulanan",
+      "description": "Informasi Anda bersifat rahasia dan tidak dapat dilihat oleh Raypto.",
+      "income": {
+        "title": "Pendapatan",
+        "wages": "Upah setelah potongan",
+        "pensions": "Pensiun",
+        "benefits": "Tunjangan",
+        "other": "Pendapatan lain",
+        "total": "Total pendapatan"
+      },
+      "expenses": {
+        "title": "Pengeluaran",
+        "rent": "Sewa/hipotek",
+        "utilities": "Tagihan utilitas",
+        "loans": "Pinjaman/kredit",
+        "other": "Pengeluaran lain",
+        "total": "Total pengeluaran"
+      },
+      "results": {
+        "disposable": "Pendapatan sekali pakai",
+        "warning": "Pengeluaran bulanan Anda melebihi pendapatan bulanan Anda. Kami sangat menyarankan Anda untuk menerapkan dan menggunakan Alat Perjudian yang Lebih Aman."
+      },
+      "tooltips": {
+        "increase": "Tambah 0,01",
+        "decrease": "Kurangi 0,01"
+      }
+    },
+    "selfAssessment": {
+      "title": "Kebiasaan Perjudian Anda",
+      "description": "Selesaikan Penilaian Diri NODS - kuis cepat 3 menit dengan 10 pertanyaan - untuk lebih memahami kebiasaan perjudian Anda saat ini.",
+      "startBtn": "Mulai Penilaian Diri",
+      "previousResults": {
+        "title": "Penilaian Anda Sebelumnya",
+        "score": "Skor",
+        "completed": "Selesai pada",
+        "note": "Anda dapat mengulang penilaian kapan saja untuk melacak perubahan dalam kebiasaan perjudian Anda."
+      },
+      "modal": {
+        "title": "Penilaian Diri",
+        "questionCount": "Pertanyaan {{current}} dari {{total}}",
+        "yes": "Ya",
+        "no": "Tidak",
+        "previous": "Sebelumnya",
+        "resultsTitle": "Hasil Anda",
+        "saveAndClose": "Simpan & Tutup",
+        "saving": "Menyimpan...",
+        "results": {
+          "lowRiskTitle": "Tidak Ada Indikasi Masalah Perjudian",
+          "lowRiskMessage": "Berdasarkan jawaban Anda, Anda tampaknya tidak memiliki indikator masalah perjudian. Teruskan berjudi dengan bertanggung jawab!",
+          "lowRiskTitle2": "Risiko Rendah",
+          "lowRiskMessage2": "Anda menunjukkan beberapa tanda yang bisa berkembang menjadi masalah perjudian. Pertimbangkan untuk menetapkan batasan pada aktivitas perjudian Anda.",
+          "mediumRiskTitle": "Risiko Sedang",
+          "mediumRiskMessage": "Jawaban Anda menunjukkan risiko sedang untuk masalah perjudian. Kami menyarankan untuk menggunakan alat perjudian yang bertanggung jawab dan mempertimbangkan dukungan profesional.",
+          "highRiskTitle": "Risiko Tinggi",
+          "highRiskMessage": "Jawaban Anda menunjukkan bahwa Anda mungkin mengalami masalah perjudian. Kami sangat menyarankan Anda untuk mencari bantuan profesional dan mempertimbangkan untuk menggunakan alat pengecualian diri kami."
+        }
+      },
+      "questions": [
+        "Pernahkah ada periode yang berlangsung selama 2 minggu atau lebih ketika Anda menghabiskan banyak waktu memikirkan pengalaman perjudian Anda atau merencanakan usaha atau taruhan perjudian di masa depan?",
+        "Pernahkah ada periode yang berlangsung selama 2 minggu atau lebih ketika Anda menghabiskan banyak waktu memikirkan cara mendapatkan uang untuk berjudi?",
+        "Pernahkah ada periode ketika Anda perlu berjudi dengan jumlah uang yang meningkat atau dengan taruhan yang lebih besar dari sebelumnya untuk mendapatkan perasaan kegembiraan yang sama?",
+        "Pernahkah Anda mencoba berhenti, mengurangi, atau mengontrol perjudian Anda?",
+        "Pada satu atau lebih waktu ketika Anda mencoba berhenti, mengurangi, atau mengontrol perjudian Anda, apakah Anda merasa gelisah atau mudah tersinggung?",
+        "Pernahkah Anda mencoba tetapi tidak berhasil berhenti, mengurangi, atau mengontrol perjudian Anda?",
+        "Pernahkah Anda berjudi sebagai cara untuk melarikan diri dari masalah pribadi?",
+        "Pernahkah Anda berjudi untuk meredakan perasaan tidak nyaman seperti rasa bersalah, kecemasan, ketidakberdayaan, atau depresi?",
+        "Pernahkah ada periode ketika, jika Anda kehilangan uang saat berjudi suatu hari, Anda sering kembali di hari lain untuk mencoba memenangkan kembali uang yang hilang?",
+        "Pernahkah Anda berbohong kepada anggota keluarga, teman, atau orang lain tentang seberapa banyak Anda berjudi atau seberapa banyak uang yang Anda hilangkan dalam perjudian?"
+      ]
+    },
+    "depositLimits": {
+      "title": "Atur Batasan Setoran Anda",
+      "description1": "Tetap kendalikan dengan menetapkan batasan setoran—jumlah maksimum yang dapat Anda tambahkan ke akun Anda dalam periode waktu tertentu. Misalnya, jika Anda menetapkan batasan harian dan melakukan setoran pada jam 14:45, batasan Anda akan diatur ulang pada jam 14:45 keesokan harinya.",
+      "description2": "Jika Anda menyetor lebih dari batasan Anda, jumlah tambahan akan ditahan dan hanya akan dilepaskan saat batasan Anda diatur ulang.",
+      "description3": "Untuk menambah atau menghapus batasan Anda, periode tunggu 24 jam berlaku sebelum perubahan berlaku. Pelajari lebih lanjut di",
+      "sectionTitle": "Batasan Setoran Anda",
+      "addLimit": "Tambah Batasan",
+      "table": {
+        "amount": "Jumlah",
+        "progress": "Kemajuan",
+        "period": "Periode",
+        "resetsAt": "Diatur ulang pada",
+        "withholding": "Penahanan",
+        "withholdingTooltip": "Jumlah yang ditahan saat batasan terlampaui",
+        "loading": "Memuat batasan...",
+        "empty": "Anda tidak memiliki batasan yang diatur",
+        "left": "tersisa"
+      },
+      "options": {
+        "daily": "Harian",
+        "weekly": "Mingguan",
+        "monthly": "Bulanan"
+      },
+      "modal": {
+        "addTitle": "Tambah Batasan",
+        "editTitle": "Ubah Batasan",
+        "limitPeriod": "Periode Batasan",
+        "limitAmount": "Jumlah Batasan",
+        "required": "*",
+        "placeholder": "0",
+        "note": "Harap tunggu hingga 30 detik agar pembaruan berlaku.",
+        "processing": "Memproses...",
+        "update": "Perbarui",
+        "add": "Tambah Batasan",
+        "errorInvalidAmount": "Harap masukkan jumlah batasan yang valid lebih dari 0",
+        "errorSaveFailed": "Gagal menyimpan batasan. Silakan coba lagi."
+      },
+      "actions": {
+        "edit": "Ubah",
+        "delete": "Hapus"
+      }
+    }
   },
   "home": {
     "liveWins": "Kemenangan langsung",
     "recentlyPlayed": "Baru Dimainkan",
+    "casino": "Kasino",
     "favouriteGames": "Permainan Favorit",
     "registerAccount": "Daftar Akun",
     "makeDeposit": "Lakukan Deposit dan Mainkan",
@@ -78,9 +636,36 @@
     "betAmount": "Jumlah Taruhan",
     "multiplier": "Pengganda",
     "payout": "Pembayaran",
+    "transactionId": "ID Transaksi",
+    "timeDate": "Waktu & Tanggal",
     "noBetsFound": "Tidak ada taruhan ditemukan",
     "anonymous": "Anonim",
     "unknownGame": "Permainan Tidak Dikenal"
+  },
+  "gameCard": {
+    "underMaintenance": "Sedang Dalam Pemeliharaan",
+    "gameUnavailable": "Permainan Tidak Tersedia"
+  },
+  "vipProgress": {
+    "title": "Progres VIP Anda"
+  },
+  "chatbox": {
+    "placeholder": "Ketik pesan...",
+    "chatRules": "Aturan Chat",
+    "rules": [
+      "Jangan spam atau menggunakan huruf kapital berlebihan saat mengobrol.",
+      "Jangan melecehkan atau menyinggung pengguna lain atau staf.",
+      "Jangan bagikan informasi pribadi (termasuk media sosial) tentang Anda atau pemain lain.",
+      "Jangan mengemis atau meminta pinjaman, hujan, atau tip.",
+      "Jangan gunakan akun alternatif di chat. Ini dilarang.",
+      "Tidak ada perilaku mencurigakan yang dapat dilihat sebagai potensi penipuan.",
+      "Jangan terlibat dalam iklan, perdagangan, penjualan, pembelian, atau penawaran layanan.",
+      "Tidak ada diskusi tentang streamer, Twitch, atau platform serupa lainnya.",
+      "Jangan gunakan layanan pemendekan URL. Selalu kirimkan tautan lengkap.",
+      "Jangan bagikan kode, skrip, atau layanan bot lainnya.",
+      "Hanya gunakan bahasa yang ditentukan di saluran chat.",
+      "Tidak ada pembicaraan politik atau agama di chat. Ini sangat dilarang."
+    ]
   },
   "footer": {
     "aboutUs": "TENTANG KAMI",
@@ -94,9 +679,33 @@
   "notifications": {
     "title": "Notifikasi",
     "new": "Baru",
-    "markAllAsRead": "Tandai semua sudah dibaca"
+    "markAllAsRead": "Tandai semua sudah dibaca",
+    "dummy": {
+      "depositInitiated": "Proses Deposit Dimulai",
+      "withdrawalConfirmed": "Penarikan Dikonfirmasi",
+      "depositDescription": "Deposit Anda sebesar {{amount}} telah dimulai.",
+      "withdrawalDescription": "Penarikan Anda sebesar {{amount}} telah berhasil diproses.",
+      "withdrawalInitiatedDescription": "Penarikan Anda sebesar {{amount}} telah dimulai.",
+      "daysAgo": "{{count}} hari yang lalu",
+      "daysAgo_plural": "{{count}} hari yang lalu"
+    }
+  },
+  "networkStatus": {
+    "title": "Tidak Ada Koneksi Internet",
+    "message": "Anda tampak offline. Silakan periksa koneksi internet Anda dan coba lagi.",
+    "retryButton": "Coba Lagi Koneksi"
+  },
+  "confirmationModal": {
+    "defaultTitle": "Konfirmasi",
+    "confirm": "Konfirmasi",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "logoutTitle": "Keluar",
+    "logoutMessage": "Apakah Anda yakin ingin keluar?",
+    "logoutConfirm": "Keluar"
   },
   "account": {
+    "noEntries": "Tidak Ada Entri",
     "profile": {
       "title": "Profil",
       "details": "Detail Profil",
@@ -186,7 +795,18 @@
       "createPlaceholder": "Buat kode referral baru",
       "noReferrals": "Tidak Ada Referral Ditemukan",
       "partnershipText": "Jika Anda adalah pembuat konten, pastikan untuk memeriksa kami",
-      "partnershipLink": "Program Kemitraan"
+      "partnershipLink": "Program Kemitraan",
+      "yourReferralCode": "Kode Referral Anda",
+      "copied": "Disalin!",
+      "copy": "Salin",
+      "referredUsers": "Pengguna yang Dirujuk",
+      "noReferredUsers": "Belum ada pengguna yang dirujuk. Bagikan kode referral Anda untuk mendapatkan komisi!",
+      "table": {
+        "user": "Pengguna",
+        "joinedDate": "Tanggal Bergabung",
+        "totalWagered": "Total Taruhan",
+        "yourCommission": "Komisi Anda"
+      }
     },
     "navigation": {
       "profile": "Profil",
@@ -208,5 +828,33 @@
       "friends": "Teman",
       "earnings": "Pendapatan"
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "tabs": {
+      "all": "Semua Blog",
+      "crypto": "Kripto",
+      "howTo": "Panduan Cara",
+      "casino": "Kasino",
+      "news": "Berita Raypto",
+      "poker": "Poker",
+      "other": "Lainnya"
+    },
+    "emptyMessage": "Tidak ada artikel blog dalam kategori ini.",
+    "backToBlog": "Kembali ke Blog",
+    "notFound": "Artikel blog tidak ditemukan."
+  },
+  "promotions": {
+    "title": "Promosi",
+    "tabs": {
+      "all": "Semua Promosi",
+      "casino": "Kasino",
+      "poker": "Poker",
+      "community": "Komunitas"
+    },
+    "emptyMessage": "Tidak ada promosi dalam kategori ini.",
+    "backToPromotions": "Kembali ke Promosi",
+    "notFound": "Promosi tidak ditemukan.",
+    "otherPopularArticles": "Artikel Populer Lainnya"
   }
 }

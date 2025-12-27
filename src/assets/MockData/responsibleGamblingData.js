@@ -1,15 +1,47 @@
-import { ROUTES } from "../../constants/routes";
+import { ROUTES } from "../../constants/routes.constants";
 
 // Responsible Gambling Tabs with route paths
 export const RESPONSIBLE_GAMBLING_TABS = [
-  { id: "raypto-smart", label: "RAYPTO Smart", path: "/responsible-gambling/raypto-smart" },
-  { id: "recognise-signs", label: "Recognise the Signs", path: "/responsible-gambling/recognise-signs" },
-  { id: "faq", label: "Responsible Gambling FAQ's", path: "/responsible-gambling/faq" },
-  { id: "self-exclusion", label: "Self Exclusion", path: "/responsible-gambling/self-exclusion" },
-  { id: "gambling-limits", label: "Gambling Limits", path: "/responsible-gambling/gambling-limits" },
-  { id: "deposit-limits", label: "Deposit Limits", path: "/responsible-gambling/deposit-limits" },
-  { id: "self-assessment", label: "Self-Assessment", path: "/responsible-gambling/self-assessment" },
-  { id: "budget-calculator", label: "Budget Calculator", path: "/responsible-gambling/budget-calculator" },
+  {
+    id: "raypto-smart",
+    label: "responsibleGambling.tabs.rayptoSmart",
+    path: "/responsible-gambling/raypto-smart",
+  },
+  {
+    id: "recognise-signs",
+    label: "responsibleGambling.tabs.recogniseSigns",
+    path: "/responsible-gambling/recognise-signs",
+  },
+  {
+    id: "faq",
+    label: "responsibleGambling.tabs.faq",
+    path: "/responsible-gambling/faq",
+  },
+  {
+    id: "self-exclusion",
+    label: "responsibleGambling.tabs.selfExclusion",
+    path: "/responsible-gambling/self-exclusion",
+  },
+  {
+    id: "gambling-limits",
+    label: "responsibleGambling.tabs.gamblingLimits",
+    path: "/responsible-gambling/gambling-limits",
+  },
+  {
+    id: "deposit-limits",
+    label: "responsibleGambling.tabs.depositLimits",
+    path: "/responsible-gambling/deposit-limits",
+  },
+  {
+    id: "self-assessment",
+    label: "responsibleGambling.tabs.selfAssessment",
+    path: "/responsible-gambling/self-assessment",
+  },
+  {
+    id: "budget-calculator",
+    label: "responsibleGambling.tabs.budgetCalculator",
+    path: "/responsible-gambling/budget-calculator",
+  },
 ];
 
 // Default tab ID
