@@ -126,6 +126,7 @@
     "common": {
       "betAmount": "Bet Amount",
       "max": "Max",
+      "min": "Min",
       "maxWin": "Max Win",
       "manual": "Manual",
       "auto": "Auto",
@@ -133,9 +134,27 @@
       "cashout": "Cashout",
       "startAutobet": "Start Autobet",
       "stopAutobet": "Stop Autobet",
-      "placeBetError": "Please place a bet first"
+      "placeBetError": "Please place a bet first",
+      "socketNotAvailable": "Socket connection not available",
+      "enterValidWager": "Enter a valid wager.",
+      "gameFailed": "Game failed",
+      "failedToStartAuto": "Failed to start auto bet",
+      "insufficientBalanceAuto": "Insufficient balance to continue auto betting",
+      "autoBetCompleted": "Auto betting completed",
+      "stopOnProfit": "Stop on Profit",
+      "stopOnLoss": "Stop on Loss",
+      "onWin": "On Win",
+      "onLoss": "On Loss",
+      "numberOfBets": "Number of Bets"
     },
-    "dice": "Dice",
+    "dice": {
+      "title": "Dice",
+      "multiplier": "Multiplier",
+      "roll": "Roll",
+      "winChance": "Win Chance",
+      "youRolled": "You Rolled",
+      "profitOnWin": "Profit on Win"
+    },
     "keno": "Keno",
     "limbo": "Limbo",
     "tower": "Tower",

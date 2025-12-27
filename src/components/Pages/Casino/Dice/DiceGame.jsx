@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import classNames from "../../../../utils/classNames";
 import styles from "./DiceGame.module.css";
 import { DICE_LIMITS, GamePhase, calculateWinChance } from "./utils";
@@ -65,6 +66,7 @@ const DiceGame = ({
   const [isAnimating, setIsAnimating] = useState(false);
   const animationFrameRef = useRef(null);
   const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.DICE));
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (animationFrameRef.current) {
@@ -238,12 +240,12 @@ const DiceGame = ({
               <div class="number-bx-input flex flex-col gap-3 items-center">
                 <div className="flex-row flex w-full gap-3">
                   <div className="w-1/2 d-flex gap-3">
-                    <span className="game-input-label">Multiplier</span>
+                    <span className="game-input-label">{t("games.dice.multiplier")}</span>
                     <div className="input-field-bg">{displayMultiplier}x</div>
                   </div>
                   <div className="w-1/2 d-flex gap-3">
                     <span className="game-input-label">
-                      Roll {roll}
+                      {t("games.dice.roll")} {roll}
                     </span>
                     <div className={`input-field-bg flex justify-between items-center ${rollValueError ? 'border-2 border-red-500' : ''}`}>
                       <NumberInput
@@ -263,7 +265,7 @@ const DiceGame = ({
                   </div>
                 </div>
                 <div className="w-full">
-                  <span className="game-input-label">Win Chance</span>
+                  <span className="game-input-label">{t("games.dice.winChance")}</span>
                   <div className="flex w-full items-center justify-between">
                     <div className="input-field-bg w-full flex items-center justify-between gap-3">
                       <div className="win-chance">
@@ -276,7 +278,7 @@ const DiceGame = ({
                           onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.MIN)}
                           disabled={sliderDisabled}
                         >
-                          Min
+                          {t("games.common.min")}
                         </button>
                         <button
                           type="button"
@@ -300,7 +302,7 @@ const DiceGame = ({
                           onClick={() => handleWinChanceAdjust(WIN_CHANCE_ACTIONS.MAX)}
                           disabled={sliderDisabled}
                         >
-                          Max
+                          {t("games.common.max")}
                         </button>
                       </div>
                     </div>

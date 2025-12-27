@@ -126,6 +126,7 @@
     "common": {
       "betAmount": "Montant du pari",
       "max": "Max",
+      "min": "Min",
       "maxWin": "Gain Max",
       "manual": "Manuel",
       "auto": "Auto",
@@ -133,9 +134,27 @@
       "cashout": "Encaisser",
       "startAutobet": "Démarrer le pari auto",
       "stopAutobet": "Arrêter le pari auto",
-      "placeBetError": "Veuillez d'abord placer un pari"
+      "placeBetError": "Veuillez d'abord placer un pari",
+      "socketNotAvailable": "Connexion socket non disponible",
+      "enterValidWager": "Entrez une mise valide.",
+      "gameFailed": "Le jeu a échoué",
+      "failedToStartAuto": "Échec du démarrage du pari automatique",
+      "insufficientBalanceAuto": "Solde insuffisant pour continuer les paris automatiques",
+      "autoBetCompleted": "Paris automatiques terminés",
+      "stopOnProfit": "Arrêter sur profit",
+      "stopOnLoss": "Arrêter sur perte",
+      "onWin": "En cas de gain",
+      "onLoss": "En cas de perte",
+      "numberOfBets": "Nombre de paris"
     },
-    "dice": "Dés",
+    "dice": {
+      "title": "Dés",
+      "multiplier": "Multiplicateur",
+      "roll": "Lancer",
+      "winChance": "Chance de gagner",
+      "youRolled": "Vous avez lancé",
+      "profitOnWin": "Profit en cas de gain"
+    },
     "keno": "Keno",
     "limbo": "Limbo",
     "tower": "Tour",

@@ -126,6 +126,7 @@
     "common": {
       "betAmount": "Jumlah Taruhan",
       "max": "Maks",
+      "min": "Min",
       "maxWin": "Kemenangan Maks",
       "manual": "Manual",
       "auto": "Otomatis",
@@ -133,9 +134,27 @@
       "cashout": "Tarik",
       "startAutobet": "Mulai Taruhan Otomatis",
       "stopAutobet": "Hentikan Taruhan Otomatis",
-      "placeBetError": "Silakan tempatkan taruhan terlebih dahulu"
+      "placeBetError": "Silakan tempatkan taruhan terlebih dahulu",
+      "socketNotAvailable": "Koneksi socket tidak tersedia",
+      "enterValidWager": "Masukkan taruhan yang valid.",
+      "gameFailed": "Permainan gagal",
+      "failedToStartAuto": "Gagal memulai taruhan otomatis",
+      "insufficientBalanceAuto": "Saldo tidak cukup untuk melanjutkan taruhan otomatis",
+      "autoBetCompleted": "Taruhan otomatis selesai",
+      "stopOnProfit": "Berhenti saat Untung",
+      "stopOnLoss": "Berhenti saat Rugi",
+      "onWin": "Saat Menang",
+      "onLoss": "Saat Kalah",
+      "numberOfBets": "Jumlah Taruhan"
     },
-    "dice": "Dadu",
+    "dice": {
+      "title": "Dadu",
+      "multiplier": "Pengali",
+      "roll": "Lemparan",
+      "winChance": "Peluang Menang",
+      "youRolled": "Anda Melempar",
+      "profitOnWin": "Keuntungan saat Menang"
+    },
     "keno": "Keno",
     "limbo": "Limbo",
     "tower": "Menara",

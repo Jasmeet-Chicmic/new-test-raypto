@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { InfinitySvg } from "../svgs";
 
 const BetNumberInput = ({ disabled, value, onChange }) => {
+  const { t } = useTranslation();
+
   const toStringValue = useCallback(
     (val) => {
       if (val === undefined || val === null || Number.isNaN(val)) {
@@ -59,13 +62,12 @@ const BetNumberInput = ({ disabled, value, onChange }) => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] text-[#7AC753] font-bold`}>Number of Bets</p>
+          <p className={`text-[15px] text-[#7AC753] font-bold`}>{t("games.common.numberOfBets")}</p>
         </div>
         <div className="bet-custom-input">
           <div
-            className={`flex w-full rounded-full items-center ${
-              disabled ? "bg-transparent" : ""
-            } p-0`}
+            className={`flex w-full rounded-full items-center ${disabled ? "bg-transparent" : ""
+              } p-0`}
           >
             <input
               disabled={disabled}
