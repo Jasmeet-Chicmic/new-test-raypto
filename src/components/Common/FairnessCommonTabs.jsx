@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 import IMAGES from "../../assets/images";
 
 const SeedsContainer = styled.div`
@@ -197,6 +198,8 @@ const VerifyContainer = styled.div`
 `;
 
 export const OverviewTab = ({ title, paragraphs = [], highlightContent, features = [], showLearnMore = false }) => {
+    const { t } = useTranslation();
+
     return (
         <div>
             <h3>{title}</h3>
@@ -210,7 +213,7 @@ export const OverviewTab = ({ title, paragraphs = [], highlightContent, features
             )}
             {features.length > 0 && (
                 <div className="highlight-box">
-                    <p><strong>Game Features:</strong></p>
+                    <p><strong>{t("games.fairness.tabs.overviewTab.gameFeatures")}</strong></p>
                     <ul style={{ paddingLeft: "20px", marginTop: "8px" }}>
                         {features.map((feature, index) => (
                             <li key={index}>{feature}</li>
@@ -220,7 +223,7 @@ export const OverviewTab = ({ title, paragraphs = [], highlightContent, features
             )}
             {showLearnMore && (
                 <a className="learn-more-btn">
-                    Learn More
+                    {t("games.fairness.tabs.overviewTab.learnMore")}
                 </a>
             )}
         </div>
@@ -233,16 +236,19 @@ export const SeedsTab = ({
     totalBets = "10",
     newClientSeed = "MzMzNjApAa",
     newServerSeedHashed = "528cabe2d9bfd9fc528cabe2d9bfd9fc528cabe2d9bfd9fc",
-    infoMessage = "You need to finish the following games before you can rotate your seeed pair: Video Poker"
+    infoMessage = null
 }) => {
+    const { t } = useTranslation();
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
     };
 
+    const displayInfoMessage = infoMessage || t("games.fairness.tabs.seedsTab.infoMessage");
+
     return (
         <SeedsContainer className="seed-container">
             <div className="input-group">
-                <label className="input-label">Active Client Seed</label>
+                <label className="input-label">{t("games.fairness.tabs.seedsTab.activeClientSeed")}</label>
                 <div className="input-wrapper">
                     <input
                         type="text"
@@ -257,7 +263,7 @@ export const SeedsTab = ({
             </div>
 
             <div className="input-group">
-                <label className="input-label">Active Server Seed (Hashed)</label>
+                <label className="input-label">{t("games.fairness.tabs.seedsTab.activeServerSeed")}</label>
                 <div className="input-wrapper">
                     <input
                         type="text"
@@ -272,7 +278,7 @@ export const SeedsTab = ({
             </div>
 
             <div className="input-group">
-                <label className="input-label">Total Bets made with pair</label>
+                <label className="input-label">{t("games.fairness.tabs.seedsTab.totalBets")}</label>
                 <div className="input-wrapper">
                     <input
                         type="text"
@@ -285,8 +291,8 @@ export const SeedsTab = ({
 
             <div className="rotate-seedbx bg-[rgba(0,0,0,0.2)] border border-[#667066] rounded-[6px] p-4">
                 <div className="input-group">
-                    <label className="input-label rotate-text">Rotate Seed Pair</label>
-                    <label className="input-label" style={{ fontSize: '11px', marginTop: '4px' }}>New Client Seed:</label>
+                    <label className="input-label rotate-text">{t("games.fairness.tabs.seedsTab.rotateSeedPair")}</label>
+                    <label className="input-label" style={{ fontSize: '11px', marginTop: '4px' }}>{t("games.fairness.tabs.seedsTab.newClientSeed")}</label>
                     <div className="input-wrapper">
                         <input
                             type="text"
@@ -295,13 +301,13 @@ export const SeedsTab = ({
                             readOnly
                         />
                         <button className="change-btn">
-                            Change
+                            {t("games.fairness.tabs.seedsTab.change")}
                         </button>
                     </div>
                 </div>
 
                 <div className="input-group">
-                    <label className="input-label" style={{ fontSize: '11px' }}>New Client Seed (Hashed)</label>
+                    <label className="input-label" style={{ fontSize: '11px' }}>{t("games.fairness.tabs.seedsTab.newServerSeedHashed")}</label>
                     <div className="input-wrapper">
                         <input
                             type="text"
@@ -321,7 +327,7 @@ export const SeedsTab = ({
             </button> */}
 
             <p className="info-text flex justify-center items-center text-center text-[13px] text-[#97B588]">
-                {infoMessage}
+                {displayInfoMessage}
             </p>
         </SeedsContainer>
     );
@@ -333,61 +339,64 @@ export const VerifyTab = ({
     initialClientSeed = "",
     initialServerSeed = "",
     initialNonce = "0",
-    infoMessage = "More inputs are required to verify result"
+    infoMessage = null
 }) => {
+    const { t } = useTranslation();
     const [game, setGame] = useState(defaultGame);
     const [clientSeed, setClientSeed] = useState(initialClientSeed);
     const [serverSeed, setServerSeed] = useState(initialServerSeed);
     const [nonce, setNonce] = useState(initialNonce);
 
+    const displayInfoMessage = infoMessage || t("games.fairness.tabs.verifyTab.infoMessage");
+
     return (
         <VerifyContainer>
-            <p className="info-message">{infoMessage}</p>
+            <p className="info-message">{displayInfoMessage}</p>
 
             <div className="input-group">
-                <label className="input-label">Game</label>
+                <label className="input-label">{t("games.fairness.tabs.verifyTab.game")}</label>
                 <div className="input-wrapper">
                     <select
                         className="select-field"
                         value={game}
                         onChange={(e) => setGame(e.target.value)}
                     >
-                        <option value="Mines">Mines</option>
-                        <option value="Keno">Keno</option>
-                        <option value="Limbo">Limbo</option>
-                        <option value="Dice">Dice</option>
+                        <option value="Mines">{t("games.mines.title")}</option>
+                        <option value="Keno">{t("games.keno.title")}</option>
+                        <option value="Limbo">{t("games.limbo.title")}</option>
+                        <option value="Dice">{t("games.dice.title")}</option>
                     </select>
                 </div>
             </div>
 
             <div className="input-group">
-                <label className="input-label">Client Seed</label>
+                <label className="input-label">{t("games.fairness.tabs.verifyTab.clientSeed")}</label>
                 <div className="input-wrapper">
                     <input
                         type="text"
                         className="input-field"
                         value={clientSeed}
                         onChange={(e) => setClientSeed(e.target.value)}
-                        placeholder="Enter client seed"
+                        placeholder={t("games.fairness.tabs.verifyTab.clientSeedPlaceholder")}
                     />
                 </div>
             </div>
 
             <div className="input-group">
-                <label className="input-label">Server Seed</label>
+                <label className="input-label">{t("games.fairness.tabs.verifyTab.serverSeed")}</label>
                 <div className="input-wrapper">
                     <input
                         type="text"
                         className="input-field"
                         value={serverSeed}
                         onChange={(e) => setServerSeed(e.target.value)}
-                        placeholder="Enter server seed"
+                        placeholder={t("games.fairness.tabs.verifyTab.serverSeedPlaceholder")}
                     />
                 </div>
             </div>
 
             <div className="input-group">
-                <label className="input-label">Nonce</label>
+                <label className="input-label">{t("games.fairness.tabs.verifyTab.nonce")}</label>
                 <div className="nonce-controls">
                     <div className="input-wrapper nonce-input">
                         <input
@@ -409,7 +418,7 @@ export const VerifyTab = ({
             {gameSpecificFields && gameSpecificFields(game)}
 
             <button className="verify-btn">
-                View Calculation Breakdown
+                {t("games.fairness.tabs.verifyTab.verifyBtn")}
             </button>
         </VerifyContainer>
     );

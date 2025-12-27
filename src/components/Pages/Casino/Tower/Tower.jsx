@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 import classNames from "../../../../utils/classNames";
 import TowerGame from "./TowerGame";
 import TowerBetPanel from "./TowerBetPanel";
@@ -13,7 +14,7 @@ import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import { useAppSelector } from "../../../../store/hooks";
 import GameLayout from "../../../Common/GameLayout";
-import { towerFairnessContent } from "./fairnessContent";
+import { useTowerFairnessContent } from "./fairnessContent";
 import useGameSound from "../../../../hooks/useGameSound";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
@@ -95,6 +96,8 @@ const createId = () => {
 const Tower = () => {
     const { socket } = useSocket();
     const { isLoggedIn } = useAppSelector((state) => state.ui);
+    const { t } = useTranslation();
+    const towerFairnessContent = useTowerFairnessContent();
 
     // Initialize game sounds
     const { playSound } = useGameSound({
@@ -210,7 +213,7 @@ const Tower = () => {
             }
 
             if (!betAmount || betAmount <= 0) {
-                toast.error("Enter a valid wager.");
+                toast.error(t("games.common.enterValidWager"));
                 return false;
             }
 
@@ -239,7 +242,7 @@ const Tower = () => {
                     // Refund balance and reset on error
                     setBalance((prev) => prev + betAmount);
                     setGamePhase(GamePhase.BET);
-                    toast.error(response?.message || "Game failed");
+                    toast.error(response?.message || t("games.common.gameFailed"));
                 }
             });
 
@@ -304,7 +307,11 @@ const Tower = () => {
 
 
                 if (response?.status && response?.data) {
-                    const { isSafe } = response.data;
+                    const { isSafe, rewardMultiplier } = response.data;
+
+                    if (rewardMultiplier) {
+                        setCurrentMultiplier(rewardMultiplier);
+                    }
 
                     // Update grid to show the flipped tile
                     setGrid((prevGrid) => {
@@ -387,7 +394,7 @@ const Tower = () => {
             }
 
             if (!betAmount || betAmount <= 0) {
-                toast.error("Enter a valid wager.");
+                toast.error(t("games.common.enterValidWager"));
                 return;
             }
 
@@ -399,7 +406,7 @@ const Tower = () => {
             // Validate auto path selection
             const selectedRows = Object.keys(autoSelectedCells).map(Number);
             if (selectedRows.length === 0) {
-                toast.error("Please select at least one tile for auto betting path");
+                toast.error(t("games.tower.selectTileForPath"));
                 return;
             }
 
@@ -444,7 +451,7 @@ const Tower = () => {
                     setResultVisible(false); // Hide modal when starting auto game
                     console.log("Auto game started:", response.data.autoGameId);
                 } else {
-                    toast.error(response?.message || "Failed to start auto game");
+                    toast.error(response?.message || t("games.common.failedToStartAuto"));
                 }
             });
         }, [
@@ -573,9 +580,9 @@ const Tower = () => {
                     stopAutoBet();
 
                     if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
-                        toast.error("Insufficient balance to continue auto betting");
+                        toast.error(t("games.common.insufficientBalanceAuto"));
                     } else if (status === AUTO_GAME_STATUS.FINISHED) {
-                        toast.success("Auto betting completed");
+                        toast.success(t("games.common.autoBetCompleted"));
                     }
                 }, 1500);
             }

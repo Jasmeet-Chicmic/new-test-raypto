@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./KenoGame.module.css";
 import { PAYOUT_COLUMNS, PAYOUT_ROWS, calculateKenoRewardMultiplier, KENO_DIFFICULTY } from "./paytable";
@@ -8,7 +9,7 @@ import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
 import KenoBetPanel from "./KenoBetPanel";
 import useSocket from "../../../../context/SocketContext";
-import { kenoFairnessContent } from "./fairnessContent";
+import { useKenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
@@ -87,6 +88,8 @@ const shuffleNumbers = () => {
 const KenoGame = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const { t } = useTranslation();
+  const kenoFairnessContent = useKenoFairnessContent();
   const cells = useMemo(() => createCells(), []);
   const [selectedNumbers, setSelectedNumbers] = useState([]);
   const [drawnNumbers, setDrawnNumbers] = useState([]);
@@ -395,17 +398,17 @@ const KenoGame = () => {
       }
 
       if (!socket) {
-        toast.error("Socket connection not available");
+        toast.error(t("games.common.socketNotAvailable"));
         return;
       }
 
       if (!betAmount || betAmount <= 0) {
-        toast.error("Enter a valid wager.");
+        toast.error(t("games.common.enterValidWager"));
         return;
       }
 
       if (selectedNumbers.length === 0) {
-        toast.error("Please select at least one number.");
+        toast.error(t("games.keno.selectAtLeastOne"));
         return;
       }
       setShowResultModal(false);
@@ -444,7 +447,7 @@ const KenoGame = () => {
           setLossA(0);
           console.log("Auto game started:", response.data.autoGameId);
         } else {
-          toast.error(response?.message || "Failed to start auto game");
+          toast.error(response?.message || t("games.common.failedToStartAuto"));
         }
       });
     }, [
@@ -471,14 +474,14 @@ const KenoGame = () => {
       }
 
       if (!socket) {
-        toast.error("Socket connection not available");
+        toast.error(t("games.common.socketNotAvailable"));
         return;
       }
 
       if (isDrawing) return;
 
       if (!betAmount || betAmount <= 0) {
-        toast.error("Enter a valid wager.");
+        toast.error(t("games.common.enterValidWager"));
         return;
       }
 
@@ -509,7 +512,7 @@ const KenoGame = () => {
         } else {
           // Handle error
           setIsDrawing(false);
-          toast.error(response?.message || "Game failed");
+          toast.error(response?.message || t("games.common.gameFailed"));
         }
       });
     }, [
@@ -649,9 +652,9 @@ const KenoGame = () => {
           stopAutoBet();
 
           if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
-            toast.error("Insufficient balance to continue auto betting");
+            toast.error(t("games.common.insufficientBalanceAuto"));
           } else if (status === AUTO_GAME_STATUS.FINISHED) {
-            toast.success("Auto betting completed");
+            toast.success(t("games.common.autoBetCompleted"));
           }
         }, 1500);
       }
@@ -720,12 +723,12 @@ const KenoGame = () => {
 
   const renderPayoutTable = () => (
     <div className={`${styles.payoutOverlay} ${showPayouts ? styles.overlayVisible : ""}`}>
-      <h1 className={styles.title}>Keno Payouts</h1>
+      <h1 className={styles.title}>{t("games.keno.payouts")}</h1>
       <div className={styles.tableWrapper}>
         <table className={styles.payoutTable}>
           <thead>
             <tr>
-              <th colSpan={2 + PAYOUT_COLUMNS.length}># Spots Hit</th>
+              <th colSpan={2 + PAYOUT_COLUMNS.length}>{t("games.keno.spotsHit")}</th>
             </tr>
             <tr>
               <th />
@@ -740,7 +743,7 @@ const KenoGame = () => {
               <tr key={`row - ${row}`}>
                 {index === 0 && (
                   <td rowSpan={PAYOUT_ROWS.length} className={styles.yAxisTitle}>
-                    # Spots Selected
+                    {t("games.keno.spotsSelected")}
                   </td>
                 )}
                 <td className={styles.stickyColumn}>{row}</td>
@@ -764,7 +767,7 @@ const KenoGame = () => {
         </table>
       </div>
       <button className={styles.overlayButton} type="button" onClick={handlePayoutsToggle}>
-        Close
+        {t("games.common.close")}
       </button>
     </div>
   );

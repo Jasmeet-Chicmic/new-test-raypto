@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
 import AmountInput from "../../../Common/Inputs/AmountInput";
 import PrimaryButton from "../../../Common/Buttons/PrimaryButton";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
-import { BetNumberInput, MineCustomInput } from "../Mines/components";
+import { GAME_TYPES } from "../../../../constants/constants";
+import { BetNumberInput, MineCustomInput, ProfitAmount } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 
@@ -106,12 +107,13 @@ const TowerBetPanel = ({
 }) => {
     const selectedCurrency = CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0];
     const currencyIconElement = <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />;
+    const { t } = useTranslation();
 
     // Difficulty mapping: 1=easy, 2=normal, 3=hard
     const difficulties = [
-        { value: 1, label: "Easy" },
-        { value: 2, label: "Normal" },
-        { value: 3, label: "Hard" },
+        { value: 1, label: t("games.tower.easy") },
+        { value: 2, label: t("games.tower.normal") },
+        { value: 3, label: t("games.tower.hard") },
     ];
 
     const manualContent = (
@@ -122,7 +124,6 @@ const TowerBetPanel = ({
                         value={betAmount}
                         onChange={(value) => onBetAmountChange(Math.max(0, value))}
                         disabled={disabled || gamePhase !== "bet"}
-                        label="Bet Amount"
                         currency={currency}
                         onCurrencyChange={onCurrencyChange}
                         gameType={GAME_TYPES.DRAGON_TOWER}
@@ -132,7 +133,7 @@ const TowerBetPanel = ({
                 <div className="mt-0 flex flex-col difficulty-section">
                     <div className="bet-bxout p-4">
                         <div className="flex justify-between gap-3 mb-3">
-                            <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
+                            <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">{t("games.tower.difficulty")}</span>
                         </div>
 
                         <CustomSelectDropdown
@@ -145,12 +146,14 @@ const TowerBetPanel = ({
                     </div>
                 </div>
 
-                {/* <div className="multiplier-section">
-                    <div className="multiplier-display">
-                        <span className="multiplier-label">Current Multiplier</span>
-                        <span className="multiplier-value">{currentMultiplier.toFixed(2)}×</span>
-                    </div>
-                </div> */}
+                {(gamePhase === "playing" || gamePhase === "result") && (
+                    <ProfitAmount
+                        disabled={true}
+                        multiplier={currentMultiplier}
+                        profit={betAmount * currentMultiplier}
+                        icon={currencyIconElement}
+                    />
+                )}
 
                 <div className="bet-button-bx w-full flex flex-col gap-2">
                     <PrimaryButton
@@ -158,7 +161,7 @@ const TowerBetPanel = ({
                         onClick={canCashout ? onCashout : onBet}
                         disabled={!canCashout && (disabled || betAmount <= 0)}
                     >
-                        {canCashout ? GAME_STRINGS.BUTTONS.CASHOUT : gamePhase === "result" ? GAME_STRINGS.BUTTONS.RESET : GAME_STRINGS.BUTTONS.BET}
+                        {canCashout ? t("games.common.cashout") : gamePhase === "result" ? t("games.common.reset") : t("games.common.bet")}
                     </PrimaryButton>
                 </div>
 
@@ -172,7 +175,7 @@ const TowerBetPanel = ({
             <div className="bet-bxout p-4">
                 <div className="flex justify-between mb-3">
                     <p className={`text-[15px] text-[#7AC753] font-semibold`}>
-                        Stop on Profit
+                        {t("games.common.stopOnProfit")}
                     </p>
                 </div>
                 <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""} rounded-full`}>
@@ -199,7 +202,7 @@ const TowerBetPanel = ({
             <div className="bet-bxout p-4">
                 <div className="flex justify-between mb-3">
                     <p className={`text-[15px] text-[#7AC753] font-semibold`}>
-                        Stop on Loss
+                        {t("games.common.stopOnLoss")}
                     </p>
                 </div>
                 <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""}`}>
@@ -230,7 +233,6 @@ const TowerBetPanel = ({
                             value={betAmount}
                             onChange={(value) => onBetAmountChange(Math.max(0, value))}
                             disabled={disabled}
-                            label="Bet Amount"
                             currency={currency}
                             onCurrencyChange={onCurrencyChange}
                             gameType={GAME_TYPES.DRAGON_TOWER}
@@ -240,7 +242,7 @@ const TowerBetPanel = ({
                     <div className="mt-0 flex flex-col difficulty-section">
                         <div className="bet-bxout p-4">
                             <div className="flex justify-between gap-3 mb-3">
-                                <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">Difficulty</span>
+                                <span className="whitespace-nowrap font-semibold leading-[18px] flex items-center text-[#7AC753]">{t("games.tower.difficulty")}</span>
                             </div>
 
                             <CustomSelectDropdown
@@ -253,8 +255,8 @@ const TowerBetPanel = ({
                     </div>
 
                     <BetNumberInput value={autoBetCount} disabled={disabled} onChange={onAutoBetCountChange} />
-                    <MineCustomInput onChange={onOnWinPChange} value={onWinP} label="On Win" disabled={disabled} />
-                    <MineCustomInput onChange={onOnLossPChange} value={onLossP} label="On Loss" disabled={disabled} />
+                    <MineCustomInput onChange={onOnWinPChange} value={onWinP} label={t("games.common.onWin")} disabled={disabled} />
+                    <MineCustomInput onChange={onOnLossPChange} value={onLossP} label={t("games.common.onLoss")} disabled={disabled} />
                     {renderStopProfitAmount()}
                     {renderStopLossAmount()}
                 </div>
@@ -265,7 +267,7 @@ const TowerBetPanel = ({
                         onClick={onBet}
                         disabled={disabled || betAmount <= 0}
                     >
-                        {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
+                        {isAutoBetting ? t("games.common.stopAutobet") : t("games.common.startAutobet")}
                     </PrimaryButton>
                 </div>
 

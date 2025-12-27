@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import classNames from "../../../../utils/classNames";
 import HistoryPanel from "../../../Common/HistoryPanel";
 import styles from "./LimboGame.module.css";
@@ -19,19 +20,20 @@ const calculateWinChance = (targetMultiplier) => {
   return 100 / targetMultiplier;
 };
 
-const statusCopy = {
-  bet: "Awaiting bet",
-  running: "Round in progress",
-  result: "Round complete",
-};
-
 const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previousResult, onTargetMultiplierChange, winChance, onWinChanceChange, disabled, targetMultiplierError, isAutoBetting }) => {
+  const { t } = useTranslation();
   const [displayValue, setDisplayValue] = useState(previousResult || 1);
   const [targetMultiplierInput, setTargetMultiplierInput] = useState(String(targetMultiplier));
   const [winChanceInput, setWinChanceInput] = useState(winChance ? String(winChance.toFixed(8)) : '');
   const [showWinChanceTooltip, setShowWinChanceTooltip] = useState(false);
   const frameRef = useRef(null);
   const gameSettings = useAppSelector((state) => selectGameSettings(state, GAME_TYPES.LIMBO));
+
+  const statusCopy = {
+    bet: t("games.limbo.awaitingBet"),
+    running: t("games.limbo.roundInProgress"),
+    result: t("games.limbo.roundComplete"),
+  };
 
   useEffect(() => {
     // Cancel any existing animation
@@ -154,7 +156,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
       <div className="mainbx w-full h-full flex flex-col justify-between mt-16 lg:mt-0 gap-8 lg:gap-0">
         <div className={`${styles.multiplierDisplay} mt-0 h-full justify-center`}>
           <span className={classNames(styles.value, valueTone)}>{displayValue.toFixed(2)}×</span>
-          <span className={styles.target}>Target cashout: {targetMultiplier.toFixed(2)}×</span>
+          <span className={styles.target}>{t("games.limbo.targetCashout")}: {targetMultiplier.toFixed(2)}×</span>
 
           <div className={styles.statusRow}>
             <span className={classNames(styles.statusTag, tagTone)}>{statusCopy[gamePhase]}</span>
@@ -165,7 +167,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
             {/* Target Multiplier */}
             <div className={`${styles.inputField} w-full`}>
               <label className={styles.inputLabel}>
-                Target Multiplier
+                {t("games.limbo.targetMultiplier")}
               </label>
               <div className={`${styles.inputContainer} ${targetMultiplierError ? 'border-2 border-red-500' : ''}`}>
                 <input
@@ -228,7 +230,7 @@ const LimboGame = ({ targetMultiplier, resultValue, gamePhase, history, previous
             {/* Win Chance */}
             <div className={`${styles.inputField} w-full`}>
               <label className={styles.inputLabel}>
-                Win Chance
+                {t("games.dice.winChance")}
                 {showWinChanceTooltip && (
                   <div className={styles.tooltip}>
                     <span>Minimum is "{MIN_WIN_CHANCE}"</span>

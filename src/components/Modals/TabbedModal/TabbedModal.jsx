@@ -1,10 +1,12 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Modal from "../Modal";
 import CloseButtonModal from "../CloseButtonModal";
 import { StyledTabbedModal } from "./styles";
 import IMAGES from "../../../assets/images";
 
 const TabbedModal = ({ isOpen, onClose, tabs, defaultTab = 0 }) => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState(defaultTab);
 
   return (
@@ -19,7 +21,7 @@ const TabbedModal = ({ isOpen, onClose, tabs, defaultTab = 0 }) => {
           <div className='flex justify-between items-center gap-2 w-full relative'>
             <div className='fairness-title fairness flex gap-2 py-2 px-3'>
               <img loading="lazy" src={IMAGES.MyBets} alt='logo' />
-              Fairness
+              {t("games.header.fairness")}
             </div>
             <div className='absolute right-4 top-2'>
               <img loading="lazy" src={IMAGES.CloseIcon} alt='close' className="cursor-pointer" onClick={onClose} />

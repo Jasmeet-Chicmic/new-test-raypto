@@ -1,11 +1,12 @@
 import React, { useCallback, useMemo, useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 import classNames from "../../../../utils/classNames";
 import LimboGame from "./LimboGame";
 import LimboBetPanel from "./LimboBetPanel";
 import styles from "./Limbo.module.css";
 import useSocket from "../../../../context/SocketContext";
-import { limboFairnessContent } from "./fairnessContent";
+import { useLimboFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
@@ -87,6 +88,8 @@ const calculateTargetMultiplier = (winChance) => {
 const Limbo = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const { t } = useTranslation();
+  const limboFairnessContent = useLimboFairnessContent();
 
   // Initialize game sounds
   const { playSound } = useGameSound({
@@ -207,144 +210,144 @@ const Limbo = () => {
   // Handle manual game
   const handleManualBet = useCallback(
     () => {
-    // Check if user is logged in
-    if (!isLoggedIn) {
-      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-      return false;
-    }
+      // Check if user is logged in
+      if (!isLoggedIn) {
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+        return false;
+      }
 
-    if (!socket) {
-      toast.error("Socket connection not available");
-      return false;
-    }
+      if (!socket) {
+        toast.error(t("games.common.socketNotAvailable"));
+        return false;
+      }
 
-    if (!betAmount || betAmount <= 0) {
-      toast.error("Enter a valid wager.");
-      return false;
-    }
+      if (!betAmount || betAmount <= 0) {
+        toast.error(t("games.common.enterValidWager"));
+        return false;
+      }
 
-   
 
-    if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
-      toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
-      return false;
-    }
 
-    setGamePhase(GamePhase.RUNNING);
-    setBalance((prev) => prev - betAmount);
-    playSound("bet");
+      if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
+        toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
+        return false;
+      }
 
-    const eventData = {
-      bet: betAmount,
-      currency: currency,
-      higherThan: targetMultiplier,
-    };
+      setGamePhase(GamePhase.RUNNING);
+      setBalance((prev) => prev - betAmount);
+      playSound("bet");
 
-    socket.emit(SOCKET_EVENTS.LIMBO_START_MANUAL, eventData, (response) => {
-      if (response?.status && response?.data) {
-        const { crashPoint, rewardAmount, rewardMultiplier } = response.data;
+      const eventData = {
+        bet: betAmount,
+        currency: currency,
+        higherThan: targetMultiplier,
+      };
 
-        setTimeout(() => {
-          const didWin = rewardAmount > 0;
-          setBalance((prev) => prev + rewardAmount);
+      socket.emit(SOCKET_EVENTS.LIMBO_START_MANUAL, eventData, (response) => {
+        if (response?.status && response?.data) {
+          const { crashPoint, rewardAmount, rewardMultiplier } = response.data;
 
-          const roundResult = {
-            multiplier: crashPoint,
-            didWin,
-            payout: rewardAmount,
-            wager: betAmount,
-          };
+          setTimeout(() => {
+            const didWin = rewardAmount > 0;
+            setBalance((prev) => prev + rewardAmount);
 
-          setResult(roundResult);
-          setPreviousResult(crashPoint);
-          setGamePhase(GamePhase.RESULT);
-          playSound(didWin ? "win" : "lose");
-
-          setHistory((prev) => {
-            const entry = {
-              id: createId(),
+            const roundResult = {
               multiplier: crashPoint,
               didWin,
+              payout: rewardAmount,
+              wager: betAmount,
             };
-            return [entry, ...prev].slice(0, MAX_HISTORY);
-          });
-        }, 900);
-      } else {
-        setBalance((prev) => prev + betAmount);
-        setGamePhase(GamePhase.BET);
-        toast.error(response?.message || "Game failed");
-      }
-    });
 
-    return true;
-  }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn,currency]);
+            setResult(roundResult);
+            setPreviousResult(crashPoint);
+            setGamePhase(GamePhase.RESULT);
+            playSound(didWin ? "win" : "lose");
+
+            setHistory((prev) => {
+              const entry = {
+                id: createId(),
+                multiplier: crashPoint,
+                didWin,
+              };
+              return [entry, ...prev].slice(0, MAX_HISTORY);
+            });
+          }, 900);
+        } else {
+          setBalance((prev) => prev + betAmount);
+          setGamePhase(GamePhase.BET);
+          toast.error(response?.message || t("games.common.gameFailed"));
+        }
+      });
+
+      return true;
+    }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn, currency]);
 
   // Start auto betting
   const startAutoBet = useCallback(
     () => {
-    // Check if user is logged in
-    if (!isLoggedIn) {
-      toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
-      return;
-    }
-
-    if (isAutoModeActiveRef.current) {
-      stopAutoBet();
-      return;
-    }
-
-    if (!socket) {
-      toast.error("Socket connection not available");
-      return;
-    }
-
-    if (!betAmount || betAmount <= 0) {
-      toast.error("Enter a valid wager.");
-      return;
-    }
-
-    
-
-    if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
-      toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
-      return;
-    }
-
-    const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
-    const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
-
-    const autoGameData = {
-      bet: betAmount,
-      currency: currency,
-      higherThan: targetMultiplier,
-      rounds: autoBetCount,
-      onWinAction,
-      onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
-      onLossAction,
-      onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
-    };
-
-    if (stopProfitA > 0) {
-      autoGameData.stopOnProfit = stopProfitA;
-    }
-    if (stopLossA > 0) {
-      autoGameData.stopOnLoss = stopLossA;
-    }
-
-    socket.emit(SOCKET_EVENTS.LIMBO_START_AUTO, autoGameData, (response) => {
-      if (response?.status && response?.data?.autoGameId) {
-        currentAutoGameIdRef.current = response.data.autoGameId;
-        isAutoModeActiveRef.current = true;
-        setIsAutoBetting(true);
-        autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
-        setProfitA(0);
-        setLossA(0);
-        console.log("Auto game started:", response.data.autoGameId);
-      } else {
-        toast.error(response?.message || "Failed to start auto game");
+      // Check if user is logged in
+      if (!isLoggedIn) {
+        toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
+        return;
       }
-    });
-  }, [
+
+      if (isAutoModeActiveRef.current) {
+        stopAutoBet();
+        return;
+      }
+
+      if (!socket) {
+        toast.error(t("games.common.socketNotAvailable"));
+        return;
+      }
+
+      if (!betAmount || betAmount <= 0) {
+        toast.error(t("games.common.enterValidWager"));
+        return;
+      }
+
+
+
+      if (targetMultiplier < MIN_MULTIPLIER || targetMultiplier > MAX_MULTIPLIER) {
+        toast.error(`Multiplier must be between ${MIN_MULTIPLIER.toFixed(2)}× and ${MAX_MULTIPLIER.toFixed(2)}×`);
+        return;
+      }
+
+      const onWinAction = onWinP > 0 ? ON_WIN_ACTIONS.INCREASE : ON_WIN_ACTIONS.RESET;
+      const onLossAction = onLossP > 0 ? ON_LOSS_ACTIONS.INCREASE : ON_LOSS_ACTIONS.RESET;
+
+      const autoGameData = {
+        bet: betAmount,
+        currency: currency,
+        higherThan: targetMultiplier,
+        rounds: autoBetCount,
+        onWinAction,
+        onWinIncreasePercentage: onWinAction === ON_WIN_ACTIONS.INCREASE ? onWinP : 0,
+        onLossAction,
+        onLossIncreasePercentage: onLossAction === ON_LOSS_ACTIONS.INCREASE ? onLossP : 0,
+      };
+
+      if (stopProfitA > 0) {
+        autoGameData.stopOnProfit = stopProfitA;
+      }
+      if (stopLossA > 0) {
+        autoGameData.stopOnLoss = stopLossA;
+      }
+
+      socket.emit(SOCKET_EVENTS.LIMBO_START_AUTO, autoGameData, (response) => {
+        if (response?.status && response?.data?.autoGameId) {
+          currentAutoGameIdRef.current = response.data.autoGameId;
+          isAutoModeActiveRef.current = true;
+          setIsAutoBetting(true);
+          autoRoundsRef.current = autoBetCount === 0 ? Infinity : autoBetCount;
+          setProfitA(0);
+          setLossA(0);
+          console.log("Auto game started:", response.data.autoGameId);
+        } else {
+          toast.error(response?.message || t("games.common.failedToStartAuto"));
+        }
+      });
+    }, [
     socket,
     betAmount,
     balance,
@@ -446,9 +449,9 @@ const Limbo = () => {
           stopAutoBet();
 
           if (status === AUTO_GAME_STATUS.WALLET_RAN_OUT) {
-            toast.error("Insufficient balance to continue auto betting");
+            toast.error(t("games.common.insufficientBalanceAuto"));
           } else if (status === AUTO_GAME_STATUS.FINISHED) {
-            toast.success("Auto betting completed");
+            toast.success(t("games.common.autoBetCompleted"));
           }
         }, 1500);
       }
