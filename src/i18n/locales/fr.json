@@ -146,7 +146,8 @@
       "onWin": "En cas de gain",
       "onLoss": "En cas de perte",
       "numberOfBets": "Nombre de paris",
-      "close": "Fermer"
+      "close": "Fermer",
+      "reset": "Réinitialiser"
     },
     "dice": {
       "title": "Dés",
@@ -178,7 +179,14 @@
       "roundInProgress": "Tour en cours",
       "roundComplete": "Tour terminé"
     },
-    "tower": "Tour",
+    "tower": {
+      "title": "Tour",
+      "difficulty": "Difficulté",
+      "easy": "Facile",
+      "normal": "Normal",
+      "hard": "Difficile",
+      "selectTileForPath": "Veuillez sélectionner au moins une tuile pour le chemin de pari automatique"
+    },
     "slots": "Machines à sous",
     "liveCasino": "Casino en Direct",
     "gameShows": "Jeux Télévisés"

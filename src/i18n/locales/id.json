@@ -146,7 +146,8 @@
       "onWin": "Saat Menang",
       "onLoss": "Saat Kalah",
       "numberOfBets": "Jumlah Taruhan",
-      "close": "Tutup"
+      "close": "Tutup",
+      "reset": "Atur Ulang"
     },
     "dice": {
       "title": "Dadu",
@@ -178,7 +179,14 @@
       "roundInProgress": "Ronde sedang berlangsung",
       "roundComplete": "Ronde selesai"
     },
-    "tower": "Menara",
+    "tower": {
+      "title": "Menara",
+      "difficulty": "Tingkat Kesulitan",
+      "easy": "Mudah",
+      "normal": "Normal",
+      "hard": "Sulit",
+      "selectTileForPath": "Silakan pilih setidaknya satu ubin untuk jalur taruhan otomatis"
+    },
     "slots": "Slot",
     "liveCasino": "Kasino Langsung",
     "gameShows": "Pertunjukan Permainan"
