@@ -648,6 +648,15 @@
     "message": "Vous semblez être hors ligne. Veuillez vérifier votre connexion Internet et réessayer.",
     "retryButton": "Réessayer la connexion"
   },
+  "confirmationModal": {
+    "defaultTitle": "Confirmer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "logoutTitle": "Déconnexion",
+    "logoutMessage": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "logoutConfirm": "Se déconnecter"
+  },
   "account": {
     "noEntries": "Aucune entrée",
     "profile": {

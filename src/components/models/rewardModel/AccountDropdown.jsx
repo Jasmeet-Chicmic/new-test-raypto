@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { StyledAccountDropdown } from "./styles";
 import { useAppDispatch } from "../../../store/hooks";
 import {
@@ -16,6 +16,7 @@ import { truncateAddress } from "../../../utils/formatters";
 import { ROUTES } from "../../../constants/routes.constants";
 import { useTranslation } from "react-i18next";
 import { ReactComponent as LIVE_SUPPORT } from "../../../assets/icons/live-support.svg?react";
+import ConfirmationModal from "../../Common/ConfirmationModal/ConfirmationModal";
 
 // Map menu labels to translation keys
 const LABEL_TO_TRANSLATION_KEY = {
@@ -37,12 +38,17 @@ const AccountDropdown = ({ placement = "top" }) => {
   const navigate = useNavigate();
   const [logout, { isLoading: isLogoutLoading }] = useLogoutMutation();
   const { t } = useTranslation();
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const handleClose = () => {
     dispatch(setOpenDropdown(""));
   };
 
-  const handleLogout = async () => {
+  const handleLogoutClick = () => {
+    setShowLogoutConfirm(true);
+  };
+
+  const handleLogoutConfirm = async () => {
     try {
       await logout().unwrap();
     } catch (error) {
@@ -54,10 +60,15 @@ const AccountDropdown = ({ placement = "top" }) => {
           dispatch(setLoggedIn(false));
           dispatch(setChatBoxOpen(false));
           dispatch(clearAuthToken());
+          setShowLogoutConfirm(false);
           navigate(ROUTES.HOME);
           handleClose();
         });
     }
+  };
+
+  const handleLogoutCancel = () => {
+    setShowLogoutConfirm(false);
   };
 
   const handleOptionClick = (route) => {
@@ -101,76 +112,60 @@ const AccountDropdown = ({ placement = "top" }) => {
   };
 
   return (
-    <StyledAccountDropdown $placement={placement}>
-      {isConnected && address ? (
-        <div className="wallet-address-row">
-          <span className="menu-icon">
-            <img
-              loading="lazy"
-              src={IMAGES.WalletIcon}
-              width={22}
-              height={22}
-              alt="Wallet icon"
-            />
-          </span>
-          <span className="wallet-address !mb-0">{truncateAddress(address)}</span>
-        </div>
-      ) : null}
+    <>
+      <StyledAccountDropdown $placement={placement}>
+        {isConnected && address ? (
+          <div className="wallet-address-row">
+            <span className="menu-icon">
+              <img
+                loading="lazy"
+                src={IMAGES.WalletIcon}
+                width={22}
+                height={22}
+                alt="Wallet icon"
+              />
+            </span>
+            <span className="wallet-address !mb-0">{truncateAddress(address)}</span>
+          </div>
+        ) : null}
 
-      <div className="menu-wrapper">
-        {ACCOUNT_DROPDOWN_OPTIONS.map((option) => (
+        <div className="menu-wrapper">
+          {ACCOUNT_DROPDOWN_OPTIONS.map((option) => (
+            <button
+              type="button"
+              key={option.label}
+              className="menu-link"
+              onClick={() => handleOptionClick(option.route)}
+            >
+              {renderOptionContent(option)}
+            </button>
+          ))}
+          <button type="button" className="menu-link" onClick={handleLiveSupport}>
+            {renderOptionContent({ label: "Live Support", icon: LIVE_SUPPORT })}
+          </button>
           <button
             type="button"
-            key={option.label}
-            className="menu-link"
-            onClick={() => handleOptionClick(option.route)}
+            className="menu-link logout-button"
+            onClick={handleLogoutClick}
+            disabled={isLogoutLoading}
           >
-            {renderOptionContent(option)}
+            {renderOptionContent({ label: "Log out", icon: IMAGES.Logout })}
           </button>
-        ))}
-        <button type="button" className="menu-link" onClick={handleLiveSupport}>
-          {renderOptionContent({ label: "Live Support", icon: LIVE_SUPPORT })}
-        </button>
-        <button
-          type="button"
-          className="menu-link logout-button"
-          onClick={handleLogout}
-          disabled={isLogoutLoading}
-        >
-          {isLogoutLoading ? (
-            <div className="menu-option">
-              <span className="menu-icon">
-                <div
-                  className="spinner"
-                  style={{
-                    width: "22px",
-                    height: "22px",
-                    border: "2px solid rgba(122, 199, 83, 0.3)",
-                    borderTop: "2px solid #7AC753",
-                    borderRadius: "50%",
-                    animation: "spin 1s linear infinite",
-                  }}
-                />
-              </span>
-              <span className="menu-label">{getTranslatedLabel("Log out")}</span>
-            </div>
-          ) : (
-            renderOptionContent({ label: "Log out", icon: IMAGES.Logout })
-          )}
-        </button>
-      </div>
+        </div>
+      </StyledAccountDropdown>
 
-      <style jsx>{`
-    @keyframes spin {
-     0% {
-      transform: rotate(0deg);
-     }
-     100% {
-      transform: rotate(360deg);
-     }
-    }
-   `}</style>
-    </StyledAccountDropdown>
+      <ConfirmationModal
+        isOpen={showLogoutConfirm}
+        onClose={handleLogoutCancel}
+        onConfirm={handleLogoutConfirm}
+        title={t("confirmationModal.logoutTitle")}
+        message={t("confirmationModal.logoutMessage")}
+        confirmText={t("confirmationModal.logoutConfirm")}
+        cancelText={t("confirmationModal.cancel")}
+        isLoading={isLogoutLoading}
+        isDanger={true}
+      />
+    </>
   );
 };
 

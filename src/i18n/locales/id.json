@@ -648,6 +648,15 @@
     "message": "Anda tampak offline. Silakan periksa koneksi internet Anda dan coba lagi.",
     "retryButton": "Coba Lagi Koneksi"
   },
+  "confirmationModal": {
+    "defaultTitle": "Konfirmasi",
+    "confirm": "Konfirmasi",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "logoutTitle": "Keluar",
+    "logoutMessage": "Apakah Anda yakin ingin keluar?",
+    "logoutConfirm": "Keluar"
+  },
   "account": {
     "noEntries": "Tidak Ada Entri",
     "profile": {
