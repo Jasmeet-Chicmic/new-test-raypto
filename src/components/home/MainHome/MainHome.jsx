@@ -49,7 +49,7 @@ const MainHome = ({ update }) => {
 
           {/* Below-the-fold sections - lazy rendered for better FCP */}
           <LazyRender minHeight="300px">
-            <CasinoSection showRecommended={false} showArrows={true} />
+            <CasinoSection showRecommended={false} showArrows={true} title={t("home.casino")} />
           </LazyRender>
 
           <LazyRender minHeight="300px">

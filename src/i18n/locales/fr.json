@@ -50,7 +50,11 @@
       "bigWins": "GROS GAINS"
     },
     "withdrawals": "Retraits",
-    "myBets": "Mes Paris"
+    "myBets": "Mes Paris",
+    "walletSettings": "Paramètres du portefeuille"
+  },
+  "wallet": {
+    "searchCurrencies": "Rechercher des devises"
   },
   "searchModal": {
     "placeholder": "Recherchez votre jeu",
@@ -72,7 +76,8 @@
     "provider": "Fournisseur",
     "sortBy": "Trier par",
     "collection": "Collection",
-    "traits": "Traits"
+    "traits": "Traits",
+    "option": "option"
   },
   "dropdown": {
     "searchPlaceholder": "Rechercher...",
@@ -156,12 +161,30 @@
       },
       "tips": {
         "title": "6 Conseils pour une Gestion Efficace de vos Activités de Jeu",
-        "tip1": { "title": "Prioriser les Activités", "description": "Une gestion efficace de vos activités de jeu peut se faire en priorisant également d'autres activités récréatives" },
-        "tip2": { "title": "Planifier votre Session", "description": "Avant une session de jeu, ayez un plan en tête de combien vous voulez dépenser et combien de temps vous allez jouer" },
-        "tip3": { "title": "Dépenser Judicieusement", "description": "Ne dépensez pas plus que ce que vous pouvez vous permettre de perdre" },
-        "tip4": { "title": "Connaître les Risques", "description": "Comprendre les probabilités et connaître les risques associés au jeu" },
-        "tip5": { "title": "Savoir quand s'arrêter", "description": "Identifiez quand vous ne vous amusez plus ou quand le jeu est devenu un problème pour vous, et arrêtez-vous" },
-        "tip6": { "title": "Fixer des Limites", "description": "Fixez des limites de perte, des limites de mise pour vous aider à gérer vos activités de jeu" }
+        "tip1": {
+          "title": "Prioriser les Activités",
+          "description": "Une gestion efficace de vos activités de jeu peut se faire en priorisant également d'autres activités récréatives"
+        },
+        "tip2": {
+          "title": "Planifier votre Session",
+          "description": "Avant une session de jeu, ayez un plan en tête de combien vous voulez dépenser et combien de temps vous allez jouer"
+        },
+        "tip3": {
+          "title": "Dépenser Judicieusement",
+          "description": "Ne dépensez pas plus que ce que vous pouvez vous permettre de perdre"
+        },
+        "tip4": {
+          "title": "Connaître les Risques",
+          "description": "Comprendre les probabilités et connaître les risques associés au jeu"
+        },
+        "tip5": {
+          "title": "Savoir quand s'arrêter",
+          "description": "Identifiez quand vous ne vous amusez plus ou quand le jeu est devenu un problème pour vous, et arrêtez-vous"
+        },
+        "tip6": {
+          "title": "Fixer des Limites",
+          "description": "Fixez des limites de perte, des limites de mise pour vous aider à gérer vos activités de jeu"
+        }
       },
       "info": {
         "houseAdvantage": "Les jeux ont un avantage de la maison pour garantir qu'un pourcentage du montant total misé soit retourné à la Maison, qui dans ce cas est Raypto.",
@@ -214,14 +237,29 @@
       "selfExclusion": {
         "intro": "Un outil d'auto-exclusion offre la possibilité de suspendre tout accès à votre compte si vous estimez que vous risquez de développer un problème de jeu ou, dans certains cas, si vous pensez en avoir déjà un.",
         "periodsTitle": "Les périodes disponibles sont les suivantes :",
-        "periods": ["6 Mois", "1 An", "2 Ans", "3 Ans", "4 Ans", "5 Ans", "10 Ans", "Indéfini"],
+        "periods": [
+          "6 Mois",
+          "1 An",
+          "2 Ans",
+          "3 Ans",
+          "4 Ans",
+          "5 Ans",
+          "10 Ans",
+          "Indéfini"
+        ],
         "indefiniteNote": "En cas d'exclusion indéfinie, l'accès à votre ou vos comptes restera bloqué jusqu'à ce que vous demandiez activement la révocation de l'exclusion indéfinie. L'exclusion indéfinie impose une période d'exclusion minimale d'au moins 6 mois à compter de la date de demande. Une fois le délai de 6 mois écoulé, votre compte pourra être envisagé pour une réactivation sous réserve d'un examen formel de retour au jeu.",
         "contactSupport": "Afin d'initier le processus d'examen, veuillez contacter notre équipe d'assistance par e-mail à support@raypto.com"
       },
       "breakInPlay": {
         "content": "Raypto propose également des options alternatives pour suspendre temporairement votre compte, appelées Pause dans le Jeu. Que vous souhaitiez faire une pause dans le jeu pour réévaluer vos objectifs personnels, économiser de l'argent ou simplement consacrer du temps à d'autres activités, l'option est mise à votre disposition.",
         "periodsTitle": "Les périodes disponibles sont les suivantes :",
-        "periods": ["1 Jour", "1 Semaine", "1 Mois", "2 Mois", "3 Mois"],
+        "periods": [
+          "1 Jour",
+          "1 Semaine",
+          "1 Mois",
+          "2 Mois",
+          "3 Mois"
+        ],
         "note": "Note : Raypto se réserve le droit d'auto-exclure le compte d'un client si nous déterminons que le jeu n'est peut-être plus sûr pour vous."
       },
       "applyingSelfExclusion": {
@@ -534,6 +572,7 @@
   "home": {
     "liveWins": "Gains en direct",
     "recentlyPlayed": "Joués Récemment",
+    "casino": "Casino",
     "favouriteGames": "Jeux Favoris",
     "registerAccount": "Créer un Compte",
     "makeDeposit": "Déposer et Jouer",
@@ -556,6 +595,31 @@
     "anonymous": "Anonyme",
     "unknownGame": "Jeu Inconnu"
   },
+  "gameCard": {
+    "underMaintenance": "En maintenance",
+    "gameUnavailable": "Jeu indisponible"
+  },
+  "vipProgress": {
+    "title": "Votre progression VIP"
+  },
+  "chatbox": {
+    "placeholder": "Tapez un message...",
+    "chatRules": "Règles du chat",
+    "rules": [
+      "Ne spammez pas et n'utilisez pas de majuscules excessives dans le chat.",
+      "Ne harcelez pas et ne soyez pas offensant envers les autres utilisateurs ou le personnel.",
+      "Ne partagez pas d'informations personnelles (y compris les réseaux sociaux) vous concernant ou concernant d'autres joueurs.",
+      "Ne mendiez pas et ne demandez pas de prêts, de pluies ou de pourboires.",
+      "N'utilisez pas de comptes alternatifs dans le chat. C'est interdit.",
+      "Aucun comportement suspect pouvant être considéré comme une arnaque potentielle.",
+      "Ne vous engagez pas dans la publicité, le commerce, la vente, l'achat ou l'offre de services.",
+      "Aucune discussion sur les streamers, Twitch ou toute autre plateforme similaire.",
+      "N'utilisez pas de services de raccourcissement d'URL. Soumettez toujours le lien complet.",
+      "Ne partagez pas de codes, de scripts ou tout autre service de bot.",
+      "Utilisez uniquement la langue spécifiée dans le canal de chat.",
+      "Aucune discussion politique ou religieuse dans le chat. C'est strictement interdit."
+    ]
+  },
   "footer": {
     "aboutUs": "À PROPOS",
     "privacyPolicy": "POLITIQUE DE CONFIDENTIALITÉ",
@@ -568,9 +632,24 @@
   "notifications": {
     "title": "Notifications",
     "new": "Nouveau",
-    "markAllAsRead": "Tout marquer comme lu"
+    "markAllAsRead": "Tout marquer comme lu",
+    "dummy": {
+      "depositInitiated": "Processus de dépôt initié",
+      "withdrawalConfirmed": "Retrait confirmé",
+      "depositDescription": "Votre dépôt de {{amount}} a été initié.",
+      "withdrawalDescription": "Votre retrait de {{amount}} a été traité avec succès.",
+      "withdrawalInitiatedDescription": "Votre retrait de {{amount}} a été initié.",
+      "daysAgo": "Il y a {{count}} jour",
+      "daysAgo_plural": "Il y a {{count}} jours"
+    }
+  },
+  "networkStatus": {
+    "title": "Pas de connexion Internet",
+    "message": "Vous semblez être hors ligne. Veuillez vérifier votre connexion Internet et réessayer.",
+    "retryButton": "Réessayer la connexion"
   },
   "account": {
+    "noEntries": "Aucune entrée",
     "profile": {
       "title": "Profil",
       "details": "Détails du profil",
@@ -660,7 +739,18 @@
       "createPlaceholder": "Créer un nouveau code de parrainage",
       "noReferrals": "Aucun parrainage trouvé",
       "partnershipText": "Si vous êtes un créateur de contenu, assurez-vous de consulter notre",
-      "partnershipLink": "Programme de partenariat"
+      "partnershipLink": "Programme de partenariat",
+      "yourReferralCode": "Votre code de parrainage",
+      "copied": "Copié !",
+      "copy": "Copier",
+      "referredUsers": "Utilisateurs parrainés",
+      "noReferredUsers": "Aucun utilisateur parrainé pour le moment. Partagez votre code de parrainage pour gagner des commissions !",
+      "table": {
+        "user": "Utilisateur",
+        "joinedDate": "Date d'inscription",
+        "totalWagered": "Total misé",
+        "yourCommission": "Votre commission"
+      }
     },
     "navigation": {
       "profile": "Profil",

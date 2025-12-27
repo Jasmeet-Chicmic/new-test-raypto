@@ -3,6 +3,7 @@ import IMAGES from "../../../assets/images";
 import { useAppKitAccount } from "@reown/appkit/react";
 import { useAppSelector } from "../../../store/hooks";
 import { truncateAddress } from "../../../utils/formatters";
+import { useTranslation } from "react-i18next";
 
 const clampProgress = (value) => {
   if (Number.isNaN(value)) {
@@ -25,6 +26,7 @@ const VipProgress = ({
   nextTier = "Platinum V",
   progress = 0.5944,
 }) => {
+  const { t } = useTranslation();
   const { address } = useAppKitAccount();
   const fallbackAddress =
     address && address.length > 10 ? truncateAddress(address) : address;
@@ -55,7 +57,7 @@ const VipProgress = ({
               <span className="text-[15px] font-semibold text-[#97B588]">{displayName}</span>
             </div> */}
             <div className="rounded-[6px] border border-[#365836] bg-[linear-gradient(90deg,#232C21_0%,#2A4127_49.52%,#2D4D2A_79.28%,#2C4434_100%)] px-2 py-2 font-semibold text-white text-[13px] flex items-center gap-2 md:px-4 md:py-2">
-              Your VIP Progress
+              {t('vipProgress.title')}
             </div>
           </div>
 

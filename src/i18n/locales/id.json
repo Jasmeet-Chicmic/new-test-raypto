@@ -50,7 +50,11 @@
       "bigWins": "KEMENANGAN BESAR"
     },
     "withdrawals": "Penarikan",
-    "myBets": "Taruhan Saya"
+    "myBets": "Taruhan Saya",
+    "walletSettings": "Pengaturan Dompet"
+  },
+  "wallet": {
+    "searchCurrencies": "Cari Mata Uang"
   },
   "searchModal": {
     "placeholder": "Cari Permainan Anda",
@@ -72,7 +76,8 @@
     "provider": "Penyedia",
     "sortBy": "Urutkan berdasarkan",
     "collection": "Koleksi",
-    "traits": "Sifat"
+    "traits": "Sifat",
+    "option": "opsi"
   },
   "dropdown": {
     "searchPlaceholder": "Cari...",
@@ -156,12 +161,30 @@
       },
       "tips": {
         "title": "6 Tips Untuk Pengelolaan Aktivitas Perjudian Anda Yang Efektif",
-        "tip1": { "title": "Prioritaskan Aktivitas", "description": "Pengelolaan aktivitas perjudian Anda yang efektif dapat dilakukan dengan memprioritaskan aktivitas rekreasi lainnya juga" },
-        "tip2": { "title": "Rencanakan Sesi Anda", "description": "Sebelum sesi perjudian, miliki rencana tentang berapa banyak yang ingin Anda habiskan untuk berjudi, dan berapa lama Anda akan berjudi" },
-        "tip3": { "title": "Belanja Dengan Bijak", "description": "Jangan menghabiskan lebih dari apa yang Anda mampu untuk kehilangan" },
-        "tip4": { "title": "Ketahui Risikonya", "description": "Memahami peluang dan mengetahui risiko yang terkait dengan perjudian" },
-        "tip5": { "title": "Tahu Kapan Harus Berhenti", "description": "Identifikasi kapan Anda tidak lagi bersenang-senang atau di mana perjudian telah menjadi masalah bagi Anda, dan berhentilah" },
-        "tip6": { "title": "Tetapkan Batasan", "description": "Tetapkan batas kerugian, batas taruhan untuk membantu mengelola aktivitas perjudian Anda" }
+        "tip1": {
+          "title": "Prioritaskan Aktivitas",
+          "description": "Pengelolaan aktivitas perjudian Anda yang efektif dapat dilakukan dengan memprioritaskan aktivitas rekreasi lainnya juga"
+        },
+        "tip2": {
+          "title": "Rencanakan Sesi Anda",
+          "description": "Sebelum sesi perjudian, miliki rencana tentang berapa banyak yang ingin Anda habiskan untuk berjudi, dan berapa lama Anda akan berjudi"
+        },
+        "tip3": {
+          "title": "Belanja Dengan Bijak",
+          "description": "Jangan menghabiskan lebih dari apa yang Anda mampu untuk kehilangan"
+        },
+        "tip4": {
+          "title": "Ketahui Risikonya",
+          "description": "Memahami peluang dan mengetahui risiko yang terkait dengan perjudian"
+        },
+        "tip5": {
+          "title": "Tahu Kapan Harus Berhenti",
+          "description": "Identifikasi kapan Anda tidak lagi bersenang-senang atau di mana perjudian telah menjadi masalah bagi Anda, dan berhentilah"
+        },
+        "tip6": {
+          "title": "Tetapkan Batasan",
+          "description": "Tetapkan batas kerugian, batas taruhan untuk membantu mengelola aktivitas perjudian Anda"
+        }
       },
       "info": {
         "houseAdvantage": "Permainan memiliki keunggulan rumah (house edge) untuk memastikan persentase dari total jumlah yang dipertaruhkan dikembalikan ke Rumah, yang dalam hal ini adalah Raypto.",
@@ -214,14 +237,29 @@
       "selfExclusion": {
         "intro": "Alat pengecualian diri menawarkan kemampuan untuk menangguhkan semua akses ke akun Anda jika Anda merasa berisiko mengalami masalah perjudian, atau dalam beberapa kasus, merasa sudah memilikinya.",
         "periodsTitle": "Periode yang tersedia adalah sebagai berikut:",
-        "periods": ["6 Bulan", "1 Tahun", "2 Tahun", "3 Tahun", "4 Tahun", "5 Tahun", "10 Tahun", "Tanpa Batas"],
+        "periods": [
+          "6 Bulan",
+          "1 Tahun",
+          "2 Tahun",
+          "3 Tahun",
+          "4 Tahun",
+          "5 Tahun",
+          "10 Tahun",
+          "Tanpa Batas"
+        ],
         "indefiniteNote": "Jika pengecualian tanpa batas ditetapkan, akses ke akun Anda akan tetap diblokir sampai Anda secara aktif meminta untuk mencabut pengecualian tersebut. Pengecualian tanpa batas memberlakukan periode pengecualian minimum setidaknya 6 bulan sejak tanggal pengajuan. Setelah periode 6 bulan berlalu, akun Anda dapat dipertimbangkan untuk diaktifkan kembali dengan tunduk pada tinjauan formal kembali bermain.",
         "contactSupport": "Untuk memulai proses peninjauan, silakan hubungi tim dukungan kami melalui email support@raypto.com"
       },
       "breakInPlay": {
         "content": "Raypto juga menyediakan opsi alternatif untuk menangguhkan akun Anda sementara, yang dikenal sebagai Istirahat dalam Bermain. Apakah Anda ingin beristirahat sejenak dari perjudian untuk mengevaluasi kembali tujuan pribadi Anda, menabung uang, atau sekadar menghabiskan waktu untuk aktivitas lain, opsi ini tersedia untuk Anda.",
         "periodsTitle": "Periode yang tersedia adalah sebagai berikut:",
-        "periods": ["1 Hari", "1 Minggu", "1 Bulan", "2 Bulan", "3 Bulan"],
+        "periods": [
+          "1 Hari",
+          "1 Minggu",
+          "1 Bulan",
+          "2 Bulan",
+          "3 Bulan"
+        ],
         "note": "Catatan: Raypto berhak untuk mengecualikan sendiri akun pelanggan jika kami menentukan bahwa perjudian mungkin tidak aman bagi Anda untuk dilanjutkan."
       },
       "applyingSelfExclusion": {
@@ -534,6 +572,7 @@
   "home": {
     "liveWins": "Kemenangan langsung",
     "recentlyPlayed": "Baru Dimainkan",
+    "casino": "Kasino",
     "favouriteGames": "Permainan Favorit",
     "registerAccount": "Daftar Akun",
     "makeDeposit": "Lakukan Deposit dan Mainkan",
@@ -556,6 +595,31 @@
     "anonymous": "Anonim",
     "unknownGame": "Permainan Tidak Dikenal"
   },
+  "gameCard": {
+    "underMaintenance": "Sedang Dalam Pemeliharaan",
+    "gameUnavailable": "Permainan Tidak Tersedia"
+  },
+  "vipProgress": {
+    "title": "Progres VIP Anda"
+  },
+  "chatbox": {
+    "placeholder": "Ketik pesan...",
+    "chatRules": "Aturan Chat",
+    "rules": [
+      "Jangan spam atau menggunakan huruf kapital berlebihan saat mengobrol.",
+      "Jangan melecehkan atau menyinggung pengguna lain atau staf.",
+      "Jangan bagikan informasi pribadi (termasuk media sosial) tentang Anda atau pemain lain.",
+      "Jangan mengemis atau meminta pinjaman, hujan, atau tip.",
+      "Jangan gunakan akun alternatif di chat. Ini dilarang.",
+      "Tidak ada perilaku mencurigakan yang dapat dilihat sebagai potensi penipuan.",
+      "Jangan terlibat dalam iklan, perdagangan, penjualan, pembelian, atau penawaran layanan.",
+      "Tidak ada diskusi tentang streamer, Twitch, atau platform serupa lainnya.",
+      "Jangan gunakan layanan pemendekan URL. Selalu kirimkan tautan lengkap.",
+      "Jangan bagikan kode, skrip, atau layanan bot lainnya.",
+      "Hanya gunakan bahasa yang ditentukan di saluran chat.",
+      "Tidak ada pembicaraan politik atau agama di chat. Ini sangat dilarang."
+    ]
+  },
   "footer": {
     "aboutUs": "TENTANG KAMI",
     "privacyPolicy": "KEBIJAKAN PRIVASI",
@@ -568,9 +632,24 @@
   "notifications": {
     "title": "Notifikasi",
     "new": "Baru",
-    "markAllAsRead": "Tandai semua sudah dibaca"
+    "markAllAsRead": "Tandai semua sudah dibaca",
+    "dummy": {
+      "depositInitiated": "Proses Deposit Dimulai",
+      "withdrawalConfirmed": "Penarikan Dikonfirmasi",
+      "depositDescription": "Deposit Anda sebesar {{amount}} telah dimulai.",
+      "withdrawalDescription": "Penarikan Anda sebesar {{amount}} telah berhasil diproses.",
+      "withdrawalInitiatedDescription": "Penarikan Anda sebesar {{amount}} telah dimulai.",
+      "daysAgo": "{{count}} hari yang lalu",
+      "daysAgo_plural": "{{count}} hari yang lalu"
+    }
+  },
+  "networkStatus": {
+    "title": "Tidak Ada Koneksi Internet",
+    "message": "Anda tampak offline. Silakan periksa koneksi internet Anda dan coba lagi.",
+    "retryButton": "Coba Lagi Koneksi"
   },
   "account": {
+    "noEntries": "Tidak Ada Entri",
     "profile": {
       "title": "Profil",
       "details": "Detail Profil",
@@ -660,7 +739,18 @@
       "createPlaceholder": "Buat kode referral baru",
       "noReferrals": "Tidak Ada Referral Ditemukan",
       "partnershipText": "Jika Anda adalah pembuat konten, pastikan untuk memeriksa kami",
-      "partnershipLink": "Program Kemitraan"
+      "partnershipLink": "Program Kemitraan",
+      "yourReferralCode": "Kode Referral Anda",
+      "copied": "Disalin!",
+      "copy": "Salin",
+      "referredUsers": "Pengguna yang Dirujuk",
+      "noReferredUsers": "Belum ada pengguna yang dirujuk. Bagikan kode referral Anda untuk mendapatkan komisi!",
+      "table": {
+        "user": "Pengguna",
+        "joinedDate": "Tanggal Bergabung",
+        "totalWagered": "Total Taruhan",
+        "yourCommission": "Komisi Anda"
+      }
     },
     "navigation": {
       "profile": "Profil",

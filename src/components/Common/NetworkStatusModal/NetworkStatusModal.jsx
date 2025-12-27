@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import useNetworkStatus from "../../../hooks/useNetworkStatus";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -104,15 +105,15 @@ const ModalContent = styled.div`
 `;
 
 const WifiOffIcon = () => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="1" y1="1" x2="23" y2="23" />
-        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
-        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
-        <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
-        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
-        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-        <line x1="12" y1="20" x2="12.01" y2="20" />
-    </svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="1" y1="1" x2="23" y2="23" />
+    <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+    <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+    <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+    <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+    <line x1="12" y1="20" x2="12.01" y2="20" />
+  </svg>
 );
 
 /**
@@ -122,34 +123,36 @@ const WifiOffIcon = () => (
  * Usage: Add <NetworkStatusModal /> at the root of your app (e.g., in App.jsx)
  */
 const NetworkStatusModal = () => {
-    const { isOffline } = useNetworkStatus();
+  const { isOffline } = useNetworkStatus();
+  const { t } = useTranslation();
 
-    const handleRetry = () => {
-        // Attempt to reload the page to check connection
-        window.location.reload();
-    };
+  const handleRetry = () => {
+    // Attempt to reload the page to check connection
+    window.location.reload();
+  };
 
-    if (!isOffline) {
-        return null;
-    }
+  if (!isOffline) {
+    // handleRetry();
+    return null;
+  }
 
-    return (
-        <ModalOverlay>
-            <ModalContent>
-                <div className="icon-container">
-                    <WifiOffIcon />
-                </div>
-                <h2>No Internet Connection</h2>
-                <p>
-                    <span className="status-dot" />
-                    You appear to be offline. Please check your internet connection and try again.
-                </p>
-                <button className="retry-button" onClick={handleRetry}>
-                    Retry Connection
-                </button>
-            </ModalContent>
-        </ModalOverlay>
-    );
+  return (
+    <ModalOverlay>
+      <ModalContent>
+        <div className="icon-container">
+          <WifiOffIcon />
+        </div>
+        <h2>{t('networkStatus.title')}</h2>
+        <p>
+          <span className="status-dot" />
+          {t('networkStatus.message')}
+        </p>
+        <button className="retry-button" onClick={handleRetry}>
+          {t('networkStatus.retryButton')}
+        </button>
+      </ModalContent>
+    </ModalOverlay>
+  );
 };
 
 export default NetworkStatusModal;

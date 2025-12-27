@@ -57,7 +57,7 @@ const GameCard = ({
                                 }}>
                                     <Wrench size={24} />
                                 </div>
-                                <span className="maintenance-text">Under Maintenance</span>
+                                <span className="maintenance-text">{t("gameCard.underMaintenance")}</span>
                             </div>
                         )}
 
@@ -77,7 +77,7 @@ const GameCard = ({
                                 }}>
                                     <AlertTriangle size={24} />
                                 </div>
-                                <span className="maintenance-text">Game Unavailable</span>
+                                <span className="maintenance-text">{t("gameCard.gameUnavailable")}</span>
                             </div>
                         )}
 

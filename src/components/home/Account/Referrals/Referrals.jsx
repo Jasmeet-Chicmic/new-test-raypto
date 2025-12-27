@@ -62,7 +62,7 @@ const Referrals = () => {
   // Column configuration for CustomTable
   const columns = useMemo(() => [
     {
-      header: "User",
+      header: t("account.referrals.table.user"),
       accessor: "username",
       render: (row) => (
         <div className="referral-user-cell">
@@ -74,31 +74,31 @@ const Referrals = () => {
       ),
     },
     {
-      header: "Joined Date",
+      header: t("account.referrals.table.joinedDate"),
       accessor: "joinedDate",
     },
     {
-      header: "Total Wagered",
+      header: t("account.referrals.table.totalWagered"),
       accessor: "totalWagered",
     },
     {
-      header: "Your Commission",
+      header: t("account.referrals.table.yourCommission"),
       accessor: "commission",
       render: (row) => (
         <span className="referral-commission">{row.commission}</span>
       ),
     },
-  ], []);
+  ], [t]);
 
   return (
     <StyleProfile>
-      <AccountPageTitle icon={FLOW} title="Referrals" />
+      <AccountPageTitle icon={FLOW} title={t("common.referrals")} />
 
       <ReferralBanner />
 
       {/* Referral Code Section */}
       <div className="referral-code-section">
-        <h3 className="referral-section-title">Your Referral Code</h3>
+        <h3 className="referral-section-title">{t("account.referrals.yourReferralCode")}</h3>
         <div className="referral-code-container">
           <input
             type="text"
@@ -114,12 +114,12 @@ const Referrals = () => {
             {copied ? (
               <>
                 <Check size={18} />
-                <span>Copied!</span>
+                <span>{t("account.referrals.copied")}</span>
               </>
             ) : (
               <>
                 <Copy size={18} />
-                <span>Copy</span>
+                <span>{t("account.referrals.copy")}</span>
               </>
             )}
           </button>
@@ -129,14 +129,14 @@ const Referrals = () => {
       {/* Referred Users Section */}
       <div className="referral-users-section">
         <h3 className="referral-section-title">
-          Referred Users ({DUMMY_REFERRED_USERS.length})
+          {t("account.referrals.referredUsers")} ({DUMMY_REFERRED_USERS.length})
         </h3>
 
         <CustomTable
           columns={columns}
           data={DUMMY_REFERRED_USERS}
           rowKey={(row) => row.id}
-          noDataText="No referred users yet. Share your referral code to earn commissions!"
+          noDataText={t("account.referrals.noReferredUsers")}
           isLoading={false}
           hideOverlay={true}
         />

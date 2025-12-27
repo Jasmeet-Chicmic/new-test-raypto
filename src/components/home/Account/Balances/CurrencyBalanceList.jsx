@@ -10,11 +10,12 @@ import {
  StyledBalanceListContainer,
  StyledBalanceRow,
 } from "./StyledCurrencyBalanceList";
+import { useTranslation } from "react-i18next";
 
 const CurrencyBalanceList = () => {
  const dispatch = useAppDispatch();
  const [searchTerm, setSearchTerm] = useState("");
-
+const { t } = useTranslation();
  // Fetch user profile to get wallet details
  const {data: profileData, isLoading} = useGetProfileQuery();
 
@@ -94,7 +95,7 @@ const CurrencyBalanceList = () => {
   <StyledBalanceListContainer>
    <div className="search-bar">
     <input
-     placeholder="Search Currencies"
+     placeholder={t("wallet.searchCurrencies")} 
      value={searchTerm}
      onChange={(event) => setSearchTerm(event.target.value)}
     />

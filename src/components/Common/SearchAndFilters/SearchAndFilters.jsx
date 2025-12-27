@@ -1,193 +1,203 @@
-import React, {useEffect, useMemo, useRef, useState} from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
- COLLECTION_OPTIONS,
- PROVIDER_OPTIONS,
- SORT_BY_OPTIONS,
- TRAITS_OPTIONS,
+  COLLECTION_OPTIONS,
+  PROVIDER_OPTIONS,
+  SORT_BY_OPTIONS,
+  TRAITS_OPTIONS,
 } from "../../../assets/MockData/dropdownsData";
 
-import {useLocation, useNavigate} from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Dropdown from "../Dropdowns/Dropdown";
 import SwitchToggle from "../SwitchToggle/SwitchToggle";
-import {SearchInput, StyledSearchFilters} from "./styles";
-import {useAppDispatch, useAppSelector} from "../../../store/hooks";
+import { SearchInput, StyledSearchFilters } from "./styles";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import {
- setSearchQuery,
- setSelectedProvider,
- setSelectedSort,
- setSelectedCollection,
- setSelectedTrait,
- resetSearchState,
+  setSearchQuery,
+  setSelectedProvider,
+  setSelectedSort,
+  setSelectedCollection,
+  setSelectedTrait,
+  resetSearchState,
 } from "../../../store/slices/searchSlice";
-import {NAVIGATION_LABEL_MAP} from "../../../constants/navigationButtons";
 import IMAGES from "../../../assets/images";
-import {useTranslation} from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 const SearchAndFilters = ({
- hasSwitchToggle = false,
- labelSwitchToggle,
- hasProviderOptions = false,
- hasSortByOptions = false,
- hasCollectionOptions = false,
- hasTraitsOptions = false,
- providerOptions = PROVIDER_OPTIONS,
- sortByOptions = SORT_BY_OPTIONS,
- collectionOptions = COLLECTION_OPTIONS,
- traitsOptions = TRAITS_OPTIONS,
+  hasSwitchToggle = false,
+  labelSwitchToggle,
+  hasProviderOptions = false,
+  hasSortByOptions = false,
+  hasCollectionOptions = false,
+  hasTraitsOptions = false,
+  providerOptions = PROVIDER_OPTIONS,
+  sortByOptions = SORT_BY_OPTIONS,
+  collectionOptions = COLLECTION_OPTIONS,
+  traitsOptions = TRAITS_OPTIONS,
 }) => {
- const {t} = useTranslation();
- const dispatch = useAppDispatch();
- const selectedOption = useAppSelector((state) => state.ui.selectedOption);
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const selectedOption = useAppSelector((state) => state.ui.selectedOption);
 
- const placeholderLabel = useMemo(() => {
-  if (selectedOption && NAVIGATION_LABEL_MAP[selectedOption]) {
-   return NAVIGATION_LABEL_MAP[selectedOption];
-  }
+  const placeholderLabel = useMemo(() => {
+    // Map of route paths to translation keys
+    const NAVIGATION_KEY_MAP = {
+      '/casino': 'navigation.lobby',
+      '/raypto-originals': 'navigation.raypto',
+      '/slots': 'navigation.slots',
+      '/game-shows': 'navigation.shows',
+      '/live-casino': 'navigation.live',
+      '/with-sidebets': 'navigation.sidebets',
+      '/bonus-battles': 'navigation.battles',
+    };
 
-  if (selectedOption) {
-   return selectedOption
-    .replace(/[^a-zA-Z]/g, " ")
-    .split("-")
-    .join(" ")
-    .trim();
-  }
+    if (selectedOption && NAVIGATION_KEY_MAP[selectedOption]) {
+      return t(NAVIGATION_KEY_MAP[selectedOption]);
+    }
 
-  return "option";
- }, [selectedOption]);
- const searchState = useAppSelector((state) => state.search);
+    if (selectedOption) {
+      return selectedOption
+        .replace(/[^a-zA-Z]/g, " ")
+        .split("-")
+        .join(" ")
+        .trim();
+    }
 
- const navigate = useNavigate();
- const location = useLocation();
+    return t("searchAndFilters.option");
+  }, [selectedOption, t]);
+  const searchState = useAppSelector((state) => state.search);
 
- const [isToggle, setIsToggle] = useState(false);
- const previousSearchStateRef = useRef(searchState);
+  const navigate = useNavigate();
+  const location = useLocation();
 
- const updateURL = () => {
-  if (searchState === previousSearchStateRef.current) {
-   return;
-  }
+  const [isToggle, setIsToggle] = useState(false);
+  const previousSearchStateRef = useRef(searchState);
 
-  const queryParams = new URLSearchParams();
+  const updateURL = () => {
+    if (searchState === previousSearchStateRef.current) {
+      return;
+    }
 
-  if (searchState.searchQuery) {
-   queryParams.set("query", searchState.searchQuery);
-  }
+    const queryParams = new URLSearchParams();
 
-  if (searchState.selectedProvider !== providerOptions?.[0].label) {
-   queryParams.set("provider", searchState.selectedProvider);
-  }
+    if (searchState.searchQuery) {
+      queryParams.set("query", searchState.searchQuery);
+    }
 
-  if (searchState.selectedSort !== sortByOptions?.[0].label) {
-   queryParams.set("sort", searchState.selectedSort);
-  }
+    if (searchState.selectedProvider !== providerOptions?.[0].label) {
+      queryParams.set("provider", searchState.selectedProvider);
+    }
 
-  if (searchState.selectedCollection !== collectionOptions?.[0].label) {
-   queryParams.set("collection", searchState.selectedCollection);
-  }
+    if (searchState.selectedSort !== sortByOptions?.[0].label) {
+      queryParams.set("sort", searchState.selectedSort);
+    }
 
-  if (searchState.selectedTrait !== traitsOptions?.[0].label) {
-   queryParams.set("trait", searchState.selectedTrait);
-  }
+    if (searchState.selectedCollection !== collectionOptions?.[0].label) {
+      queryParams.set("collection", searchState.selectedCollection);
+    }
 
-  // Update the previousSearchState reference
-  previousSearchStateRef.current = searchState;
+    if (searchState.selectedTrait !== traitsOptions?.[0].label) {
+      queryParams.set("trait", searchState.selectedTrait);
+    }
 
-  const currentPath = location.pathname;
+    // Update the previousSearchState reference
+    previousSearchStateRef.current = searchState;
 
-  navigate(`${currentPath}?${queryParams.toString()}`);
- };
+    const currentPath = location.pathname;
 
- useEffect(() => {
-  updateURL();
- }, [searchState]);
-
- useEffect(() => {
-  dispatch(setSelectedProvider(providerOptions?.[0].label));
-  dispatch(setSelectedSort(sortByOptions?.[0].label));
-  dispatch(setSelectedCollection(collectionOptions?.[0].label));
-  dispatch(setSelectedTrait(traitsOptions?.[0].label));
-
-  return () => {
-   dispatch(resetSearchState());
-   dispatch(setSelectedProvider(providerOptions?.[0].label));
-   dispatch(setSelectedSort(sortByOptions?.[0].label));
-   dispatch(setSelectedCollection(collectionOptions?.[0].label));
-   dispatch(setSelectedTrait(traitsOptions?.[0].label));
+    navigate(`${currentPath}?${queryParams.toString()}`);
   };
- }, [
-  dispatch,
-  providerOptions,
-  sortByOptions,
-  collectionOptions,
-  traitsOptions,
- ]);
 
- return (
-  <StyledSearchFilters className="search-filters flex flex-wrap gap-2">
-   <div className="search-filters-input-container flex relative flex-1 w-full">
-    <SearchInput
-     className="search-filters-input"
-     type="text"
-     placeholder={`${t("searchAndFilters.search")} ${placeholderLabel}`}
-     // placeholder="Search"
-     value={searchState.searchQuery}
-     onChange={(e) => dispatch(setSearchQuery(e.target.value))}
-    />
-    <div className="searchbar-icon">
-     <img
-      loading="lazy"
-      src={IMAGES.SearchIcon}
-      width={16}
-      height={16}
-      alt="search"
-     />
-    </div>
-   </div>
-   <div className="flex flex-wrap gap-2">
-    {hasSwitchToggle && (
-     <SwitchToggle
-      checked={isToggle}
-      toggle={setIsToggle}
-      label={labelSwitchToggle}
-     />
-    )}
-    {hasProviderOptions && (
-     <Dropdown
-      options={providerOptions}
-      label={t("searchAndFilters.provider")}
-      selectedOption={searchState.selectedProvider}
-      onSelectOption={(value) => dispatch(setSelectedProvider(value))}
-      hasSearchInput={true}
-     />
-    )}
-    {hasSortByOptions && (
-     <Dropdown
-      options={sortByOptions}
-      label={t("searchAndFilters.sortBy")}
-      selectedOption={searchState.selectedSort}
-      onSelectOption={(value) => dispatch(setSelectedSort(value))}
-     />
-    )}
-    {hasCollectionOptions && (
-     <Dropdown
-      options={collectionOptions}
-      label={t("searchAndFilters.collection")}
-      selectedOption={searchState.selectedCollection}
-      onSelectOption={(value) => dispatch(setSelectedCollection(value))}
-     />
-    )}
-    {hasTraitsOptions && (
-     <Dropdown
-      options={traitsOptions}
-      label={t("searchAndFilters.traits")}
-      selectedOption={searchState.selectedTrait}
-      onSelectOption={(value) => dispatch(setSelectedTrait(value))}
-     />
-    )}
-   </div>
-  </StyledSearchFilters>
- );
+  useEffect(() => {
+    updateURL();
+  }, [searchState]);
+
+  useEffect(() => {
+    dispatch(setSelectedProvider(providerOptions?.[0].label));
+    dispatch(setSelectedSort(sortByOptions?.[0].label));
+    dispatch(setSelectedCollection(collectionOptions?.[0].label));
+    dispatch(setSelectedTrait(traitsOptions?.[0].label));
+
+    return () => {
+      dispatch(resetSearchState());
+      dispatch(setSelectedProvider(providerOptions?.[0].label));
+      dispatch(setSelectedSort(sortByOptions?.[0].label));
+      dispatch(setSelectedCollection(collectionOptions?.[0].label));
+      dispatch(setSelectedTrait(traitsOptions?.[0].label));
+    };
+  }, [
+    dispatch,
+    providerOptions,
+    sortByOptions,
+    collectionOptions,
+    traitsOptions,
+  ]);
+
+  return (
+    <StyledSearchFilters className="search-filters flex flex-wrap gap-2">
+      <div className="search-filters-input-container flex relative flex-1 w-full">
+        <SearchInput
+          className="search-filters-input"
+          type="text"
+          placeholder={`${t("searchAndFilters.search")} ${placeholderLabel}`}
+          // placeholder="Search"
+          value={searchState.searchQuery}
+          onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+        />
+        <div className="searchbar-icon">
+          <img
+            loading="lazy"
+            src={IMAGES.SearchIcon}
+            width={16}
+            height={16}
+            alt="search"
+          />
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {hasSwitchToggle && (
+          <SwitchToggle
+            checked={isToggle}
+            toggle={setIsToggle}
+            label={labelSwitchToggle}
+          />
+        )}
+        {hasProviderOptions && (
+          <Dropdown
+            options={providerOptions}
+            label={t("searchAndFilters.provider")}
+            selectedOption={searchState.selectedProvider}
+            onSelectOption={(value) => dispatch(setSelectedProvider(value))}
+            hasSearchInput={true}
+          />
+        )}
+        {hasSortByOptions && (
+          <Dropdown
+            options={sortByOptions}
+            label={t("searchAndFilters.sortBy")}
+            selectedOption={searchState.selectedSort}
+            onSelectOption={(value) => dispatch(setSelectedSort(value))}
+          />
+        )}
+        {hasCollectionOptions && (
+          <Dropdown
+            options={collectionOptions}
+            label={t("searchAndFilters.collection")}
+            selectedOption={searchState.selectedCollection}
+            onSelectOption={(value) => dispatch(setSelectedCollection(value))}
+          />
+        )}
+        {hasTraitsOptions && (
+          <Dropdown
+            options={traitsOptions}
+            label={t("searchAndFilters.traits")}
+            selectedOption={searchState.selectedTrait}
+            onSelectOption={(value) => dispatch(setSelectedTrait(value))}
+          />
+        )}
+      </div>
+    </StyledSearchFilters>
+  );
 };
 
 export default SearchAndFilters;

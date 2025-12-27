@@ -50,7 +50,7 @@ const Deposits = () => {
                 lineHeight: "21.6px",
               }}
             >
-              No Entries
+              {t("account.noEntries")}
             </p>
           </div>
         </div>
@@ -63,7 +63,7 @@ const Deposits = () => {
   };
   return (
     <StyleProfile>
-      <AccountPageTitle icon={BUGER} title="Deposits" />
+      <AccountPageTitle icon={BUGER} title={t("common.deposits")} />
 
       <AccountTabs tabs={tabs} />
 
