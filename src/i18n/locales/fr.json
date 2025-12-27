@@ -803,6 +803,7 @@
       "stopOnLoss": "Arrêter sur perte",
       "onWin": "En cas de gain",
       "onLoss": "En cas de perte",
+      "totalProfit": "Profit total",
       "numberOfBets": "Nombre de paris",
       "close": "Fermer",
       "reset": "Réinitialiser"

@@ -307,7 +307,11 @@ const Tower = () => {
 
 
                 if (response?.status && response?.data) {
-                    const { isSafe } = response.data;
+                    const { isSafe, rewardMultiplier } = response.data;
+
+                    if (rewardMultiplier) {
+                        setCurrentMultiplier(rewardMultiplier);
+                    }
 
                     // Update grid to show the flipped tile
                     setGrid((prevGrid) => {

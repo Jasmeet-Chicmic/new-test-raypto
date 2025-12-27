@@ -7,7 +7,7 @@ import PrimaryButton from "../../../Common/Buttons/PrimaryButton";
 import CustomSelectDropdown from "../../../Common/Dropdowns/CustomSelectDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
 import { GAME_TYPES } from "../../../../constants/constants";
-import { BetNumberInput, MineCustomInput } from "../Mines/components";
+import { BetNumberInput, MineCustomInput, ProfitAmount } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 
@@ -146,12 +146,14 @@ const TowerBetPanel = ({
                     </div>
                 </div>
 
-                {/* <div className="multiplier-section">
-                    <div className="multiplier-display">
-                        <span className="multiplier-label">Current Multiplier</span>
-                        <span className="multiplier-value">{currentMultiplier.toFixed(2)}×</span>
-                    </div>
-                </div> */}
+                {(gamePhase === "playing" || gamePhase === "result") && (
+                    <ProfitAmount
+                        disabled={true}
+                        multiplier={currentMultiplier}
+                        profit={betAmount * currentMultiplier}
+                        icon={currencyIconElement}
+                    />
+                )}
 
                 <div className="bet-button-bx w-full flex flex-col gap-2">
                     <PrimaryButton

@@ -803,6 +803,7 @@
       "stopOnLoss": "Berhenti saat Rugi",
       "onWin": "Saat Menang",
       "onLoss": "Saat Kalah",
+      "totalProfit": "Total keuntungan",
       "numberOfBets": "Jumlah Taruhan",
       "close": "Tutup",
       "reset": "Atur Ulang"

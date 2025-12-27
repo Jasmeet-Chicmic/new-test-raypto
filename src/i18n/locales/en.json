@@ -803,6 +803,7 @@
       "stopOnLoss": "Stop on Loss",
       "onWin": "On Win",
       "onLoss": "On Loss",
+      "totalProfit": "Total profit",
       "numberOfBets": "Number of Bets",
       "close": "Close",
       "reset": "Reset"
