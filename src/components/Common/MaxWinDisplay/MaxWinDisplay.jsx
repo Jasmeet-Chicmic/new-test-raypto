@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import PropTypes from "prop-types";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { useTranslation } from "react-i18next";
 import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
 import { CURRENCIES } from "../Inputs/CurrencyDropdown";
 import CurrencyIcon from "../../Pages/Casino/Mines/components/CurrencyIcon";
@@ -19,7 +20,10 @@ import { formatCurrency } from "../../../utils/formatters";
  * @param {number} props.gameType - The game type ID (from GAME_TYPES constant) for API fetching
  * @param {string} props.className - Additional CSS classes
  */
-const MaxWinDisplay = ({ label = "Max Win", amount, currency, gameType, className = "" }) => {
+const MaxWinDisplay = ({ label, amount, currency, gameType, className = "" }) => {
+    const { t } = useTranslation();
+    const displayLabel = label || t("games.common.maxWin");
+
     // Fetch game config for max profit limits
     const { data: gameConfigResponse, isLoading } = useGetGameConfigForUserQuery(
         { gameType },
@@ -56,7 +60,7 @@ const MaxWinDisplay = ({ label = "Max Win", amount, currency, gameType, classNam
         return (
             <div className={`mine-button-bx w-full ${className}`}>
                 <p className="font-semibold flex items-center gap-1 justify-center">
-                    {label}:
+                    {displayLabel}:
                     <span className="text-[#7AC753] flex items-center gap-1">
                         <CurrencyIcon src={selectedCurrency?.icon} className="h-4 w-4" />
                         <Skeleton width={80} height={16} baseColor="#222324" highlightColor="#355421" />
@@ -69,7 +73,7 @@ const MaxWinDisplay = ({ label = "Max Win", amount, currency, gameType, classNam
     return (
         <div className={`mine-button-bx w-full ${className}`}>
             <p className="font-semibold flex items-center gap-1 justify-center">
-                {label}:
+                {displayLabel}:
                 <span className="text-[#7AC753] flex items-center gap-1">
                     <CurrencyIcon src={selectedCurrency?.icon} className="h-4 w-4" />
                     {formattedAmount}

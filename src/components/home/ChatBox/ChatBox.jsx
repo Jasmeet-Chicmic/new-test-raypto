@@ -284,7 +284,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
     const messageToSend = message.trim();
     setMessage(""); // Clear input immediately
     setIsSending(true); // Block further sends
-
+    console.log("chat: send message");
     socket?.emit(
       SOCKET_EVENTS.CHAT_SEND_MESSAGE,
       {
@@ -292,6 +292,7 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
         message: messageToSend,
       },
       (res) => {
+         console.log("chat: send message success", res);
         setIsSending(false); // Re-enable sending
         if (res?.status) {
           scrollableDivRef.current?.scrollTo({
@@ -535,9 +536,11 @@ const ChatBox = ({ isChatBox, setIsChatBox, chatRooms = [] }) => {
   useEffect(() => {
     if (!socket) return;
     socket.on(SOCKET_EVENTS.CHAT_MESSAGE_SENT, (data) => {
+      console.log("chat: message sent", data);
       setMessages((prev) => [data, ...prev]);
     });
     return () => {
+      console.log("chat: message sent off");
       socket.off(SOCKET_EVENTS.CHAT_MESSAGE_SENT);
     };
   }, [socket]);

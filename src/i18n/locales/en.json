@@ -106,7 +106,35 @@
     "fractional": "Fractional"
   },
   "games": {
-    "mines": "Mines",
+    "mines": {
+      "title": "Mines",
+      "bombCount": "Bomb Count",
+      "mines": "Mines",
+      "safeTiles": "Safe tiles",
+      "randomPick": "Random Pick",
+      "stopOnProfit": "Stop on Profit",
+      "stopOnLoss": "Stop on Loss",
+      "onWin": "On Win",
+      "onLoss": "On Loss",
+      "autoBetCompleted": "Auto betting completed",
+      "failedToStart": "Failed to start game",
+      "failedToStartAuto": "Failed to start auto bet",
+      "failedToCashout": "Failed to cash out",
+      "invalidResponse": "Invalid response from server",
+      "gameNotStarted": "Game not started. Please start a new game."
+    },
+    "common": {
+      "betAmount": "Bet Amount",
+      "max": "Max",
+      "maxWin": "Max Win",
+      "manual": "Manual",
+      "auto": "Auto",
+      "bet": "Bet",
+      "cashout": "Cashout",
+      "startAutobet": "Start Autobet",
+      "stopAutobet": "Stop Autobet",
+      "placeBetError": "Please place a bet first"
+    },
     "dice": "Dice",
     "keno": "Keno",
     "limbo": "Limbo",

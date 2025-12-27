@@ -45,6 +45,7 @@ import GameStatsAccordion from "../../Common/GameStatsAccordion";
 import { useAppSelector } from "../../../store/hooks";
 import GameLayout from "../../Common/GameLayout";
 import MaxWinDisplay from "../../Common/MaxWinDisplay/MaxWinDisplay";
+import { useTranslation } from "react-i18next";
 
 const MANUAL_REVEAL_DELAY = 140;
 // Change this constant to switch between reveal animations
@@ -103,6 +104,7 @@ const MinesGame = () => {
   const isMobile = useIsMobile();
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const { t } = useTranslation();
 
   // Initialize game sounds
   const { playSound } = useGameSound({
@@ -449,7 +451,7 @@ const MinesGame = () => {
 
         // Show completion message
         if (autoStatus === AUTO_GAME_STATUS.FINISHED) {
-          toast.success("Auto betting completed");
+          toast.success(t("games.mines.autoBetCompleted"));
         }
 
         // If there's gameData, reveal all remaining boxes
@@ -564,7 +566,7 @@ const MinesGame = () => {
         }
 
         if (error && (error.status === false || error.statusCode === 400)) {
-          toast.error(error.message || "Failed to start game", {
+          toast.error(error.message || t("games.mines.failedToStart"), {
             toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
           });
           return;
@@ -580,7 +582,7 @@ const MinesGame = () => {
           setResultVisible(false);
         } else {
           // Fallback or error if no gameId
-          toast.error("Invalid response from server");
+          toast.error(t("games.mines.invalidResponse"));
         }
       });
     } else {
@@ -617,7 +619,7 @@ const MinesGame = () => {
   const placeBet = useCallback(
     (point) => {
       if (status !== GAME_STATUS.LIVE || loading) {
-        toast.error(TOAST_CONFIG.TOAST_MESSAGES.PLACE_BET_ERROR, {
+        toast.error(t("games.common.placeBetError"), {
           toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
         });
         return;
@@ -626,7 +628,7 @@ const MinesGame = () => {
 
       const currentGameId = gameIdRef.current;
       if (!currentGameId) {
-        toast.error("Game not started. Please start a new game.");
+        toast.error(t("games.mines.gameNotStarted"));
         return;
       }
 
@@ -731,7 +733,7 @@ const MinesGame = () => {
 
     const currentGameId = gameIdRef.current;
     if (!currentGameId) {
-      toast.error("Game not started. Please start a new game.");
+      toast.error(t("games.mines.gameNotStarted"));
       return;
     }
 
@@ -778,7 +780,7 @@ const MinesGame = () => {
           setLoading(false);
         } else {
           // Handle error
-          toast.error("Failed to cash out");
+          toast.error(t("games.mines.failedToCashout"));
         }
       });
     } else {
@@ -1133,7 +1135,7 @@ const MinesGame = () => {
         }
 
         if (error && (error.status === false || error.statusCode === 400)) {
-          toast.error(error.message || "Failed to start auto bet", {
+          toast.error(error.message || t("games.mines.failedToStartAuto"), {
             toastId: TOAST_CONFIG.TOAST_IDS.PLACE_BET_ERROR,
           });
           setLoading(false);
@@ -1223,7 +1225,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-xs font-semibold text-[15px] leading-[18px] flex items-center text-[#7AC753]`}>Bomb Count</p>
+          <p className={`text-xs font-semibold text-[15px] leading-[18px] flex items-center text-[#7AC753]`}>{t("games.mines.bombCount")}</p>
         </div>
         <div
           className={`flex items-center ${disabled ? "bg-transparent" : "bet-custom-input"
@@ -1257,7 +1259,7 @@ const MinesGame = () => {
     <div className="bet-bxout p-4 flex w-full">
       <div className="mt-2 grid grid-cols-2 gap-4 w-full">
         <div className="flex flex-col">
-          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white"}`}>Mines</p>
+          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white"}`}>{t("games.mines.mines")}</p>
           <div className="bet-custom-input w-full gap-2">
             <input
               value={mineCount}
@@ -1267,7 +1269,7 @@ const MinesGame = () => {
           </div>
         </div>
         <div className="flex flex-col">
-          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white font-semibold"}`}>Safe tiles</p>
+          <p className={`text-[15px] font-semibold mb-3 w-full ${disabled ? "text-[#7AC753]" : "text-white font-semibold"}`}>{t("games.mines.safeTiles")}</p>
           <div className="bet-custom-input w-full gap-2">
             <input
               value={TOTAL_TILES - mineCount - mineAreas.length}
@@ -1284,7 +1286,7 @@ const MinesGame = () => {
     <div className="mt-0 w-full">
 
       <SecondaryButton onClick={randomBet} className="button-secondary-green w-full" disabled={status !== GAME_STATUS.LIVE}>
-        Random Pick
+        {t("games.mines.randomPick")}
       </SecondaryButton>
 
     </div>
@@ -1309,8 +1311,8 @@ const MinesGame = () => {
 
     const label =
       status === GAME_STATUS.LIVE
-        ? (isAuto ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.CASHOUT)
-        : isAuto ? GAME_STRINGS.BUTTONS.START_AUTOBET : GAME_STRINGS.BUTTONS.BET;
+        ? (isAuto ? t("games.common.stopAutobet") : t("games.common.cashout"))
+        : isAuto ? t("games.common.startAutobet") : t("games.common.bet");
 
     const handleClick = () => {
       if (!isAuto) {
@@ -1353,7 +1355,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Profit</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>{t("games.mines.stopOnProfit")}</p>
         </div>
         <div
           className={`flex w-full items-center ${disabled ? "bg-transparent" : ""
@@ -1396,7 +1398,7 @@ const MinesGame = () => {
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Loss</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>{t("games.mines.stopOnLoss")}</p>
         </div>
         <div
           className={`flex w-full items-center ${disabled ? "bg-transparent" : ""
@@ -1483,8 +1485,8 @@ const MinesGame = () => {
           />
           {renderMineCount()}
           <BetNumberInput value={autoBetCount} disabled={disabled} onChange={handleBetCount} />
-          <MineCustomInput onChange={setOnWinP} value={onWinP} label="On Win" disabled={disabled} />
-          <MineCustomInput onChange={setOnLossP} value={onLossP} label="On Loss" disabled={disabled} />
+          <MineCustomInput onChange={setOnWinP} value={onWinP} label={t("games.mines.onWin")} disabled={disabled} />
+          <MineCustomInput onChange={setOnLossP} value={onLossP} label={t("games.mines.onLoss")} disabled={disabled} />
           {renderStopProfitAmount()}
           {renderStopLossAmount()}
         </div>

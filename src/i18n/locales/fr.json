@@ -106,7 +106,35 @@
     "fractional": "Fractionnaire"
   },
   "games": {
-    "mines": "Mines",
+    "mines": {
+      "title": "Mines",
+      "bombCount": "Nombre de bombes",
+      "mines": "Mines",
+      "safeTiles": "Cases sûres",
+      "randomPick": "Choix aléatoire",
+      "stopOnProfit": "Arrêter sur profit",
+      "stopOnLoss": "Arrêter sur perte",
+      "onWin": "En cas de gain",
+      "onLoss": "En cas de perte",
+      "autoBetCompleted": "Paris automatiques terminés",
+      "failedToStart": "Échec du démarrage du jeu",
+      "failedToStartAuto": "Échec du démarrage du pari automatique",
+      "failedToCashout": "Échec du retrait",
+      "invalidResponse": "Réponse invalide du serveur",
+      "gameNotStarted": "Jeu non démarré. Veuillez commencer une nouvelle partie."
+    },
+    "common": {
+      "betAmount": "Montant du pari",
+      "max": "Max",
+      "maxWin": "Gain Max",
+      "manual": "Manuel",
+      "auto": "Auto",
+      "bet": "Parier",
+      "cashout": "Encaisser",
+      "startAutobet": "Démarrer le pari auto",
+      "stopAutobet": "Arrêter le pari auto",
+      "placeBetError": "Veuillez d'abord placer un pari"
+    },
     "dice": "Dés",
     "keno": "Keno",
     "limbo": "Limbo",

@@ -106,7 +106,35 @@
     "fractional": "Pecahan"
   },
   "games": {
-    "mines": "Ranjau",
+    "mines": {
+      "title": "Ranjau",
+      "bombCount": "Jumlah Bom",
+      "mines": "Ranjau",
+      "safeTiles": "Ubin aman",
+      "randomPick": "Pilih Acak",
+      "stopOnProfit": "Berhenti saat Untung",
+      "stopOnLoss": "Berhenti saat Rugi",
+      "onWin": "Saat Menang",
+      "onLoss": "Saat Kalah",
+      "autoBetCompleted": "Taruhan otomatis selesai",
+      "failedToStart": "Gagal memulai permainan",
+      "failedToStartAuto": "Gagal memulai taruhan otomatis",
+      "failedToCashout": "Gagal mencairkan",
+      "invalidResponse": "Respons tidak valid dari server",
+      "gameNotStarted": "Permainan belum dimulai. Silakan mulai permainan baru."
+    },
+    "common": {
+      "betAmount": "Jumlah Taruhan",
+      "max": "Maks",
+      "maxWin": "Kemenangan Maks",
+      "manual": "Manual",
+      "auto": "Otomatis",
+      "bet": "Taruhan",
+      "cashout": "Tarik",
+      "startAutobet": "Mulai Taruhan Otomatis",
+      "stopAutobet": "Hentikan Taruhan Otomatis",
+      "placeBetError": "Silakan tempatkan taruhan terlebih dahulu"
+    },
     "dice": "Dadu",
     "keno": "Keno",
     "limbo": "Limbo",
