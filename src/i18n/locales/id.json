@@ -169,7 +169,15 @@
       "spotsHit": "# Spot Terkena",
       "spotsSelected": "# Spot Dipilih"
     },
-    "limbo": "Limbo",
+    "limbo": {
+      "title": "Limbo",
+      "profitOnWin": "Keuntungan saat Menang",
+      "targetMultiplier": "Pengali Target",
+      "targetCashout": "Target penarikan",
+      "awaitingBet": "Menunggu taruhan",
+      "roundInProgress": "Ronde sedang berlangsung",
+      "roundComplete": "Ronde selesai"
+    },
     "tower": "Menara",
     "slots": "Slot",
     "liveCasino": "Kasino Langsung",

@@ -169,7 +169,15 @@
       "spotsHit": "# Cases touchées",
       "spotsSelected": "# Cases sélectionnées"
     },
-    "limbo": "Limbo",
+    "limbo": {
+      "title": "Limbo",
+      "profitOnWin": "Profit en cas de gain",
+      "targetMultiplier": "Multiplicateur cible",
+      "targetCashout": "Encaissement cible",
+      "awaitingBet": "En attente du pari",
+      "roundInProgress": "Tour en cours",
+      "roundComplete": "Tour terminé"
+    },
     "tower": "Tour",
     "slots": "Machines à sous",
     "liveCasino": "Casino en Direct",

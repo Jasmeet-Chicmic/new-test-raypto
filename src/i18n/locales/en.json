@@ -169,7 +169,15 @@
       "spotsHit": "# Spots Hit",
       "spotsSelected": "# Spots Selected"
     },
-    "limbo": "Limbo",
+    "limbo": {
+      "title": "Limbo",
+      "profitOnWin": "Profit on Win",
+      "targetMultiplier": "Target Multiplier",
+      "targetCashout": "Target cashout",
+      "awaitingBet": "Awaiting bet",
+      "roundInProgress": "Round in progress",
+      "roundComplete": "Round complete"
+    },
     "tower": "Tower",
     "slots": "Slots",
     "liveCasino": "Live Casino",

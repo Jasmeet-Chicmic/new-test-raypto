@@ -1,12 +1,13 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 import GameBetPanel from "../../../Common/GameBetPanel/GameBetPanel";
 import AmountInput from "../../../Common/Inputs/AmountInput";
 import { PrimaryButton, BetNumberInput, MineCustomInput } from "../Mines/components";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import MaxWinDisplay from "../../../Common/MaxWinDisplay/MaxWinDisplay";
-import { GAME_STRINGS, GAME_TYPES } from "../../../../constants/constants";
+import { GAME_TYPES } from "../../../../constants/constants";
 
 const CoinIcon = () => (
   <svg className="coin-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
@@ -138,12 +139,13 @@ const LimboBetPanel = ({
 }) => {
   const selectedCurrency = CURRENCIES.find((item) => item.value === currency) || CURRENCIES[0];
   const currencyIconElement = <CurrencyIcon src={selectedCurrency?.icon} className="h-5 w-5" />;
+  const { t } = useTranslation();
 
   const renderStopProfitAmount = () => (
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Profit</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>{t("games.common.stopOnProfit")}</p>
         </div>
         <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""} rounded-full`}>
           <div className="bet-custom-input w-full gap-2">
@@ -181,7 +183,7 @@ const LimboBetPanel = ({
     <div className="mt-0 flex flex-col">
       <div className="bet-bxout p-4">
         <div className="flex justify-between mb-3">
-          <p className={`text-[15px] text-[#7AC753] font-semibold`}>Stop on Loss</p>
+          <p className={`text-[15px] text-[#7AC753] font-semibold`}>{t("games.common.stopOnLoss")}</p>
         </div>
         <div className={`flex w-full items-center ${disabled ? "bg-transparent" : ""}`}>
           <div className="bet-custom-input w-full gap-2">
@@ -222,7 +224,6 @@ const LimboBetPanel = ({
           value={betAmount}
           onChange={(value) => onBetAmountChange(Math.max(0, value))}
           disabled={disabled}
-          label="Bet Amount"
           currency={currency}
           onCurrencyChange={onCurrencyChange}
           gameType={GAME_TYPES.LIMBO}
@@ -232,7 +233,7 @@ const LimboBetPanel = ({
       <div className="profit-section mt-0 flex flex-col">
         <div className="bet-bxout p-4 bg-[rgba(22,21,23,0.5)]">
           <div className="flex justify-between mb-3">
-            <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">Profit on Win</p>
+            <p className="text-[15px] font-semibold leading-[18px] flex items-center text-[#7AC753]">{t("games.limbo.profitOnWin")}</p>
             <p className="flex text-[15px] font-semibold leading-[18px] text-[#7AC753]">
 
               {currencyIconElement}{profitOnWin.toFixed(2)}
@@ -252,7 +253,7 @@ const LimboBetPanel = ({
 
       <div className="bet-button-bx w-full">
         <PrimaryButton className="basic-green-button w-full" onClick={onBet} disabled={disabled || betAmount <= 0}>
-          {GAME_STRINGS.BUTTONS.BET}
+          {t("games.common.bet")}
         </PrimaryButton>
       </div>
       <MaxWinDisplay currency={currency} gameType={GAME_TYPES.LIMBO} />
@@ -267,7 +268,6 @@ const LimboBetPanel = ({
             value={betAmount}
             onChange={(value) => onBetAmountChange(Math.max(0, value))}
             disabled={disabled}
-            label="Bet Amount"
             currency={currency}
             onCurrencyChange={onCurrencyChange}
             gameType={GAME_TYPES.LIMBO}
@@ -276,8 +276,8 @@ const LimboBetPanel = ({
 
 
         <BetNumberInput value={autoBetCount} disabled={disabled} onChange={onAutoBetCountChange} />
-        <MineCustomInput onChange={onOnWinPChange} value={onWinP} label="On Win" disabled={disabled} />
-        <MineCustomInput onChange={onOnLossPChange} value={onLossP} label="On Loss" disabled={disabled} />
+        <MineCustomInput onChange={onOnWinPChange} value={onWinP} label={t("games.common.onWin")} disabled={disabled} />
+        <MineCustomInput onChange={onOnLossPChange} value={onLossP} label={t("games.common.onLoss")} disabled={disabled} />
         {renderStopProfitAmount()}
         {renderStopLossAmount()}
       </div>
@@ -287,7 +287,7 @@ const LimboBetPanel = ({
           onClick={onBet}
           disabled={(!isAutoBetting && disabled) || betAmount <= 0}
         >
-          {isAutoBetting ? GAME_STRINGS.BUTTONS.STOP_AUTOBET : GAME_STRINGS.BUTTONS.START_AUTOBET}
+          {isAutoBetting ? t("games.common.stopAutobet") : t("games.common.startAutobet")}
         </PrimaryButton>
       </div>
       <MaxWinDisplay currency={currency} gameType={GAME_TYPES.LIMBO} className="mt-3" />
