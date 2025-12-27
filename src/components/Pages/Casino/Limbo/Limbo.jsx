@@ -6,7 +6,7 @@ import LimboGame from "./LimboGame";
 import LimboBetPanel from "./LimboBetPanel";
 import styles from "./Limbo.module.css";
 import useSocket from "../../../../context/SocketContext";
-import { limboFairnessContent } from "./fairnessContent";
+import { useLimboFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { LIMBO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
@@ -89,6 +89,7 @@ const Limbo = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
   const { t } = useTranslation();
+  const limboFairnessContent = useLimboFairnessContent();
 
   // Initialize game sounds
   const { playSound } = useGameSound({

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 import IMAGES from "../../../../../assets/images";
 import TabbedModal from "../../../../Modals/TabbedModal";
 import { Tooltip } from "react-tooltip";
@@ -236,6 +237,7 @@ const GameHeaderBar = ({
   const [isFairnessModalOpen, setIsFairnessModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef(null);
+  const { t } = useTranslation();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -290,7 +292,7 @@ const GameHeaderBar = ({
           onClick={() => setIsFairnessModalOpen(true)}
         >
           <img loading="lazy" src={IMAGES.MyBets} alt="logo" />
-          Fairness
+          {t("games.header.fairness")}
         </div>
 
         {/* Fairness Modal */}
@@ -316,7 +318,7 @@ const GameHeaderBar = ({
             onClick={onFullscreenClick}
             aria-label="Toggle Fullscreen"
             data-tooltip-id="game-header-tooltip"
-            data-tooltip-content="Fullscreen"
+            data-tooltip-content={t("games.header.fullscreen")}
           >
             {/* Fullscreen Icon */}
             <img loading="lazy" src={IMAGES.Fullscreen} alt="fullscreen" />
@@ -337,7 +339,7 @@ const GameHeaderBar = ({
             onClick={handleSettingsClick}
             aria-label="Settings"
             data-tooltip-id="game-header-tooltip"
-            data-tooltip-content="Settings"
+            data-tooltip-content={t("games.header.settings")}
           >
             {/* Settings Icon */}
             <img loading="lazy" src={IMAGES.Settings} alt="settings" />
@@ -402,7 +404,7 @@ const GameHeaderBar = ({
                     <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
                   </svg>
                 </div>
-                <span className="option-label">Animations</span>
+                <span className="option-label">{t("games.header.animations")}</span>
 
               </div>
 
@@ -416,7 +418,7 @@ const GameHeaderBar = ({
                     <path d="M12 6v6l4 2" />
                   </svg>
                 </div>
-                <span className="option-label">Max Bet</span>
+                <span className="option-label">{t("games.header.maxBet")}</span>
 
               </div>
 
@@ -430,7 +432,7 @@ const GameHeaderBar = ({
                     <path d="M9 9h6M9 13h6M9 17h4" />
                   </svg>
                 </div>
-                <span className="option-label">Game Info</span>
+                <span className="option-label">{t("games.header.gameInfo")}</span>
               </div>
 
 

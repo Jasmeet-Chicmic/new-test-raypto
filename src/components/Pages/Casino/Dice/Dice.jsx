@@ -12,7 +12,7 @@ import {
 import DiceBetPanel from "./DiceBetPanel";
 import DiceHistoryPanel from "./DiceHistoryPanel";
 import useGameSound from "../../../../hooks/useGameSound";
-import { diceFairnessContent } from "./fairnessContent";
+import { useDiceFairnessContent } from "./fairnessContent";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
 import dingSound from "../../../../assets/sounds/keno/ding.wav";
@@ -62,6 +62,7 @@ const Dice = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
   const { t } = useTranslation();
+  const diceFairnessContent = useDiceFairnessContent();
 
   // Initialize game sounds
   const { playSound } = useGameSound({

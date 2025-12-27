@@ -18,7 +18,7 @@ import {
   SwitchTab,
 } from "./Mines/components";
 import GameResultModal from "../../Common/GameResultModal";
-import { minesFairnessContent } from "./Mines/components/fairnessContent";
+import { useMinesFairnessContent } from "./Mines/components/fairnessContent";
 import {
   GAME_STATUS,
   MINE_OBJECT,
@@ -105,6 +105,7 @@ const MinesGame = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
   const { t } = useTranslation();
+  const minesFairnessContent = useMinesFairnessContent();
 
   // Initialize game sounds
   const { playSound } = useGameSound({

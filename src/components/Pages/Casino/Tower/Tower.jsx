@@ -14,7 +14,7 @@ import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
 import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
 import { useAppSelector } from "../../../../store/hooks";
 import GameLayout from "../../../Common/GameLayout";
-import { towerFairnessContent } from "./fairnessContent";
+import { useTowerFairnessContent } from "./fairnessContent";
 import useGameSound from "../../../../hooks/useGameSound";
 
 import clickSound from "../../../../assets/sounds/keno/click.wav";
@@ -97,6 +97,7 @@ const Tower = () => {
     const { socket } = useSocket();
     const { isLoggedIn } = useAppSelector((state) => state.ui);
     const { t } = useTranslation();
+    const towerFairnessContent = useTowerFairnessContent();
 
     // Initialize game sounds
     const { playSound } = useGameSound({

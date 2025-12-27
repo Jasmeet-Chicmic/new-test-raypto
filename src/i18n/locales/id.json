@@ -123,6 +123,103 @@
       "invalidResponse": "Respons tidak valid dari server",
       "gameNotStarted": "Permainan belum dimulai. Silakan mulai permainan baru."
     },
+    "header": {
+      "fairness": "Keadilan",
+      "fullscreen": "Layar Penuh",
+      "settings": "Pengaturan",
+      "animations": "Animasi",
+      "maxBet": "Taruhan Maks",
+      "gameInfo": "Info Permainan"
+    },
+    "fairness": {
+      "tabs": {
+        "overview": "Ikhtisar",
+        "seeds": "Seed",
+        "verify": "Verifikasi",
+        "verification": "Verifikasi",
+        "seedsTab": {
+          "activeClientSeed": "Seed Klien Aktif",
+          "activeServerSeed": "Seed Server Aktif (Dihash)",
+          "totalBets": "Total taruhan yang dibuat dengan pasangan",
+          "rotateSeedPair": "Putar Pasangan Seed",
+          "newClientSeed": "Seed Klien Baru:",
+          "newServerSeedHashed": "Seed Klien Baru (Dihash)",
+          "change": "Ubah",
+          "infoMessage": "Anda harus menyelesaikan permainan berikut sebelum Anda dapat memutar pasangan seed Anda: Video Poker"
+        },
+        "verifyTab": {
+          "game": "Permainan",
+          "clientSeed": "Seed Klien",
+          "serverSeed": "Seed Server",
+          "nonce": "Nonce",
+          "clientSeedPlaceholder": "Masukkan seed klien",
+          "serverSeedPlaceholder": "Masukkan seed server",
+          "verifyBtn": "Lihat Rincian Perhitungan",
+          "infoMessage": "Input lebih lanjut diperlukan untuk memverifikasi hasil"
+        },
+        "overviewTab": {
+          "gameFeatures": "Fitur Permainan:",
+          "learnMore": "Pelajari Lebih Lanjut"
+        }
+      },
+      "mines": {
+        "title": "Menyelesaikan Masalah Kepercayaan dengan Perjudian Online",
+        "paragraph1": "Pemain menetapkan jumlah taruhan mereka untuk bermain selama putaran Ranjau (juga dikenal sebagai Minesweeper). Jumlah taruhan bisa berapa saja berkisar antara 1-24. Terdapat 25 ubin di mana permata dan ranjau dapat didistribusikan.",
+        "paragraph2": "Gameplay menyerupai game Minesweeper yang dicintai, dengan penempatan ranjau dan permata yang acak dan mekanik taruhan disertakan bagi siapa saja yang memilih untuk bermain. Permainan Ranjau dinikmati oleh pemain secara teratur. Rata-rata taruhan bulanan di Ranjau (juga dikenal sebagai Minesweeper) mencapai hingga 53.649.127. Rata-rata pengguna unik di Ranjau setiap bulan mencapai hingga 201.479 per bulan.",
+        "highlight": "Rata-rata taruhan bulanan di Ranjau adalah 53.649.127. Rata-rata pengguna unik di Ranjau setiap bulan mencapai hingga 201.479 per bulan."
+      },
+      "dice": {
+        "title": "Keadilan Permainan Dadu",
+        "paragraph1": "Dadu adalah permainan klasik di mana pemain memprediksi apakah lemparan dadu akan lebih tinggi atau lebih rendah dari angka yang dipilih (0-99.9). Pemain dapat menyesuaikan peluang menang mereka dengan menggerakkan slider, dengan risiko yang lebih tinggi menawarkan potensi hadiah yang lebih tinggi.",
+        "paragraph2": "Setiap lemparan dadu terbukti adil, menggunakan algoritma kriptografi untuk memastikan bahwa hasilnya benar-benar acak dan tidak dapat dimanipulasi. Anda dapat memverifikasi hasil permainan apa pun untuk mengonfirmasi keadilannya.",
+        "feature1": "Pilih \"Roll Over\" atau \"Roll Under\"",
+        "feature2": "Tetapkan angka target Anda (0.1 hingga 99.9)",
+        "feature3": "Sesuaikan peluang menang dari 0.1% hingga 99%",
+        "feature4": "Generasi gulungan dadu yang terbukti adil"
+      },
+      "keno": {
+        "title": "Keadilan Permainan Keno",
+        "paragraph1": "Keno adalah permainan gaya lotere di mana pemain memilih hingga 15 angka dari kotak 40. Permainan kemudian secara acak menarik 10 angka, dan pemain menang berdasarkan seberapa banyak angka pilihan mereka yang cocok dengan angka yang ditarik.",
+        "paragraph2": "Setiap penarikan terbukti adil, artinya Anda dapat memverifikasi bahwa hasilnya benar-benar acak dan tidak dimanipulasi. Permainan menggunakan algoritma kriptografi untuk memastikan transparansi dan keadilan yang lengkap.",
+        "feature1": "Pilih 1-15 angka dari kotak 40 angka",
+        "feature2": "10 angka ditarik setiap putaran",
+        "feature3": "Pembayaran berdasarkan kecocokan dan tingkat kesulitan",
+        "feature4": "Generasi angka acak yang terbukti adil"
+      },
+      "limbo": {
+        "title": "Keadilan Permainan Limbo",
+        "paragraph1": "Limbo adalah permainan sederhana namun mengasyikkan di mana pemain menetapkan pengganda target dan bertaruh apakah permainan akan berhenti di atas atau di bawah target tersebut. Semakin tinggi pengganda target, semakin rendah peluang menang, tetapi semakin besar potensi pembayarannya.",
+        "paragraph2": "Setiap putaran terbukti adil, menggunakan algoritma kriptografi untuk memastikan bahwa titik berhenti benar-benar acak dan tidak dapat dimanipulasi. Anda dapat memverifikasi hasil permainan apa pun untuk mengonfirmasi keadilannya.",
+        "feature1": "Tetapkan pengganda target Anda (1.01× hingga 100×)",
+        "feature2": "Menang jika titik berhenti di atas target Anda",
+        "feature3": "Target lebih tinggi = peluang menang lebih rendah, pembayaran lebih tinggi",
+        "feature4": "Generasi titik berhenti yang terbukti adil"
+      },
+      "tower": {
+        "title": "Keadilan Dragon Tower",
+        "paragraph1": "Dragon Tower adalah permainan mendaki di mana pemain menavigasi menara dengan memilih ubin. Setiap level berisi ubin aman (telur naga) dan ubin berbahaya (tengkorak). Pemain dapat mencairkan dana kapan saja untuk mengamankan kemenangan mereka.",
+        "paragraph2": "Setiap pengaturan ubin terbukti adil, menggunakan algoritma kriptografi untuk memastikan permainan tidak dapat dimanipulasi. Anda dapat memverifikasi hasil permainan apa pun untuk mengonfirmasi keadilannya.",
+        "feature1": "Pilih tingkat kesulitan Anda (Mudah, Normal, Sulit)",
+        "feature2": "Pilih ubin untuk mendaki menara",
+        "feature3": "Cairkan dana kapan pun untuk mengamankan kemenangan",
+        "feature4": "Generasi ubin yang terbukti adil"
+      },
+      "coinflip": {
+        "overview1": "Coin Flip menggunakan sistem yang terbukti adil yang memungkinkan Anda memverifikasi keadilan setiap flip. Hasil dari setiap flip ditentukan oleh kombinasi server seed, client seed, dan nonce.",
+        "overview2": "Sebelum setiap permainan, server seed dihasilkan dan di-hash. Anda dapat menetapkan client seed Anda sendiri atau menggunakan yang dihasilkan secara acak. Setelah permainan, Anda dapat memverifikasi bahwa server seed asli cocok dengan hash dan hasilnya dihitung dengan benar.",
+        "verification_instructions": "Untuk memverifikasi hasil permainan:",
+        "verify_step1": "Gabungkan server seed, client seed, dan nonce",
+        "verify_step2": "Hash string gabungan menggunakan SHA-256",
+        "verify_step3": "Konversi 8 karakter pertama dari hash ke desimal",
+        "verify_step4": "Ambil modulo 2 dari hasilnya (0 = Heads, 1 = Tails)",
+        "server_seed_title": "Server Seed",
+        "server_seed_desc": "Dihasilkan oleh server kami sebelum setiap sesi permainan. Anda menerima versi yang di-hash sebelum bermain. Setelah permainan, seed asli terungkap untuk verifikasi.",
+        "client_seed_title": "Client Seed",
+        "client_seed_desc": "Anda dapat menetapkan client seed Anda sendiri atau menggunakan yang dihasilkan secara acak. Ini menambahkan elemen yang Anda kendalikan ke perhitungan hasil.",
+        "nonce_title": "Nonce",
+        "nonce_desc": "Penghitung yang bertambah dengan setiap taruhan. Ini memastikan bahwa meskipun dengan seed yang sama, setiap taruhan menghasilkan hasil yang berbeda."
+      }
+    },
     "common": {
       "betAmount": "Jumlah Taruhan",
       "max": "Maks",

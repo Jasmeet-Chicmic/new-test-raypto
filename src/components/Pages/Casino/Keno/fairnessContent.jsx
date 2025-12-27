@@ -1,7 +1,40 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { OverviewTab, SeedsTab, VerifyTab } from "../../../Common/FairnessCommonTabs";
 
-// Fairness content for Keno game
+// Fairness content for Keno game - now a hook to support translations
+export const useKenoFairnessContent = () => {
+    const { t } = useTranslation();
+
+    return [
+        {
+            label: t("games.fairness.tabs.overview"),
+            content: <OverviewTab
+                title={t("games.fairness.keno.title")}
+                paragraphs={[
+                    t("games.fairness.keno.paragraph1"),
+                    t("games.fairness.keno.paragraph2")
+                ]}
+                features={[
+                    t("games.fairness.keno.feature1"),
+                    t("games.fairness.keno.feature2"),
+                    t("games.fairness.keno.feature3"),
+                    t("games.fairness.keno.feature4")
+                ]}
+            />,
+        },
+        {
+            label: t("games.fairness.tabs.seeds"),
+            content: <SeedsTab />,
+        },
+        {
+            label: t("games.fairness.tabs.verify"),
+            content: <VerifyTab defaultGame="Keno" />,
+        },
+    ];
+};
+
+// Keep legacy export for backward compatibility
 export const kenoFairnessContent = [
     {
         label: "Overview",

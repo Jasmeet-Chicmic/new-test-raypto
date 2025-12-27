@@ -9,7 +9,7 @@ import dingSound from "@/assets/sounds/keno/ding.wav";
 import bellSound from "@/assets/sounds/keno/bell.wav";
 import KenoBetPanel from "./KenoBetPanel";
 import useSocket from "../../../../context/SocketContext";
-import { kenoFairnessContent } from "./fairnessContent";
+import { useKenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
@@ -89,6 +89,7 @@ const KenoGame = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
   const { t } = useTranslation();
+  const kenoFairnessContent = useKenoFairnessContent();
   const cells = useMemo(() => createCells(), []);
   const [selectedNumbers, setSelectedNumbers] = useState([]);
   const [drawnNumbers, setDrawnNumbers] = useState([]);

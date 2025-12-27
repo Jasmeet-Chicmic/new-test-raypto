@@ -1,9 +1,54 @@
 import React from "react";
-import { OverviewTab, SeedsTab, VerifyTab  } from "../../../../Common/FairnessCommonTabs";
+import { useTranslation } from "react-i18next";
+import { OverviewTab, SeedsTab, VerifyTab } from "../../../../Common/FairnessCommonTabs";
 
-OverviewTab
-// Example fairness content for Mines game
-// This can be passed to GameHeaderBar as fairnessContent prop
+// Fairness content for Mines game - now a hook to support translations
+export const useMinesFairnessContent = () => {
+    const { t } = useTranslation();
+
+    return [
+        {
+            label: t("games.fairness.tabs.overview"),
+            content: <OverviewTab
+                title={t("games.fairness.mines.title")}
+                paragraphs={[
+                    t("games.fairness.mines.paragraph1"),
+                    t("games.fairness.mines.paragraph2")
+                ]}
+                highlightContent={
+                    <p>{t("games.fairness.mines.highlight")}</p>
+                }
+            />,
+        },
+        {
+            label: t("games.fairness.tabs.seeds"),
+            content: <SeedsTab />,
+        },
+        {
+            label: t("games.fairness.tabs.verify"),
+            content: <VerifyTab
+                defaultGame="Mines"
+                gameSpecificFields={(game) => (
+                    game === "Mines" && (
+                        <div className="input-group">
+                            <label className="input-label">{t("games.mines.mines")}</label>
+                            <div className="input-wrapper">
+                                <select className="select-field">
+                                    <option value="3">3</option>
+                                    <option value="5">5</option>
+                                    <option value="7">7</option>
+                                    <option value="10">10</option>
+                                </select>
+                            </div>
+                        </div>
+                    )
+                )}
+            />,
+        },
+    ];
+};
+
+// Keep legacy export for backward compatibility
 export const minesFairnessContent = [
     {
         label: "Overview",

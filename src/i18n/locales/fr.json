@@ -123,6 +123,103 @@
       "invalidResponse": "Réponse invalide du serveur",
       "gameNotStarted": "Jeu non démarré. Veuillez commencer une nouvelle partie."
     },
+    "header": {
+      "fairness": "Équité",
+      "fullscreen": "Plein écran",
+      "settings": "Paramètres",
+      "animations": "Animations",
+      "maxBet": "Mise maximale",
+      "gameInfo": "Info du jeu"
+    },
+    "fairness": {
+      "tabs": {
+        "overview": "Aperçu",
+        "seeds": "Graines",
+        "verify": "Vérifier",
+        "verification": "Vérification",
+        "seedsTab": {
+          "activeClientSeed": "Graine client active",
+          "activeServerSeed": "Graine serveur active (hachée)",
+          "totalBets": "Total des paris effectués avec la paire",
+          "rotateSeedPair": "Rotation de la paire de graines",
+          "newClientSeed": "Nouvelle graine client:",
+          "newServerSeedHashed": "Nouvelle graine client (hachée)",
+          "change": "Changer",
+          "infoMessage": "Vous devez terminer les jeux suivants avant de pouvoir faire pivoter votre paire de graines: Vidéo Poker"
+        },
+        "verifyTab": {
+          "game": "Jeu",
+          "clientSeed": "Graine client",
+          "serverSeed": "Graine serveur",
+          "nonce": "Nonce",
+          "clientSeedPlaceholder": "Entrez la graine client",
+          "serverSeedPlaceholder": "Entrez la graine serveur",
+          "verifyBtn": "Afficher le détail du calcul",
+          "infoMessage": "Plus d'entrées sont nécessaires pour vérifier le résultat"
+        },
+        "overviewTab": {
+          "gameFeatures": "Caractéristiques du jeu:",
+          "learnMore": "En savoir plus"
+        }
+      },
+      "mines": {
+        "title": "Résoudre le problème de confiance avec les jeux en ligne",
+        "paragraph1": "Les joueurs fixent leur montant de pari pour jouer pendant une manche de Mines (également connu sous le nom de Démineur). Le montant du pari peut être compris entre 1 et 24. Il y a 25 cases où les gemmes et les mines peuvent être réparties.",
+        "paragraph2": "Le gameplay ressemble au jeu bien-aimé du Démineur, avec l'emplacement des mines et des gemmes étant aléatoire et des mécanismes de pari inclus pour tous ceux qui choisissent de jouer. Le jeu de Mines est apprécié par les joueurs sur une base régulière. Les paris mensuels moyens sur les Mines (également connus sous le nom de Démineur) atteignent jusqu'à 53 649 127. Le nombre moyen d'utilisateurs uniques sur les Mines chaque mois atteint jusqu'à 201 479 par mois.",
+        "highlight": "Les paris mensuels moyens sur les Mines sont de 53 649 127. Le nombre moyen d'utilisateurs uniques sur les Mines chaque mois est de 201 479 par mois."
+      },
+      "dice": {
+        "title": "Équité du jeu de dés",
+        "paragraph1": "Dice est un jeu classique où les joueurs prédisent si le jet de dés sera supérieur ou inférieur à un nombre choisi (0-99.9). Les joueurs peuvent ajuster leur chance de gagner en déplaçant le curseur, un risque plus élevé offrant des récompenses potentielles plus élevées.",
+        "paragraph2": "Chaque jet de dés est prouvablement équitable, utilisant des algorithmes cryptographiques pour garantir que le résultat est vraiment aléatoire et ne peut pas être manipulé. Vous pouvez vérifier n'importe quel résultat de jeu pour confirmer son équité.",
+        "feature1": "Choisissez \"Plus de\" ou \"Moins de\"",
+        "feature2": "Définissez votre nombre cible (0.1 à 99.9)",
+        "feature3": "Ajustez la chance de gagner de 0.1% à 99%",
+        "feature4": "Génération de jet de dés prouvablement équitable"
+      },
+      "keno": {
+        "title": "Équité du jeu de Keno",
+        "paragraph1": "Le Keno est un jeu de type loterie où les joueurs sélectionnent jusqu'à 15 numéros sur une grille de 40. Le jeu tire ensuite au sort 10 numéros, et les joueurs gagnent en fonction du nombre de leurs numéros sélectionnés correspondent aux numéros tirés.",
+        "paragraph2": "Chaque tirage est prouvablement équitable, ce qui signifie que vous pouvez vérifier que les résultats étaient vraiment aléatoires et non manipulés. Le jeu utilise des algorithmes cryptographiques pour assurer une transparence et une équité totales.",
+        "feature1": "Sélectionnez 1 à 15 numéros sur une grille de 40 numéros",
+        "feature2": "10 numéros sont tirés à chaque tour",
+        "feature3": "Paiements basés sur les correspondances et le niveau de difficulté",
+        "feature4": "Génération de nombres aléatoires prouvablement équitable"
+      },
+      "limbo": {
+        "title": "Équité du jeu de Limbo",
+        "paragraph1": "Limbo est un jeu simple mais excitant où les joueurs définissent un multiplicateur cible et parient sur le fait que le jeu va s'arrêter au-dessus ou au-dessous de cette cible. Plus le multiplicateur cible est élevé, plus la chance de gagner est faible, mais plus le gain potentiel est important.",
+        "paragraph2": "Chaque manche est prouvablement équitable, utilisant des algorithmes cryptographiques pour garantir que le point d'arrêt est vraiment aléatoire et ne peut pas être manipulé. Vous pouvez vérifier n'importe quel résultat de jeu pour confirmer son équité.",
+        "feature1": "Définissez votre multiplicateur cible (1.01× à 100×)",
+        "feature2": "Gagnez si le point d'arrêt est au-dessus de votre cible",
+        "feature3": "Cibles plus élevées = chance de gagner plus faible, gain plus élevé",
+        "feature4": "Génération de point d'arrêt prouvablement équitable"
+      },
+      "tower": {
+        "title": "Équité de Dragon Tower",
+        "paragraph1": "Dragon Tower est un jeu d'ascension où les joueurs naviguent dans une tour en sélectionnant des cases. Chaque niveau contient des cases sûres (œufs de dragon) et des cases dangereuses (crânes). Les joueurs peuvent encaisser à tout moment pour sécuriser leurs gains.",
+        "paragraph2": "Chaque disposition de cases est prouvablement équitable, utilisant des algorithmes cryptographiques pour garantir que le jeu ne peut pas être manipulé. Vous pouvez vérifier n'importe quel résultat de jeu pour confirmer son équité.",
+        "feature1": "Choisissez votre niveau de difficulté (Facile, Normal, Difficile)",
+        "feature2": "Sélectionnez des cases pour gravir la tour",
+        "feature3": "Encaissez à tout moment pour sécuriser vos gains",
+        "feature4": "Génération de cases prouvablement équitable"
+      },
+      "coinflip": {
+        "overview1": "Coin Flip utilise un système prouvablement équitable qui vous permet de vérifier l'équité de chaque lancer. Le résultat de chaque lancer est déterminé par une combinaison de graine du serveur, graine du client et nonce.",
+        "overview2": "Avant chaque jeu, une graine de serveur est générée et hachée. Vous pouvez définir votre propre graine de client ou en utiliser une générée aléatoirement. Après le jeu, vous pouvez vérifier que la graine de serveur d'origine correspond au hachage et que le résultat a été calculé correctement.",
+        "verification_instructions": "Pour vérifier un résultat de jeu :",
+        "verify_step1": "Combinez la graine du serveur, la graine du client et le nonce",
+        "verify_step2": "Hachez la chaîne combinée à l'aide de SHA-256",
+        "verify_step3": "Convertissez les 8 premiers caractères du hachage en décimal",
+        "verify_step4": "Prenez le modulo 2 du résultat (0 = Pile, 1 = Face)",
+        "server_seed_title": "Graine du serveur",
+        "server_seed_desc": "Générée par notre serveur avant chaque session de jeu. Vous recevez la version hachée avant de jouer. Après le jeu, la graine d'origine est révélée pour vérification.",
+        "client_seed_title": "Graine du client",
+        "client_seed_desc": "Vous pouvez définir votre propre graine de client ou utiliser la graine générée aléatoirement. Cela ajoute un élément que vous contrôlez au calcul du résultat.",
+        "nonce_title": "Nonce",
+        "nonce_desc": "Un compteur qui s'incrémente avec chaque pari. Cela garantit que même avec les mêmes graines, chaque pari produit un résultat différent."
+      }
+    },
     "common": {
       "betAmount": "Montant du pari",
       "max": "Max",

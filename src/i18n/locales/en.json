@@ -123,6 +123,103 @@
       "invalidResponse": "Invalid response from server",
       "gameNotStarted": "Game not started. Please start a new game."
     },
+    "header": {
+      "fairness": "Fairness",
+      "fullscreen": "Fullscreen",
+      "settings": "Settings",
+      "animations": "Animations",
+      "maxBet": "Max Bet",
+      "gameInfo": "Game Info"
+    },
+    "fairness": {
+      "tabs": {
+        "overview": "Overview",
+        "seeds": "Seeds",
+        "verify": "Verify",
+        "verification": "Verification",
+        "seedsTab": {
+          "activeClientSeed": "Active Client Seed",
+          "activeServerSeed": "Active Server Seed (Hashed)",
+          "totalBets": "Total Bets made with pair",
+          "rotateSeedPair": "Rotate Seed Pair",
+          "newClientSeed": "New Client Seed:",
+          "newServerSeedHashed": "New Client Seed (Hashed)",
+          "change": "Change",
+          "infoMessage": "You need to finish the following games before you can rotate your seed pair: Video Poker"
+        },
+        "verifyTab": {
+          "game": "Game",
+          "clientSeed": "Client Seed",
+          "serverSeed": "Server Seed",
+          "nonce": "Nonce",
+          "clientSeedPlaceholder": "Enter client seed",
+          "serverSeedPlaceholder": "Enter server seed",
+          "verifyBtn": "View Calculation Breakdown",
+          "infoMessage": "More inputs are required to verify result"
+        },
+        "overviewTab": {
+          "gameFeatures": "Game Features:",
+          "learnMore": "Learn More"
+        }
+      },
+      "mines": {
+        "title": "Solving the Trust Issue with Online Gambling",
+        "paragraph1": "Players set their bet amount to play with during a round of Mines (also known as Minesweeper). The bet amount can be anything ranging between 1-24. There are 25 tiles where gems and mines can be distributed.",
+        "paragraph2": "The gameplay resembles the beloved Minesweeper game, with the placement of mines and gems being random and betting mechanics included for any that choose to play. The Mines game is enjoyed by players on a regular basis. The average monthly bets on Mines (also known as Minesweeper) reaches as high as 53,649,127. The average unique users on Mines each month, eaches as high as 201,479 per month.",
+        "highlight": "The average monthly bets on Mines are 53,649,127. The average unique users on Mines each month, eaches as high as 201,479 per month."
+      },
+      "dice": {
+        "title": "Dice Game Fairness",
+        "paragraph1": "Dice is a classic game where players predict whether the dice roll will be over or under a chosen number (0-99.9). Players can adjust their win chance by moving the slider, with higher risk offering higher potential rewards.",
+        "paragraph2": "Every dice roll is provably fair, using cryptographic algorithms to ensure that the result is truly random and cannot be manipulated. You can verify any game result to confirm its fairness.",
+        "feature1": "Choose \"Roll Over\" or \"Roll Under\"",
+        "feature2": "Set your target number (0.1 to 99.9)",
+        "feature3": "Adjust win chance from 0.1% to 99%",
+        "feature4": "Provably fair dice roll generation"
+      },
+      "keno": {
+        "title": "Keno Game Fairness",
+        "paragraph1": "Keno is a lottery-style game where players select up to 15 numbers from a grid of 40. The game then randomly draws 10 numbers, and players win based on how many of their selected numbers match the drawn numbers.",
+        "paragraph2": "Every draw is provably fair, meaning you can verify that the results were truly random and not manipulated. The game uses cryptographic algorithms to ensure complete transparency and fairness.",
+        "feature1": "Select 1-15 numbers from a 40-number grid",
+        "feature2": "10 numbers are drawn each round",
+        "feature3": "Payouts based on matches and difficulty level",
+        "feature4": "Provably fair random number generation"
+      },
+      "limbo": {
+        "title": "Limbo Game Fairness",
+        "paragraph1": "Limbo is a simple yet exciting game where players set a target multiplier and bet on whether the game will crash above or below that target. The higher the target multiplier, the lower the win chance, but the bigger the potential payout.",
+        "paragraph2": "Every round is provably fair, using cryptographic algorithms to ensure that the crash point is truly random and cannot be manipulated. You can verify any game result to confirm its fairness.",
+        "feature1": "Set your target multiplier (1.01× to 100×)",
+        "feature2": "Win if the crash point is above your target",
+        "feature3": "Higher targets = lower win chance, higher payout",
+        "feature4": "Provably fair crash point generation"
+      },
+      "tower": {
+        "title": "Dragon Tower Fairness",
+        "paragraph1": "Dragon Tower is a climbing game where players navigate up a tower by selecting tiles. Each level contains safe tiles (dragon eggs) and dangerous tiles (skulls). Players can cash out at any point to secure their winnings.",
+        "paragraph2": "Every tile arrangement is provably fair, using cryptographic algorithms to ensure the game cannot be manipulated. You can verify any game result to confirm its fairness.",
+        "feature1": "Choose your difficulty level (Easy, Normal, Hard)",
+        "feature2": "Select tiles to climb the tower",
+        "feature3": "Cash out anytime to secure winnings",
+        "feature4": "Provably fair tile generation"
+      },
+      "coinflip": {
+        "overview1": "Coin Flip uses a provably fair system that allows you to verify the fairness of each flip. The result of each flip is determined by a combination of server seed, client seed, and nonce.",
+        "overview2": "Before each game, a server seed is generated and hashed. You can set your own client seed or use a randomly generated one. After the game, you can verify that the original server seed matches the hash and that the result was calculated correctly.",
+        "verification_instructions": "To verify a game result:",
+        "verify_step1": "Combine the server seed, client seed, and nonce",
+        "verify_step2": "Hash the combined string using SHA-256",
+        "verify_step3": "Convert the first 8 characters of the hash to decimal",
+        "verify_step4": "Take the modulo 2 of the result (0 = Heads, 1 = Tails)",
+        "server_seed_title": "Server Seed",
+        "server_seed_desc": "Generated by our server before each game session. You receive the hashed version before playing. After the game, the original seed is revealed for verification.",
+        "client_seed_title": "Client Seed",
+        "client_seed_desc": "You can set your own client seed or use the randomly generated one. This adds an element that you control to the result calculation.",
+        "nonce_title": "Nonce",
+        "nonce_desc": "A counter that increments with each bet. This ensures that even with the same seeds, each bet produces a different result."
+      }
+    },
     "common": {
       "betAmount": "Bet Amount",
       "max": "Max",
