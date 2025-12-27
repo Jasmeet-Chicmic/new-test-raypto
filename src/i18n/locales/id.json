@@ -145,7 +145,8 @@
       "stopOnLoss": "Berhenti saat Rugi",
       "onWin": "Saat Menang",
       "onLoss": "Saat Kalah",
-      "numberOfBets": "Jumlah Taruhan"
+      "numberOfBets": "Jumlah Taruhan",
+      "close": "Tutup"
     },
     "dice": {
       "title": "Dadu",
@@ -155,7 +156,19 @@
       "youRolled": "Anda Melempar",
       "profitOnWin": "Keuntungan saat Menang"
     },
-    "keno": "Keno",
+    "keno": {
+      "title": "Keno",
+      "difficulty": "Tingkat Kesulitan",
+      "easy": "Mudah",
+      "medium": "Sedang",
+      "hard": "Sulit",
+      "randomPick": "Pilihan Acak",
+      "clearTable": "Hapus Tabel",
+      "selectAtLeastOne": "Silakan pilih setidaknya satu angka.",
+      "payouts": "Pembayaran Keno",
+      "spotsHit": "# Spot Terkena",
+      "spotsSelected": "# Spot Dipilih"
+    },
     "limbo": "Limbo",
     "tower": "Menara",
     "slots": "Slot",

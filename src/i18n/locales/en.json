@@ -145,7 +145,8 @@
       "stopOnLoss": "Stop on Loss",
       "onWin": "On Win",
       "onLoss": "On Loss",
-      "numberOfBets": "Number of Bets"
+      "numberOfBets": "Number of Bets",
+      "close": "Close"
     },
     "dice": {
       "title": "Dice",
@@ -155,7 +156,19 @@
       "youRolled": "You Rolled",
       "profitOnWin": "Profit on Win"
     },
-    "keno": "Keno",
+    "keno": {
+      "title": "Keno",
+      "difficulty": "Difficulty",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "randomPick": "Random Pick",
+      "clearTable": "Clear Table",
+      "selectAtLeastOne": "Please select at least one number.",
+      "payouts": "Keno Payouts",
+      "spotsHit": "# Spots Hit",
+      "spotsSelected": "# Spots Selected"
+    },
     "limbo": "Limbo",
     "tower": "Tower",
     "slots": "Slots",

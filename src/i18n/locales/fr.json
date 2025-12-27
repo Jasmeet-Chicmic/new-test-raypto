@@ -145,7 +145,8 @@
       "stopOnLoss": "Arrêter sur perte",
       "onWin": "En cas de gain",
       "onLoss": "En cas de perte",
-      "numberOfBets": "Nombre de paris"
+      "numberOfBets": "Nombre de paris",
+      "close": "Fermer"
     },
     "dice": {
       "title": "Dés",
@@ -155,7 +156,19 @@
       "youRolled": "Vous avez lancé",
       "profitOnWin": "Profit en cas de gain"
     },
-    "keno": "Keno",
+    "keno": {
+      "title": "Keno",
+      "difficulty": "Difficulté",
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "randomPick": "Sélection aléatoire",
+      "clearTable": "Effacer le tableau",
+      "selectAtLeastOne": "Veuillez sélectionner au moins un numéro.",
+      "payouts": "Gains Keno",
+      "spotsHit": "# Cases touchées",
+      "spotsSelected": "# Cases sélectionnées"
+    },
     "limbo": "Limbo",
     "tower": "Tour",
     "slots": "Machines à sous",
