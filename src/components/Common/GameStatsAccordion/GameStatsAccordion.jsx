@@ -7,6 +7,7 @@ import IMAGES from "../../../assets/images";
 import CustomTable from "../CustomTable";
 import { useGetBetsHistoryQuery, GAME_HISTORY_TYPE } from "../../../store/api/gamesApi";
 import { GAME_TYPES, CURRENCY } from "../../../constants/constants";
+import { useTranslation } from "react-i18next";
 
 const AccordionContainer = styled.div`
   // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
@@ -246,8 +247,16 @@ const GameStatsAccordion = ({
   description = {},
   gameType, // Game type ID from GAME_TYPES constant
 }) => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(tabs[0]);
+
+  const tabKeys = {
+    "Big Wins": "bigWins",
+    "Lucky Wins": "luckyWins",
+    "Challenges": "challenges",
+    "Description": "description"
+  };
 
   // Fetch Big Wins data from API (only when accordion is open and Big Wins tab is active)
   const { data: apiData, isLoading } = useGetBetsHistoryQuery(
@@ -280,14 +289,15 @@ const GameStatsAccordion = ({
 
   // Map game type to game name
   const getGameName = (type) => {
-    const gameNames = {
-      [GAME_TYPES.DICE]: 'Dice',
-      [GAME_TYPES.MINES]: 'Mines',
-      [GAME_TYPES.KENO]: 'Keno',
-      [GAME_TYPES.LIMBO]: 'Limbo',
-      [GAME_TYPES.DRAGON_TOWER]: 'Tower',
+    const gameKeys = {
+      [GAME_TYPES.DICE]: 'dice',
+      [GAME_TYPES.MINES]: 'mines',
+      [GAME_TYPES.KENO]: 'keno',
+      [GAME_TYPES.LIMBO]: 'limbo',
+      [GAME_TYPES.DRAGON_TOWER]: 'tower',
     };
-    return gameNames[type] || 'Unknown';
+    const key = gameKeys[type];
+    return key ? t(`games.${key}.title`) : t('games.stats.unknown');
   };
 
   // Format date for display
@@ -327,7 +337,7 @@ const GameStatsAccordion = ({
   // Define columns configuration for CustomTable
   const columns = useMemo(() => [
     {
-      header: 'Rank',
+      header: t('games.stats.table.rank'),
       accessor: 'rank',
       className: 'th-collection',
       tdClassName: 'game',
@@ -338,7 +348,7 @@ const GameStatsAccordion = ({
       ),
     },
     {
-      header: 'User',
+      header: t('games.stats.table.user'),
       accessor: 'user',
       className: 'th-collection',
       tdClassName: 'player',
@@ -349,7 +359,7 @@ const GameStatsAccordion = ({
       ),
     },
     {
-      header: 'Bet Amount',
+      header: t('games.stats.table.betAmount'),
       accessor: 'bet',
       className: 'th-borrow',
       tdClassName: 'table-value',
@@ -363,7 +373,7 @@ const GameStatsAccordion = ({
       ),
     },
     {
-      header: 'Multiplier',
+      header: t('games.stats.table.multiplier'),
       accessor: 'multiplier',
       className: 'th-borrow',
       tdClassName: 'table-value',
@@ -372,7 +382,7 @@ const GameStatsAccordion = ({
       ),
     },
     {
-      header: 'Payout',
+      header: t('games.stats.table.payout'),
       accessor: 'payout',
       className: 'th-borrow',
       tdClassName: 'table-value',
@@ -385,7 +395,7 @@ const GameStatsAccordion = ({
         </div>
       ),
     },
-  ], [currencyIcons]);
+  ], [currencyIcons,t]);
 
   const renderContent = () => {
     if (activeTab === "Description") {
@@ -427,7 +437,7 @@ const GameStatsAccordion = ({
           columns={columns}
           data={tableData}
           rowKey={(row, index) => `${activeTab}-${index}`}
-          noDataText="No data available"
+          noDataText={t('games.stats.table.noData')}
           enableScrollAnimation={false}
           className="accordian-bg"
           isLoading={isLoading && activeTab === "Big Wins"}
@@ -445,7 +455,7 @@ const GameStatsAccordion = ({
               <img loading="lazy" src={IMAGES.fullLogo} alt="logo" />
             </div>
             {/* {gameName} */}
-            <GameSubtitle>{gameSubtitle}</GameSubtitle>
+            <GameSubtitle>{t('games.stats.subtitle')}</GameSubtitle>
           </GameTitle>
           <StarIcon>
             <img loading="lazy" src={IMAGES.Star_Outline} alt="star" />
@@ -466,7 +476,7 @@ const GameStatsAccordion = ({
         <TabsContainer>
           {tabs.map((tab) => (
             <Tab key={tab} $active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-              {tab}
+              {tabKeys[tab] ? t(`games.stats.tabs.${tabKeys[tab]}`) : tab}
             </Tab>
           ))}
         </TabsContainer>

@@ -1,7 +1,12 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation, Trans } from "react-i18next";
 import IMAGES from "../../../../../assets/images";
 const KenoDescription = () => {
+    const { t } = useTranslation();
+    const description = t("games.keno.description", { returnObjects: true }) || {};
+    const tags = description.tags || [];
+
     return (
         <Container className="games-description !p-8">
             <div className="header-section">
@@ -10,164 +15,207 @@ const KenoDescription = () => {
                 </div>
                 <div className="header-content">
                     <div className="tags">
-                        <span className="tag">Edge: 1.00%</span>
-                        <span className="tag">Provably Fair</span>
-                        <span className="tag">Raypto Originals</span>
-                        <span className="tag">Video Bingo</span>
+                        {tags.map((tag, index) => (
+                            <span key={index} className="tag">{tag}</span>
+                        ))}
                     </div>
 
                     <p>
-                        Enjoy the best fast-paced online keno game at <a href="#">Raypto Casino</a>, that's easy to play and fun to win!
+                        <Trans i18nKey="games.keno.description.paragraphs.0">
+                            Enjoy the best fast-paced online keno game at <a href="#">Raypto Casino</a>, that's easy to play and fun to win!
+                        </Trans>
                     </p>
 
                     <p>
-                        Keno is a game of chance, similar to the lottery and <a href="#">bingo</a>, and extremely popular amongst modern casinos. In traditional keno, you can choose 10-20 numbers ranging from 1-80. After making your selection and placing your bets, 20 numbers are randomly drawn, and if you've picked correctly, you will receive your winnings based on the associated pay table.
+                        <Trans i18nKey="games.keno.description.paragraphs.1">
+                            Keno is a game of chance, similar to the lottery and <a href="#">bingo</a>, and extremely popular amongst modern casinos. In traditional keno, you can choose 10-20 numbers ranging from 1-80. After making your selection and placing your bets, 20 numbers are randomly drawn, and if you've picked correctly, you will receive your winnings based on the associated pay table.
+                        </Trans>
                     </p>
 
                     <p>
-                        The game has its roots in ancient China but has become one of the most popular games today at online and brick-and-mortar casinos. Although traditional keno is still extremely popular, many keno variations, such as our <a href="#">Raypto Original</a>, is additional fun for players!
+                        <Trans i18nKey="games.keno.description.paragraphs.2">
+                            The game has its roots in ancient China but has become one of the most popular games today at online and brick-and-mortar casinos. Although traditional keno is still extremely popular, many keno variations, such as our <a href="#">Raypto Original</a>, is additional fun for players!
+                        </Trans>
                     </p>
 
                     <p>
-                        You can play keno online at Raypto Casino, and thanks to our effortless deposit process, you can start playing in no time.
+                        <Trans i18nKey="games.keno.description.paragraphs.3">
+                            You can play keno online at Raypto Casino, and thanks to our effortless deposit process, you can start playing in no time.
+                        </Trans>
                     </p>
 
                     <p>
-                        So, if you're keen to enjoy a straightforward yet super engaging online game, read on to find out what you need to get started. Delve even deeper with our comprehensive guide on <a href="#">how to play keno</a>.
+                        <Trans i18nKey="games.keno.description.paragraphs.4">
+                            So, if you're keen to enjoy a straightforward yet super engaging online game, read on to find out what you need to get started. Delve even deeper with our comprehensive guide on <a href="#">how to play keno</a>.
+                        </Trans>
                     </p>
                 </div>
             </div>
 
-            <h2>History of Keno Casino Games</h2>
+            <h2>{description.historyTitle}</h2>
             <p>
-                It's thought that the game of keno that we know and love today originated in China, even though the word "keno" has Latin roots. In China, the game has a legendary origin story.
+                {t("games.keno.description.historyParagraphs.0")}
             </p>
             <p>
-                It's said that the invention of keno saved an ancient Chinese city from destruction at a time of war, and the game's popularity in the years that followed helped to fund the Great Wall of China.
+                {t("games.keno.description.historyParagraphs.1")}
             </p>
             <p>
-                However, it wasn't until the nineteenth century that keno, in the form of a lottery, became widely accepted throughout Chinese society.
+                {t("games.keno.description.historyParagraphs.2")}
             </p>
             <p>
-                In 1847, the Portuguese government of Macau granted a license to lottery operators for the first time. Throughout the rest of the century, keno became an important part of Chinese culture and tradition.
+                {t("games.keno.description.historyParagraphs.3")}
             </p>
             <p>
-                In rural China, results of keno draws were sent to villages via carrier pigeons, resulting in the game becoming known as "white dove tickets" and "pigeon tickets" in certain Chinese regions.
+                {t("games.keno.description.historyParagraphs.4")}
             </p>
             <p>
-                Toward the end of the 19th century, the Chinese established a sophisticated keno system. The game used printed sheets of Chinese characters, typically the first eighty of the Thousand Character Classic.
+                {t("games.keno.description.historyParagraphs.5")}
             </p>
             <p>
-                The first known introduction of keno outside of China was thought to be in Houston, Texas. The game was taken by Chinese immigrants - commissioned to work on constructing the first transcontinental railroad - to the state of Texas. It was initially known as "boc hop bu" in the United States, which was a westernisation of the Cantonese name of the game, translated to pigeon tickets.
+                {t("games.keno.description.historyParagraphs.6")}
             </p>
             <p>
-                However, by 1870, the Chinese lottery game had a new American name – keno. It quickly spread to other states and cities in the United States, and the rest, as they say, is history.
-            </p>
-
-            <h2>Traditional Keno Games</h2>
-            <p>
-                In many respects, keno is one of the simplest games you can play at <a href="#">Raypto.com</a>. In traditional games, your job is to select the number of consecutive draws (10-20 numbers) on a sheet of paper, ranging from 1-80. In this regard, it's similar to bingo and lottery games.
-            </p>
-            <p>
-                When the balls are drawn, you receive a payout depending on how many numbers you select accurately. Traditionally, keno is played with a ball machine with imprinted with numbers, which are entered into a transparent container, where they are spun and drawn.
-            </p>
-            <p>
-                Ultimately, the more consecutive numbers you match on your keno card, the bigger your payout. One thing to note about keno is that the payouts in a single game will differ from platform to platform, so it's important to check the paytable before placing a bet, so you know what you can win by making accurate selections.
-            </p>
-            <p>
-                Traditional keno games are extremely straightforward and have been popular for generations. But thanks to technological advancements and the prominence of online gaming, keno games today have many attractive features, as explained below.
+                {t("games.keno.description.historyParagraphs.7")}
             </p>
 
-            <h2>How to Play Keno Game Online</h2>
+            <h2>{description.traditionalTitle}</h2>
             <p>
-                As is the case with <a href="#">online slots</a> and <a href="#">table games</a>, online keno is extremely popular today. In online keno, the structure and objectives of the game remain the same.
+                <Trans i18nKey="games.keno.description.traditionalParagraphs.0">
+                    In many respects, keno is one of the simplest games you can play at <a href="#">Raypto.com</a>. In traditional games, your job is to select the number of consecutive draws (10-20 numbers) on a sheet of paper, ranging from 1-80. In this regard, it's similar to bingo and lottery games.
+                </Trans>
             </p>
             <p>
-                The main difference is that online keno games rely on a <a href="#">random number generator (RNG)</a> to reveal the winning numbers instead of a draw, which is the case in traditional keno.
+                {t("games.keno.description.traditionalParagraphs.1")}
             </p>
             <p>
-                Another significant benefit of online keno games is that they typically comprise excellent graphics and are sometimes themed, making things more aesthetically pleasing and engaging for players.
+                {t("games.keno.description.traditionalParagraphs.2")}
             </p>
             <p>
-                One of the best things about online keno is that you can play wherever you are, and you don't need to wait for carrier pigeons to bring you the results! Instead, you can easily make your selections at the Raypto Casino and learn how much you stand to win within seconds, with keno bonus offers and <a href="#">casino promotions</a> available at Raypto.
-            </p>
-            <p>
-                Before playing keno online, remember that it's a game of luck. It's not like certain <a href="#">card games</a> that incorporate an element of skill and strategy, as the result of keno is based on a random number generator. However, there are still tips and tricks that can be incorporated, especially when playing the <a href="#">free demo game</a>!
-            </p>
-            <p>
-                Once you've had a go at our exciting keno game, play around with more Raypto Original casino games online, including <a href="#">Limbo</a>, <a href="#">Dice</a>, <a href="#">Plinko</a>, <a href="#">Mines</a>, and <a href="#">Crash</a>!
-            </p>
-            <p>
-                Also check out our range of <a href="#">video bingo games</a>, and learn more with our <a href="#">guide to playing casino bingo</a>.
+                {t("games.keno.description.traditionalParagraphs.3")}
             </p>
 
-            <h2>Variations of Keno Games</h2>
-            <p>You might come across several variations of keno online, so it's important to be aware of them. Some of the variations include:</p>
-
-            <h3>Power Keno</h3>
-            <p>The main feature of power keno is that you win a 4x multiplier if the last ball drawn in the game is one of your picks.</p>
-
-            <h3>Mini Keno</h3>
-            <p>Most mini keno games draw ten balls from 40 as opposed to 20 from 80, as is usually the case in keno.</p>
-
-            <h3>Way Ticket Keno</h3>
-            <p>This game version allows you to play multiple keno games on a single ticket, similar to buying additional lines on a real-life lottery ticket.</p>
-
-            <h3>Progressive Jackpot Keno</h3>
-            <p>To qualify for a progressive jackpot in keno, you typically have to place a side bet – but this will be more than worth it if you can land the six or seven-figure jackpot!</p>
-
-            <h3>Bonus Spot Keno</h3>
-            <p>In bonus spot keno, the most important ball is the first that is drawn, awarding a multiplier of between 4x and 10x if it's a ball that you have selected.</p>
-
-            <h3>Live Dealer Keno</h3>
-            <p>As with live casino games, you can find live dealer keno at some online casinos, a game with balls drawn by a real-life dealer, as opposed to RNG.</p>
-
-            <p>You can discover similar lottery-style and chance games in our <a href="#">guide to the best online lottery games on Raypto</a>!</p>
-
-            <h2>Tips for Playing Keno Games Online</h2>
-            <p>So, now that you know about the history of keno and the available games, how should you play this legendary game? Here are some keno tips to help you get started:</p>
-
-            <h3>Always Check the Pay Table</h3>
-            <p>Before playing keno online, you should always check the pay table, as different games offer different payouts and potential winnings.</p>
-
-            <h3>Know Your Limits</h3>
-            <p>Due to the pace of keno, it can be easy to get carried away when playing online. Make sure you know your limits, stay <a href="#">Raypto Smart</a> and call it a time when you've played with your set amount. We've developed a <a href="#">budget calculator</a> and <a href="#">responsible gaming resources</a> to help you stay in control.</p>
-
-            <h3>Play at a Trusted Online Casino</h3>
-            <p>When playing online keno, be sure to play at a trusted online casino like Raypto.com to ensure a seamless online gaming experience. Check out our <a href="#">online casino guide</a> to learn what to look out for.</p>
-
-            <h3>Remember That the Game is Random</h3>
-            <p>It can be tempting to try and strategise keno, but the outcomes are entirely unexpected as it is a game of chance. So, have fun and don't worry too much about trying to find an edge.</p>
-
-            <h2>How to Make a Deposit to Play Keno Online</h2>
+            <h2>{description.howToPlayTitle}</h2>
             <p>
-                Playing keno online for local currencies, <a href="#">Bitcoin</a> or <a href="#">other available cryptocurrencies</a> is easy on the Raypto casino. You can deposit funds into your Raypto.com account by following these simple steps listed below:
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.0">
+                    As is the case with <a href="#">online slots</a> and <a href="#">table games</a>, online keno is extremely popular today. In online keno, the structure and objectives of the game remain the same.
+                </Trans>
             </p>
             <p>
-                <strong>Step 1</strong> - Retrieve your deposit address, located in Wallet &gt; Deposit.
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.1">
+                    The main difference is that online keno games rely on a <a href="#">random number generator (RNG)</a> to reveal the winning numbers instead of a draw, which is the case in traditional keno.
+                </Trans>
             </p>
             <p>
-                <strong>Step 2</strong> - Choose the method which suits your needs. We offer many supported currencies including Bitcoin (BTC), Ethereum (ETH), Dogecoin (Doge) and many more. You can find more information about our <a href="#">local currency options</a> on our community forum, as well as our <a href="#">local currency payment guide</a>.
+                {t("games.keno.description.howToPlayParagraphs.2")}
             </p>
             <p>
-                <strong>Step 3</strong> - Use your deposit address as the 'Send to' location for your wallet or exchange.
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.3">
+                    One of the best things about online keno is that you can play wherever you are, and you don't need to wait for carrier pigeons to bring you the results! Instead, you can easily make your selections at the Raypto Casino and learn how much you stand to win within seconds, with keno bonus offers and <a href="#">casino promotions</a> available at Raypto.
+                </Trans>
             </p>
             <p>
-                <strong>Step 4 (Optional)</strong> - If you need to deposit fiat currency, you can buy crypto for Raypto via <a href="#">Moonpay</a>.
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.4">
+                    Before playing keno online, remember that it's a game of luck. It's not like certain <a href="#">card games</a> that incorporate an element of skill and strategy, as the result of keno is based on a random number generator. However, there are still tips and tricks that can be incorporated, especially when playing the <a href="#">free demo game</a>!
+                </Trans>
+            </p>
+            <p>
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.5">
+                    Once you've had a go at our exciting keno game, play around with more Raypto Original casino games online, including <a href="#">Limbo</a>, <a href="#">Dice</a>, <a href="#">Plinko</a>, <a href="#">Mines</a>, and <a href="#">Crash</a>!
+                </Trans>
+            </p>
+            <p>
+                <Trans i18nKey="games.keno.description.howToPlayParagraphs.6">
+                    Also check out our range of <a href="#">video bingo games</a>, and learn more with our <a href="#">guide to playing casino bingo</a>.
+                </Trans>
             </p>
 
-            <h2>Online Casino Promotions & Raypto VIP Club</h2>
+            <h2>{description.variationsTitle}</h2>
+            <p>{description.variationsIntro}</p>
+
+            <h3>{description.powerKenoTitle}</h3>
+            <p>{description.powerKenoText}</p>
+
+            <h3>{description.miniKenoTitle}</h3>
+            <p>{description.miniKenoText}</p>
+
+            <h3>{description.wayTicketTitle}</h3>
+            <p>{description.wayTicketText}</p>
+
+            <h3>{description.progressiveTitle}</h3>
+            <p>{description.progressiveText}</p>
+
+            <h3>{description.bonusSpotTitle}</h3>
+            <p>{description.bonusSpotText}</p>
+
+            <h3>{description.liveDealerTitle}</h3>
+            <p>{description.liveDealerText}</p>
+
             <p>
-                The best way to enjoy Raypto Original games is with a bankroll boost. You can access the <a href="#">current promotions</a> to play these games including <a href="#">daily races</a>, <a href="#">weekly raffles</a>, and <a href="#">Drops and Wins</a> to keep your bankroll full.
+                <Trans i18nKey="games.keno.description.variationsFooter">
+                    You can discover similar lottery-style and chance games in our <a href="#">guide to the best online lottery games on Raypto</a>!
+                </Trans>
+            </p>
+
+            <h2>{description.tipsTitle}</h2>
+            <p>{description.tipsIntro}</p>
+
+            <h3>{description.checkPayTableTitle}</h3>
+            <p>{description.checkPayTableText}</p>
+
+            <h3>{description.knowLimitsTitle}</h3>
+            <p>
+                <Trans i18nKey="games.keno.description.knowLimitsText">
+                    Due to the pace of keno, it can be easy to get carried away when playing online. Make sure you know your limits, stay <a href="#">Raypto Smart</a> and call it a time when you've played with your set amount. We've developed a <a href="#">budget calculator</a> and <a href="#">responsible gaming resources</a> to help you stay in control.
+                </Trans>
+            </p>
+
+            <h3>{description.trustedCasinoTitle}</h3>
+            <p>
+                <Trans i18nKey="games.keno.description.trustedCasinoText">
+                    When playing online keno, be sure to play at a trusted online casino like Raypto.com to ensure a seamless online gaming experience. Check out our <a href="#">online casino guide</a> to learn what to look out for.
+                </Trans>
+            </p>
+
+            <h3>{description.randomGameTitle}</h3>
+            <p>{description.randomGameText}</p>
+
+            <h2>{description.depositTitle}</h2>
+            <p>
+                <Trans i18nKey="games.keno.description.depositIntro">
+                    Playing keno online for local currencies, <a href="#">Bitcoin</a> or <a href="#">other available cryptocurrencies</a> is easy on the Raypto casino. You can deposit funds into your Raypto.com account by following these simple steps listed below:
+                </Trans>
             </p>
             <p>
-                We also invite you to learn more about the <a href="#">exclusive rewards</a> available via the <a href="#">Raypto VIP Club</a> to access great value promotions and offers as you play. Check out our <a href="#">Raypto VIP Club FAQs</a> for more information and discover how you could earn members-only rewards such as a <a href="#">dedicated VIP Host</a>, <a href="#">rakeback</a> and <a href="#">reload bonuses</a>!
+                <strong>{t("games.keno.description.steps.0").split(" - ")[0]}</strong> - {t("games.keno.description.steps.0").split(" - ")[1]}
             </p>
             <p>
-                Raypto provides information on our <a href="#">help center</a> as well as <a href="#">live support</a> and assistance from our support staff - whether it has to do with account deposits or slots game access, we are here to help!
+                <strong>{t("games.keno.description.steps.1").split(" - ")[0]}</strong> - <Trans i18nKey="games.keno.description.steps.1">Step 2 - Choose the method which suits your needs. We offer many supported currencies including Bitcoin (BTC), Ethereum (ETH), Dogecoin (Doge) and many more. You can find more information about our <a href="#">local currency options</a> on our community forum, as well as our <a href="#">local currency payment guide</a>.</Trans>
             </p>
             <p>
-                The customer support team at Raypto are available to troubleshoot issues with game providers, online deposits, withdrawals, bonuses, gambling safety, self-exclusion and provide quality customer service for casino players.
+                <strong>{t("games.keno.description.steps.2").split(" - ")[0]}</strong> - {t("games.keno.description.steps.2").split(" - ")[1]}
+            </p>
+            <p>
+                <strong>{t("games.keno.description.steps.3").split(" - ")[0]}</strong> - <Trans i18nKey="games.keno.description.steps.3">Step 4 (Optional) - If you need to deposit fiat currency, you can buy crypto for Raypto via <a href="#">Moonpay</a>.</Trans>
+            </p>
+
+            <h2>{description.promotionsTitle}</h2>
+            <p>
+                <Trans i18nKey="games.keno.description.promotionsParagraphs.0">
+                    The best way to enjoy Raypto Original games is with a bankroll boost. You can access the <a href="#">current promotions</a> to play these games including <a href="#">daily races</a>, <a href="#">weekly raffles</a>, and <a href="#">Drops and Wins</a> to keep your bankroll full.
+                </Trans>
+            </p>
+            <p>
+                <Trans i18nKey="games.keno.description.promotionsParagraphs.1">
+                    We also invite you to learn more about the <a href="#">exclusive rewards</a> available via the <a href="#">Raypto VIP Club</a> to access great value promotions and offers as you play. Check out our <a href="#">Raypto VIP Club FAQs</a> for more information and discover how you could earn members-only rewards such as a <a href="#">dedicated VIP Host</a>, <a href="#">rakeback</a> and <a href="#">reload bonuses</a>!
+                </Trans>
+            </p>
+            <p>
+                <Trans i18nKey="games.keno.description.promotionsParagraphs.2">
+                    Raypto provides information on our <a href="#">help center</a> as well as <a href="#">live support</a> and assistance from our support staff - whether it has to do with account deposits or slots game access, we are here to help!
+                </Trans>
+            </p>
+            <p>
+                {t("games.keno.description.promotionsParagraphs.3")}
             </p>
         </Container>
     );

@@ -1,8 +1,13 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation, Trans } from "react-i18next";
 import IMAGES from "../../../../../assets/images";
 
 const LimboDescription = () => {
+    const { t } = useTranslation();
+    const description = t("games.limbo.description", { returnObjects: true }) || {};
+    const tags = description.tags || [];
+
     return (
         <Container className="games-description !p-8">
             <div className="header-section">
@@ -11,132 +16,152 @@ const LimboDescription = () => {
                 </div>
                 <div className="header-content">
                     <div className="tags">
-                        <span className="tag">Edge: 1.00%</span>
-                        <span className="tag">Provably Fair</span>
-                        <span className="tag">Raypto Originals</span>
+                        {tags.map((tag, index) => (
+                            <span key={index} className="tag">{tag}</span>
+                        ))}
                     </div>
 
                     <p>
-                        Limbo is an online casino game that offers unrivalled gameplay and some seriously big wins. This is a <a href="#">Raypto original game</a> with an exceptionally high maximum potential win of 1,000,000x your Raypto up for grabs.
+                        <Trans i18nKey="games.limbo.description.paragraphs.0">
+                            Limbo is an online casino game that offers unrivalled gameplay and some seriously big wins. This is a <a href="#">Raypto original game</a> with an exceptionally high maximum potential win of 1,000,000x your Raypto up for grabs.
+                        </Trans>
                     </p>
 
                     <p>
-                        Fundamentally, the game is based on <a href="#">dice</a> but is set up slightly differently to ensure there are no upward limits and you can experience the gameplay from a linear playing field.
+                        <Trans i18nKey="games.limbo.description.paragraphs.1">
+                            Fundamentally, the game is based on <a href="#">dice</a> but is set up slightly differently to ensure there are no upward limits and you can experience the gameplay from a linear playing field.
+                        </Trans>
                     </p>
 
                     <p>
-                        Learn more about <a href="#">how to play Limbo</a>, and discover why it's recommended as one of our <a href="#">best games</a> at <a href="#">Raypto Casino</a>!
+                        <Trans i18nKey="games.limbo.description.paragraphs.2">
+                            Learn more about <a href="#">how to play Limbo</a>, and discover why it's recommended as one of our <a href="#">best games</a> at <a href="#">Raypto Casino</a>!
+                        </Trans>
                     </p>
                 </div>
             </div>
 
-            <h2>How to Play Limbo Casino Game</h2>
+            <h2>{description.howToPlayTitle}</h2>
             <p>
-                Limbo is one of the easiest games you can play at Raypto Casino, and it's perfect for beginners and high rollers alike. To play, you need to be aware of two things:
+                {t("games.limbo.description.howToPlayParagraphs.0")}
             </p>
 
-            <h3>The bet amount</h3>
-            <p>Choose how much you want to wager on each round.</p>
+            <h3>{description.betAmountTitle}</h3>
+            <p>{t("games.limbo.description.howToPlayParagraphs.1")}</p>
 
-            <h3>The target payout</h3>
-            <p>Set your desired multiplier target for the round.</p>
-
-            <p>
-                Now, if the outcome of the round is higher than the target payout set, you will instantly win the amount that you bet, multiplied by the target. So, to give you an example, if you bet just 0.0001BTC, you could win 10BTC in a single betting round!
-            </p>
+            <h3>{description.targetPayoutTitle}</h3>
+            <p>{t("games.limbo.description.howToPlayParagraphs.2")}</p>
 
             <p>
-                This Limbo game is so popular because there are hardly any other games that come close to offering this type of payout at any online casino, making it the ideal game for anyone looking for big wins.
-            </p>
-
-            <h2>How Does Limbo Casino Game Work?</h2>
-            <p>
-                The outcomes in all Limbo betting rounds are completely randomised and are part of a two-step process. The first step is known as the float point, which is converted from generating random bytes using Raypto's RNG multiplied by the max payout (1,000,000x) and the game's house edge (1%).
+                {t("games.limbo.description.howToPlayParagraphs.3")}
             </p>
 
             <p>
-                Next, to generate a game event with probability distribution, the maximum possible multiplier is divided by the result of the first calculation to create a game event in the form of a crash point. So, although a maximum win is given (1,000,000), theoretically, the sky is the limit when betting Bitcoin and other crypto on this game.
+                {t("games.limbo.description.howToPlayParagraphs.4")}
+            </p>
+
+            <h2>{description.howItWorksTitle}</h2>
+            <p>
+                {t("games.limbo.description.howItWorksParagraphs.0")}
             </p>
 
             <p>
-                Probability distribution is key to delivering the various game outcomes in Limbo in a fair and completely randomised manner. At Raypto.com, we ensure that this fair game has a high amount of variance from bet to bet and that randomised outcomes occur at all times.
-            </p>
-
-            <h2>Limbo Betting Options & Bet Sizes</h2>
-            <p>
-                While most people play Limbo with Bitcoin, you can <a href="#">deposit a wide variety of cryptocurrencies</a> at Raypto.com to play this popular online casino game.
+                {t("games.limbo.description.howItWorksParagraphs.1")}
             </p>
 
             <p>
-                You can find more information about our <a href="#">local currency options</a> on our community forum, as well as our <a href="#">local currency payment guide</a> for fiat players.
+                {t("games.limbo.description.howItWorksParagraphs.2")}
+            </p>
+
+            <h2>{description.bettingOptionsTitle}</h2>
+            <p>
+                <Trans i18nKey="games.limbo.description.bettingOptionsParagraphs.0">
+                    While most people play Limbo with Bitcoin, you can <a href="#">deposit a wide variety of cryptocurrencies</a> at Raypto.com to play this popular online casino game.
+                </Trans>
             </p>
 
             <p>
-                It's entirely up to you how much you bet each time you play Limbo, so ensure you have enough crypto in your Raypto.com account.
-            </p>
-
-            <h2>Limbo Payouts & House Edge</h2>
-            <p>
-                Theoretically, the maximum payout in Limbo is 1,000,000x your Raypto, but in practice, the payouts can exceed this amount. The house edge of the game is set at just 1%.
+                <Trans i18nKey="games.limbo.description.bettingOptionsParagraphs.1">
+                    You can find more information about our <a href="#">local currency options</a> on our community forum, as well as our <a href="#">local currency payment guide</a> for fiat players.
+                </Trans>
             </p>
 
             <p>
-                As a game of multipliers, the minimum payout playable is 1.01x and results in the game can range anywhere from 0.99x to infinity. This means that Limbo is completely open-ended, and there is technically no limit to how much the game can return.
+                {t("games.limbo.description.bettingOptionsParagraphs.2")}
             </p>
 
-            <h2>Limbo Betting Strategies & Tips</h2>
+            <h2>{description.payoutsTitle}</h2>
             <p>
-                Fundamentally, our Limbo gambling game is a game of luck, and all outcomes are randomly generated, as explained above. However, the game is unique as you get to set your odds and potential payout level, so this is something that you need to consider when managing your bankroll.
-            </p>
-
-            <p>
-                If you want higher odds and lower potential prizes, you should dial down the multipliers. However, if you want the biggest wins possible, you need to crank up the value of the multipliers. Just make sure that you have enough in the bank to fund it!
-            </p>
-
-            <h2>How to Deposit Funds to Play Casino Games Online</h2>
-            <p>
-                Easily deposit units into your account in order to play Limbo and other games by following the steps listed below:
+                {t("games.limbo.description.payoutsParagraphs.0")}
             </p>
 
             <p>
-                <strong>Step 1</strong> - Retrieve your deposit address, located in Wallet &gt; Deposit.
+                {t("games.limbo.description.payoutsParagraphs.1")}
+            </p>
+
+            <h2>{description.strategiesTitle}</h2>
+            <p>
+                {t("games.limbo.description.strategiesParagraphs.0")}
             </p>
 
             <p>
-                <strong>Step 2</strong> - Choose the method that suits your needs. Raypto.com supports multiple currencies, including Bitcoin (BTC), Ethereum (ETH), Dogecoin (Doge), Litecoin (LTC), and others.
+                {t("games.limbo.description.strategiesParagraphs.1")}
+            </p>
+
+            <h2>{description.depositTitle}</h2>
+            <p>
+                {t("games.limbo.description.depositIntro")}
             </p>
 
             <p>
-                <strong>Step 3</strong> - Use your deposit address as the 'send to' location for your wallet or exchange.
+                <strong>{t("games.limbo.description.steps.0").split(" - ")[0]}</strong> - {t("games.limbo.description.steps.0").split(" - ")[1]}
             </p>
 
             <p>
-                <strong>Step 4 (Optional)</strong> - If you wish to make a deposit via fiat currency, you can buy crypto for Raypto via <a href="#">Moonpay</a>.
+                <strong>{t("games.limbo.description.steps.1").split(" - ")[0]}</strong> - {t("games.limbo.description.steps.1").split(" - ")[1]}
             </p>
 
             <p>
-                Learn more about deposit and withdrawal methods for online gaming and betting, with our <a href="#">online payment methods guide</a> at Raypto.com.
+                <strong>{t("games.limbo.description.steps.2").split(" - ")[0]}</strong> - {t("games.limbo.description.steps.2").split(" - ")[1]}
             </p>
 
             <p>
-                Raypto also offers live support to players via our customer support staff for help with issues regarding Limbo, or any other casino games, including table games, live dealer games, and slots.
+                <strong>{t("games.limbo.description.steps.3").split(" - ")[0]}</strong> - <Trans i18nKey="games.limbo.description.steps.3">Step 4 (Optional) - If you wish to make a deposit via fiat currency, you can buy crypto for Raypto via <a href="#">Moonpay</a>.</Trans>
             </p>
 
             <p>
-                Moonpay supports multiple payment options, including Visa, Mastercard, Apple Pay, Google Pay, and others, to buy cryptocurrency to play Limbo and other online games. For a full list of supported payment methods, please refer to the Moonpay documentation.
-            </p>
-
-            <h2>Other Popular Casino Games & Casino Bonuses at Raypto</h2>
-            <p>
-                In addition to Limbo, be sure to check out our wide range of <a href="#">newest releases</a> and more exclusive Raypto original games, including <a href="#">Plinko</a>, <a href="#">Mines</a>, <a href="#">Crash</a>, <a href="#">Hilo</a>, <a href="#">Keno</a>, <a href="#">Dragon Tower</a>, <a href="#">Tome of Life</a>, <a href="#">Scarab Spin</a>, and more desktop and mobile games!
+                <Trans i18nKey="games.limbo.description.depositFooter.0">
+                    Learn more about deposit and withdrawal methods for online gaming and betting, with our <a href="#">online payment methods guide</a> at Raypto.com.
+                </Trans>
             </p>
 
             <p>
-                To get the most out of your online gaming experience at Raypto.com, browse all the latest <a href="#">casino bonuses and promotions</a> that you can access to supplement your bankroll and increase your chances of winning big.
+                <Trans i18nKey="games.limbo.description.depositFooter.1">
+                    Raypto also offers live support to players via our customer support staff for help with issues regarding Limbo, or any other casino games, including table games, live dealer games, and slots.
+                </Trans>
             </p>
 
             <p>
-                It's important to remember to only bet within your means and stay <a href="#">Raypto Smart</a>. Use our <a href="#">monthly budget calculator</a> to help monitor your spending habits and learn more tips about betting online with our <a href="#">responsible gambling guide</a>.
+                {t("games.limbo.description.depositFooter.2")}
+            </p>
+
+            <h2>{description.otherGamesTitle}</h2>
+            <p>
+                <Trans i18nKey="games.limbo.description.otherGamesParagraphs.0">
+                    In addition to Limbo, be sure to check out our wide range of <a href="#">newest releases</a> and more exclusive Raypto original games, including <a href="#">Plinko</a>, <a href="#">Mines</a>, <a href="#">Crash</a>, <a href="#">Hilo</a>, <a href="#">Keno</a>, <a href="#">Dragon Tower</a>, <a href="#">Tome of Life</a>, <a href="#">Scarab Spin</a>, and more desktop and mobile games!
+                </Trans>
+            </p>
+
+            <p>
+                <Trans i18nKey="games.limbo.description.otherGamesParagraphs.1">
+                    To get the most out of your online gaming experience at Raypto.com, browse all the latest <a href="#">casino bonuses and promotions</a> that you can access to supplement your bankroll and increase your chances of winning big.
+                </Trans>
+            </p>
+
+            <p>
+                <Trans i18nKey="games.limbo.description.otherGamesParagraphs.2">
+                    It's important to remember to only bet within your means and stay <a href="#">Raypto Smart</a>. Use our <a href="#">monthly budget calculator</a> to help monitor your spending habits and learn more tips about betting online with our <a href="#">responsible gambling guide</a>.
+                </Trans>
             </p>
         </Container>
     );

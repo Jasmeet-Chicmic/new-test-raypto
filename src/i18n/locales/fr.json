@@ -127,7 +127,98 @@
       "failedToStartAuto": "Échec du démarrage du pari automatique",
       "failedToCashout": "Échec du retrait",
       "invalidResponse": "Réponse invalide du serveur",
-      "gameNotStarted": "Jeu non démarré. Veuillez commencer une nouvelle partie."
+      "gameNotStarted": "Jeu non démarré. Veuillez commencer une nouvelle partie.",
+      "description": {
+        "title": "Résoudre le problème de confiance avec les jeux en ligne",
+        "tags": [
+          "Avantage : 1.00%",
+          "Mines",
+          "Prouvablement Équitable",
+          "Originaux Raypto",
+          "Changement de Volatilité"
+        ],
+        "paragraphs": [
+          "Rejoignez la fièvre des Mines avec l'un de nos jeux les plus populaires et les plus appréciés sur Raypto Casino ! Inspiré du classique Démineur, Mines consiste simplement à révéler des gemmes et à éviter les bombes pour augmenter votre multiplicateur de gain.",
+          "Mines est un jeu de hasard basé sur une grille développé par Raypto Originals, où les joueurs naviguent dans la grille pour révéler des gemmes tout en évitant les bombes ! Ce jeu de pari Mines se joue sur une grille de 5x5 dans laquelle les joueurs peuvent retourner les cases pour montrer soit une gemme, soit une bombe.",
+          "Révéler des gemmes augmente les multiplicateurs de gain et permet aux joueurs de continuer à jouer, en choisissant de prendre des cases supplémentaires, une case aléatoire ou d'encaisser. Révéler une bombe met fin au tour et la mise est perdue.",
+          "Avec la liberté d'ajuster le nombre de mines, de parier automatiquement et d'encaisser à tout moment du jeu, l'expérience de jeu offerte par Mines est inégalée dans n'importe quel casino en ligne !"
+        ],
+        "howToPlayTitle": "Comment Jouer aux Mines",
+        "howToPlayParagraphs": [
+          "Les joueurs fixent leur montant de mise pour jouer pendant un tour de Mines ainsi que le nombre de mines présentes sur le terrain, allant de 1 à 24. Il y a 25 cases où les gemmes et les mines peuvent être réparties.",
+          "Le gameplay ressemble au jeu bien-aimé du Démineur, avec le placement des mines et des gemmes étant aléatoire et des mécanismes de pari inclus pour toutes les devises fiduciaires, Bitcoin et autres crypto-monnaies. Cette expérience de jeu attire régulièrement les joueurs de Raypto. Les mises mensuelles moyennes sur Mines sont de 354 832 738. Le nombre moyen d'utilisateurs uniques atteint jusqu'à 830 331 par mois.",
+          "Comme Mines est un jeu de pur hasard, avec un élément de contrôle humain dans le choix de la case et la possibilité d'encaisser, c'est une option populaire pour les stratégies de pari avancées, qui sont partagées au sein de la communauté Raypto.",
+          "Avec un taux de retour au joueur (RTP) de 99 % et un avantage de la maison de 1 %, Mines est l'un des jeux de hasard les plus équitables en ligne. Comme tous les autres Originaux Raypto, Mines est un 'jeu prouvablement équitable' et offre l'une des expériences de pari les plus sûres, sécurisées et dignes de confiance disponibles en ligne.",
+          "Avant de parier, vous pouvez choisir entre l'option de jeu automatique et l'option de jeu manuel. Ici, vous pouvez choisir de définir vos propres paris et de jouer chaque tour manuellement, ou avec la fonction de jeu automatique. Définissez votre mise par tour, décidez du nombre de mines que vous voulez sur la grille de jeu, et laissez le plaisir se dérouler sous vos yeux.",
+          "Si vous voulez en savoir plus, jetez un coup d'œil à notre guide sur la façon de jouer aux Mines sur Raypto."
+        ],
+        "modifyingMinesTitle": "Modifier le Nombre de Mines",
+        "modifyingMinesText": "Le nombre de mines défini affecte le multiplicateur versé aux joueurs et contrôle la volatilité du gameplay.",
+        "payoutTitle": "Encaisser ou Continuer à Miner",
+        "payoutText": "Cela aide les joueurs à évaluer les risques et à décider de la meilleure marche à suivre - encaisser les gains ou continuer !",
+        "graphicsTitle": "Thème et Graphismes de Raypto Mines",
+        "graphicsText": "Mines se déroule sur une grille de jeu de 5x5 avec un fond sombre, offrant des graphismes et des animations de haute qualité.",
+        "strategiesTitle": "Stratégies et Conseils pour les Mines",
+        "strategiesText": "Si vous voulez connaître les meilleurs conseils et stratégies pour jouer aux Mines, consultez les suggestions ci-dessous.",
+        "lowRiskTitle": "Stratégie à Faible Risque",
+        "lowRiskText": "Une stratégie à faible risque est le meilleur moyen d'apprendre le jeu de hasard.",
+        "highRiskTitle": "Stratégie à Haut Risque",
+        "highRiskText": "Pour les gros parieurs, une stratégie à haut risque peut générer des multiplicateurs impressionnants.",
+        "martingaleTitle": "Stratégie de la Martingale",
+        "martingaleText": "La stratégie de la martingale double votre mise après chaque perte.",
+        "depositTitle": "Comment Déposer des Fonds pour Jouer aux Mines et Parier de Manière Responsable",
+        "depositText": "Jouer sur Raypto Casino est facile, avec de multiples options de devises fiduciaires et de crypto-monnaies.",
+        "promotionsTitle": "Promotions du Casino en Ligne et Club VIP Raypto",
+        "promotionsParagraphs": [
+          "Ici chez Raypto, nous avons une vaste gamme de nouveaux jeux de casino et des promotions en cours.",
+          "Les joueurs fidèles peuvent rejoindre notre Club VIP pour des récompenses exclusives, du rakeback, des offres de rechargement et plus encore."
+        ],
+        "table": {
+          "title": "Informations sur le Jeu Mines",
+          "rows": [
+            {
+              "label": "Type de Jeu",
+              "value": "Jeu de type Démineur"
+            },
+            {
+              "label": "RTP",
+              "value": "99%"
+            },
+            {
+              "label": "Avantage Maison",
+              "value": "1%"
+            },
+            {
+              "label": "Volatilité",
+              "value": "Ajustable via le commutateur de volatilité"
+            },
+            {
+              "label": "Taille Grille",
+              "value": "25 cases (5x5)"
+            },
+            {
+              "label": "Nombre Mines",
+              "value": "1 à 24"
+            },
+            {
+              "label": "Multiplicateur",
+              "value": "Grimpe à chaque gemme révélée"
+            },
+            {
+              "label": "Encaissement",
+              "value": "Disponible à tout moment"
+            },
+            {
+              "label": "Équitable",
+              "value": "Oui"
+            },
+            {
+              "label": "Mode Démo",
+              "value": "Non disponible"
+            }
+          ]
+        }
+      }
     },
     "dice": {
       "title": "Dés",
@@ -141,7 +232,125 @@
       "roll": "Lancer",
       "winChance": "Chance de gain",
       "youRolled": "Vous avez lancé",
-      "profitOnWin": "Gain en cas de victoire"
+      "profitOnWin": "Gain en cas de victoire",
+      "description": {
+        "title": "Guide de Pari sur les Dés en Ligne sur Raypto.com",
+        "tags": [
+          "Avantage : 1.00%",
+          "Dés",
+          "Prouvablement Équitable",
+          "Originaux Raypto"
+        ],
+        "paragraphs": [
+          "Dice (dés) est un jeu de casino Original Raypto et est un simple jeu de hasard avec des mécanismes de pari faciles à comprendre pour les joueurs pariant du Bitcoin et d'autres crypto-monnaies prises en charge sur le casino Raypto.",
+          "Allez plus loin dans vos jeux avec nos paramètres hautement personnalisables pour le jeu simple et le pari automatique.",
+          "Avec autant de configurations différentes disponibles, vous pouvez être assuré que Dice s'adapte à tout type de joueur de casino crypto !",
+          "Contrairement à d'autres jeux de dés tels que le Craps ou le Sic Bo, Dice sur Raypto.com est un lancer virtuel d'un dé à 100 faces et est très facile à prendre en main.",
+          "Avec les jeux de paris comme les dés en ligne, le concept si simple et les possibilités sont infinies avec une variété d'options de paris disponibles pour les joueurs afin de les aider à gérer leur capital et à mettre en œuvre des stratégies de pari aux dés dans leur jeu.",
+          "Semblable à d'autres jeux Originaux Raypto tels que Plinko, HiLo, Crash, Wheel et Limbo, les joueurs peuvent contrôler la volatilité des paris et les paiements ainsi que les options de pari automatique pour gérer les ajustements basés sur les profits et les pertes. Chaque jeu Original Raypto est prouvablement équitable, garantissant que notre jeu le plus populaire, Dice, est une expérience de jeu en ligne amusante et équitable avec un taux de retour au joueur (RTP) de 99 % et seulement 1 % d'avantage de la maison !"
+        ],
+        "howToPlayTitle": "Guide de Pari sur les Dés en Ligne sur Raypto.com",
+        "howToPlayParagraphs": [
+          "Dice est un jeu fondamental sur la plateforme de pari de casino en ligne Raypto depuis 2017. Avec un dé virtuel à 100 faces à lancer, les joueurs peuvent définir le montant Plus de / Moins de qui sert de cible à atteindre pour gagner un tour - contrôlant le Multiplicateur et la Chance de Gagner lors d'un lancer virtuel du dé dans un tour de pari.",
+          "Comme son nom l'indique, si les joueurs sont en mode Plus de, le but est que le dé atteigne une valeur supérieure au montant Plus de. Pour Moins de, c'est l'inverse - le jeu vise à lancer un numéro gagnant inférieur au montant Moins de.",
+          "Les joueurs peuvent voir leur profit attendu sur un lancer de dés gagnant avec l'interface de jeu basée sur leur montant de pari (Par défaut : BTC) et la hauteur du multiplicateur appliqué lors d'un gain basé sur la volatilité définie par la cible Plus de / Moins de.",
+          "Définir le montant Plus de plus haut augmente le multiplicateur et le paiement sur les gros gains, mais diminue également les chances de gagner un tour de pari, le montant étant fixé à 50,50 pour un multiplicateur propre de 2x par défaut. Plus de et Moins de peuvent être activés à tout moment avant de parier."
+        ],
+        "exampleTitle": "Exemple de Multiplicateur, Montant Plus de / Moins de et Chance de Gagner",
+        "exampleTable": {
+          "header": {
+            "multiplier": "Multiplicateur",
+            "rollOver": "Plus de",
+            "winChance": "Chance de Gagner"
+          },
+          "rows": [
+            {
+              "multiplier": "1,0102x",
+              "rollOver": "2",
+              "winChance": "98%"
+            },
+            {
+              "multiplier": "1,2375x",
+              "rollOver": "20",
+              "winChance": "80%"
+            },
+            {
+              "multiplier": "1,5231x",
+              "rollOver": "35",
+              "winChance": "65%"
+            },
+            {
+              "multiplier": "2x",
+              "rollOver": "50,50",
+              "winChance": "49,5%"
+            },
+            {
+              "multiplier": "2,8286x",
+              "rollOver": "65",
+              "winChance": "35%"
+            },
+            {
+              "multiplier": "4,95x",
+              "rollOver": "80",
+              "winChance": "20%"
+            },
+            {
+              "multiplier": "49,5x",
+              "rollOver": "98",
+              "winChance": "2%"
+            }
+          ]
+        },
+        "autobettingTitle": "Options de Pari Automatique pour Dice",
+        "autobettingParagraphs": [
+          "Avec des jeux de casino simples comme Dice qui présentent un gameplay basé sur de purs générateurs de nombres aléatoires (RNG) et sont complètement basés sur le hasard, la gestion du capital est essentielle pour que les joueurs réalisent de gros profits pendant le jeu.",
+          "Le pari automatique est une option permettant aux joueurs de parier automatiquement selon des règles simples et d'ajuster le montant parié selon que le joueur est en avance ou en retard, ainsi que des mécanismes d'arrêt basés sur l'atteinte de montants de gain ou de perte.",
+          "Ces mécanismes de pari automatique pour Dice sont :"
+        ],
+        "betAmountTitle": "Montant du Pari",
+        "betAmountText": "Le montant du pari initial à placer lors d'un tour de pari",
+        "numBetsTitle": "Nombre de Paris",
+        "numBetsText": "Le nombre de tours de pari que le joueur autorisera le pari automatique à effectuer.",
+        "onWinTitle": "Ajustement du Pari sur Gain",
+        "onWinText": "En cas de gain, ajuster le montant du pari d'un pourcentage (%)",
+        "onLossTitle": "Ajustement du Pari sur Perte",
+        "onLossText": "En cas de perte, ajuster le montant du pari d'un pourcentage (%)",
+        "stopProfitTitle": "Arrêt sur Profit",
+        "stopProfitText": "Après avoir gagné un certain montant, arrêter le pari automatique et terminer les tours de pari avec une cible de profit définie.",
+        "stopLossTitle": "Arrêt sur Perte",
+        "stopLossText": "Après avoir perdu un certain montant, arrêter le pari automatique et préserver le capital pour ne pas dépasser le montant de perte cible.",
+        "autobettingFooter": "Le pari automatique est essentiel pour les joueurs expérimentés de Dice sur le casino Raypto afin de gérer leur capital lors de paris en volume pour essayer de profiter globalement.",
+        "strategiesTitle": "Stratégies de Pari aux Dés en Action",
+        "strategiesParagraphs": [
+          "Dice, en tant que l'un des jeux les plus établis sur le casino Raypto, dispose d'une variété de stratégies de pari développées au fil des ans par la communauté Raypto. Ces stratégies de pari ont été intégrées au jeu lui-même sous l'onglet 'Avancé', à côté du Pari Automatique.",
+          "Ces stratégies de pari avancées sont fortement recommandées pour les joueurs de dés expérimentés. Les joueurs peuvent même créer leurs propres stratégies dans l'onglet avancé ou utiliser certaines des stratégies présentes disponibles dans l'interface du jeu.",
+          "Certaines de ces stratégies de pari aux dés disponibles sont :"
+        ],
+        "martingaleTitle": "Martingale",
+        "martingaleText": "Une stratégie de pari et de trading dont les racines remontent au 18ème siècle, cette stratégie propose deux conditions avancées. Pour chaque perte, augmentez le pari de 100 %. Pour chaque gain, réinitialisez le montant du pari. Pour un jeu avec 99 % de RTP, ce système est conçu pour compenser les pertes par de gros gains et convient aux joueurs ayant de gros capitaux.",
+        "delayedMartingaleTitle": "Martingale Retardée",
+        "delayedMartingaleText": "Une modification de la stratégie traditionnelle de la Martingale, cette méthode augmente le montant du pari de 100 % à chaque perte après une série de 3 pertes ou plus - réinitialisant le montant du pari lors d'un gain. Ce modèle comporte 3 conditions et offre une expérience de jeu plus stable.",
+        "paroliTitle": "Paroli",
+        "paroliText": "Conçu pour minimiser les pertes et profiter des séries de victoires, cette stratégie réinitialise le montant du pari à chaque perte et l'augmente à chaque gain. Après trois gains consécutifs, le montant du pari est réinitialisé.",
+        "dalembertTitle": "D'Alembert",
+        "dalembertText": "Ce système est également connu sous le nom de Montant et démontant, ou 'Système Pyramidal'. Conçu pour augmenter la taille du pari à chaque gain et la diminuer à chaque perte.",
+        "strategiesFooter": "L'onglet avancé permet aux joueurs de définir des 'Conditions' pour ajuster le montant du pari en fonction de certains scénarios, tels qu'un premier gain, une série de victoires, une série supérieure à x victoires/pertes, etc. La plupart des stratégies sont simplement basées sur la modification du montant du pari, mais avec un jeu de dés, d'autres options sont disponibles telles que l'ajustement de la chance de gain, le basculement Moins de / Plus de, la réinitialisation et même l'arrêt du pari automatique. Le pari automatique avancé dispose de jusqu'à 3 conditions que les joueurs peuvent définir et vous pouvez partager certaines de vos stratégies préférées avec la communauté de Raypto sur Dice !",
+        "depositTitle": "Comment Déposer de la Crypto pour Dice sur Raypto.com",
+        "depositParagraphs": [
+          "Jouer à Dice pour du Bitcoin ou d'autres crypto-monnaies disponibles ou tout jeu de casino sur le casino Raypto est simple à faire. Pour déposer des fonds sur votre compte Raypto.com pour jouer aux dés ou à d'autres jeux de casino crypto disponibles sur notre plateforme, veuillez suivre les étapes listées ci-dessous :",
+          "Raypto fournit un support en direct et une assistance de notre équipe de support client - qu'il s'agisse de dépôts sur le compte ou de l'accès à vos jeux de casino préférés, we will help you out!",
+          "Moonpay dispose de nombreuses options de paiement prises en charge, notamment Visa, MasterCard, Apple Pay, Google Pay et plus encore, pour déposer des crypto-monnaies pour les jeux de casino en ligne et plus encore. Pour une liste complète des options de paiement prises en charge dans votre marché, veuillez vous référer à la documentation de Moonpay.",
+          "Les crypto-monnaies telles que le Bitcoin (BTC), l'Ethereum (ETH) et plus peuvent être misées sur le jeu de casino Dice sur Raypto ainsi que sur d'autres jeux de casino sur la plateforme, y compris d'autres jeux originaux Raypto populaires comme Mines, Blackjack, Dragon Tower, Keno, Scarab Spin Slots, Diamonds, Roulette, Video Poker et bien d'autres !",
+          "Apprenez-en plus sur les types de jeux de dés de casino et les stratégies pour gagner avec notre guide des jeux de dés chez Raypto !",
+          "Il est important de se rappeler de ne parier que selon vos moyens et de rester 'Raypto Smart'. Utilisez notre calculateur de budget mensuel pour vous aider à surveiller vos habitudes de dépense et découvrez d'autres conseils sur les paris en ligne grâce à notre guide du jeu responsable."
+        ],
+        "steps": [
+          "Étape 1 - Récupérez votre adresse de dépôt, située dans Portefeuille > Dépôt.",
+          "Étape 2 - Choisissez la méthode qui vous convient. Nous proposons de nombreuses devises prises en charge, notamment le Bitcoin (BTC), l'Ethereum (ETH), le Dogecoin (Doge), le Litecoin (LTC) et plus encore.",
+          "Étape 3 - Utilisez votre adresse de dépôt comme emplacement 'Envoyer à' pour votre portefeuille crypto ou votre plateforme d'échange.",
+          "Étape 4 (Facultatif) - Si vous devez effectuer un dépôt via une devise fiduciaire, vous pouvez acheter de la crypto pour Raypto via Moonpay."
+        ]
+      }
     },
     "keno": {
       "title": "Keno",
@@ -160,7 +369,91 @@
       "selectAtLeastOne": "Veuillez sélectionner au moins un numéro.",
       "payouts": "Gains Keno",
       "spotsHit": "# Numéros trouvés",
-      "spotsSelected": "# Numéros sélectionnés"
+      "spotsSelected": "# Numéros sélectionnés",
+      "description": {
+        "title": "Histoire des jeux de casino Keno",
+        "tags": [
+          "Avantage : 1.00%",
+          "Prouvablement Équitable",
+          "Originaux Raypto",
+          "Vidéo Bingo"
+        ],
+        "paragraphs": [
+          "Profitez du meilleur jeu de keno en ligne au rythme rapide sur Raypto Casino, facile à jouer et amusant à gagner !",
+          "Le keno est un jeu de hasard, similaire à la loterie et au bingo, et extrêmement populaire dans les casinos modernes. Dans le keno traditionnel, vous pouvez choisir 10 à 20 numéros allant de 1 à 80. Après avoir fait votre sélection et placé vos paris, 20 numéros sont tirés au sort, et si vous avez bien choisi, vous recevrez vos gains en fonction de la table de paiement associée.",
+          "Le jeu a ses racines dans la Chine ancienne mais est devenu l'un des jeux les plus populaires aujourd'hui dans les casinos en ligne et physiques. Bien que le keno traditionnel soit toujours extrêmement populaire, de nombreuses variations de keno, telles que notre Original Raypto, apportent un plaisir supplémentaire aux joueurs !",
+          "Vous pouvez jouer au keno en ligne sur Raypto Casino, et grâce à notre processus de dépôt sans effort, vous pouvez commencer à jouer en un rien de temps.",
+          "Alors, si vous avez envie de profiter d'un jeu en ligne simple mais super engageant, lisez la suite pour découvrir ce dont vous avez besoin pour commencer. Plongez encore plus profondément avec notre guide complet sur la façon de jouer au keno."
+        ],
+        "historyTitle": "Histoire des jeux de casino Keno",
+        "historyParagraphs": [
+          "On pense que le jeu de keno que nous connaissons et aimons aujourd'hui est né en Chine, même si le mot « keno » a des racines latines. En Chine, le jeu a une histoire d'origine légendaire.",
+          "On dit que l'invention du keno a sauvé une ancienne cité chinoise de la destruction en temps de guerre, et que la popularité du jeu dans les années qui ont suivi a aidé à financer la Grande Muraille de Chine.",
+          "Cependant, ce n'est qu'au XIXe siècle que le keno, sous la forme d'une loterie, a été largement accepté dans toute la société chinoise.",
+          "En 1847, le gouvernement portugais de Macao a accordé une licence à des opérateurs de loterie pour la première fois. Tout au long du reste du siècle, le keno est devenu une partie importante de la culture et de la tradition chinoises.",
+          "Dans la Chine rurale, les résultats des tirages de keno étaient envoyés aux villages par pigeons voyageurs, ce qui a valu au jeu d'être connu sous le nom de « tickets de colombe blanche » et « tickets de pigeon » dans certaines régions chinoises.",
+          "Vers la fin du XIXe siècle, les Chinois ont établi un système de keno sophistiqué. Le jeu utilisait des feuilles imprimées de caractères chinois, généralement les quatre-vingts premiers du Classique des mille caractères.",
+          "La première introduction connue du keno en dehors de la Chine aurait eu lieu à Houston, au Texas. Le jeu a été emmené par des immigrants chinois - chargés de travailler à la construction du premier chemin de fer transcontinental - dans l'État du Texas. Il était initialement connu sous le nom de « boc hop bu » aux États-Unis, ce qui était une occidentalisation du nom cantonais du jeu, traduit par tickets de pigeon.",
+          "Cependant, en 1870, le jeu de loterie chinois avait un nouveau nom américain – le keno. Il s'est rapidement propagé à d'autres États et villes des États-Unis, et le reste, comme on dit, appartient à l'histoire."
+        ],
+        "traditionalTitle": "Jeux de Keno traditionnels",
+        "traditionalParagraphs": [
+          "À bien des égards, le keno est l'un des jeux les plus simples auxquels vous pouvez jouer sur Raypto.com. Dans les jeux traditionnels, votre travail consiste à sélectionner le nombre de tirages consécutifs (10 à 20 numéros) sur une feuille de papier, allant de 1 à 80. À cet égard, il est similaire au bingo et aux jeux de loterie.",
+          "Lorsque les balles sont tirées, vous recevez un paiement en fonction du nombre de numéros que vous avez sélectionnés avec précision. Traditionnellement, le keno se joue avec une machine à balles marquées de numéros, qui sont introduites dans un récipient transparent, où elles tournent et sont tirées.",
+          "En fin de compte, plus vous faites correspondre de numéros consécutifs sur votre carte de keno, plus votre gain est important. Une chose à noter à propos du keno est que les paiements dans une seule partie diffèrent d'une plateforme à l'autre, il est donc important de vérifier la table de paiement avant de placer un pari, afin de savoir ce que vous pouvez gagner en faisant des sélections précises.",
+          "Les jeux de keno traditionnels sont extrêmement simples et populaires depuis des générations. Mais grâce aux progrès technologiques et à l'importance du jeu en ligne, les jeux de keno d'aujourd'hui présentent de nombreuses caractéristiques attrayantes, comme expliqué ci-dessous."
+        ],
+        "howToPlayTitle": "Comment jouer au Keno en ligne",
+        "howToPlayParagraphs": [
+          "Comme c'est le cas pour les machines à sous en ligne et les jeux de table, le keno en ligne est extrêmement populaire aujourd'hui. Dans le keno en ligne, la structure et les objectifs du jeu restent les mêmes.",
+          "La principale différence est que les jeux de keno en ligne s'appuient sur un générateur de nombres aléatoires (RNG) pour révéler les numéros gagnants au lieu d'un tirage, comme c'est le cas dans le keno traditionnel.",
+          "Un autre avantage significatif des jeux de keno en ligne est qu'ils comprennent généralement d'excellents graphismes et sont parfois thématiques, ce qui rend les choses plus esthétiques et engageantes pour les joueurs.",
+          "L'une des meilleures choses à propos du keno en ligne est que vous pouvez jouer où que vous soyez, et vous n'avez pas besoin d'attendre les pigeons voyageurs pour vous apporter les résultats ! Au lieu de cela, vous pouvez facilement faire vos sélections sur Raypto Casino et savoir combien vous pouvez gagner en quelques secondes, avec des offres de bonus keno et des promotions de casino disponibles sur Raypto.",
+          "Avant de jouer au keno en ligne, n'oubliez pas qu'il s'agit d'un jeu de hasard. Ce n'est pas comme certains jeux de cartes qui intègrent un élément de compétence et de stratégie, car le résultat du keno est basé sur un générateur de nombres aléatoires. Cependant, il existe toujours des conseils et des astuces qui peuvent être incorporés, surtout en jouant au jeu de démonstration gratuit !",
+          "Une fois que vous aurez essayé notre passionnant jeu de keno, essayez d'autres jeux de casino Originaux Raypto en ligne, notamment Limbo, Dice, Plinko, Mines et Crash !",
+          "Consultez également notre gamme de jeux de vidéo bingo, et apprenez-en plus avec notre guide sur la façon de jouer au bingo de casino."
+        ],
+        "variationsTitle": "Variations des jeux de Keno",
+        "variationsIntro": "Vous pourriez rencontrer plusieurs variations de keno en ligne, il est donc important d'en être conscient. Certaines de ces variations incluent :",
+        "powerKenoTitle": "Power Keno",
+        "powerKenoText": "La principale caractéristique du power keno est que vous gagnez un multiplicateur 4x si la dernière boule tirée dans la partie est l'un de vos choix.",
+        "miniKenoTitle": "Mini Keno",
+        "miniKenoText": "La plupart des jeux de mini keno tirent dix boules sur 40 au lieu de 20 sur 80, comme c'est habituellement le cas au keno.",
+        "wayTicketTitle": "Way Ticket Keno",
+        "wayTicketText": "Cette version du jeu vous permet de jouer plusieurs parties de keno sur un seul ticket, ce qui revient à acheter des lignes supplémentaires sur un ticket de loterie réel.",
+        "progressiveTitle": "Keno à jackpot progressif",
+        "progressiveText": "Pour être éligible à un jackpot progressif au keno, vous devez généralement placer un pari secondaire – mais cela en vaudra largement la peine si vous parvenez à décrocher le jackpot à six ou sept chiffres !",
+        "bonusSpotTitle": "Bonus Spot Keno",
+        "bonusSpotText": "Dans le keno bonus spot, la boule la plus importante est la première qui est tirée, attribuant un multiplicateur compris entre 4x et 10x s'il s'agit d'une boule que vous avez sélectionnée.",
+        "liveDealerTitle": "Live Dealer Keno",
+        "liveDealerText": "Comme pour les jeux de casino en direct, vous pouvez trouver du keno avec croupier en direct dans certains casinos en ligne, un jeu avec des boules tirées par un vrai croupier, par opposition au RNG.",
+        "variationsFooter": "Vous pouvez découvrir des jeux de style loterie et de hasard similaires dans notre guide sur les meilleurs jeux de loterie en ligne sur Raypto !",
+        "tipsTitle": "Conseils pour jouer au Keno en ligne",
+        "tipsIntro": "Alors, maintenant que vous connaissez l'histoire du keno et les jeux disponibles, comment devriez-vous jouer à ce jeu légendaire ? Voici quelques conseils de keno pour vous aider à démarrer :",
+        "checkPayTableTitle": "Vérifiez toujours la table de paiement",
+        "checkPayTableText": "Avant de jouer au keno en ligne, vous devriez toujours vérifier la table de paiement, car différents jeux offrent différents paiements et gains potentiels.",
+        "knowLimitsTitle": "Connaissez vos limites",
+        "knowLimitsText": "En raison du rythme du keno, il peut être facile de se laisser emporter en jouant en ligne. Assurez-vous de connaître vos limites, restez Raypto Smart et arrêtez-vous quand vous avez joué le montant que vous vous êtes fixé. Nous avons développé un calculateur de budget et des ressources de jeu responsable pour vous aider à garder le contrôle.",
+        "trustedCasinoTitle": "Jouez dans un casino en ligne de confiance",
+        "trustedCasinoText": "Lorsque vous jouez au keno en ligne, assurez-vous de jouer dans un casino en ligne de confiance comme Raypto.com pour garantir une expérience de jeu en ligne transparente. Consultez notre guide de casino en ligne pour savoir ce qu'il faut surveiller.",
+        "randomGameTitle": "N'oubliez pas que le jeu est aléatoire",
+        "randomGameText": "Il peut être tentant d'essayer de stratégiser au keno, mais les résultats sont tout à fait inattendus car il s'agit d'un jeu de hasard. Alors, amusez-vous et ne vous inquiétez pas trop d'essayer de trouver un avantage.",
+        "depositTitle": "Comment effectuer un dépôt pour jouer au Keno en ligne",
+        "depositIntro": "Jouer au keno en ligne pour les devises locales, le Bitcoin ou d'autres crypto-monnaies disponibles est facile sur le casino Raypto. Vous pouvez déposer des fonds sur votre compte Raypto.com en suivant ces étapes simples énumérées ci-dessous :",
+        "steps": [
+          "Étape 1 - Récupérez votre adresse de dépôt, située dans Portefeuille > Dépôt.",
+          "Étape 2 - Choisissez la méthode qui convient à vos besoins. Nous proposons de nombreuses devises prises en charge, notamment le Bitcoin (BTC), l'Ethereum (ETH), le Dogecoin (Doge) et bien d'autres encore. Vous trouverez plus d'informations sur nos options de devises locales sur notre forum communautaire, ainsi que notre guide de paiement en devise locale.",
+          "Étape 3 - Utilisez votre adresse de dépôt comme emplacement 'Envoyer à' pour votre portefeuille ou votre plateforme d'échange.",
+          "Étape 4 (Facultatif) - Si vous devez déposer de la monnaie fiduciaire, vous pouvez acheter de la crypto pour Raypto via Moonpay."
+        ],
+        "promotionsTitle": "Promotions du casino en ligne et Club VIP Raypto",
+        "promotionsParagraphs": [
+          "La meilleure façon de profiter des jeux Originaux Raypto est avec un coup de pouce budgétaire. Vous pouvez accéder aux promotions en cours pour jouer à ces jeux, notamment les courses quotidiennes, les tirages au sort hebdomadaires et les Drops and Wins pour garder votre solde plein.",
+          "Nous vous invitons également à en savoir plus sur les récompenses exclusives disponibles via le Club VIP Raypto pour accéder à des promotions et des offres d'une grande valeur au fur et à mesure que vous jouez. Consultez notre FAQ du Club VIP Raypto pour plus d'informations et découvrez comment vous pourriez gagner des récompenses réservées aux membres, telles qu'un hôte VIP dédié, du rakeback et des bonus de recharge !",
+          "Raypto fournit des informations sur notre centre d'aide ainsi qu'une assistance en direct de la part de notre personnel – qu'il s'agisse des dépôts sur les comptes ou de l'accès aux jeux de machines à sous, nous sommes là pour vous aider !",
+          "L'équipe d'assistance client de Raypto est disponible pour résoudre les problèmes liés aux fournisseurs de jeux, aux dépôts en ligne, aux retraits, aux bonus, à la sécurité des jeux d'argent, à l'auto-exclusion et pour fournir un service client de qualité aux joueurs de casino."
+        ]
+      }
     },
     "limbo": {
       "title": "Limbo",
@@ -175,7 +468,71 @@
       "targetCashout": "Retrait cible",
       "awaitingBet": "En attente de pari",
       "roundInProgress": "Manche en cours",
-      "roundComplete": "Manche terminée"
+      "roundComplete": "Manche terminée",
+      "description": {
+        "title": "Comment jouer au jeu de casino Limbo",
+        "tags": [
+          "Avantage : 1.00%",
+          "Prouvablement Équitable",
+          "Originaux Raypto"
+        ],
+        "paragraphs": [
+          "Limbo est un jeu de casino en ligne qui propose un gameplay inégalé et des gains sérieusement importants. Il s'agit d'un jeu original Raypto avec un gain potentiel maximum exceptionnellement élevé de 1 000 000x votre Raypto à gagner.",
+          "Fondamentalement, le jeu est basé sur les dés mais est configuré légèrement différemment pour garantir qu'il n'y a pas de limites vers le haut et que vous pouvez faire l'expérience du gameplay à partir d'un champ de jeu linéaire.",
+          "Apprenez-en plus sur la façon de jouer au Limbo, et découvrez pourquoi il est recommandé comme l'un de nos meilleurs jeux sur Raypto Casino !"
+        ],
+        "howToPlayTitle": "Comment jouer au jeu de casino Limbo",
+        "howToPlayParagraphs": [
+          "Le Limbo est l'un des jeux les plus faciles auxquels vous pouvez jouer sur Raypto Casino, et il est parfait pour les débutants comme pour les gros joueurs. Pour jouer, vous devez être conscient de deux choses :",
+          "Choisissez le montant que vous souhaitez miser sur chaque manche.",
+          "Définissez votre multiplicateur cible souhaité pour la manche.",
+          "Maintenant, si le résultat de la manche est supérieur au paiement cible fixé, vous gagnerez instantanément le montant que vous avez misé, multiplié par la cible. Ainsi, pour vous donner un exemple, si vous misez seulement 0,0001 BTC, vous pourriez gagner 10 BTC en une seule manche de pari !",
+          "Ce jeu de Limbo est si populaire car il n'y a pratiquement aucun autre jeu qui offre ce type de gain dans un casino en ligne, ce qui en fait le jeu idéal pour tous ceux qui recherchent de gros gains."
+        ],
+        "betAmountTitle": "Le montant de la mise",
+        "targetPayoutTitle": "Le paiement cible",
+        "howItWorksTitle": "Comment fonctionne le jeu de casino Limbo ?",
+        "howItWorksParagraphs": [
+          "Les résultats de toutes les manches de paris Limbo sont complètement aléatoires et font partie d'un processus en deux étapes. La première étape est connue sous le nom de point flottant, qui est converti à partir de la génération d'octets aléatoires utilisant le RNG de Raypto multiplié par le gain max (1 000 000x) et l'avantage de la maison du jeu (1 %).",
+          "Ensuite, pour générer un événement de jeu avec une distribution de probabilité, le multiplicateur maximum possible est divisé par le résultat du premier calcul pour créer un événement de jeu sous la forme d'un point de crash. Ainsi, bien qu'un gain maximum soit donné (1 000 000), théoriquement, le ciel est la limite lorsque vous pariez du Bitcoin et d'autres crypto sur ce jeu.",
+          "La distribution de probabilité est la clé pour fournir les divers résultats de jeu au Limbo de manière équitable et complètement aléatoire. Sur Raypto.com, nous veillons à ce que ce jeu équitable présente un niveau de variance élevé d'un pari à l'autre et que des résultats aléatoires se produisent à tout moment."
+        ],
+        "bettingOptionsTitle": "Options de pari et tailles de mise Limbo",
+        "bettingOptionsParagraphs": [
+          "Bien que la plupart des gens jouent au Limbo avec du Bitcoin, vous pouvez déposer une grande variété de crypto-monnaies sur Raypto.com pour jouer à ce jeu de casino en ligne populaire.",
+          "Vous trouverez plus d'informations sur nos options de devises locales sur notre forum communautaire, ainsi que notre guide de paiement en devise locale pour les joueurs en monnaie fiduciaire.",
+          "C'est à vous de décider combien vous misez à chaque fois que vous jouez au Limbo, assurez-vous donc d'avoir assez de crypto sur votre compte Raypto.com."
+        ],
+        "payoutsTitle": "Paiements et avantage de la maison Limbo",
+        "payoutsParagraphs": [
+          "Théoriquement, le gain maximum au Limbo est de 1 000 000x votre Raypto, mais en pratique, les gains peuvent dépasser ce montant. L'avantage de la maison du jeu est fixé à seulement 1 %.",
+          "En tant que jeu de multiplicateurs, le gain minimum jouable est de 1,01x et les résultats dans le jeu peuvent varier de 0,99x à l'infini. Cela signifie que le Limbo est complètement ouvert, et qu'il n'y a techniquement aucune limite à ce que le jeu peut rapporter."
+        ],
+        "strategiesTitle": "Stratégies et conseils de pari au Limbo",
+        "strategiesParagraphs": [
+          "Fondamentalement, notre jeu de hasard Limbo est un jeu de chance, et tous les résultats sont générés de manière aléatoire, comme expliqué ci-dessus. Cependant, le jeu est unique car vous pouvez définir vos propres cotes et votre niveau de gain potentiel, c'est donc quelque chose que vous devez prendre en compte lors de la gestion de votre solde.",
+          "Si vous voulez des cotes plus élevées et des prix potentiels plus bas, vous devriez baisser les multiplicateurs. Cependant, si vous voulez les gains les plus importants possibles, vous devez augmenter la valeur des multiplicateurs. Assurez-vous simplement d'avoir suffisamment en banque pour le financer !"
+        ],
+        "depositTitle": "Comment déposer des fonds pour jouer aux jeux de casino en ligne",
+        "depositIntro": "Déposez facilement des unités sur votre compte afin de jouer au Limbo et à d'autres jeux en suivant les étapes énumérées ci-dessous :",
+        "steps": [
+          "Étape 1 - Récupérez votre adresse de dépôt, située dans Portefeuille > Dépôt.",
+          "Étape 2 - Choisissez la méthode qui convient à vos besoins. Raypto.com prend en charge plusieurs devises, notamment le Bitcoin (BTC), l'Ethereum (ETH), le Dogecoin (Doge), le Litecoin (LTC), et d'autres.",
+          "Étape 3 - Utilisez votre adresse de dépôt comme emplacement 'envoyer à' pour votre portefeuille ou votre plateforme d'échange.",
+          "Étape 4 (Facultatif) - Si vous souhaitez effectuer un dépôt via une devise fiduciaire, vous pouvez acheter de la crypto pour Raypto via Moonpay."
+        ],
+        "depositFooter": [
+          "Apprenez-en plus sur les méthodes de dépôt et de retrait pour les jeux et les paris en ligne, avec notre guide des méthodes de paiement en ligne sur Raypto.com.",
+          "Raypto offre également une assistance en direct aux joueurs via notre personnel d'assistance client pour toute aide concernant des problèmes relatifs au Limbo, ou à tout autre jeu de casino, y compris les jeux de table, les jeux avec croupier en direct et les machines à sous.",
+          "Moonpay prend en charge plusieurs options de paiement, notamment Visa, Mastercard, Apple Pay, Google Pay, et d'autres, pour acheter de la crypto-monnaie afin de jouer au Limbo et à d'autres jeux en ligne. Pour une liste complète des méthodes de paiement prises en charge, veuillez vous référer à la documentation de Moonpay."
+        ],
+        "otherGamesTitle": "Autres jeux de casino populaires et bonus de casino chez Raypto",
+        "otherGamesParagraphs": [
+          "En plus du Limbo, assurez-vous de consulter notre large gamme de dernières sorties et davantage de jeux originaux Raypto exclusifs, notamment Plinko, Mines, Crash, Hilo, Keno, Tour du Dragon, Tome of Life, Scarab Spin, et plus de jeux pour ordinateur et mobile !",
+          "Pour profiter au maximum de votre expérience de jeu en ligne sur Raypto.com, parcourez tous les derniers bonus et promotions de casino auxquels vous pouvez accéder pour compléter votre solde et augmenter vos chances de gagner gros.",
+          "Il est important de se rappeler de ne parier que selon vos moyens et de rester Raypto Smart. Utilisez notre calculateur de budget mensuel pour vous aider à surveiller vos habitudes de dépenses et apprenez d'autres conseils sur les paris en ligne avec notre guide du jeu responsable."
+        ]
+      }
     },
     "tower": {
       "title": "Tour du Dragon",
@@ -189,6 +546,75 @@
       "easy": "Facile",
       "normal": "Normal",
       "hard": "Difficile",
+      "expert": "Expert",
+      "master": "Maître",
+      "description": {
+        "title": "Qu'est-ce que Dragon Tower ?",
+        "tags": [
+          "Avantage : 2.00%",
+          "Cascadant",
+          "Dragons",
+          "Oriental",
+          "Prouvablement Équitable",
+          "Originaux Raypto"
+        ],
+        "paragraphs": [
+          "Montez les niveaux de la Dragon Tower et révélez des œufs en chemin pour remporter des gains sérieusement importants, dans notre excitant jeu de casino en ligne Original Raypto !",
+          "Découvrez comment jouer à ce jeu sur le thème des dragons au Casino Raypto aujourd'hui !"
+        ],
+        "whatIsTowerTitle": "Qu'est-ce que Dragon Tower ?",
+        "whatIsTowerParagraphs": [
+          "Dragon Tower est notre propre jeu de casino Original Raypto avec un thème oriental. C'est un jeu passionnant offrant une expérience de gameplay très simple, vous donnant la chance de progresser dans le jeu tout en débloquant de gros multiplicateurs en cours de route.",
+          "C'est l'un des nombreux jeux populaires de Raypto, aux côtés de classiques comme Limbo, Hilo, Mines, Crash, Keno, Chicken et Wheel, tous disponibles sur Raypto.com."
+        ],
+        "howToPlayTitle": "Comment jouer à Dragon Tower en ligne sur Raypto",
+        "howToPlayParagraphs": [
+          "La première chose à décider avant de jouer à Dragon Tower est le montant que vous souhaitez parier par partie, en tenant compte des limites de mise autorisées.",
+          "Le jeu est unique à bien des égards, et vous pouvez même régler le niveau de difficulté du gameplay, en choisissant facile, moyen, difficile, expert ou maître.",
+          "Le but du jeu est de deviner sur quelles cases de chaque rangée les œufs de dragon apparaîtront. Si vous devinez correctement, vous pouvez obtenir un paiement instantané ou passer au niveau suivant, débloquant des multiplicateurs au fur et à mesure.",
+          "Vous pouvez choisir les cases vous-même ou activer la fonction de sélection automatique pour qu'elle le fasse pour vous. C'est un jeu prouvablement équitable avec une expérience de gameplay unique.",
+          "Consultez notre guide ultime sur la façon de jouer à Dragon Tower sur le Blog Raypto pour un guide détaillé de nos meilleurs conseils de jeu."
+        ],
+        "basicRulesTitle": "Quelles sont les règles de base de Dragon Tower ?",
+        "basicRulesParagraphs": [
+          "Dragon Tower se déroule sur une grille avec des cases individuelles. La taille de la grille (liée au niveau de difficulté du jeu) détermine le nombre de cases en jeu à un moment donné.",
+          "En plus de moins de cases, les niveaux plus avancés s'accompagnent de multiplicateurs plus importants qui s'ajoutent à vos gains au fur et à mesure que vous progressez dans la tour vers le dragon.",
+          "Chaque fois que vous cliquez sur un segment pour révéler un œuf de dragon, vous montez d'un niveau et débloquez un multiplicateur plus élevé. On vous donne ensuite une chance d'encaisser.",
+          "Si vous continuez et ne parvenez pas à révéler un œuf de dragon lors de votre prochaine sélection, vous perdrez le multiplicateur et reviendrez à zéro."
+        ],
+        "bettingOptionsTitle": "Options de pari et tailles de mise de Dragon Tower",
+        "bettingOptionsText": "Vous pouvez décider du niveau de difficulté sur lequel jouer à ce jeu – facile, moyen, difficile, expert ou maître. Après avoir défini le niveau de difficulté, vous pouvez choisir combien parier chaque fois que vous sélectionnez un segment.",
+        "payoutsTitle": "Paiements, RTP et avantage de la maison de Dragon Tower",
+        "payoutsParagraphs": [
+          "Dragon Tower propose des multiplicateurs qui augmentent chaque fois que vous montez d'une ligne sur la grille de jeu. Comme mentionné, plus la difficulté est élevée, plus les multiplicateurs offerts sont importants.",
+          "Ce jeu a un pourcentage théorique de retour au joueur de 98 %, ce qui signifie que l'avantage de la maison de Dragon Tower n'est que de 2 %."
+        ],
+        "strategiesTitle": "Stratégies et conseils pour Dragon Tower",
+        "strategiesParagraphs": [
+          "Dragon Tower vous offre la possibilité de définir le niveau de difficulté avant de placer vos paris. Voici quelques conseils pour vous aider à démarrer sur Dragon Tower sur Raypto.com :",
+          "Dragon Tower est un jeu de hasard prouvablement équitable, et la stratégie ne vous mènera qu'un certain temps. Gardez à l'esprit que vous pouvez gagner et perdre dans ce jeu dans la même mesure.",
+          "Étudiez les règles du jeu et comprenez les niveaux de difficulté avant de placer vos paris.",
+          "L'option d'encaissement est la fonctionnalité la plus importante de Dragon Tower – décider quand encaisser et quand viser le prochain multiplicateur est extrêmement important et peut faire ou défaire votre stratégie.",
+          "Lisez notre guide de paris sur les casinos en ligne si vous êtes nouveau sur Original Raypto, car il fournit des informations utiles pour éclairer votre stratégie de paris."
+        ],
+        "depositTitle": "Comment déposer des fonds pour jouer aux machines à sous en ligne et parier de manière responsable",
+        "depositParagraphs": [
+          "Vous pouvez jouer à Dragon Tower sur le casino en ligne Raypto en accédant à votre compte à l'aide de méthodes de connexion sécurisées telles que l'utilisation d'une clé d'accès et en déposant dans une devise locale ou via des crypto-monnaies.",
+          "En ce moment, vous pouvez jouer sur Raypto.com avec les devises locales suivantes – ARS, CLP, CAD, BRL, JPY, INR, TRY et PEN. Selon vos préférences, vous pouvez également consulter votre solde dans de nombreuses autres devises. Vous trouverez plus d'informations sur nos options de devises locales sur notre forum communautaire, ainsi que notre guide de paiement en devise locale.",
+          "Nous avons une excellente sélection de guides sur la façon de déposer avec les dollars canadiens, le yen japonais, la lire turque, le dong vietnamien, les pesos argentins, les pesos chiliens, les pesos mexicains, l'USD en Équateur et les roupies indiennes.",
+          "Pour jouer à Dragon Tower avec de la crypto, vous pouvez facilement déposer des unités de crypto sur votre compte en utilisant des pièces comme le BTC, l'ETH, l'USDT, l'EOS, le Doge, le BUSD, le LTC, le SOL, le TRX et plus encore. Vous trouverez la liste complète des crypto-monnaies disponibles, ainsi que nos recommandations et notre guide pour choisir la pièce qui vous convient. Lorsque vous êtes prêt, vous pouvez utiliser des plateformes d'échange de crypto rapides, faciles et fiables telles que Mesh ou utiliser Moonpay et Swapped.com pour acheter la crypto de votre choix.",
+          "Raypto propose une assistance en direct aux joueurs via notre personnel d'assistance client pour obtenir de l'aide sur des problèmes tels que le dépôt et le retrait d'unités et plus encore.",
+          "Découvrez comment utiliser le Raypto Vault pour stocker vos fonds en ligne en toute sécurité pour toutes vos futures parties sur Raypto Casino. Vous pouvez également lire notre guide de sécurité crypto pour en savoir plus sur la protection de vos fonds sur Raypto.com.",
+          "N'oubliez pas de toujours parier selon vos moyens et de jouer de manière responsable. Vous pouvez découvrir comment garder le contrôle grâce à nos directives Raypto Smart. Vous pouvez également utiliser notre calculateur de budget mensuel et notre guide des limites de mise pour déterminer la part de votre revenu disponible que vous pouvez vous permettre d'allouer au jeu."
+        ],
+        "popularGamesTitle": "Autres jeux de casino populaires et Originaux Raypto",
+        "popularGamesParagraphs": [
+          "Si vous avez apprécié le gameplay de Dragon Tower, vous pouvez consulter d'autres jeux Originaux Raypto populaires qui sont appréciés par les joueurs de casino en ligne du monde monde entier, notamment Dice, Slide, Slots, Plinko, Limbo, Mines, Crash, Hilo, Keno, Tome of Life, Bars, Pump, Cases, Flip, Rock Paper Scissors, Snakes, Packs, Darts, Tarot, Chicken et Diamonds !",
+          "Vous pouvez également parcourir notre vaste bibliothèque de jeux qui comprend nos meilleures machines à sous, jeux de cartes et de table pour plus de jeux de casino inégalés en ligne.",
+          "N'oubliez pas de consulter notre page de promos pour un potentiel de gain supplémentaire. Participez au tirage au sort hebdomadaire de Raypto pour des méga gains aléatoires, ou, partez à la conquête du casino et jouez pour gagner une part de 50 000 $ !",
+          "Si vous n'avez pas encore rejoint le club VIP Raypto, découvrez comment rejoindre ce club exclusif sur notre blog, notre page FAQ et découvrez comment vous pourriez gagner des récompenses réservées aux membres telles que avoir votre propre hôte VIP dédié et des bonus comme le rakeback et les rechargements."
+        ]
+      },
       "selectTileForPath": "Veuillez sélectionner au moins une tuile pour le chemin de pari automatique"
     },
     "coinflip": {
@@ -198,7 +624,37 @@
         "Si votre prédiction correspond au résultat du lancer, vous gagnez 1.98x.",
         "En mode Auto, sélectionnez plusieurs pièces et prédisez chaque résultat.",
         "Tous les résultats sont prouvables et peuvent être vérifiés."
-      ]
+      ],
+      "description": {
+        "howToPlayTitle": "Comment jouer à Pile ou Face",
+        "manualModeTitle": "Mode Manuel",
+        "manualModeRules": [
+          "Sélectionnez le montant de votre mise et choisissez Pile ou Face",
+          "Cliquez sur \"Parier\" pour lancer la pièce",
+          "Si votre prédiction correspond au résultat, vous gagnez 1,5x votre mise",
+          "Les résultats sont prouvés équitables et peuvent être vérifiés"
+        ],
+        "autoModeTitle": "Mode Auto",
+        "autoModeRules": [
+          "Sélectionnez le nombre de lancers (1-20 pièces)",
+          "Cliquez sur chaque pièce pour basculer entre Pile et Face",
+          "Utilisez \"Choix Aléatoire\" pour randomiser toutes les sélections de pièces",
+          "Lancez le pari automatique pour lancer toutes les pièces simultanément",
+          "Le multiplicateur augmente avec chaque prédiction correcte",
+          "Pièces vertes = prédictions correctes, Pièces rouges = incorrectes"
+        ],
+        "multipliersTitle": "Multiplicateurs",
+        "multipliersList": [
+          "1 lancer correct : 1,5x",
+          "5 lancers corrects : ~7,6x",
+          "10 lancers corrects : ~57,7x",
+          "20 lancers corrects : ~3 325x"
+        ],
+        "tips": {
+          "label": "Conseil :",
+          "text": "En mode Auto, vous pouvez utiliser le bouton \"Choix Aléatoire\" pour randomiser rapidement vos prédictions, ou cliquer manuellement sur chaque pièce pour définir votre sélection préférée."
+        }
+      }
     },
     "info": {
       "title": "Info du Jeu",
@@ -209,6 +665,24 @@
       "maxBet": "Mise max",
       "maxProfit": "Gain max",
       "failedToLoad": "Échec du chargement des limites de mise. Veuillez réessayer plus tard."
+    },
+    "stats": {
+      "tabs": {
+        "bigWins": "Gros Gains",
+        "luckyWins": "Gains Chanceux",
+        "challenges": "Défis",
+        "description": "Description"
+      },
+      "table": {
+        "rank": "Rang",
+        "user": "Utilisateur",
+        "betAmount": "Montant du Pari",
+        "multiplier": "Multiplicateur",
+        "payout": "Paiement",
+        "noData": "Aucune donnée disponible"
+      },
+      "subtitle": "Originaux Raypto",
+      "unknown": "Inconnu"
     },
     "header": {
       "fairness": "Équité",
