@@ -77,8 +77,8 @@ const PaymentMethodStrip = ({
             className={method.isActive ? "payment-icon active" : "payment-icon"}
           >
             <div className="coin-icon">
-              <img loading="lazy" src={method.img} width={60} height={60} alt="payment method" loading="lazy" />
-              {method.img2 && <img loading="lazy" src={method.img2} alt="payment method" className="active-img" loading="lazy" />}
+              <img loading="lazy" src={method.img} width={60} height={60} alt="payment method" />
+              {method.img2 && <img loading="lazy" width={60} height={60} src={method.img2} alt="payment method" className="active-img"/>}
             </div>
           </IconWrapper>
         ))}
