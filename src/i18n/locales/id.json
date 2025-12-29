@@ -1,4 +1,23 @@
 {
+  "auth": {
+    "2fa": {
+      "title": "Otentikasi Dua Faktor",
+      "description": "Masukkan kode verifikasi untuk menyelesaikan login",
+      "authenticator": "Aplikasi Authenticator",
+      "backupCode": "Kode Cadangan",
+      "authenticatorHint": "Masukkan kode 6 digit dari aplikasi autentikator Anda",
+      "backupCodeHint": "Masukkan salah satu kode cadangan Anda",
+      "verify": "Verifikasi",
+      "verifying": "Memverifikasi...",
+      "cancel": "Batal",
+      "success": "Login berhasil!",
+      "errors": {
+        "enterCode": "Silakan masukkan kode",
+        "invalidCode": "Masukkan kode 6 digit yang valid",
+        "verifyFailed": "Verifikasi gagal. Silakan coba lagi."
+      }
+    }
+  },
   "sidebar": {
     "casino": "Kasino",
     "sports": "Olahraga",
@@ -1397,10 +1416,51 @@
       "2fa": {
         "title": "Otentikasi Dua Faktor",
         "disabled": "Nonaktif",
+        "enabled": "Aktif",
         "description1": "Menggunakan otentikasi dua faktor sangat disarankan karena melindungi akun Anda dengan kata sandi dan telepon Anda.",
         "description2": "Saat 2FA diaktifkan, Anda tidak akan dapat masuk melalui Steam.",
         "enable": "Aktifkan 2FA",
-        "enabledToast": "Otentikasi Dua Faktor Diaktifkan!"
+        "disable": "Nonaktifkan 2FA",
+        "enabledToast": "Otentikasi Dua Faktor Diaktifkan!",
+        "disabledToast": "Otentikasi Dua Faktor Dinonaktifkan",
+        "setup": {
+          "step1Title": "Langkah 1: Pindai Kode QR",
+          "step1Description": "Pindai kode QR ini dengan aplikasi autentikator Anda (Google Authenticator, Authy, Microsoft Authenticator, dll.)",
+          "manualEntry": "Atau masukkan kode ini secara manual:",
+          "loadingQR": "Memuat kode QR...",
+          "continue": "Lanjutkan",
+          "cancel": "Batal",
+          "retry": "Coba Lagi",
+          "back": "Kembali",
+          "step2Title": "Langkah 2: Masukkan Kode Verifikasi",
+          "step2Description": "Masukkan kode 6 digit dari aplikasi autentikator Anda untuk memverifikasi pengaturan.",
+          "verifying": "Memverifikasi...",
+          "verifyEnable": "Verifikasi & Aktifkan",
+          "step3Title": "2FA Berhasil Diaktifkan!",
+          "step3Description": "Simpan kode cadangan ini di tempat yang aman. Anda dapat menggunakannya untuk mengakses akun jika Anda kehilangan perangkat autentikator.",
+          "copyBackupCodes": "Salin Kode Cadangan",
+          "done": "Selesai",
+          "codeCopied": "Kode cadangan disalin ke clipboard!"
+        },
+        "backupCodes": {
+          "title": "Kode Cadangan Anda",
+          "description": "Simpan kode-kode ini di tempat yang aman. Setiap kode hanya dapat digunakan satu kali.",
+          "warning": "Buat ulang kode cadangan sebelum semuanya habis!",
+          "regenerate": "Buat Ulang Kode Cadangan",
+          "regeneratedToast": "Kode cadangan berhasil dibuat ulang!",
+          "regenerateFailed": "Gagal membuat ulang kode cadangan. Silakan coba lagi.",
+          "copyAll": "Salin Semua Kode",
+          "copiedToast": "Semua kode disalin!",
+          "codeCopiedToast": "Kode disalin!",
+          "close": "Tutup"
+        },
+        "errors": {
+          "qrFailed": "Gagal membuat kode QR. Silakan coba lagi.",
+          "enableFailed": "Gagal mengaktifkan 2FA. Silakan coba lagi.",
+          "disableFailed": "Gagal menonaktifkan 2FA. Silakan coba lagi.",
+          "invalidCode": "Masukkan kode 6 digit yang valid",
+          "verifyFailed": "Kode verifikasi tidak valid. Silakan coba lagi."
+        }
       },
       "kyc": {
         "title": "Verifikasi identitas Anda (KYC)",

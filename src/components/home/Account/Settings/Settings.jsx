@@ -1,285 +1,286 @@
-import { useFormik } from "formik";
-import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
+import {useFormik} from "formik";
+import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
+import {toast} from "react-toastify";
 import * as Yup from "yup";
 
 // Importing SVG icons
-import { ReactComponent as GEAR } from "../../../../assets/images/Frame (51).svg?react";
+import {ReactComponent as GEAR} from "../../../../assets/images/Frame (51).svg?react";
 import AccountPageTitle from "../Common/AccountPageTitle";
-import { StyleProfile } from "../Profile/styles";
+import {StyleProfile} from "../Profile/styles";
+import {
+ useGetProfileQuery,
+ useToggleTwoFactorMutation,
+ useRegenerateBackupCodesMutation,
+} from "../../../../store/api/userApi";
+import TwoFactorSetup from "./TwoFactorSetup";
+import BackupCodesDisplay from "./BackupCodesDisplay";
 
 const Settings = () => {
-  const { t } = useTranslation();
-  const [toastMessage, setToastMessage] = useState("");
+ const {t} = useTranslation();
+ const [is2FAModalOpen, setIs2FAModalOpen] = useState(false);
+ const [isBackupCodesModalOpen, setIsBackupCodesModalOpen] = useState(false);
+ const [backupCodes, setBackupCodes] = useState([]);
 
-  const displayToast = (message) => {
-    setToastMessage(message);
+ // API Hooks
+ const {data: profileData, refetch: refetchProfile} = useGetProfileQuery();
+ const [toggleTwoFactor, {isLoading: isToggling}] =
+  useToggleTwoFactorMutation();
+ const [regenerateBackupCodes, {isLoading: isRegenerating}] =
+  useRegenerateBackupCodesMutation();
 
-    // Clear the toast after a delay (e.g., 3000ms or 3 seconds)
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
-  };
+ const isTwoFAEnabled = profileData?.data?.isTwoFAEnabled ?? false;
 
-  const emailValidationSchema = Yup.object().shape({
-    email: Yup.string().email(t("account.settings.validation.emailInvalid")).required(t("account.settings.validation.emailRequired")),
-  });
+ // Handle Disable 2FA
+ const handleDisable2FA = async () => {
+  try {
+   await toggleTwoFactor({isTwoFAEnabled: false}).unwrap();
+   toast.success(t("account.settings.2fa.disabledToast"));
+   refetchProfile();
+  } catch (error) {
+   const errorMessage =
+    error?.data?.message || t("account.settings.2fa.errors.disableFailed");
+   toast.error(errorMessage);
+  }
+ };
 
-  const passwordValidationSchema = Yup.object().shape({
-    oldPassword: Yup.string().required("Old Password is required"),
-    newPassword: Yup.string().required("New Password is required"),
-  });
+ // Handle 2FA setup success
+ const handle2FASuccess = () => {
+  toast.success(t("account.settings.2fa.enabledToast"));
+  refetchProfile();
+ };
 
-  const emailFormik = useFormik({
-    initialValues: {
-      email: "",
-    },
-    validationSchema: emailValidationSchema,
-    onSubmit: (values, { resetForm }) => {
-      displayToast(t("account.settings.toasts.emailChanged"));
-      resetForm();
-    },
-  });
+ // Handle Regenerate Backup Codes
+ const handleRegenerateBackupCodes = async () => {
+  try {
+   const response = await regenerateBackupCodes().unwrap();
+   const codes = response?.data?.backupCodes || [];
+   setBackupCodes(codes);
+   setIsBackupCodesModalOpen(true);
+   toast.success(t("account.settings.2fa.backupCodes.regeneratedToast"));
+  } catch (error) {
+   const errorMessage =
+    error?.data?.message ||
+    t("account.settings.2fa.backupCodes.regenerateFailed");
+   toast.error(errorMessage);
+  }
+ };
 
-  const passwordFormik = useFormik({
-    initialValues: {
-      oldPassword: "",
-      newPassword: "",
-    },
-    validationSchema: passwordValidationSchema,
-    onSubmit: (values, { resetForm }) => {
-      displayToast("Password changed successfully.");
-      resetForm();
-    },
-  });
+ // Copy all backup codes to clipboard
+ const handleCopyAllCodes = () => {
+  const codesText = backupCodes.join("\n");
+  navigator.clipboard.writeText(codesText);
+  toast.success(t("account.settings.2fa.backupCodes.copiedToast"));
+ };
 
-  return (
-    <StyleProfile className="profile-container">
-      {/* SETTINGS TITLE */}
-      <AccountPageTitle icon={GEAR} title={t("account.settings.title")} />
+ const emailValidationSchema = Yup.object().shape({
+  email: Yup.string()
+   .email(t("account.settings.validation.emailInvalid"))
+   .required(t("account.settings.validation.emailRequired")),
+ });
 
-      <div class="section-container">
-        <div class="title-status">
-          <h3 class="section-title" style={{ margin: "0px" }}>
-            {t("account.settings.emailAddress")}{" "}
-          </h3>
-          <div
-            class="btn-show"
-            style={{ marginRight: "auto" }}
-            onClick={() => displayToast(t("account.settings.toasts.moreShown"))}
-          >
-            {t("account.settings.loginHistory.show")}
-          </div>
-          <div class="status">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              x="0px"
-              y="0px"
-              width="52px"
-              height="52px"
-              viewBox="0 0 52 52"
-              enable-background="new 0 0 52 52"
-              color="currentColor"
-              size="16"
-              style={{ color: "rgb(94, 98, 111)", marginRight: "8px" }}
-            >
-              <path d="M26,2C12.7,2,2,12.7,2,26s10.7,24,24,24s24-10.7,24-24S39.3,2,26,2z M39.4,20L24.1,35.5 c-0.6,0.6-1.6,0.6-2.2,0L13.5,27c-0.6-0.6-0.6-1.6,0-2.2l2.2-2.2c0.6-0.6,1.6-0.6,2.2,0l4.4,4.5c0.4,0.4,1.1,0.4,1.5,0L35,15.5 c0.6-0.6,1.6-0.6,2.2,0l2.2,2.2C40.1,18.3,40.1,19.3,39.4,20z"></path>
-            </svg>
-            <div>{t("account.settings.unverified")}</div>
-          </div>
-        </div>
-        <form onSubmit={emailFormik.handleSubmit}>
-          <div>
-            <label htmlFor="rollbit-field-11414" className="input-label">
-              {t("account.settings.changeEmail")}
-            </label>
-            <div className="mt-2">
-              <div className="input-container">
-                <input
-                  type="text"
-                  name="email"
-                  placeholder={t("account.settings.enterNewEmail")}
-                  id="rollbit-field-11414"
-                  value={emailFormik.values.email}
-                  onChange={emailFormik.handleChange}
-                />
-                <button
-                  className="change-button"
-                  type="submit"
-                  disabled={!emailFormik.values.email}
-                  style={{ marginRight: "4px" }}
-                >
-                  {t("account.settings.change")}
-                </button>
-              </div>
-            </div>
-          </div>
-          {emailFormik.errors.email && (
-            <div className="required">{emailFormik.errors.email}</div>
-          )}
-          <button class="submit-button" style={{ marginTop: "24px" }}>
-            {t("account.settings.sendVerification")}
-          </button>
-        </form>
-      </div>
+ const emailFormik = useFormik({
+  initialValues: {
+   email: "",
+  },
+  validationSchema: emailValidationSchema,
+  onSubmit: (values, {resetForm}) => {
+   toast.success(t("account.settings.toasts.emailChanged"));
+   resetForm();
+  },
+ });
 
-      {/* PASSWORD */}
-      {/* <div className="section-container">
-        <h3 className="section-title">Change password</h3>
-        <form onSubmit={passwordFormik.handleSubmit}>
-          <div>
-            <label htmlFor="rollbit-field-39860" className="input-label">
-              Old Password<span className="required"> *</span>
-            </label>
-            <div>
-              <div className="input-container">
-                <input
-                  type="password"
-                  name="oldPassword"
-                  id="rollbit-field-39860"
-                  value={passwordFormik.values.oldPassword}
-                  onChange={passwordFormik.handleChange}
-                  placeholder="********"
-                />
-              </div>
-            </div>
-            {passwordFormik.errors.oldPassword && (
-              <div className="required">
-                {passwordFormik.errors.oldPassword}
-              </div>
-            )}
-          </div>
-          <br />
-          <div>
-            <label htmlFor="rollbit-field-39861" className="input-label">
-              New Password<span className="required"> *</span>
-            </label>
-            <div>
-              <div className="input-container">
-                <input
-                  type="password"
-                  name="newPassword"
-                  id="rollbit-field-39861"
-                  value={passwordFormik.values.newPassword}
-                  onChange={passwordFormik.handleChange}
-                  placeholder="********"
-                />
-              </div>
-            </div>
-            {passwordFormik.errors.newPassword && (
-              <div className="required">
-                {passwordFormik.errors.newPassword}
-              </div>
-            )}
-          </div>
-          <button
-            className="submit-button"
-            type="submit"
-            disabled={
-              !passwordFormik.values.oldPassword ||
-              !passwordFormik.values.newPassword
-            }
-            style={{ marginTop: "24px" }}
-          >
-            Change Password
-          </button>
-        </form>
-      </div> */}
+ return (
+  <StyleProfile className="profile-container">
+   {/* SETTINGS TITLE */}
+   <AccountPageTitle icon={GEAR} title={t("account.settings.title")} />
 
-      {/* 2FA */}
-      <div className="section-container">
-        <div className="title-status">
-          <h3 className="section-title" style={{ margin: "0px auto 0px 0px" }}>
-            {t("account.settings.2fa.title")}
-          </h3>
-          <div className="status">
-            <svg
-              enableBackground="new 0 0 229.5 229.5"
-              viewBox="0 0 229.5 229.5"
-              xmlns="http://www.w3.org/2000/svg"
-              size="15"
-              color="#5E626F"
-              style={{ marginRight: "8px" }}
-            >
-              <path d="m214.419 32.12c-.412-2.959-2.541-5.393-5.419-6.193l-92.24-25.652c-1.315-.366-2.704-.366-4.02 0l-92.24 25.652c-2.878.8-5.007 3.233-5.419 6.193-.535 3.847-12.74 94.743 18.565 139.961 31.268 45.164 77.395 56.738 79.343 57.209.579.14 1.169.209 1.761.209s1.182-.07 1.761-.209c1.949-.471 48.076-12.045 79.343-57.209 31.305-45.217 19.1-136.113 18.565-139.961zm-40.186 53.066-62.917 62.917c-1.464 1.464-3.384 2.197-5.303 2.197s-3.839-.732-5.303-2.197l-38.901-38.901c-1.407-1.406-2.197-3.314-2.197-5.303s.791-3.897 2.197-5.303l7.724-7.724c2.929-2.928 7.678-2.929 10.606 0l25.874 25.874 49.89-49.891c1.406-1.407 3.314-2.197 5.303-2.197s3.897.79 5.303 2.197l7.724 7.724c2.929 2.929 2.929 7.678 0 10.607z"></path>
-            </svg>
-            <span>{t("account.settings.2fa.disabled")}</span>
-          </div>
-        </div>
-        <p className="description-text">
-          {t("account.settings.2fa.description1")}
-        </p>
-        <p className="description-text" style={{ marginBottom: "24px" }}>
-          {t("account.settings.2fa.description2")}
-        </p>
+   <div class="section-container">
+    <div class="title-status">
+     <h3 class="section-title" style={{margin: "0px"}}>
+      {t("account.settings.emailAddress")}{" "}
+     </h3>
+     <div
+      class="btn-show"
+      style={{marginRight: "auto"}}
+      onClick={() => toast.info(t("account.settings.toasts.moreShown"))}
+     >
+      {t("account.settings.loginHistory.show")}
+     </div>
+     <div class="status">
+      <svg
+       xmlns="http://www.w3.org/2000/svg"
+       x="0px"
+       y="0px"
+       width="52px"
+       height="52px"
+       viewBox="0 0 52 52"
+       enable-background="new 0 0 52 52"
+       color="currentColor"
+       size="16"
+       style={{color: "rgb(94, 98, 111)", marginRight: "8px"}}
+      >
+       <path d="M26,2C12.7,2,2,12.7,2,26s10.7,24,24,24s24-10.7,24-24S39.3,2,26,2z M39.4,20L24.1,35.5 c-0.6,0.6-1.6,0.6-2.2,0L13.5,27c-0.6-0.6-0.6-1.6,0-2.2l2.2-2.2c0.6-0.6,1.6-0.6,2.2,0l4.4,4.5c0.4,0.4,1.1,0.4,1.5,0L35,15.5 c0.6-0.6,1.6-0.6,2.2,0l2.2,2.2C40.1,18.3,40.1,19.3,39.4,20z"></path>
+      </svg>
+      <div>{t("account.settings.unverified")}</div>
+     </div>
+    </div>
+    <form onSubmit={emailFormik.handleSubmit}>
+     <div>
+      <label htmlFor="rollbit-field-11414" className="input-label">
+       {t("account.settings.changeEmail")}
+      </label>
+      <div className="mt-2">
+       <div className="input-container">
+        <input
+         type="text"
+         name="email"
+         placeholder={t("account.settings.enterNewEmail")}
+         id="rollbit-field-11414"
+         value={emailFormik.values.email}
+         onChange={emailFormik.handleChange}
+        />
         <button
-          className="submit-button"
-          onClick={() => displayToast(t("account.settings.2fa.enabledToast"))}
+         className="change-button"
+         type="submit"
+         disabled={!emailFormik.values.email}
+         style={{marginRight: "4px"}}
         >
-          {t("account.settings.2fa.enable")}
+         {t("account.settings.change")}
         </button>
+       </div>
       </div>
+     </div>
+     {emailFormik.errors.email && (
+      <div className="required">{emailFormik.errors.email}</div>
+     )}
+     <button class="submit-button" style={{marginTop: "24px"}}>
+      {t("account.settings.sendVerification")}
+     </button>
+    </form>
+   </div>
 
-      {/* VERIFY IDENTITY */}
-      {/* <div className="section-container">
-        <div className="title-status">
-          <h3 className="section-title" style={{ margin: "0px auto 0px 0px" }}>
-            {t("account.settings.kyc.title")}
-          </h3>
-          <div className="status">
-            <svg
-              enableBackground="new 0 0 229.5 229.5"
-              viewBox="0 0 229.5 229.5"
-              xmlns="http://www.w3.org/2000/svg"
-              size="15"
-              color="#5E626F"
-              style={{ marginRight: "8px" }}
-            >
-              <path d="m214.419 32.12c-.412-2.959-2.541-5.393-5.419-6.193l-92.24-25.652c-1.315-.366-2.704-.366-4.02 0l-92.24 25.652c-2.878.8-5.007 3.233-5.419 6.193-.535 3.847-12.74 94.743 18.565 139.961 31.268 45.164 77.395 56.738 79.343 57.209.579.14 1.169.209 1.761.209s1.182-.07 1.761-.209c1.949-.471 48.076-12.045 79.343-57.209 31.305-45.217 19.1-136.113 18.565-139.961zm-40.186 53.066-62.917 62.917c-1.464 1.464-3.384 2.197-5.303 2.197s-3.839-.732-5.303-2.197l-38.901-38.901c-1.407-1.406-2.197-3.314-2.197-5.303s.791-3.897 2.197-5.303l7.724-7.724c2.929-2.928 7.678-2.929 10.606 0l25.874 25.874 49.89-49.891c1.406-1.407 3.314-2.197 5.303-2.197s3.897.79 5.303 2.197l7.724 7.724c2.929 2.929 2.929 7.678 0 10.607z"></path>
-            </svg>
-            <span>{t("account.settings.unverified")}</span>
-          </div>
-        </div>
-        <button
-          className="submit-button"
-          onClick={() => displayToast(t("account.settings.kyc.verifiedToast"))}
-        >
-          {t("account.settings.kyc.verify")}
-        </button>
-      </div> */}
-
-      {/* LOGIN HISTORY */}
-      <div className="section-container">
-        <div className="title-button">
-          <h3 className="section-title" style={{ margin: "0px auto 0px 0px" }}>
-            {t("account.settings.loginHistory.title")}
-          </h3>
-          <button
-            className="change-button"
-            onClick={() => displayToast(t("account.settings.loginHistory.shownToast"))}
-          >
-            {t("account.settings.loginHistory.show")}
-          </button>
-        </div>
+   {/* 2FA */}
+   <div className="section-container">
+    <div className="title-status">
+     <h3 className="section-title" style={{margin: "0px auto 0px 0px"}}>
+      {t("account.settings.2fa.title")}
+     </h3>
+     <div className="status">
+      <svg
+       enableBackground="new 0 0 229.5 229.5"
+       viewBox="0 0 229.5 229.5"
+       xmlns="http://www.w3.org/2000/svg"
+       size="15"
+       style={{
+        marginRight: "8px",
+        fill: isTwoFAEnabled ? "#7ac753" : "#5E626F",
+       }}
+      >
+       <path d="m214.419 32.12c-.412-2.959-2.541-5.393-5.419-6.193l-92.24-25.652c-1.315-.366-2.704-.366-4.02 0l-92.24 25.652c-2.878.8-5.007 3.233-5.419 6.193-.535 3.847-12.74 94.743 18.565 139.961 31.268 45.164 77.395 56.738 79.343 57.209.579.14 1.169.209 1.761.209s1.182-.07 1.761-.209c1.949-.471 48.076-12.045 79.343-57.209 31.305-45.217 19.1-136.113 18.565-139.961zm-40.186 53.066-62.917 62.917c-1.464 1.464-3.384 2.197-5.303 2.197s-3.839-.732-5.303-2.197l-38.901-38.901c-1.407-1.406-2.197-3.314-2.197-5.303s.791-3.897 2.197-5.303l7.724-7.724c2.929-2.928 7.678-2.929 10.606 0l25.874 25.874 49.89-49.891c1.406-1.407 3.314-2.197 5.303-2.197s3.897.79 5.303 2.197l7.724 7.724c2.929 2.929 2.929 7.678 0 10.607z"></path>
+      </svg>
+      <span style={{color: isTwoFAEnabled ? "#7ac753" : "#5E626F"}}>
+       {isTwoFAEnabled
+        ? t("account.settings.2fa.enabled")
+        : t("account.settings.2fa.disabled")}
+      </span>
+     </div>
+    </div>
+    <p className="description-text">{t("account.settings.2fa.description1")}</p>
+    {/* <p className="description-text" style={{marginBottom: "24px"}}>
+     {t("account.settings.2fa.description2")}
+    </p> */}
+    {isTwoFAEnabled ? (
+     <>
+      {/* Backup Codes Section when 2FA is enabled */}
+      <div className="backup-codes-section" style={{marginBottom: "16px"}}>
+       <p
+        className="description-text"
+        style={{color: "#ffc107", marginBottom: "12px"}}
+       >
+        ⚠️ {t("account.settings.2fa.backupCodes.warning")}
+       </p>
+       <button
+        className="submit-button"
+        onClick={handleRegenerateBackupCodes}
+        disabled={isRegenerating}
+        style={{background: "#6c757d", marginBottom: "12px"}}
+       >
+        {isRegenerating
+         ? "..."
+         : t("account.settings.2fa.backupCodes.regenerate")}
+       </button>
       </div>
+      <button
+       className="submit-button"
+       onClick={handleDisable2FA}
+       disabled={isToggling}
+       style={{background: "#dc3545"}}
+      >
+       {isToggling ? "..." : t("account.settings.2fa.disable")}
+      </button>
+     </>
+    ) : (
+     <button className="submit-button" onClick={() => setIs2FAModalOpen(true)}>
+      {t("account.settings.2fa.enable")}
+     </button>
+    )}
+   </div>
 
-      {/* TIPS */}
-      <div className="section-container">
-        <div className="title-button">
-          <h3 className="section-title" style={{ margin: "0px auto 0px 0px" }}>
-            {t("account.settings.tips.title")}
-          </h3>
-          <button
-            className="change-button"
-            onClick={() => displayToast(t("account.settings.tips.shownToast"))}
-          >
-            {t("account.settings.tips.show")}
-          </button>
-        </div>
-      </div>
-      {toastMessage && <div className="toast">{toastMessage}</div>}
-    </StyleProfile>
-  );
+   {/* LOGIN HISTORY */}
+   <div className="section-container">
+    <div className="title-button">
+     <h3 className="section-title" style={{margin: "0px auto 0px 0px"}}>
+      {t("account.settings.loginHistory.title")}
+     </h3>
+     <button
+      className="change-button"
+      onClick={() => toast.info(t("account.settings.loginHistory.shownToast"))}
+     >
+      {t("account.settings.loginHistory.show")}
+     </button>
+    </div>
+   </div>
+
+   {/* TIPS */}
+   <div className="section-container">
+    <div className="title-button">
+     <h3 className="section-title" style={{margin: "0px auto 0px 0px"}}>
+      {t("account.settings.tips.title")}
+     </h3>
+     <button
+      className="change-button"
+      onClick={() => toast.info(t("account.settings.tips.shownToast"))}
+     >
+      {t("account.settings.tips.show")}
+     </button>
+    </div>
+   </div>
+
+   {/* 2FA Setup Modal */}
+   <TwoFactorSetup
+    isOpen={is2FAModalOpen}
+    onClose={() => setIs2FAModalOpen(false)}
+    onSuccess={handle2FASuccess}
+   />
+
+   {/* Backup Codes Modal */}
+   {isBackupCodesModalOpen && (
+    <div className="two-fa-modal-overlay">
+     <div className="two-fa-modal-content">
+      <BackupCodesDisplay
+       backupCodes={backupCodes}
+       onCopy={handleCopyAllCodes}
+       onDone={() => setIsBackupCodesModalOpen(false)}
+       title={t("account.settings.2fa.backupCodes.title")}
+       description={t("account.settings.2fa.backupCodes.description")}
+       doneButtonText={t("account.settings.2fa.backupCodes.close")}
+      />
+     </div>
+    </div>
+   )}
+  </StyleProfile>
+ );
 };
 
 export default Settings;

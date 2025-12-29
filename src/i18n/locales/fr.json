@@ -1,4 +1,23 @@
 {
+  "auth": {
+    "2fa": {
+      "title": "Authentification à deux facteurs",
+      "description": "Entrez votre code de vérification pour terminer la connexion",
+      "authenticator": "Application Authenticator",
+      "backupCode": "Code de sauvegarde",
+      "authenticatorHint": "Entrez le code à 6 chiffres de votre application",
+      "backupCodeHint": "Entrez l'un de vos codes de sauvegarde",
+      "verify": "Vérifier",
+      "verifying": "Vérification...",
+      "cancel": "Annuler",
+      "success": "Connexion réussie !",
+      "errors": {
+        "enterCode": "Veuillez entrer un code",
+        "invalidCode": "Veuillez entrer un code valide à 6 chiffres",
+        "verifyFailed": "La vérification a échoué. Veuillez réessayer."
+      }
+    }
+  },
   "sidebar": {
     "casino": "Casino",
     "sports": "Sports",
@@ -1397,10 +1416,51 @@
       "2fa": {
         "title": "Authentification à deux facteurs",
         "disabled": "Désactivé",
+        "enabled": "Activé",
         "description1": "L'utilisation de l'authentification à deux facteurs est fortement recommandée car elle protège votre compte avec votre mot de passe et votre téléphone.",
         "description2": "Tant que la 2FA est activée, vous ne pourrez pas vous connecter via Steam.",
         "enable": "Activer la 2FA",
-        "enabledToast": "Authentification à deux facteurs activée !"
+        "disable": "Désactiver la 2FA",
+        "enabledToast": "Authentification à deux facteurs activée !",
+        "disabledToast": "Authentification à deux facteurs désactivée",
+        "setup": {
+          "step1Title": "Étape 1 : Scanner le code QR",
+          "step1Description": "Scannez ce code QR avec votre application d'authentification (Google Authenticator, Authy, Microsoft Authenticator, etc.)",
+          "manualEntry": "Ou entrez ce code manuellement :",
+          "loadingQR": "Chargement du code QR...",
+          "continue": "Continuer",
+          "cancel": "Annuler",
+          "retry": "Réessayer",
+          "back": "Retour",
+          "step2Title": "Étape 2 : Entrer le code de vérification",
+          "step2Description": "Entrez le code à 6 chiffres de votre application d'authentification pour vérifier la configuration.",
+          "verifying": "Vérification...",
+          "verifyEnable": "Vérifier et Activer",
+          "step3Title": "2FA activée avec succès !",
+          "step3Description": "Enregistrez ces codes de sauvegarde dans un endroit sûr. Vous pouvez les utiliser pour accéder à votre compte si vous perdez votre appareil d'authentification.",
+          "copyBackupCodes": "Copier les codes de sauvegarde",
+          "done": "Terminé",
+          "codeCopied": "Codes de sauvegarde copiés !"
+        },
+        "backupCodes": {
+          "title": "Vos codes de sauvegarde",
+          "description": "Enregistrez ces codes dans un endroit sûr. Chaque code ne peut être utilisé qu'une seule fois.",
+          "warning": "Régénérez vos codes de sauvegarde avant de tous les utiliser !",
+          "regenerate": "Régénérer les codes de sauvegarde",
+          "regeneratedToast": "Codes de sauvegarde régénérés avec succès !",
+          "regenerateFailed": "Échec de la régénération des codes. Veuillez réessayer.",
+          "copyAll": "Copier tous les codes",
+          "copiedToast": "Tous les codes copiés !",
+          "codeCopiedToast": "Code copié !",
+          "close": "Fermer"
+        },
+        "errors": {
+          "qrFailed": "Échec de la génération du code QR. Veuillez réessayer.",
+          "enableFailed": "Échec de l'activation de la 2FA. Veuillez réessayer.",
+          "disableFailed": "Échec de la désactivation de la 2FA. Veuillez réessayer.",
+          "invalidCode": "Veuillez entrer un code valide à 6 chiffres",
+          "verifyFailed": "Code de vérification invalide. Veuillez réessayer."
+        }
       },
       "kyc": {
         "title": "Vérifiez votre identité (KYC)",
