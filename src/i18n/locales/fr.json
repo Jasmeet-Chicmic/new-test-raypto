@@ -1442,6 +1442,18 @@
           "done": "Terminé",
           "codeCopied": "Codes de sauvegarde copiés !"
         },
+        "backupCodes": {
+          "title": "Vos codes de sauvegarde",
+          "description": "Enregistrez ces codes dans un endroit sûr. Chaque code ne peut être utilisé qu'une seule fois.",
+          "warning": "Régénérez vos codes de sauvegarde avant de tous les utiliser !",
+          "regenerate": "Régénérer les codes de sauvegarde",
+          "regeneratedToast": "Codes de sauvegarde régénérés avec succès !",
+          "regenerateFailed": "Échec de la régénération des codes. Veuillez réessayer.",
+          "copyAll": "Copier tous les codes",
+          "copiedToast": "Tous les codes copiés !",
+          "codeCopiedToast": "Code copié !",
+          "close": "Fermer"
+        },
         "errors": {
           "qrFailed": "Échec de la génération du code QR. Veuillez réessayer.",
           "enableFailed": "Échec de l'activation de la 2FA. Veuillez réessayer.",

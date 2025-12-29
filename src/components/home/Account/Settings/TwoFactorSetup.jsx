@@ -5,6 +5,7 @@ import {
  useToggleTwoFactorMutation,
  useVerifyTwoFactorMutation,
 } from "../../../../store/api/userApi";
+import BackupCodesDisplay from "./BackupCodesDisplay";
 import "./TwoFactorSetup.css";
 
 // Step constants
@@ -194,6 +195,7 @@ const TwoFactorSetup = ({isOpen, onClose, onSuccess}) => {
      setOtpCode("");
      setStep(STEPS.QR);
     }}
+    disabled={isVerifying}
    >
     {t("account.settings.2fa.setup.back")}
    </button>
@@ -202,49 +204,16 @@ const TwoFactorSetup = ({isOpen, onClose, onSuccess}) => {
 
  // Step 3: Backup Codes
  const renderBackupStep = () => (
-  <>
-   <div className="two-fa-step-indicator">
-    <div className="two-fa-step-dot active" />
-    <div className="two-fa-step-dot active" />
-    <div className="two-fa-step-dot active" />
-   </div>
-
-   <span className="two-fa-success-icon">🎉</span>
-   <h3 className="two-fa-title center">
-    {t("account.settings.2fa.setup.step3Title")}
-   </h3>
-   <p className="two-fa-description">
-    {t("account.settings.2fa.setup.step3Description")}
-   </p>
-
-   <div className="two-fa-backup-codes-container">
-    <div className="two-fa-backup-codes-grid">
-     {backupCodes.map((code, index) => (
-      <div key={index} className="two-fa-backup-code">
-       {code}
-      </div>
-     ))}
-    </div>
-   </div>
-
-   <button
-    className="two-fa-btn two-fa-btn-primary"
-    onClick={handleCopyBackupCodes}
-   >
-    📋 {t("account.settings.2fa.setup.copyBackupCodes")}
-   </button>
-
-   <button className="two-fa-btn two-fa-btn-secondary" onClick={handleComplete}>
-    {t("account.settings.2fa.setup.done")}
-   </button>
-  </>
+  <BackupCodesDisplay
+   backupCodes={backupCodes}
+   onCopy={handleCopyBackupCodes}
+   onDone={handleComplete}
+   showStepIndicator={true}
+  />
  );
 
  return (
-  <div
-   className="two-fa-modal-overlay"
-   onClick={(e) => e.target === e.currentTarget && handleClose()}
-  >
+  <div className="two-fa-modal-overlay">
    <div className="two-fa-modal-content">
     {step === STEPS.QR && renderQRStep()}
     {step === STEPS.VERIFY && renderVerifyStep()}

@@ -44,6 +44,9 @@ export const API_ENDPOINTS = {
   VERIFY_TWO_FACTOR: {
    url: `${API_VERSION}/user/verify-and-enable-two-factor-authentication`,
   },
+  REGENERATE_BACKUP_CODES: {
+   url: `${API_VERSION}/user/regenerate-backup-codes`,
+  },
  },
  CHAT: {
   CHAT_ROOMS: {

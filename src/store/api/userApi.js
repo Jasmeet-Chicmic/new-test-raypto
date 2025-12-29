@@ -33,6 +33,12 @@ export const userApi = baseApi.injectEndpoints({
    }),
    invalidatesTags: ["UserProfile"],
   }),
+  regenerateBackupCodes: builder.mutation({
+   query: () => ({
+    url: API_ENDPOINTS.USER.REGENERATE_BACKUP_CODES.url,
+    method: HTTP_METHODS.POST,
+   }),
+  }),
  }),
  overrideExisting: false,
 });
@@ -42,4 +48,5 @@ export const {
  useUpdateProfileMutation,
  useToggleTwoFactorMutation,
  useVerifyTwoFactorMutation,
+ useRegenerateBackupCodesMutation,
 } = userApi;

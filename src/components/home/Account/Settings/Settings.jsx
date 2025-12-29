@@ -11,17 +11,23 @@ import {StyleProfile} from "../Profile/styles";
 import {
  useGetProfileQuery,
  useToggleTwoFactorMutation,
+ useRegenerateBackupCodesMutation,
 } from "../../../../store/api/userApi";
 import TwoFactorSetup from "./TwoFactorSetup";
+import BackupCodesDisplay from "./BackupCodesDisplay";
 
 const Settings = () => {
  const {t} = useTranslation();
  const [is2FAModalOpen, setIs2FAModalOpen] = useState(false);
+ const [isBackupCodesModalOpen, setIsBackupCodesModalOpen] = useState(false);
+ const [backupCodes, setBackupCodes] = useState([]);
 
  // API Hooks
  const {data: profileData, refetch: refetchProfile} = useGetProfileQuery();
  const [toggleTwoFactor, {isLoading: isToggling}] =
   useToggleTwoFactorMutation();
+ const [regenerateBackupCodes, {isLoading: isRegenerating}] =
+  useRegenerateBackupCodesMutation();
 
  const isTwoFAEnabled = profileData?.data?.isTwoFAEnabled ?? false;
 
@@ -42,6 +48,29 @@ const Settings = () => {
  const handle2FASuccess = () => {
   toast.success(t("account.settings.2fa.enabledToast"));
   refetchProfile();
+ };
+
+ // Handle Regenerate Backup Codes
+ const handleRegenerateBackupCodes = async () => {
+  try {
+   const response = await regenerateBackupCodes().unwrap();
+   const codes = response?.data?.backupCodes || [];
+   setBackupCodes(codes);
+   setIsBackupCodesModalOpen(true);
+   toast.success(t("account.settings.2fa.backupCodes.regeneratedToast"));
+  } catch (error) {
+   const errorMessage =
+    error?.data?.message ||
+    t("account.settings.2fa.backupCodes.regenerateFailed");
+   toast.error(errorMessage);
+  }
+ };
+
+ // Copy all backup codes to clipboard
+ const handleCopyAllCodes = () => {
+  const codesText = backupCodes.join("\n");
+  navigator.clipboard.writeText(codesText);
+  toast.success(t("account.settings.2fa.backupCodes.copiedToast"));
  };
 
  const emailValidationSchema = Yup.object().shape({
@@ -158,18 +187,39 @@ const Settings = () => {
      </div>
     </div>
     <p className="description-text">{t("account.settings.2fa.description1")}</p>
-    <p className="description-text" style={{marginBottom: "24px"}}>
+    {/* <p className="description-text" style={{marginBottom: "24px"}}>
      {t("account.settings.2fa.description2")}
-    </p>
+    </p> */}
     {isTwoFAEnabled ? (
-     <button
-      className="submit-button"
-      onClick={handleDisable2FA}
-      disabled={isToggling}
-      style={{background: "#dc3545"}}
-     >
-      {isToggling ? "..." : t("account.settings.2fa.disable")}
-     </button>
+     <>
+      {/* Backup Codes Section when 2FA is enabled */}
+      <div className="backup-codes-section" style={{marginBottom: "16px"}}>
+       <p
+        className="description-text"
+        style={{color: "#ffc107", marginBottom: "12px"}}
+       >
+        ⚠️ {t("account.settings.2fa.backupCodes.warning")}
+       </p>
+       <button
+        className="submit-button"
+        onClick={handleRegenerateBackupCodes}
+        disabled={isRegenerating}
+        style={{background: "#6c757d", marginBottom: "12px"}}
+       >
+        {isRegenerating
+         ? "..."
+         : t("account.settings.2fa.backupCodes.regenerate")}
+       </button>
+      </div>
+      <button
+       className="submit-button"
+       onClick={handleDisable2FA}
+       disabled={isToggling}
+       style={{background: "#dc3545"}}
+      >
+       {isToggling ? "..." : t("account.settings.2fa.disable")}
+      </button>
+     </>
     ) : (
      <button className="submit-button" onClick={() => setIs2FAModalOpen(true)}>
       {t("account.settings.2fa.enable")}
@@ -213,6 +263,22 @@ const Settings = () => {
     onClose={() => setIs2FAModalOpen(false)}
     onSuccess={handle2FASuccess}
    />
+
+   {/* Backup Codes Modal */}
+   {isBackupCodesModalOpen && (
+    <div className="two-fa-modal-overlay">
+     <div className="two-fa-modal-content">
+      <BackupCodesDisplay
+       backupCodes={backupCodes}
+       onCopy={handleCopyAllCodes}
+       onDone={() => setIsBackupCodesModalOpen(false)}
+       title={t("account.settings.2fa.backupCodes.title")}
+       description={t("account.settings.2fa.backupCodes.description")}
+       doneButtonText={t("account.settings.2fa.backupCodes.close")}
+      />
+     </div>
+    </div>
+   )}
   </StyleProfile>
  );
 };

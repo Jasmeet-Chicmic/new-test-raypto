@@ -1442,6 +1442,18 @@
           "done": "Done",
           "codeCopied": "Backup codes copied to clipboard!"
         },
+        "backupCodes": {
+          "title": "Your Backup Codes",
+          "description": "Save these codes in a safe place. Each code can only be used once.",
+          "warning": "Regenerate your backup codes before using all of them!",
+          "regenerate": "Regenerate Backup Codes",
+          "regeneratedToast": "Backup codes regenerated successfully!",
+          "regenerateFailed": "Failed to regenerate backup codes. Please try again.",
+          "copyAll": "Copy All Codes",
+          "copiedToast": "All backup codes copied!",
+          "codeCopiedToast": "Code copied!",
+          "close": "Close"
+        },
         "errors": {
           "qrFailed": "Failed to generate QR code. Please try again.",
           "enableFailed": "Failed to enable 2FA. Please try again.",

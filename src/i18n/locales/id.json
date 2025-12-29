@@ -1442,6 +1442,18 @@
           "done": "Selesai",
           "codeCopied": "Kode cadangan disalin ke clipboard!"
         },
+        "backupCodes": {
+          "title": "Kode Cadangan Anda",
+          "description": "Simpan kode-kode ini di tempat yang aman. Setiap kode hanya dapat digunakan satu kali.",
+          "warning": "Buat ulang kode cadangan sebelum semuanya habis!",
+          "regenerate": "Buat Ulang Kode Cadangan",
+          "regeneratedToast": "Kode cadangan berhasil dibuat ulang!",
+          "regenerateFailed": "Gagal membuat ulang kode cadangan. Silakan coba lagi.",
+          "copyAll": "Salin Semua Kode",
+          "copiedToast": "Semua kode disalin!",
+          "codeCopiedToast": "Kode disalin!",
+          "close": "Tutup"
+        },
         "errors": {
           "qrFailed": "Gagal membuat kode QR. Silakan coba lagi.",
           "enableFailed": "Gagal mengaktifkan 2FA. Silakan coba lagi.",

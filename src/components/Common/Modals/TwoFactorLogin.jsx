@@ -65,10 +65,7 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
  if (!isOpen) return null;
 
  return (
-  <div
-   className="two-fa-login-overlay"
-   onClick={(e) => e.target === e.currentTarget && handleClose()}
-  >
+  <div className="two-fa-login-overlay">
    <div className="two-fa-login-content">
     <div className="two-fa-login-icon">🔐</div>
     <h3 className="two-fa-login-title">{t("auth.2fa.title")}</h3>
@@ -139,7 +136,11 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
      {isLoading ? t("auth.2fa.verifying") : t("auth.2fa.verify")}
     </button>
 
-    <button className="two-fa-login-btn secondary" onClick={handleClose}>
+    <button
+     className="two-fa-login-btn secondary"
+     onClick={handleClose}
+     disabled={isLoading}
+    >
      {t("auth.2fa.cancel")}
     </button>
    </div>
