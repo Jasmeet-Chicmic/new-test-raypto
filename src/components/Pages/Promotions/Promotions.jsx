@@ -3,12 +3,16 @@ import {useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import TabsGridLayout from "../../Common/TabsGridLayout/TabsGridLayout";
 import PromotionCard from "../../Common/PromotionCard/PromotionCard";
-import {PROMOTIONAL_GAMES} from "../../../assets/MockData/promotionalGames";
+import {
+ PROMOTIONAL_GAMES,
+ getLocalizedContent,
+} from "../../../assets/MockData/promotionalGames";
 
 const Promotions = () => {
  const navigate = useNavigate();
- const {t} = useTranslation();
+ const {t, i18n} = useTranslation();
  const [activeTab, setActiveTab] = useState("all");
+ const currentLang = i18n.language?.split("-")[0] || "en";
 
  // Promotions tabs with translation keys
  const TABS = useMemo(
@@ -38,13 +42,14 @@ const Promotions = () => {
   navigate(`/promotions/${promotion.slug}`);
  };
 
+ // Transform promotion data with localized content
  const renderPromotionCard = (promotion) => (
   <PromotionCard
    key={promotion.id}
    promotion={{
     id: promotion.id,
-    title: promotion.title,
-    subtitle: promotion.subtitle,
+    title: getLocalizedContent(promotion.title, currentLang),
+    subtitle: getLocalizedContent(promotion.subtitle, currentLang),
     date: promotion.date,
     image: promotion.image,
    }}
