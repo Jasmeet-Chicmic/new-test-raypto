@@ -1480,13 +1480,28 @@
       "toasts": {
         "emailChanged": "Email berhasil diubah.",
         "passwordChanged": "Kata sandi berhasil diubah.",
-        "moreShown": "Lebih Banyak Ditampilkan!"
+        "moreShown": "Lebih Banyak Ditampilkan!",
+        "verificationEmailSent": "Email verifikasi terkirim! Silakan periksa kotak masuk Anda.",
+        "verificationEmailFailed": "Gagal mengirim email verifikasi. Silakan coba lagi."
       },
       "validation": {
         "emailInvalid": "Email tidak valid",
         "emailRequired": "Email wajib diisi",
         "oldPasswordRequired": "Kata sandi lama wajib diisi",
         "newPasswordRequired": "Kata sandi baru wajib diisi"
+      },
+      "verifyEmail": {
+        "verifying": "Memverifikasi Email",
+        "pleaseWait": "Mohon tunggu sementara kami memverifikasi alamat email Anda...",
+        "successTitle": "Email Terverifikasi!",
+        "successMessage": "Email Anda telah berhasil diverifikasi. Anda sekarang dapat menikmati semua fitur akun Anda.",
+        "successToast": "Email berhasil diverifikasi!",
+        "errorTitle": "Verifikasi Gagal",
+        "errorMessage": "Kami tidak dapat memverifikasi email Anda. Tautan mungkin telah kedaluwarsa atau tidak valid. Silakan coba lagi atau minta email verifikasi baru.",
+        "errorToast": "Verifikasi email gagal. Silakan coba lagi.",
+        "noToken": "Token verifikasi tidak disediakan.",
+        "goToSettings": "Buka Pengaturan",
+        "goHome": "Buka Beranda"
       }
     },
     "balances": {

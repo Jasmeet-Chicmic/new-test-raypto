@@ -39,6 +39,22 @@ export const userApi = baseApi.injectEndpoints({
     method: HTTP_METHODS.POST,
    }),
   }),
+  sendVerifyEmail: builder.mutation({
+   query: () => ({
+    url: API_ENDPOINTS.USER.SEND_VERIFY_EMAIL.url,
+    method: HTTP_METHODS.POST,
+   }),
+  }),
+  verifyEmail: builder.mutation({
+   query: ({token}) => ({
+    url: API_ENDPOINTS.USER.VERIFY_EMAIL.url,
+    method: HTTP_METHODS.POST,
+    headers: {
+     authorization: token,
+    },
+   }),
+   invalidatesTags: ["UserProfile"],
+  }),
  }),
  overrideExisting: false,
 });
@@ -49,4 +65,6 @@ export const {
  useToggleTwoFactorMutation,
  useVerifyTwoFactorMutation,
  useRegenerateBackupCodesMutation,
+ useSendVerifyEmailMutation,
+ useVerifyEmailMutation,
 } = userApi;

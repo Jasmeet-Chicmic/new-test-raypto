@@ -1480,13 +1480,28 @@
       "toasts": {
         "emailChanged": "E-mail modifié avec succès.",
         "passwordChanged": "Mot de passe modifié avec succès.",
-        "moreShown": "Plus affiché !"
+        "moreShown": "Plus affiché !",
+        "verificationEmailSent": "E-mail de vérification envoyé ! Veuillez vérifier votre boîte de réception.",
+        "verificationEmailFailed": "Échec de l'envoi de l'e-mail de vérification. Veuillez réessayer."
       },
       "validation": {
         "emailInvalid": "E-mail invalide",
         "emailRequired": "L'e-mail est requis",
         "oldPasswordRequired": "L'ancien mot de passe est requis",
         "newPasswordRequired": "Le nouveau mot de passe est requis"
+      },
+      "verifyEmail": {
+        "verifying": "Vérification de l'e-mail",
+        "pleaseWait": "Veuillez patienter pendant que nous vérifions votre adresse e-mail...",
+        "successTitle": "E-mail vérifié !",
+        "successMessage": "Votre e-mail a été vérifié avec succès. Vous pouvez maintenant profiter de toutes les fonctionnalités de votre compte.",
+        "successToast": "E-mail vérifié avec succès !",
+        "errorTitle": "Échec de la vérification",
+        "errorMessage": "Nous n'avons pas pu vérifier votre e-mail. Le lien a peut-être expiré ou n'est pas valide. Veuillez réessayer ou demander un nouvel e-mail de vérification.",
+        "errorToast": "Échec de la vérification de l'e-mail. Veuillez réessayer.",
+        "noToken": "Aucun jeton de vérification fourni.",
+        "goToSettings": "Aller aux paramètres",
+        "goHome": "Aller à la page d'accueil"
       }
     },
     "balances": {
