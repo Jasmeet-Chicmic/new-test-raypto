@@ -9,17 +9,22 @@ import {StyleProfile} from "../Profile/styles";
 import ReferralBanner from "./ReferralBanner";
 import CustomTable from "../../../Common/CustomTable/CustomTable";
 import CustomPagination from "../../../Common/CustomPagination";
-import {useGetReferredUsersQuery} from "../../../../store/api/userApi";
+import {
+ useGetReferredUsersQuery,
+ useGetProfileQuery,
+} from "../../../../store/api/userApi";
 import "./Referrals.css";
 
-// Dummy referral code
-const DUMMY_REFERRAL_CODE = "RAYPTO-REF-2024XYZ";
 const ITEMS_PER_PAGE = 10;
 
 const Referrals = () => {
  const {t} = useTranslation();
  const [copied, setCopied] = useState(false);
  const [currentPage, setCurrentPage] = useState(0); // 0-indexed for pagination component
+
+ // Fetch profile to get referral code
+ const {data: profileData} = useGetProfileQuery();
+ const referralCode = profileData?.data?.referralCode || "";
 
  // Fetch referred users from API
  const {data: referredUsersData, isLoading} = useGetReferredUsersQuery({
@@ -28,13 +33,14 @@ const Referrals = () => {
   sortDirection: -1,
  });
 
- const referredUsers = referredUsersData?.data?.docs || [];
- const totalPages = referredUsersData?.data?.totalPages || 1;
- const totalCount = referredUsersData?.data?.totalDocs || 0;
+ const referredUsers = referredUsersData?.data?.data || [];
+ const totalCount = referredUsersData?.data?.count || 0;
+ const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE) || 1;
 
  const handleCopyCode = async () => {
+  if (!referralCode) return;
   try {
-   await navigator.clipboard.writeText(DUMMY_REFERRAL_CODE);
+   await navigator.clipboard.writeText(referralCode);
    setCopied(true);
    setTimeout(() => setCopied(false), 2000);
   } catch (err) {
@@ -102,7 +108,7 @@ const Referrals = () => {
      <input
       type="text"
       className="referral-code-input"
-      value={DUMMY_REFERRAL_CODE}
+      value={referralCode}
       readOnly
      />
      <button

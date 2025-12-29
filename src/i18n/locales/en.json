@@ -1390,7 +1390,7 @@
       "referralCode": "Referral Code",
       "enterReferralCode": "Enter referral code",
       "claimed": "Claimed",
-      "referralCodeApplied": "Referral bonus has been applied and cannot be changed.",
+      "referralCodeApplied": "Referral applied or 24-hour window expired.",
       "referralCodeExpiry": "Referral code can only be applied within 24 hours of account creation.",
       "detailsSaved": "Profile details saved.",
       "usernameChanged": "Username changed successfully.",

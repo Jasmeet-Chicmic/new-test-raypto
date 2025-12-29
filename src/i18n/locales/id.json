@@ -1390,7 +1390,7 @@
       "referralCode": "Kode Referral",
       "enterReferralCode": "Masukkan kode referral",
       "claimed": "Diklaim",
-      "referralCodeApplied": "Bonus referral telah diterapkan dan tidak dapat diubah.",
+      "referralCodeApplied": "Referral diterapkan atau batas waktu 24 jam telah habis.",
       "referralCodeExpiry": "Kode referral hanya dapat diterapkan dalam 24 jam setelah pembuatan akun.",
       "detailsSaved": "Detail profil disimpan.",
       "usernameChanged": "Nama pengguna berhasil diubah.",
