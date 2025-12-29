@@ -53,6 +53,9 @@ export const API_ENDPOINTS = {
   VERIFY_EMAIL: {
    url: `${API_VERSION}/user/verify-email`,
   },
+  REFERRED_USERS: {
+   url: `${API_VERSION}/user/referred-users`,
+  },
  },
  CHAT: {
   CHAT_ROOMS: {

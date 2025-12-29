@@ -1411,6 +1411,7 @@
       "enterNewEmail": "Entrez la nouvelle adresse e-mail",
       "change": "Changer",
       "sendVerification": "Envoyer l'e-mail de vérification",
+      "emailSent": "E-mail envoyé",
       "unverified": "Non vérifié",
       "verified": "Vérifié",
       "2fa": {

@@ -1411,6 +1411,7 @@
       "enterNewEmail": "Masukkan alamat email baru",
       "change": "Ubah",
       "sendVerification": "Kirim email verifikasi",
+      "emailSent": "Email Terkirim",
       "unverified": "Belum Diverifikasi",
       "verified": "Terverifikasi",
       "2fa": {

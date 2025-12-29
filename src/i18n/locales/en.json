@@ -1411,6 +1411,7 @@
       "enterNewEmail": "Enter new email address",
       "change": "Change",
       "sendVerification": "Send verification email",
+      "emailSent": "Email Sent",
       "unverified": "Unverified",
       "verified": "Verified",
       "2fa": {

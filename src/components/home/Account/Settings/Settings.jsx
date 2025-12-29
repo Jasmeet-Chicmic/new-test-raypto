@@ -22,6 +22,7 @@ const Settings = () => {
  const [is2FAModalOpen, setIs2FAModalOpen] = useState(false);
  const [isBackupCodesModalOpen, setIsBackupCodesModalOpen] = useState(false);
  const [backupCodes, setBackupCodes] = useState([]);
+ const [isVerificationEmailSent, setIsVerificationEmailSent] = useState(false);
 
  // API Hooks
  const {data: profileData, refetch: refetchProfile} = useGetProfileQuery();
@@ -44,6 +45,7 @@ const Settings = () => {
   }
   try {
    await sendVerifyEmail().unwrap();
+   setIsVerificationEmailSent(true);
    toast.success(t("account.settings.toasts.verificationEmailSent"));
   } catch (error) {
    const errorMessage =
@@ -182,10 +184,17 @@ const Settings = () => {
       style={{marginTop: "24px"}}
       onClick={handleSendVerificationEmail}
       disabled={
-       isSendingVerification || !emailFormik.values.email || isEmailVerified
+       isSendingVerification ||
+       !emailFormik.values.email ||
+       isEmailVerified ||
+       isVerificationEmailSent
       }
      >
-      {isSendingVerification ? "..." : t("account.settings.sendVerification")}
+      {isSendingVerification
+       ? "..."
+       : isVerificationEmailSent
+       ? t("account.settings.emailSent")
+       : t("account.settings.sendVerification")}
      </button>
     </form>
    </div>

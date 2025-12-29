@@ -55,6 +55,12 @@ export const userApi = baseApi.injectEndpoints({
    }),
    invalidatesTags: ["UserProfile"],
   }),
+  getReferredUsers: builder.query({
+   query: ({skip = 0, limit = 10, sortDirection = -1} = {}) => ({
+    url: `${API_ENDPOINTS.USER.REFERRED_USERS.url}?skip=${skip}&limit=${limit}&sortDirection=${sortDirection}`,
+    method: HTTP_METHODS.GET,
+   }),
+  }),
  }),
  overrideExisting: false,
 });
@@ -67,4 +73,5 @@ export const {
  useRegenerateBackupCodesMutation,
  useSendVerifyEmailMutation,
  useVerifyEmailMutation,
+ useGetReferredUsersQuery,
 } = userApi;
