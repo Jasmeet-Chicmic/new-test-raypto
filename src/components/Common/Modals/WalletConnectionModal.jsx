@@ -2,84 +2,62 @@ import {StyledRegisterModal} from "./StyledRegisterModal";
 import {useAppKitAccount} from "@reown/appkit/react";
 import {
  openAppKitModal,
+ appKitClient,
  disconnectWallet,
 } from "../../../providers/AppKitProvider";
 import walletIcon from "../../../assets/images/wallet-icon.svg";
-import {useEffect, useRef, useState, useCallback} from "react";
+import {useEffect, useRef, useCallback, useState} from "react";
 import {useLoginMutation} from "../../../store/api/authApi";
-import WalletProfileModal from "./WalletProfileModal";
-import TwoFactorLogin from "./TwoFactorLogin";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks";
-import {
- clearWalletProfile,
- setWalletProfile,
-} from "../../../store/slices/walletSlice";
-import {setLoggedIn} from "../../../store/slices/uiSlice";
 import {setAuthToken, setTempToken} from "../../../store/slices/authSlice";
+import {truncateAddress} from "../../../utils/formatters";
+import {THIRD_PARTY_API_ENDPOINTS} from "../../../store/constants/apiEndpoints";
+import {setLoader} from "../../../store/slices/loaderSlice";
 import {
  isWalletProfileSkipped,
  markWalletProfileAsSkipped,
 } from "../../../utils/walletProfileStorage";
-import {truncateAddress} from "../../../utils/formatters";
-import {THIRD_PARTY_API_ENDPOINTS} from "../../../store/constants/apiEndpoints";
-import {setLoader} from "../../../store/slices/loaderSlice";
+import WalletProfileModal from "./WalletProfileModal";
+import TwoFactorLogin from "./TwoFactorLogin";
 
 const WalletConnectionModal = ({buttonText}) => {
  const {address, isConnected} = useAppKitAccount({});
  const dispatch = useAppDispatch();
- const [login, {isLoading: isLoginLoading}] = useLoginMutation();
+ const [login] = useLoginMutation();
  const token = useAppSelector((state) => state.auth.token);
- const lastWalletRef = useRef(null);
- const [walletVerified, setWalletVerified] = useState(false);
+ const isLoggingIn = useRef(false);
+ const tempToken = useAppSelector((state) => state.auth.tempToken);
+
+ // Modal states
  const [isProfileModalOpen, setProfileModalOpen] = useState(false);
  const [is2FAModalOpen, set2FAModalOpen] = useState(false);
- const walletProfile = useAppSelector((state) => {
-  const activeAddress = address || lastWalletRef.current;
-  if (!activeAddress) return null;
-  return state.wallet?.profiles?.[activeAddress.toLowerCase()] ?? null;
- });
 
- // Check if profile should be shown (not skipped and no existing profile)
- const shouldShowProfileModal = (walletAddress) => {
-  console.log("walletAddress", walletAddress);
+ // Check if profile modal should be shown
+ const shouldShowProfileModal = useCallback((walletAddress) => {
   if (!walletAddress) return false;
-  console.log(
-   "walletAddress was skipped",
-   isWalletProfileSkipped(walletAddress)
-  );
-  const wasSkipped = isWalletProfileSkipped(walletAddress);
-  return !wasSkipped;
- };
+  return !isWalletProfileSkipped(walletAddress);
+ }, []);
 
- // Mark profile as skipped
- const markProfileAsSkipped = (walletAddress) => {
-  if (!walletAddress) return;
-  console.log("mark profile as skipped", walletAddress);
-  markWalletProfileAsSkipped(walletAddress);
- };
-
- // Complete login flow - show profile modal if needed
- const completeLoginFlow = useCallback(
+ // Show profile modal if needed (called after login or 2FA success)
+ const showProfileIfNeeded = useCallback(
   (walletAddress) => {
-   setWalletVerified(true);
-   dispatch(setLoggedIn(true));
-
-   // Check if profile modal should open
    if (shouldShowProfileModal(walletAddress)) {
     setProfileModalOpen(true);
    }
   },
-  [dispatch]
+  [shouldShowProfileModal]
  );
 
- const handleLogin = useCallback(
+ // Login function
+ const doLogin = useCallback(
   async (walletAddress) => {
-   if (!walletAddress) {
-    return;
-   }
+   if (!walletAddress || isLoggingIn.current) return;
+
+   isLoggingIn.current = true;
    dispatch(setLoader(true));
+
    try {
-    // Fetch country code from IP geolocation API
+    // Fetch country code
     let countryCode = "IN";
     try {
      const geoResponse = await fetch(
@@ -89,146 +67,94 @@ const WalletConnectionModal = ({buttonText}) => {
       const geoData = await geoResponse.json();
       countryCode = geoData.country_code || "IN";
      }
-    } catch (geoError) {
-     console.warn("Failed to detect country:", geoError);
+    } catch (e) {
+     console.warn("Geo fetch failed:", e);
     }
 
+    // Call login API
     const data = await login({
      wallet: walletAddress,
      country: countryCode,
     }).unwrap();
 
-    console.log("login success", data);
-    dispatch(setLoader(false));
+    console.log("Login response:", data);
 
     const loginToken = data?.data?.token;
     const is2FAEnabled = data?.data?.is2FAEnabled ?? false;
 
     if (loginToken) {
      if (is2FAEnabled) {
-      // 2FA enabled: store token temporarily, show 2FA modal
+      // 2FA enabled: store tempToken for OTP API, show 2FA modal
       dispatch(setTempToken(loginToken));
       set2FAModalOpen(true);
      } else {
-      // 2FA not enabled: store token, complete login flow
+      // 2FA not enabled: store token, show profile if needed
       dispatch(setAuthToken(loginToken));
-      completeLoginFlow(walletAddress);
+      showProfileIfNeeded(walletAddress);
      }
     }
    } catch (error) {
-    console.error("Wallet login failed:", error);
-    setWalletVerified(false);
-    dispatch(setLoggedIn(false));
-    lastWalletRef.current = null;
-    disconnectWallet();
+    console.error("Login failed:", error);
+   } finally {
+    isLoggingIn.current = false;
+    dispatch(setLoader(false));
    }
-   dispatch(setLoader(false));
   },
-  [dispatch, login, completeLoginFlow]
+  [dispatch, login, showProfileIfNeeded]
  );
 
- // Handle 2FA verification success
- const handle2FASuccess = () => {
-  set2FAModalOpen(false);
-  // Token is already set by TwoFactorLogin component
-  // Complete the same flow as normal login
-  const activeAddress = address || lastWalletRef.current;
-  completeLoginFlow(activeAddress);
- };
-
- // Handle 2FA modal cancel
- const handle2FAClose = () => {
-  set2FAModalOpen(false);
-  lastWalletRef.current = null;
-  disconnectWallet();
- };
-
- // Effect for handling wallet connection changes
+ // Subscribe to AppKit connect event
  useEffect(() => {
-  console.log(
-   "useEffect triggered - isConnected:",
-   isConnected,
-   "address:",
-   !!address,
-   "token:",
-   !!token,
-   "is2FAModalOpen:",
-   is2FAModalOpen
-  );
-
-  if (isConnected && address) {
-   const walletChanged = lastWalletRef.current !== address;
-
-   // Trigger login if no token and wallet changed
-   if (!token && walletChanged && !isLoginLoading && !is2FAModalOpen) {
-    lastWalletRef.current = address;
-    handleLogin(address);
-    return;
+  const unsubscribe = appKitClient?.subscribeEvents?.((event) => {
+   if (
+    event?.data?.event === "CONNECT_SUCCESS" &&
+    address &&
+    !token &&
+    !tempToken
+   ) {
+    doLogin(address);
    }
+  });
 
-   // If token exists, mark as verified
-   if (token) {
-    setWalletVerified(true);
-    dispatch(setLoggedIn(true));
-   }
+  return () => {
+   unsubscribe?.();
+  };
+ }, [address, token, doLogin, tempToken]);
 
-   if (!lastWalletRef.current) {
-    lastWalletRef.current = address;
-   }
-  } else if (!isConnected && !token) {
-   // Wallet disconnected AND no token - reset state
-   console.log("Wallet disconnected and no token - closing modals");
-   const previousAddress = lastWalletRef.current;
-   dispatch(setLoggedIn(false));
-   setWalletVerified(false);
-   lastWalletRef.current = null;
-   setProfileModalOpen(false);
-   set2FAModalOpen(false);
-   if (previousAddress) {
-    dispatch(clearWalletProfile({address: previousAddress}));
-   }
+ // Handle 2FA success - token is already set by TwoFactorLogin component
+ const handle2FASuccess = useCallback(() => {
+  set2FAModalOpen(false);
+  // Show profile modal if not skipped
+  showProfileIfNeeded(address);
+ }, [address, showProfileIfNeeded]);
+
+ // Handle 2FA cancel
+ const handle2FAClose = useCallback((isCancel) => {
+  set2FAModalOpen(false);
+  if (isCancel) {
+   disconnectWallet();
+   dispatch(setTempToken(null));
   }
- }, [
-  isConnected,
-  address,
-  dispatch,
-  token,
-  isLoginLoading,
-  handleLogin,
-  is2FAModalOpen,
- ]);
+ }, []);
 
- const handleSkipProfile = () => {
-  setProfileModalOpen(false);
-  const activeAddress = address || lastWalletRef.current;
-  console.log("skip profile", activeAddress);
-  if (activeAddress) {
-   markProfileAsSkipped(activeAddress);
-  }
- };
-
- const handleProfileSubmit = async (values) => {
-  const activeAddress = address || lastWalletRef.current;
-  if (activeAddress) {
-   const trimmedProfile = {
-    ...values,
-    name: values.name?.trim() ?? "",
-   };
-   dispatch(
-    setWalletProfile({
-     address: activeAddress,
-     profile: trimmedProfile,
-    })
-   );
-   markProfileAsSkipped(activeAddress);
+ // Handle profile skip
+ const handleProfileSkip = useCallback(() => {
+  if (address) {
+   markWalletProfileAsSkipped(address);
   }
   setProfileModalOpen(false);
- };
+ }, [address]);
+
+ // Handle profile submit
+ const handleProfileSubmit = useCallback(async () => {
+  if (address) {
+   markWalletProfileAsSkipped(address);
+  }
+  setProfileModalOpen(false);
+ }, [address]);
 
  const label =
-  walletVerified && address
-   ? walletProfile?.name?.trim() || truncateAddress(address)
-   : buttonText ?? "Wallet Connect";
+  token && address ? truncateAddress(address) : buttonText ?? "Wallet Connect";
 
  return (
   <>
@@ -237,15 +163,8 @@ const WalletConnectionModal = ({buttonText}) => {
      {!isConnected && (
       <button
        type="button"
-       className={`${
-        address ? "address-connected-button" : "register-button uppercase"
-       }`}
-       onClick={() => {
-        if (isConnected) {
-         return;
-        }
-        openAppKitModal();
-       }}
+       className="register-button uppercase"
+       onClick={() => openAppKitModal()}
       >
        <img
         loading="lazy"
@@ -266,12 +185,11 @@ const WalletConnectionModal = ({buttonText}) => {
     onSuccess={handle2FASuccess}
    />
 
+   {/* Profile Details Modal */}
    <WalletProfileModal
-    className="register-modal"
     visible={isProfileModalOpen}
-    onClose={handleSkipProfile}
+    onClose={handleProfileSkip}
     onSubmit={handleProfileSubmit}
-    initialValues={walletProfile}
    />
   </>
  );
