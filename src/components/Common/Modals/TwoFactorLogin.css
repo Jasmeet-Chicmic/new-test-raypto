@@ -1,0 +1,148 @@
+.two-fa-login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.two-fa-login-content {
+  background: linear-gradient(
+    270.03deg,
+    rgba(17, 95, 0, 0.2) -154.88%,
+    rgba(40, 40, 40, 0.95) -10.36%,
+    rgba(64, 150, 45, 0.2) 155.58%
+  );
+  border: 1px solid #355421;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.two-fa-login-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.two-fa-login-title {
+  color: #7ac753;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.two-fa-login-description {
+  color: #97b588;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.two-fa-login-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.two-fa-login-tab {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #355421;
+  background: transparent;
+  color: #97b588;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.two-fa-login-tab:hover {
+  border-color: #7ac753;
+  color: #7ac753;
+}
+
+.two-fa-login-tab.active {
+  background: rgba(122, 199, 83, 0.15);
+  border-color: #7ac753;
+  color: #7ac753;
+}
+
+.two-fa-login-hint {
+  color: #777;
+  font-size: 12px;
+  margin: 0 0 12px 0;
+  text-align: left;
+}
+
+.two-fa-login-input {
+  width: 100%;
+  padding: 16px;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #355421;
+  border-radius: 8px;
+  color: #fff;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.two-fa-login-input.backup {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.two-fa-login-input:focus {
+  outline: none;
+  border-color: #7ac753;
+}
+
+.two-fa-login-input::placeholder {
+  color: #5e626f;
+}
+
+.two-fa-login-btn {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.two-fa-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.two-fa-login-btn.primary {
+  background: linear-gradient(90deg, #7ac753 0%, #5a9940 100%);
+  border: none;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.two-fa-login-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(90deg, #8dd464 0%, #6aab4d 100%);
+}
+
+.two-fa-login-btn.secondary {
+  background: transparent;
+  border: 1px solid #355421;
+  color: #97b588;
+}
+
+.two-fa-login-btn.secondary:hover:not(:disabled) {
+  border-color: #7ac753;
+  color: #7ac753;
+}
