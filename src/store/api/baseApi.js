@@ -8,8 +8,11 @@ const baseUrl = import.meta.env.VITE_API_BASE_URL || "https://api.example.com";
 const baseQuery = fetchBaseQuery({
     baseUrl: baseUrl,
     prepareHeaders: (headers, { getState }) => {
-        const token = getState().auth.token;
-        if (token) headers.set("authorization", `${token}`);
+        // Don't overwrite if authorization header is already set (e.g., for email verification)
+        if (!headers.get("authorization")) {
+            const token = getState().auth.token;
+            if (token) headers.set("authorization", `${token}`);
+        }
         return headers;
     },
 });
@@ -38,7 +41,15 @@ const baseQueryWithInterceptor = async (args, api, extraOptions) => {
 export const baseApi = createApi({
     reducerPath: "api",
     baseQuery: baseQueryWithInterceptor,
-    tagTypes: ["Example", "BetsHistory", "GamblingLimits", "DepositLimits", "SelfAssessment", "BudgetCalculator","GameConfigsList"],
+    tagTypes: [
+        "Example",
+        "BetsHistory",
+        "GamblingLimits",
+        "DepositLimits",
+        "SelfAssessment",
+        "BudgetCalculator",
+        "GameConfigsList",
+    ],
     endpoints: () => ({}),
 });
 

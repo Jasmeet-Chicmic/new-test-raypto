@@ -140,7 +140,7 @@ const Settings = () => {
        width="52px"
        height="52px"
        viewBox="0 0 52 52"
-       enable-background="new 0 0 52 52"
+       enableBackground="new 0 0 52 52"
        color="currentColor"
        size="16"
        style={{
@@ -178,7 +178,7 @@ const Settings = () => {
      {emailFormik.errors.email && (
       <div className="required">{emailFormik.errors.email}</div>
      )}
-     <button
+     {!isEmailVerified &&<button
       type="button"
       class="submit-button"
       style={{marginTop: "24px"}}
@@ -195,7 +195,7 @@ const Settings = () => {
        : isVerificationEmailSent
        ? t("account.settings.emailSent")
        : t("account.settings.sendVerification")}
-     </button>
+     </button>}
     </form>
    </div>
 

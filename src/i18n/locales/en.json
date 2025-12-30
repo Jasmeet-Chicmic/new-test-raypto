@@ -1392,6 +1392,7 @@
       "claimed": "Claimed",
       "referralCodeApplied": "Referral applied or 24-hour window expired.",
       "referralCodeExpiry": "Referral code can only be applied within 24 hours of account creation.",
+      "emailVerified": "Email verified",
       "detailsSaved": "Profile details saved.",
       "usernameChanged": "Username changed successfully.",
       "validation": {
