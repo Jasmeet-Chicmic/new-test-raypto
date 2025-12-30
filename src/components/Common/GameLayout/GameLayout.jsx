@@ -1,28 +1,26 @@
-import React, { useState } from "react";
+import React, {useState} from "react";
 import styled from "styled-components";
-import { GameHeaderBar } from "../../Pages/Casino/Mines/components";
+import {GameHeaderBar} from "../../Pages/Casino/Mines/components";
 import GameInfoModal from "../GameInfoModal";
 import GameStatusOverlay from "./GameStatusOverlay";
-import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
+import {useGetGameConfigForUserQuery} from "../../../store/api/gamesApi";
+import {useGetProfileQuery} from "../../../store/api/userApi";
 
 const StyledGameLayout = styled.div`
-  position: relative;
+ position: relative;
 
-  &.fullscreen-mode {
-     
-
-    .mines-wrapper {
-      
-    }
-
-    .game-outer {
-    //   max-width: none !important;
-    }
-
-    .game-area {
-    //   max-width: none !important;
-    }
+ &.fullscreen-mode {
+  .mines-wrapper {
   }
+
+  .game-outer {
+   //   max-width: none !important;
+  }
+
+  .game-area {
+   //   max-width: none !important;
+  }
+ }
 `;
 
 /**
@@ -43,96 +41,113 @@ const StyledGameLayout = styled.div`
  * @param {string} pageClassName - Optional class for page section
  */
 const GameLayout = ({
-    betPanel,
-    gameContent,
-    headerContent,
-    customLayout,
-    fairnessContent,
-    gameType,
-    wrapperClassName = "",
-    betPanelClassName = "",
-    gameAreaClassName = "",
-    children,
-    pageClassName = "",
+ betPanel,
+ gameContent,
+ headerContent,
+ customLayout,
+ fairnessContent,
+ gameType,
+ wrapperClassName = "",
+ betPanelClassName = "",
+ gameAreaClassName = "",
+ children,
+ pageClassName = "",
 }) => {
-    const [isFullscreen, setIsFullscreen] = useState(false);
-    const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
+ const [isFullscreen, setIsFullscreen] = useState(false);
+ const [isGameInfoOpen, setIsGameInfoOpen] = useState(false);
 
-    // Fetch game config to check maintenance/enabled status
-    const { data: gameConfigResponse, isLoading } = useGetGameConfigForUserQuery(
-        { gameType },
-        { skip: !gameType }
-    );
+ // Fetch game config to check maintenance/enabled status
+ const {data: gameConfigResponse, isLoading: isConfigLoading} =
+  useGetGameConfigForUserQuery({gameType}, {skip: !gameType});
 
-    const gameConfig = gameConfigResponse?.data;
-    const isMaintenance = gameConfig?.isMaintenance ?? false;
-    const isEnabled = gameConfig?.isEnabled ?? true;
+ // Fetch user profile to check account pause status
+ const {data: profileResponse} = useGetProfileQuery();
+ const userProfile = profileResponse?.data;
+ const isAccountPaused = userProfile?.isAccountPaused ?? false;
+ const accountPausedUntil = userProfile?.accountPausedUntil;
 
-    // Show overlay if loading, in maintenance, or disabled
-    const showOverlay = isLoading || isMaintenance || !isEnabled;
+ const gameConfig = gameConfigResponse?.data;
+ const isMaintenance = gameConfig?.isMaintenance ?? false;
+ const isEnabled = gameConfig?.isEnabled ?? true;
 
-    const handleFullscreenClick = () => {
-        setIsFullscreen(!isFullscreen);
-    };
+ // Show overlay if loading, in maintenance, disabled, or account is paused
+ const showOverlay =
+  isConfigLoading || isMaintenance || !isEnabled || isAccountPaused;
 
-    const handleGameInfoClick = () => {
-        setIsGameInfoOpen(true);
-    };
+ const handleFullscreenClick = () => {
+  setIsFullscreen(!isFullscreen);
+ };
 
-    return (
-        <StyledGameLayout className={isFullscreen ? "fullscreen-mode" : "normal-mode"}>
-            <section className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full relative`}>
-                {/* Loading/Maintenance/Disabled Overlay */}
-                {showOverlay && (
-                    <GameStatusOverlay
-                        isLoading={isLoading}
-                        isMaintenance={isMaintenance}
-                        isDisabled={!isEnabled}
-                    />
-                )}
+ const handleGameInfoClick = () => {
+  setIsGameInfoOpen(true);
+ };
 
-                <div className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none p-4 md:p-8 lg:p-8 ${wrapperClassName}`}>
-                    {/* Optional header content (e.g., payout table for Keno) */}
-                    {headerContent}
+ return (
+  <StyledGameLayout
+   className={isFullscreen ? "fullscreen-mode" : "normal-mode"}
+  >
+   <section
+    className={`${pageClassName} mines-wrapper rounded-[6px] my-8 w-full relative`}
+   >
+    {/* Loading/Maintenance/Disabled Overlay */}
+    {showOverlay && (
+     <GameStatusOverlay
+      isLoading={isConfigLoading}
+      isMaintenance={isMaintenance}
+      isDisabled={!isEnabled}
+      isAccountPaused={isAccountPaused}
+      accountPausedUntil={accountPausedUntil}
+     />
+    )}
 
-                    {/* Use custom layout if provided, otherwise use standard layout */}
-                    {customLayout ? (
-                        customLayout
-                    ) : (
-                        <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] lg:max-w-none mx-auto justify-center game-area md:mb-0">
-                            {/* Bet Panel - Left Side */}
-                            <div className={`lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings ${betPanelClassName}`}>
-                                {betPanel}
-                            </div>
+    <div
+     className={`w-full justify-center game-area md:mb-0 md:p-8 game-outer lg:max-w-none p-4 md:p-8 lg:p-8 ${wrapperClassName}`}
+    >
+     {/* Optional header content (e.g., payout table for Keno) */}
+     {headerContent}
 
-                            {/* Game Content - Right Side */}
-                            <div className={`flex flex-col items-start w-full playgame-container relative overflow-hidden ${gameAreaClassName}`}>
-                                {gameContent}
-                            </div>
-                        </div>
-                    )}
-                </div>
+     {/* Use custom layout if provided, otherwise use standard layout */}
+     {customLayout ? (
+      customLayout
+     ) : (
+      <div className="flex gap-6 w-full flex-col-reverse lg:flex-row max-w-[400px] lg:max-w-none mx-auto justify-center game-area md:mb-0">
+       {/* Bet Panel - Left Side */}
+       <div
+        className={`lg:max-w-[363px] w-full p-6 flex-shrink-0 game-settings ${betPanelClassName}`}
+       >
+        {betPanel}
+       </div>
 
-                {/* Game Header Bar */}
-                <GameHeaderBar
-                    fairnessContent={fairnessContent}
-                    onFullscreenClick={handleFullscreenClick}
-                    onGameInfoClick={handleGameInfoClick}
-                    gameType={gameType}
-                />
+       {/* Game Content - Right Side */}
+       <div
+        className={`flex flex-col items-start w-full playgame-container relative overflow-hidden ${gameAreaClassName}`}
+       >
+        {gameContent}
+       </div>
+      </div>
+     )}
+    </div>
 
-                {/* Game Info Modal */}
-                <GameInfoModal
-                    isOpen={isGameInfoOpen}
-                    onClose={() => setIsGameInfoOpen(false)}
-                    gameType={gameType}
-                />
+    {/* Game Header Bar */}
+    <GameHeaderBar
+     fairnessContent={fairnessContent}
+     onFullscreenClick={handleFullscreenClick}
+     onGameInfoClick={handleGameInfoClick}
+     gameType={gameType}
+    />
 
-                {/* Additional children (e.g., result modals) */}
-                {children}
-            </section>
-        </StyledGameLayout>
-    );
+    {/* Game Info Modal */}
+    <GameInfoModal
+     isOpen={isGameInfoOpen}
+     onClose={() => setIsGameInfoOpen(false)}
+     gameType={gameType}
+    />
+
+    {/* Additional children (e.g., result modals) */}
+    {children}
+   </section>
+  </StyledGameLayout>
+ );
 };
 
 export default GameLayout;

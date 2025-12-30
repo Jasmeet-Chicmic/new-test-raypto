@@ -1356,6 +1356,16 @@
     "underMaintenance": "Under Maintenance",
     "gameUnavailable": "Game Unavailable"
   },
+  "gameStatus": {
+    "loadingTitle": "Loading Game",
+    "loadingMessage": "Please wait while we prepare the game for you...",
+    "maintenanceTitle": "Under Maintenance",
+    "maintenanceMessage": "This game is currently under maintenance. Please check back later.",
+    "unavailableTitle": "Game Unavailable",
+    "unavailableMessage": "This game is currently unavailable. Please try again later or choose another game.",
+    "accountPausedTitle": "Account Paused",
+    "accountPausedMessage": "You are not allowed to play until {{date}}. please remove pause if you want to play"
+  },
   "vipProgress": {
     "title": "Your VIP Progress"
   },

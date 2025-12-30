@@ -1356,6 +1356,16 @@
     "underMaintenance": "En maintenance",
     "gameUnavailable": "Jeu indisponible"
   },
+  "gameStatus": {
+    "loadingTitle": "Chargement du jeu",
+    "loadingMessage": "Veuillez patienter pendant que nous préparons le jeu pour vous...",
+    "maintenanceTitle": "En maintenance",
+    "maintenanceMessage": "Ce jeu est actuellement en maintenance. Veuillez revenir plus tard.",
+    "unavailableTitle": "Jeu indisponible",
+    "unavailableMessage": "Ce jeu est actuellement indisponible. Veuillez réessayer plus tard ou choisir un autre jeu.",
+    "accountPausedTitle": "Compte suspendu",
+    "accountPausedMessage": "Vous n'êtes pas autorisé à jouer jusqu'au {{date}}. Veuillez lever la suspension si vous souhaitez jouer"
+  },
   "vipProgress": {
     "title": "Votre progression VIP"
   },
