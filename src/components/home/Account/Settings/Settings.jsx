@@ -123,7 +123,7 @@ const Settings = () => {
    <AccountPageTitle icon={GEAR} title={t("account.settings.title")} />
 
    <div class="section-container">
-    <div class="title-status">
+    <div class="title-status flex items-center justify-between">
      <h3 class="section-title" style={{margin: "0px"}}>
       {t("account.settings.emailAddress")}{" "}
      </h3>

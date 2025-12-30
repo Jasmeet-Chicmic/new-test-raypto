@@ -117,27 +117,9 @@ const ProfileDetailsForm = ({
      </div>
 
      <div className="flex flex-col gap-1">
-      <label className="text-[14px] text-[#97B588]">
+      <label className="text-[14px] text-[#97B588] profile-details-label flex justify-between mb-2">
        {t("account.profile.email")}
-      </label>
-      <input
-       name="email"
-       type="email"
-       disabled={profileData?.isEmailVerified}
-       className={`bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3 ${
-        profileData?.isEmailVerified ? "opacity-60 cursor-not-allowed" : ""
-       }`}
-       placeholder={t("account.profile.enterEmail")}
-       value={formik.values.email}
-       onChange={formik.handleChange}
-      />
-      {/* {profileData?.isEmailVerified && (
-       <p className="text-xs text-green-400/80">
-        {t("account.profile.emailVerified")}
-       </p>
-      )} */}
-      
-      <div class="status">
+       <div className="status">
        <svg
         xmlns="http://www.w3.org/2000/svg"
         x="0px"
@@ -161,6 +143,25 @@ const ProfileDetailsForm = ({
          : t("account.settings.unverified")}
        </div>
       </div>
+      </label>
+      <input
+       name="email"
+       type="email"
+       disabled={profileData?.isEmailVerified}
+       className={`bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3 ${
+        profileData?.isEmailVerified ? "opacity-60 cursor-not-allowed" : ""
+       }`}
+       placeholder={t("account.profile.enterEmail")}
+       value={formik.values.email}
+       onChange={formik.handleChange}
+      />
+      {/* {profileData?.isEmailVerified && (
+       <p className="text-xs text-green-400/80">
+        {t("account.profile.emailVerified")}
+       </p>
+      )} */}
+      
+      
      </div>
 
      <div className="flex flex-col gap-1">
