@@ -56,6 +56,12 @@ export const API_ENDPOINTS = {
   REFERRED_USERS: {
    url: `${API_VERSION}/user/referred-users`,
   },
+  PAUSE_ACCOUNT: {
+   url: `${API_VERSION}/user/pause-account`,
+  },
+  LOGIN_HISTORY: {
+   url: `${API_VERSION}/user/login-history`,
+  },
  },
  CHAT: {
   CHAT_ROOMS: {

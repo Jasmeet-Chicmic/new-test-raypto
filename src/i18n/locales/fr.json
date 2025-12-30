@@ -70,7 +70,11 @@
     },
     "withdrawals": "Retraits",
     "myBets": "Mes Paris",
-    "walletSettings": "Paramètres du portefeuille"
+    "walletSettings": "Paramètres du portefeuille",
+    "cancel": "Annuler",
+    "submit": "Soumettre",
+    "close": "Fermer",
+    "confirm": "Confirmer"
   },
   "wallet": {
     "searchCurrencies": "Rechercher des devises"
@@ -869,7 +873,10 @@
       "requestSelfExclusion": "Demander l'auto-exclusion",
       "learnMoreAbout": "En savoir plus sur",
       "missionStatement": "Énoncé de mission",
-      "oddsProbability": "Cotes et probabilités"
+      "oddsProbability": "Cotes et probabilités",
+      "disablePause": "Désactiver la pause",
+      "disablePauseSuccess": "Pause du compte désactivée avec succès",
+      "disablePauseError": "Échec de la désactivation de la pause du compte"
     },
     "rayptoSmart": {
       "missionStatement": {
@@ -964,7 +971,25 @@
           "Indéfini"
         ],
         "indefiniteNote": "En cas d'exclusion indéfinie, l'accès à votre ou vos comptes restera bloqué jusqu'à ce que vous demandiez activement la révocation de l'exclusion indéfinie. L'exclusion indéfinie impose une période d'exclusion minimale d'au moins 6 mois à compter de la date de demande. Une fois le délai de 6 mois écoulé, votre compte pourra être envisagé pour une réactivation sous réserve d'un examen formel de retour au jeu.",
-        "contactSupport": "Afin d'initier le processus d'examen, veuillez contacter notre équipe d'assistance par e-mail à support@raypto.com"
+        "contactSupport": "Afin d'initier le processus d'examen, veuillez contacter notre équipe d'assistance par e-mail à support@raypto.com",
+        "modal": {
+          "title": "Demander l'auto-exclusion",
+          "description": "L'auto-exclusion suspendra tout accès à votre compte pour la durée sélectionnée. Cette action ne peut pas être annulée avant l'expiration de la période.",
+          "durationLabel": "Période d'exclusion",
+          "selectDuration": "Sélectionnez la période d'exclusion",
+          "durations": {
+            "6months": "6 Mois",
+            "1year": "1 An",
+            "2years": "2 Ans",
+            "3years": "3 Ans",
+            "4years": "4 Ans",
+            "5years": "5 Ans",
+            "10years": "10 Ans",
+            "indefinitely": "Indéfiniment"
+          },
+          "success": "Auto-exclusion activée avec succès",
+          "error": "Échec de l'activation de l'auto-exclusion"
+        }
       },
       "breakInPlay": {
         "content": "Raypto propose également des options alternatives pour suspendre temporairement votre compte, appelées Pause dans le Jeu. Que vous souhaitiez faire une pause dans le jeu pour réévaluer vos objectifs personnels, économiser de l'argent ou simplement consacrer du temps à d'autres activités, l'option est mise à votre disposition.",
@@ -976,7 +1001,23 @@
           "2 Mois",
           "3 Mois"
         ],
-        "note": "Note : Raypto se réserve le droit d'auto-exclure le compte d'un client si nous déterminons que le jeu n'est peut-être plus sûr pour vous."
+        "note": "Note : Raypto se réserve le droit d'auto-exclure le compte d'un client si nous déterminons que le jeu n'est peut-être plus sûr pour vous.",
+        "modal": {
+          "title": "Demander une pause dans le jeu",
+          "description": "Sélectionnez la durée de votre pause. Pendant cette période, vous ne pourrez pas jouer.",
+          "durationLabel": "Durée",
+          "selectDuration": "Sélectionnez la durée",
+          "durations": {
+            "24hours": "24 Heures",
+            "48hours": "48 Heures",
+            "7days": "7 Jours",
+            "30days": "30 Jours",
+            "2months": "2 Mois",
+            "3months": "3 Mois"
+          },
+          "success": "Pause dans le jeu activée avec succès",
+          "error": "Échec de l'activation de la pause dans le jeu"
+        }
       },
       "applyingSelfExclusion": {
         "step1": "Accédez à notre page d'auto-exclusion Raypto Smart",
@@ -1128,7 +1169,7 @@
       "a6": "Les interactions de jeu responsable sont communiquées sous la forme d'un e-mail ou d'une messagerie logicielle. Ces interactions visent à promouvoir une activité de jeu saine, en vous aidant à comprendre les outils et ressources disponibles afin de gérer vos activités de jeu. Elles comprennent généralement des informations sur la fixation de limites, la reconnaissance des signes de jeu compulsif et l'accès aux ressources de soutien."
     },
     "selfExclusion": {
-      "breakInPlayDescription": "Si vous souhaitez faire une courte pause dans vos paris et jeux avec nous, vous pouvez le faire en prenant un temps d'arrêt pour une période de 24 heures, 48 heures, 7 jours, 30 jours, 2 mois, 3 mois. Une fois votre temps d'arrêt commencé, vous ne pourrez plus utiliser votre compte pour parier et jouer, bien que vous puissiez toujours vous connecter pour retirer tout solde restant. Il ne sera pas possible de réactiver votre compte avant la fin de la période choisie.",
+      "breakInPlayDescription": "Si vous souhaitez faire une courte pause dans vos paris et jeux avec nous, vous pouvez le faire en prenant un temps d'arrêt pour une période de 24 heures, 48 heures, 7 jours, 30 jours, 2 mois, 3 mois. Une fois votre temps d'arrêt commencé, vous ne pourrez plus utiliser votre compte pour parier et jouer, bien que vous puissiez toujours vous connecter pour retirer tout solde restant.",
       "selfExclusionDescription": "Si vous estimez que vous risquez de développer un problème de jeu ou si vous pensez en avoir déjà un, veuillez envisager l'auto-exclusion qui vous empêche de jouer avec Raypto pendant une période déterminée de 6 mois, 1 an, 2 ans, 3 ans, 4 ans, 5 ans, 10 ans ou indéfiniment. Si vous souhaitez arrêter de jouer pour d'autres raisons, veuillez envisager un temps d'arrêt ou la fermeture de votre compte.",
       "breakInPlay": {
         "description": "Si vous souhaitez faire une courte pause dans vos paris et jeux avec nous, vous pouvez le faire en prenant un temps d'arrêt pour une période de 24 heures, 48 heures, 7 jours, 30 jours, 2 mois, 3 mois. Une fois votre temps d'arrêt commencé, vous ne pourrez plus utiliser votre compte pour parier et jouer, bien que vous puissiez toujours vous connecter pour retirer tout solde restant. Il ne sera pas possible de réactiver votre compte avant la fin de la période choisie."

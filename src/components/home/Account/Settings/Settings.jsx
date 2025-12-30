@@ -16,11 +16,13 @@ import {
 } from "../../../../store/api/userApi";
 import TwoFactorSetup from "./TwoFactorSetup";
 import BackupCodesDisplay from "./BackupCodesDisplay";
+import LoginHistoryModal from "./LoginHistoryModal";
 
 const Settings = () => {
  const {t} = useTranslation();
  const [is2FAModalOpen, setIs2FAModalOpen] = useState(false);
  const [isBackupCodesModalOpen, setIsBackupCodesModalOpen] = useState(false);
+ const [isLoginHistoryModalOpen, setIsLoginHistoryModalOpen] = useState(false);
  const [backupCodes, setBackupCodes] = useState([]);
  const [isVerificationEmailSent, setIsVerificationEmailSent] = useState(false);
 
@@ -164,7 +166,7 @@ const Settings = () => {
         <input
          type="text"
          name="email"
-        //  placeholder={t("account.settings.enterNewEmail")}
+         //  placeholder={t("account.settings.enterNewEmail")}
          id="rollbit-field-11414"
          value={emailFormik.values.email}
          onChange={emailFormik.handleChange}
@@ -178,24 +180,26 @@ const Settings = () => {
      {emailFormik.errors.email && (
       <div className="required">{emailFormik.errors.email}</div>
      )}
-     {!isEmailVerified &&<button
-      type="button"
-      class="submit-button"
-      style={{marginTop: "24px"}}
-      onClick={handleSendVerificationEmail}
-      disabled={
-       isSendingVerification ||
-       !emailFormik.values.email ||
-       isEmailVerified ||
-       isVerificationEmailSent
-      }
-     >
-      {isSendingVerification
-       ? "..."
-       : isVerificationEmailSent
-       ? t("account.settings.emailSent")
-       : t("account.settings.sendVerification")}
-     </button>}
+     {!isEmailVerified && (
+      <button
+       type="button"
+       class="submit-button"
+       style={{marginTop: "24px"}}
+       onClick={handleSendVerificationEmail}
+       disabled={
+        isSendingVerification ||
+        !emailFormik.values.email ||
+        isEmailVerified ||
+        isVerificationEmailSent
+       }
+      >
+       {isSendingVerification
+        ? "..."
+        : isVerificationEmailSent
+        ? t("account.settings.emailSent")
+        : t("account.settings.sendVerification")}
+      </button>
+     )}
     </form>
    </div>
 
@@ -274,7 +278,7 @@ const Settings = () => {
      </h3>
      <button
       className="change-button"
-      onClick={() => toast.info(t("account.settings.loginHistory.shownToast"))}
+      onClick={() => setIsLoginHistoryModalOpen(true)}
      >
       {t("account.settings.loginHistory.show")}
      </button>
@@ -318,6 +322,12 @@ const Settings = () => {
      </div>
     </div>
    )}
+
+   {/* Login History Modal */}
+   <LoginHistoryModal
+    isOpen={isLoginHistoryModalOpen}
+    onClose={() => setIsLoginHistoryModalOpen(false)}
+   />
   </StyleProfile>
  );
 };

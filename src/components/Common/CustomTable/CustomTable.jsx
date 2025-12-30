@@ -173,7 +173,7 @@ export default function CustomTable({
             col?.sortable ? handleSortChange(colSortKey) : undefined
            }
           >
-           <div className="th-content">
+           <div className="th-content pl-5">
             {col.header}
             {col?.sortable && (
              <span className="sort-icon">
