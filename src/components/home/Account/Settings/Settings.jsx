@@ -243,7 +243,7 @@ const Settings = () => {
         className="submit-button"
         onClick={handleRegenerateBackupCodes}
         disabled={isRegenerating}
-        style={{background: "#6c757d", marginBottom: "12px"}}
+        // style={{background: "#6c757d", marginBottom: "12px"}}
        >
         {isRegenerating
          ? "..."
@@ -254,7 +254,7 @@ const Settings = () => {
        className="submit-button"
        onClick={handleDisable2FA}
        disabled={isToggling}
-       style={{background: "#dc3545"}}
+      //  style={{background: "#dc3545"}}
       >
        {isToggling ? "..." : t("account.settings.2fa.disable")}
       </button>

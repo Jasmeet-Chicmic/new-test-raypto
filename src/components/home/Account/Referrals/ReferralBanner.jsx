@@ -19,9 +19,9 @@ const ReferralBanner = () => {
           </div>
         </div>
       </div>
-      <button className="button" disabled="" style={{ minWidth: "256px" }}>
+      {/* <button className="button" disabled="" style={{ minWidth: "256px" }}>
         {t("account.referrals.nothingToClaim")}
-      </button>
+      </button> */}
     </StyleReferralBanner>
   );
 };
