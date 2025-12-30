@@ -1390,8 +1390,8 @@
       "referralCode": "Code de Parrainage",
       "enterReferralCode": "Entrez le code de parrainage",
       "claimed": "Réclamé",
-      "referralCodeApplied": "Parrainage appliqué ou fenêtre de 24h expirée.",
-      "referralCodeExpiry": "Le code de parrainage ne peut être appliqué que dans les 24 heures suivant la création du compte.",
+      "referralCodeApplied": "Parrainage appliqué ou fenêtre de {{hours}}h expirée.",
+      "referralCodeExpiry": "Le code de parrainage ne peut être appliqué que dans les {{hours}} heures suivant la création du compte.",
       "emailVerified": "Email vérifié",
       "detailsSaved": "Détails du profil enregistrés.",
       "usernameChanged": "Nom d'utilisateur modifié avec succès.",
@@ -1531,9 +1531,15 @@
       "table": {
         "user": "Utilisateur",
         "joinedDate": "Date d'inscription",
+        "rewardAmount": "Montant de la récompense",
+        "commission": "Commission",
         "totalWagered": "Total misé",
         "yourCommission": "Votre commission"
-      }
+      },
+      "searchPlaceholder": "Rechercher par nom ou portefeuille",
+      "fromDate": "Du",
+      "toDate": "Au",
+      "clearFilters": "Effacer les filtres"
     },
     "navigation": {
       "profile": "Profil",

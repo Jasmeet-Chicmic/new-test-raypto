@@ -1390,8 +1390,8 @@
       "referralCode": "Referral Code",
       "enterReferralCode": "Enter referral code",
       "claimed": "Claimed",
-      "referralCodeApplied": "Referral applied or 24-hour window expired.",
-      "referralCodeExpiry": "Referral code can only be applied within 24 hours of account creation.",
+      "referralCodeApplied": "Referral applied or {{hours}}-hour window expired.",
+      "referralCodeExpiry": "Referral code can only be applied within {{hours}} hours of account creation.",
       "emailVerified": "Email verified",
       "detailsSaved": "Profile details saved.",
       "usernameChanged": "Username changed successfully.",
@@ -1531,9 +1531,15 @@
       "table": {
         "user": "User",
         "joinedDate": "Joined Date",
+        "rewardAmount": "Reward Amount",
+        "commission": "Commission",
         "totalWagered": "Total Wagered",
         "yourCommission": "Your Commission"
-      }
+      },
+      "searchPlaceholder": "Search by name or wallet",
+      "fromDate": "From",
+      "toDate": "To",
+      "clearFilters": "Clear Filters"
     },
     "navigation": {
       "profile": "Profile",
