@@ -32,6 +32,7 @@ const AccountButton = ({ dropdownPlacement = "top" }) => {
       {openDropdown === "account" ? (
         <>
           <div
+            className="account-dropdown-overlay"
             onClick={() => dispatch(setOpenDropdown(""))}
             style={{
               position: "fixed",

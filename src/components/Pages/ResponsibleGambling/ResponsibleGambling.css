@@ -31,6 +31,7 @@
 @media (max-width: 900px) {
   .responsible-gambling-layout {
     flex-direction: column;
+    padding: 1em;
   }
 }
 
@@ -65,9 +66,9 @@
   align-items: center;
   text-align: left;
   color: #97B588;
-  font-size: 15px;
+  font-size: 16px;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 16.8px;
   border-radius: 6px;
   display: flex;

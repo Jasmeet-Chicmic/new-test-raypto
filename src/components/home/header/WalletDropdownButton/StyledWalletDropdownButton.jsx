@@ -133,6 +133,9 @@ export const StyledWalletPanel = styled.div`
     overflow-y: auto;
     padding-right: 4px;
     margin:12px 12px 0;
+    @media screen and (orientation: landscape) and (max-width: 1024px) {
+      max-height:unset;
+    } 
   }
 
   .wallet-settings {
@@ -154,6 +157,15 @@ export const StyledWalletPanel = styled.div`
       filter: drop-shadow(0px 20px 20px rgba(0, 0, 0, 0.5)) invert(1) sepia(1) saturate(0) brightness(200);
     }
   }
+    .wallet-bg-blur{
+      @media screen and (orientation: landscape) and (max-width: 1024px) {
+        max-height: 250px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        transform: translateX(0%);
+      }
+    }
 `;
 
 export const StyledCurrencyRow = styled.div`

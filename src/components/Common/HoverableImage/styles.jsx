@@ -94,10 +94,10 @@ export const StyledHoverableImgMainHome = styled.div`
   cursor: pointer;
   // max-width: 100% !important;
   width: 100%;
-  min-width: 140px;
+  // min-width: 140px;
 
   @media screen and (max-width: 500px) {
-   min-width: 95px;
+  //  min-width: 95px;
   }
  }
 
