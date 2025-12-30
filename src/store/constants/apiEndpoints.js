@@ -47,6 +47,15 @@ export const API_ENDPOINTS = {
   REGENERATE_BACKUP_CODES: {
    url: `${API_VERSION}/user/regenerate-backup-codes`,
   },
+  SEND_VERIFY_EMAIL: {
+   url: `${API_VERSION}/user/send-verify-email`,
+  },
+  VERIFY_EMAIL: {
+   url: `${API_VERSION}/user/verify-email`,
+  },
+  REFERRED_USERS: {
+   url: `${API_VERSION}/user/referred-users`,
+  },
  },
  CHAT: {
   CHAT_ROOMS: {

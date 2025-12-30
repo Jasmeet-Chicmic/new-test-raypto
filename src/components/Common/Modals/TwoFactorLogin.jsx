@@ -56,10 +56,10 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
   }
  };
 
- const handleClose = () => {
+ const handleClose = (isCancel) => {
   setOtpCode("");
   setMethod(OTP_METHOD.AUTHENTICATOR);
-  onClose();
+  onClose(isCancel);
  };
 
  if (!isOpen) return null;
@@ -138,7 +138,7 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
 
     <button
      className="two-fa-login-btn secondary"
-     onClick={handleClose}
+     onClick={()=>{handleClose(true)}}
      disabled={isLoading}
     >
      {t("auth.2fa.cancel")}

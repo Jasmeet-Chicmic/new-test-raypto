@@ -1,5 +1,5 @@
 import {useFormik} from "formik";
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {toast} from "react-toastify";
 import * as Yup from "yup";
@@ -12,6 +12,7 @@ import {
  useGetProfileQuery,
  useToggleTwoFactorMutation,
  useRegenerateBackupCodesMutation,
+ useSendVerifyEmailMutation,
 } from "../../../../store/api/userApi";
 import TwoFactorSetup from "./TwoFactorSetup";
 import BackupCodesDisplay from "./BackupCodesDisplay";
@@ -21,6 +22,7 @@ const Settings = () => {
  const [is2FAModalOpen, setIs2FAModalOpen] = useState(false);
  const [isBackupCodesModalOpen, setIsBackupCodesModalOpen] = useState(false);
  const [backupCodes, setBackupCodes] = useState([]);
+ const [isVerificationEmailSent, setIsVerificationEmailSent] = useState(false);
 
  // API Hooks
  const {data: profileData, refetch: refetchProfile} = useGetProfileQuery();
@@ -28,8 +30,30 @@ const Settings = () => {
   useToggleTwoFactorMutation();
  const [regenerateBackupCodes, {isLoading: isRegenerating}] =
   useRegenerateBackupCodesMutation();
+ const [sendVerifyEmail, {isLoading: isSendingVerification}] =
+  useSendVerifyEmailMutation();
 
  const isTwoFAEnabled = profileData?.data?.isTwoFAEnabled ?? false;
+ const profileEmail = profileData?.data?.email ?? "";
+ const isEmailVerified = profileData?.data?.isEmailVerified ?? false;
+
+ // Handle sending verification email
+ const handleSendVerificationEmail = async () => {
+  if (!emailFormik.values.email) {
+   toast.error(t("account.settings.validation.emailRequired"));
+   return;
+  }
+  try {
+   await sendVerifyEmail().unwrap();
+   setIsVerificationEmailSent(true);
+   toast.success(t("account.settings.toasts.verificationEmailSent"));
+  } catch (error) {
+   const errorMessage =
+    error?.data?.message ||
+    t("account.settings.toasts.verificationEmailFailed");
+   toast.error(errorMessage);
+  }
+ };
 
  // Handle Disable 2FA
  const handleDisable2FA = async () => {
@@ -81,8 +105,9 @@ const Settings = () => {
 
  const emailFormik = useFormik({
   initialValues: {
-   email: "",
+   email: profileEmail,
   },
+  enableReinitialize: true,
   validationSchema: emailValidationSchema,
   onSubmit: (values, {resetForm}) => {
    toast.success(t("account.settings.toasts.emailChanged"));
@@ -100,13 +125,13 @@ const Settings = () => {
      <h3 class="section-title" style={{margin: "0px"}}>
       {t("account.settings.emailAddress")}{" "}
      </h3>
-     <div
+     {/* <div
       class="btn-show"
       style={{marginRight: "auto"}}
       onClick={() => toast.info(t("account.settings.toasts.moreShown"))}
      >
       {t("account.settings.loginHistory.show")}
-     </div>
+     </div> */}
      <div class="status">
       <svg
        xmlns="http://www.w3.org/2000/svg"
@@ -118,44 +143,58 @@ const Settings = () => {
        enable-background="new 0 0 52 52"
        color="currentColor"
        size="16"
-       style={{color: "rgb(94, 98, 111)", marginRight: "8px"}}
+       style={{
+        color: isEmailVerified ? "#7ac753" : "rgb(94, 98, 111)",
+        marginRight: "8px",
+       }}
       >
        <path d="M26,2C12.7,2,2,12.7,2,26s10.7,24,24,24s24-10.7,24-24S39.3,2,26,2z M39.4,20L24.1,35.5 c-0.6,0.6-1.6,0.6-2.2,0L13.5,27c-0.6-0.6-0.6-1.6,0-2.2l2.2-2.2c0.6-0.6,1.6-0.6,2.2,0l4.4,4.5c0.4,0.4,1.1,0.4,1.5,0L35,15.5 c0.6-0.6,1.6-0.6,2.2,0l2.2,2.2C40.1,18.3,40.1,19.3,39.4,20z"></path>
       </svg>
-      <div>{t("account.settings.unverified")}</div>
+      <div style={{color: isEmailVerified ? "#7ac753" : undefined}}>
+       {isEmailVerified
+        ? t("account.settings.verified")
+        : t("account.settings.unverified")}
+      </div>
      </div>
     </div>
     <form onSubmit={emailFormik.handleSubmit}>
      <div>
-      <label htmlFor="rollbit-field-11414" className="input-label">
-       {t("account.settings.changeEmail")}
-      </label>
       <div className="mt-2">
        <div className="input-container">
         <input
          type="text"
          name="email"
-         placeholder={t("account.settings.enterNewEmail")}
+        //  placeholder={t("account.settings.enterNewEmail")}
          id="rollbit-field-11414"
          value={emailFormik.values.email}
          onChange={emailFormik.handleChange}
+         disabled={true}
+         readOnly={true}
+         style={profileEmail ? {cursor: "not-allowed", opacity: 0.7} : {}}
         />
-        <button
-         className="change-button"
-         type="submit"
-         disabled={!emailFormik.values.email}
-         style={{marginRight: "4px"}}
-        >
-         {t("account.settings.change")}
-        </button>
        </div>
       </div>
      </div>
      {emailFormik.errors.email && (
       <div className="required">{emailFormik.errors.email}</div>
      )}
-     <button class="submit-button" style={{marginTop: "24px"}}>
-      {t("account.settings.sendVerification")}
+     <button
+      type="button"
+      class="submit-button"
+      style={{marginTop: "24px"}}
+      onClick={handleSendVerificationEmail}
+      disabled={
+       isSendingVerification ||
+       !emailFormik.values.email ||
+       isEmailVerified ||
+       isVerificationEmailSent
+      }
+     >
+      {isSendingVerification
+       ? "..."
+       : isVerificationEmailSent
+       ? t("account.settings.emailSent")
+       : t("account.settings.sendVerification")}
      </button>
     </form>
    </div>

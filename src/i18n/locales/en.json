@@ -1390,7 +1390,7 @@
       "referralCode": "Referral Code",
       "enterReferralCode": "Enter referral code",
       "claimed": "Claimed",
-      "referralCodeApplied": "Referral bonus has been applied and cannot be changed.",
+      "referralCodeApplied": "Referral applied or 24-hour window expired.",
       "referralCodeExpiry": "Referral code can only be applied within 24 hours of account creation.",
       "detailsSaved": "Profile details saved.",
       "usernameChanged": "Username changed successfully.",
@@ -1411,6 +1411,7 @@
       "enterNewEmail": "Enter new email address",
       "change": "Change",
       "sendVerification": "Send verification email",
+      "emailSent": "Email Sent",
       "unverified": "Unverified",
       "verified": "Verified",
       "2fa": {
@@ -1480,13 +1481,28 @@
       "toasts": {
         "emailChanged": "Email changed successfully.",
         "passwordChanged": "Password changed successfully.",
-        "moreShown": "More Shown!"
+        "moreShown": "More Shown!",
+        "verificationEmailSent": "Verification email sent! Please check your inbox.",
+        "verificationEmailFailed": "Failed to send verification email. Please try again."
       },
       "validation": {
         "emailInvalid": "Invalid email",
         "emailRequired": "Email is required",
         "oldPasswordRequired": "Old Password is required",
         "newPasswordRequired": "New Password is required"
+      },
+      "verifyEmail": {
+        "verifying": "Verifying Email",
+        "pleaseWait": "Please wait while we verify your email address...",
+        "successTitle": "Email Verified!",
+        "successMessage": "Your email has been successfully verified. You can now enjoy all the features of your account.",
+        "successToast": "Email verified successfully!",
+        "errorTitle": "Verification Failed",
+        "errorMessage": "We couldn't verify your email. The link may have expired or is invalid. Please try again or request a new verification email.",
+        "errorToast": "Email verification failed. Please try again.",
+        "noToken": "No verification token provided.",
+        "goToSettings": "Go to Settings",
+        "goHome": "Go to Homepage"
       }
     },
     "balances": {
