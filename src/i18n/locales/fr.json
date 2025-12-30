@@ -1392,6 +1392,7 @@
       "claimed": "Réclamé",
       "referralCodeApplied": "Parrainage appliqué ou fenêtre de 24h expirée.",
       "referralCodeExpiry": "Le code de parrainage ne peut être appliqué que dans les 24 heures suivant la création du compte.",
+      "emailVerified": "Email vérifié",
       "detailsSaved": "Détails du profil enregistrés.",
       "usernameChanged": "Nom d'utilisateur modifié avec succès.",
       "validation": {

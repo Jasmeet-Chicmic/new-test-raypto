@@ -33,6 +33,7 @@ const ProfileDetailsForm = ({
 
  // Fetch profile data
  const token = useAppSelector((state) => state.auth.token);
+
  const {
   data: profileResponse,
   isLoading: isProfileLoading,
@@ -119,11 +120,19 @@ const ProfileDetailsForm = ({
       <input
        name="email"
        type="email"
-       className="bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3"
+       disabled={profileData?.isEmailVerified}
+       className={`bg-black/20 border border-white/20 rounded-md focus:outline-none focus:border-white/70 p-3 ${
+        profileData?.isEmailVerified ? "opacity-60 cursor-not-allowed" : ""
+       }`}
        placeholder={t("account.profile.enterEmail")}
        value={formik.values.email}
        onChange={formik.handleChange}
       />
+      {profileData?.isEmailVerified && (
+       <p className="text-xs text-green-400/80">
+        {t("account.profile.emailVerified")}
+       </p>
+      )}
      </div>
 
      <div className="flex flex-col gap-1">
@@ -151,7 +160,6 @@ const ProfileDetailsForm = ({
        <label className="text-[14px] text-[#97B588]">
         {t("account.profile.referralCode")}
        </label>
-      
       </div>
       <input
        name="referralCode"
