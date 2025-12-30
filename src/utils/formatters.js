@@ -1,51 +1,51 @@
 export const truncateAddress = (address, startLength = 6, endLength = 4) => {
-  if (!address) return "";
-  if (address.length <= startLength + endLength) return address;
-  return `${address.slice(0, startLength)}...${address.slice(-endLength)}`;
+ if (!address) return "";
+ if (address.length <= startLength + endLength) return address;
+ return `${address.slice(0, startLength)}...${address.slice(-endLength)}`;
 };
 
 export const formatNumber = (num, decimals = 2) => {
-  if (num === null || num === undefined || isNaN(num)) return "0";
-  
-  const absNum = Math.abs(num);
-  
-  if (absNum >= 1e9) {
-    return (num / 1e9).toFixed(decimals) + "B";
-  }
-  if (absNum >= 1e6) {
-    return (num / 1e6).toFixed(decimals) + "M";
-  }
-  if (absNum >= 1e3) {
-    return (num / 1e3).toFixed(decimals) + "K";
-  }
-  
-  return num.toFixed(decimals);
+ if (num === null || num === undefined || isNaN(num)) return "0";
+
+ const absNum = Math.abs(num);
+
+ if (absNum >= 1e9) {
+  return (num / 1e9).toFixed(decimals) + "B";
+ }
+ if (absNum >= 1e6) {
+  return (num / 1e6).toFixed(decimals) + "M";
+ }
+ if (absNum >= 1e3) {
+  return (num / 1e3).toFixed(decimals) + "K";
+ }
+
+ return num.toFixed(decimals);
 };
 
 export const formatCompactNumber = (num, maxDecimals = 8) => {
-  if (num === null || num === undefined || isNaN(num)) return "0";
-  
-  const absNum = Math.abs(num);
-  
-  if (absNum >= 1e9) {
-    return (num / 1e9).toFixed(2) + "B";
-  }
-  if (absNum >= 1e6) {
-    return (num / 1e6).toFixed(2) + "M";
-  }
-  if (absNum >= 1e3) {
-    return (num / 1e3).toFixed(2) + "K";
-  }
-  
-  // For numbers less than 1000, show up to maxDecimals but remove trailing zeros
-  const formatted = num.toFixed(maxDecimals);
-  return formatted.replace(/\.?0+$/, "");
+ if (num === null || num === undefined || isNaN(num)) return "0";
+
+ const absNum = Math.abs(num);
+
+ if (absNum >= 1e9) {
+  return (num / 1e9).toFixed(2) + "B";
+ }
+ if (absNum >= 1e6) {
+  return (num / 1e6).toFixed(2) + "M";
+ }
+ if (absNum >= 1e3) {
+  return (num / 1e3).toFixed(2) + "K";
+ }
+
+ // For numbers less than 1000, show up to maxDecimals but remove trailing zeros
+ const formatted = num.toFixed(maxDecimals);
+ return formatted.replace(/\.?0+$/, "");
 };
 
 /**
  * Format currency/wallet amount for display
  * Handles large numbers (T, B, M, K suffixes), small decimals, and optional currency symbol
- * 
+ *
  * @param {number} amount - The amount to format
  * @param {Object} options - Formatting options
  * @param {string} [options.symbol=''] - Currency symbol to prepend (e.g., '$')
@@ -54,7 +54,7 @@ export const formatCompactNumber = (num, maxDecimals = 8) => {
  * @param {boolean} [options.compact=true] - Use compact format (T/B/M/K) for large numbers
  * @param {boolean} [options.trimZeros=false] - Remove trailing zeros
  * @returns {string} Formatted currency string
- * 
+ *
  * @example
  * formatCurrency(100000062803105.84) // "100.00T"
  * formatCurrency(1500000, { symbol: '$' }) // "$1.50M"
@@ -62,62 +62,62 @@ export const formatCompactNumber = (num, maxDecimals = 8) => {
  * formatCurrency(1234.56, { symbol: '$', compact: false }) // "$1234.56"
  */
 export const formatCurrency = (amount, options = {}) => {
-  const {
-    symbol = '',
-    decimals = 2,
-    smallDecimals = 8,
-    compact = true,
-    trimZeros = false,
-  } = options;
+ const {
+  symbol = "",
+  decimals = 2,
+  smallDecimals = 8,
+  compact = true,
+  trimZeros = false,
+ } = options;
 
-  // Handle null, undefined, NaN
-  if (amount === null || amount === undefined || isNaN(amount)) {
-    return `${symbol}0.00`;
+ // Handle null, undefined, NaN
+ if (amount === null || amount === undefined || isNaN(amount)) {
+  return `${symbol}0.00`;
+ }
+
+ const absAmount = Math.abs(amount);
+ let formatted;
+
+ if (compact) {
+  // Trillion
+  if (absAmount >= 1e12) {
+   formatted = `${(amount / 1e12).toFixed(decimals)}T`;
   }
-
-  const absAmount = Math.abs(amount);
-  let formatted;
-
-  if (compact) {
-    // Trillion
-    if (absAmount >= 1e12) {
-      formatted = `${(amount / 1e12).toFixed(decimals)}T`;
-    }
-    // Billion
-    else if (absAmount >= 1e9) {
-      formatted = `${(amount / 1e9).toFixed(decimals)}B`;
-    }
-    // Million
-    else if (absAmount >= 1e6) {
-      formatted = `${(amount / 1e6).toFixed(decimals)}M`;
-    }
-    // Thousand
-    else if (absAmount >= 1e3) {
-      formatted = `${(amount / 1e3).toFixed(decimals)}K`;
-    }
-    // Very small numbers (less than 0.01)
-    else if (absAmount < 0.01 && absAmount > 0) {
-      formatted = amount.toFixed(smallDecimals);
-    }
-    // Normal numbers
-    else {
-      formatted = amount.toFixed(decimals);
-    }
+  // Billion
+  else if (absAmount >= 1e9) {
+   formatted = `${(amount / 1e9).toFixed(decimals)}B`;
+  }
+  // Million
+  else if (absAmount >= 1e6) {
+   formatted = `${(amount / 1e6).toFixed(decimals)}M`;
+  }
+  // Thousand
+  else if (absAmount >= 1e3) {
+   formatted = `${(amount / 1e3).toFixed(decimals)}K`;
+  }
+  // Very small numbers (less than 0.01)
+  else if (absAmount < 0.01 && absAmount > 0) {
+   formatted = amount.toFixed(smallDecimals);
+  }
+  // Normal numbers
+  else {
+   formatted = amount.toFixed(decimals);
+  }
+ } else {
+  // Non-compact format
+  if (absAmount < 0.01 && absAmount > 0) {
+   formatted = amount.toFixed(smallDecimals);
   } else {
-    // Non-compact format
-    if (absAmount < 0.01 && absAmount > 0) {
-      formatted = amount.toFixed(smallDecimals);
-    } else {
-      formatted = amount.toFixed(decimals);
-    }
+   formatted = amount.toFixed(decimals);
   }
+ }
 
-  // Trim trailing zeros if requested
-  if (trimZeros) {
-    formatted = formatted.replace(/\.?0+$/, "");
-  }
+ // Trim trailing zeros if requested
+ if (trimZeros) {
+  formatted = formatted.replace(/\.?0+$/, "");
+ }
 
-  return `${symbol}${formatted}`;
+ return `${symbol}${formatted}`;
 };
 
 /**
@@ -129,10 +129,10 @@ export const MIN_INPUT_VALUE = 0.0001;
 /**
  * Format input value to limit decimal places to a maximum of 4
  * Handles empty strings, leading zeros, and decimal precision
- * 
+ *
  * @param {string|number} val - The input value to format
  * @returns {string} Formatted value with max 4 decimal places
- * 
+ *
  * @example
  * formatInputValue("1.123456") // "1.1234"
  * formatInputValue("") // "0"
@@ -141,25 +141,43 @@ export const MIN_INPUT_VALUE = 0.0001;
  * formatInputValue(0.00001) // "0"
  */
 export const formatInputValue = (val) => {
-  let newValue = val.toString();
-  
-  // Handle empty string
-  if (newValue === "") {
-    return "0";
+ let newValue = val.toString();
+
+ // Handle empty string
+ if (newValue === "") {
+  return "0";
+ }
+
+ // Remove leading zeros (except for "0." pattern)
+ if (newValue.length > 1 && newValue.startsWith("0") && newValue[1] !== ".") {
+  newValue = newValue.substring(1);
+ }
+
+ // Limit to 4 decimal places
+ if (newValue.includes(".")) {
+  const [integerPart, decimalPart] = newValue.split(".");
+  if (decimalPart && decimalPart.length > 4) {
+   newValue = `${integerPart}.${decimalPart.substring(0, 4)}`;
   }
-  
-  // Remove leading zeros (except for "0." pattern)
-  if (newValue.length > 1 && newValue.startsWith("0") && newValue[1] !== ".") {
-    newValue = newValue.substring(1);
-  }
-  
-  // Limit to 4 decimal places
-  if (newValue.includes(".")) {
-    const [integerPart, decimalPart] = newValue.split(".");
-    if (decimalPart && decimalPart.length > 4) {
-      newValue = `${integerPart}.${decimalPart.substring(0, 4)}`;
-    }
-  }
-  
-  return newValue;
+ }
+
+ return newValue;
+};
+
+/**
+ * Format date string to a readable format
+ *
+ * @param {string} dateString - ISO date string
+ * @returns {string} Formatted date string (e.g., "Jan 29, 2026, 01:42 PM")
+ */
+export const formatDate = (dateString) => {
+ if (!dateString) return "-";
+ const date = new Date(dateString);
+ return date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+ });
 };
