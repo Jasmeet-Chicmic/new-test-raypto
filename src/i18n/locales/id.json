@@ -1356,6 +1356,16 @@
     "underMaintenance": "Sedang Dalam Pemeliharaan",
     "gameUnavailable": "Permainan Tidak Tersedia"
   },
+  "gameStatus": {
+    "loadingTitle": "Memuat Game",
+    "loadingMessage": "Harap tunggu sementara kami menyiapkan game untuk Anda...",
+    "maintenanceTitle": "Dalam Pemeliharaan",
+    "maintenanceMessage": "Game ini sedang dalam pemeliharaan. Silakan periksa kembali nanti.",
+    "unavailableTitle": "Game Tidak Tersedia",
+    "unavailableMessage": "Game ini saat ini tidak tersedia. Silakan coba lagi nanti atau pilih game lain.",
+    "accountPausedTitle": "Akun Ditangguhkan",
+    "accountPausedMessage": "Anda tidak diperbolehkan bermain hingga {{date}}. silakan hapus penangguhan jika Anda ingin bermain"
+  },
   "vipProgress": {
     "title": "Progres VIP Anda"
   },
