@@ -47,6 +47,9 @@ const ProfileDetailsForm = ({
  // If isReferralAllowed is false, the field will be non-editable (referral already applied)
  const isReferralAllowed = profileData?.isReferralAllowed ?? true;
 
+ // Get the referral time limit from backend (defaults to 24 hours if not provided)
+ const referralTimeLimitInHours = profileData?.referralTimeLimitInHours ?? 24;
+
  // Merge fetched profile data with initialValues (initialValues takes precedence if provided)
  const formInitialValues = useMemo(
   () => ({
@@ -174,12 +177,16 @@ const ProfileDetailsForm = ({
       />
       {!isReferralAllowed && (
        <p className="text-xs text-white/50">
-        {t("account.profile.referralCodeApplied")}
+        {t("account.profile.referralCodeApplied", {
+         hours: referralTimeLimitInHours,
+        })}
        </p>
       )}
       {isReferralAllowed && (
        <p className="text-xs text-yellow-400/80">
-        {t("account.profile.referralCodeExpiry")}
+        {t("account.profile.referralCodeExpiry", {
+         hours: referralTimeLimitInHours,
+        })}
        </p>
       )}
      </div>
