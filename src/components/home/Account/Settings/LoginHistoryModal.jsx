@@ -81,7 +81,7 @@ const LoginHistoryModal = ({isOpen, onClose}) => {
     sortKey: "country",
     render: (row) => (
      <div className="login-history-country-cell">
-      <span className="login-history-country-flag">{row.country}</span>
+      <span className="login-history-country-flag">{row.country || "IN"}</span>
       {/* <span>{getCountryName(row.country)}</span> */}
      </div>
     ),
