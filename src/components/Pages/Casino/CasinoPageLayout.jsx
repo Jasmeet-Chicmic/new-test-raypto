@@ -11,13 +11,13 @@ const CasinoPageLayout = ({
   showVipProgress = true,
   showCasinoSlider = true,
 }) => {
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { pathname } = useLocation();
   const isGameRoute = GAME_ROUTES.includes(pathname)
   return (
     <>
       <div className="custom-container">
-        {showVipProgress && isLoggedIn && (
+        {showVipProgress && token && (
           <div className="mt-4">
             <VipProgress />
           </div>

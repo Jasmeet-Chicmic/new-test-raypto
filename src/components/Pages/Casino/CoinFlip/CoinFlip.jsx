@@ -38,6 +38,7 @@ const GamePhase = {
 const CoinFlip = () => {
   const { socket } = useSocket();
   const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { t } = useTranslation();
   const coinFlipFairnessContent = useCoinFlipFairnessContent();
   const gameSettings = useAppSelector((state) =>
@@ -177,7 +178,7 @@ const CoinFlip = () => {
 
   // Step 1: User clicks "Bet" -> flipStartManual -> get gameId
   const handleManualBet = useCallback(() => {
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }
@@ -373,7 +374,7 @@ const CoinFlip = () => {
       return;
     }
 
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }

@@ -103,7 +103,7 @@ const MinesWrapper = styled.section`
 const MinesGame = () => {
   const isMobile = useIsMobile();
   const { socket } = useSocket();
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { t } = useTranslation();
   const minesFairnessContent = useMinesFairnessContent();
 
@@ -538,9 +538,10 @@ const MinesGame = () => {
     return true;
   }, [betAmount]);
 
-  const createBet = useCallback(() => {
+  const createBet = useCallback(
+    () => {
     // Check if user is logged in
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }
@@ -1092,7 +1093,7 @@ const MinesGame = () => {
 
   const autoBet = useCallback(() => {
     // Check if user is logged in
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }

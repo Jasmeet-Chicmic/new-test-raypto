@@ -21,10 +21,10 @@ const BASE_FILTER_OPTIONS = ["ALL BETS", "BIG WINS", "LUCKY WINS"];
 const LOGGED_IN_FILTER_OPTIONS = ["MY BETS", ...BASE_FILTER_OPTIONS];
 
 const TableView = () => {
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token  = useAppSelector((state) => state.auth.token);
   const filterOptions = useMemo(
-    () => (isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
-    [isLoggedIn]
+    () => (token ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS),
+    [token]
   );
 
   const [activeOption, setActiveOption] = useState(filterOptions[0]);

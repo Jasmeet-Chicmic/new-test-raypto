@@ -87,7 +87,7 @@ const calculateTargetMultiplier = (winChance) => {
 
 const Limbo = () => {
   const { socket } = useSocket();
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { t } = useTranslation();
   const limboFairnessContent = useLimboFairnessContent();
 
@@ -211,7 +211,7 @@ const Limbo = () => {
   const handleManualBet = useCallback(
     () => {
       // Check if user is logged in
-      if (!isLoggedIn) {
+      if (!token) {
         toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
         return false;
       }
@@ -280,13 +280,13 @@ const Limbo = () => {
       });
 
       return true;
-    }, [socket, betAmount, balance, targetMultiplier, playSound, isLoggedIn, currency]);
+    }, [socket, betAmount, balance, targetMultiplier, playSound, currency]);
 
   // Start auto betting
   const startAutoBet = useCallback(
     () => {
       // Check if user is logged in
-      if (!isLoggedIn) {
+      if (!token) {
         toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
         return;
       }

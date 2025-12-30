@@ -37,7 +37,7 @@ const LOGGED_IN_FILTER_OPTIONS = [BET_FILTERS.MY_BETS, ...BASE_FILTER_OPTIONS];
 
 const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
  const {t} = useTranslation();
- const {isTabletScreen, isLoggedIn} = useAppSelector((state) => state.ui);
+ const token  = useAppSelector((state) => state.auth.token);
  const isMobile = useIsMobile();
  const {socket, joinRoom, leaveRoom} = useSocket();
 
@@ -46,12 +46,12 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
   if (showOnlyMyBets) {
    return [BET_FILTERS.MY_BETS];
   }
-  return isLoggedIn ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS;
- }, [isLoggedIn, showOnlyMyBets]);
+  return token ? LOGGED_IN_FILTER_OPTIONS : BASE_FILTER_OPTIONS;
+ }, [token, showOnlyMyBets]);
 
  // Set default to MY BETS when logged in or showOnlyMyBets, otherwise first option
  const [activeOption, setActiveOption] = useState(
-  isLoggedIn || showOnlyMyBets ? BET_FILTERS.MY_BETS : filterOptions[0]
+  token || showOnlyMyBets ? BET_FILTERS.MY_BETS : filterOptions[0]
  );
 
  // Real-time bets from socket
@@ -66,13 +66,13 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
   if (showOnlyMyBets) {
    setActiveOption(BET_FILTERS.MY_BETS);
   } else {
-   setActiveOption(isLoggedIn ? BET_FILTERS.MY_BETS : filterOptions[0]);
+   setActiveOption(token ? BET_FILTERS.MY_BETS : filterOptions[0]);
   }
   // Clear real-time bets when logging out
-  if (!isLoggedIn) {
+  if (!token) {
    setRealtimeBets([]);
   }
- }, [filterOptions, isLoggedIn, showOnlyMyBets]);
+ }, [filterOptions, token, showOnlyMyBets]);
 
  const handleOptionChange = useCallback((option) => {
   setActiveOption(option);
@@ -128,7 +128,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
 
  // Socket listener for MY BETS (userGameFinished event)
  useEffect(() => {
-  if (!socket || !isLoggedIn || activeOption !== BET_FILTERS.MY_BETS) return;
+  if (!socket || !token || activeOption !== BET_FILTERS.MY_BETS) return;
 
   const handleUserGameFinished = (payload) => {
    console.log("user game finished", payload);
@@ -155,7 +155,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
   return () => {
    socket.off(SOCKET_EVENTS.USER_GAME_FINISHED, handleUserGameFinished);
   };
- }, [socket, isLoggedIn, activeOption]);
+ }, [socket, token, activeOption]);
 
  // Socket listener for ALL BETS and BIG WINS (gameFinished event)
  useEffect(() => {
