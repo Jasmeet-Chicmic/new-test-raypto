@@ -1,254 +1,198 @@
-import { StyledRegisterModal } from "./StyledRegisterModal";
-import { useAppKitAccount } from "@reown/appkit/react";
+import {StyledRegisterModal} from "./StyledRegisterModal";
+import {useAppKitAccount} from "@reown/appkit/react";
 import {
-  openAppKitModal,
-  disconnectWallet,
+ openAppKitModal,
+ appKitClient,
+ disconnectWallet,
 } from "../../../providers/AppKitProvider";
 import walletIcon from "../../../assets/images/wallet-icon.svg";
-import { useEffect, useRef, useState, useCallback } from "react";
-import { useLoginMutation } from "../../../store/api/authApi";
-import WalletProfileModal from "./WalletProfileModal";
-import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import {useEffect, useRef, useCallback, useState} from "react";
+import {useLoginMutation} from "../../../store/api/authApi";
+import {useAppDispatch, useAppSelector} from "../../../store/hooks";
+import {setAuthToken, setTempToken} from "../../../store/slices/authSlice";
+import {truncateAddress} from "../../../utils/formatters";
+import {THIRD_PARTY_API_ENDPOINTS} from "../../../store/constants/apiEndpoints";
+import {setLoader} from "../../../store/slices/loaderSlice";
 import {
-  clearWalletProfile,
-  setWalletProfile,
-} from "../../../store/slices/walletSlice";
-import { setLoggedIn } from "../../../store/slices/uiSlice";
-import { clearAuthToken } from "../../../store/slices/authSlice";
-import {
-  isWalletProfileSkipped,
-  markWalletProfileAsSkipped,
+ isWalletProfileSkipped,
+ markWalletProfileAsSkipped,
 } from "../../../utils/walletProfileStorage";
-import { truncateAddress } from "../../../utils/formatters";
-import { THIRD_PARTY_API_ENDPOINTS } from "../../../store/constants/apiEndpoints";
-import { setLoader } from "../../../store/slices/loaderSlice";
+import WalletProfileModal from "./WalletProfileModal";
+import TwoFactorLogin from "./TwoFactorLogin";
 
-const WalletConnectionModal = ({ buttonText }) => {
-  const { address, isConnected } = useAppKitAccount({});
-  const dispatch = useAppDispatch();
-  const [login, { isLoading: isLoginLoading }] = useLoginMutation();
-  const token = useAppSelector((state) => state.auth.token);
-  const lastWalletRef = useRef(null);
-  const connectionInitiatedRef = useRef(false);
-  const [walletVerified, setWalletVerified] = useState(false);
-  const [isProfileModalOpen, setProfileModalOpen] = useState(false);
-  const [profileCompleted, setProfileCompleted] = useState(false);
-  const walletProfile = useAppSelector((state) => {
-    if (!address) return null;
-    return state.wallet?.profiles?.[address.toLowerCase()] ?? null;
+const WalletConnectionModal = ({buttonText}) => {
+ const {address, isConnected} = useAppKitAccount({});
+ const dispatch = useAppDispatch();
+ const [login] = useLoginMutation();
+ const token = useAppSelector((state) => state.auth.token);
+ const isLoggingIn = useRef(false);
+ const tempToken = useAppSelector((state) => state.auth.tempToken);
+
+ // Modal states
+ const [isProfileModalOpen, setProfileModalOpen] = useState(false);
+ const [is2FAModalOpen, set2FAModalOpen] = useState(false);
+
+ // Check if profile modal should be shown
+ const shouldShowProfileModal = useCallback((walletAddress) => {
+  if (!walletAddress) return false;
+  return !isWalletProfileSkipped(walletAddress);
+ }, []);
+
+ // Show profile modal if needed (called after login or 2FA success)
+ const showProfileIfNeeded = useCallback(
+  (walletAddress) => {
+   if (shouldShowProfileModal(walletAddress)) {
+    setProfileModalOpen(true);
+   }
+  },
+  [shouldShowProfileModal]
+ );
+
+ // Login function
+ const doLogin = useCallback(
+  async (walletAddress) => {
+   if (!walletAddress || isLoggingIn.current) return;
+
+   isLoggingIn.current = true;
+   dispatch(setLoader(true));
+
+   try {
+    // Fetch country code
+    let countryCode = "IN";
+    try {
+     const geoResponse = await fetch(
+      THIRD_PARTY_API_ENDPOINTS.IP_GEOLOCATION.url
+     );
+     if (geoResponse.ok) {
+      const geoData = await geoResponse.json();
+      countryCode = geoData.country_code || "IN";
+     }
+    } catch (e) {
+     console.warn("Geo fetch failed:", e);
+    }
+
+    // Call login API
+    const data = await login({
+     wallet: walletAddress,
+     country: countryCode,
+    }).unwrap();
+
+    console.log("Login response:", data);
+
+    const loginToken = data?.data?.token;
+    const is2FAEnabled = data?.data?.is2FAEnabled ?? false;
+
+    if (loginToken) {
+     if (is2FAEnabled) {
+      // 2FA enabled: store tempToken for OTP API, show 2FA modal
+      dispatch(setTempToken(loginToken));
+      set2FAModalOpen(true);
+     } else {
+      // 2FA not enabled: store token, show profile if needed
+      dispatch(setAuthToken(loginToken));
+      showProfileIfNeeded(walletAddress);
+     }
+    }
+   } catch (error) {
+    console.error("Login failed:", error);
+   } finally {
+    isLoggingIn.current = false;
+    dispatch(setLoader(false));
+   }
+  },
+  [dispatch, login, showProfileIfNeeded]
+ );
+
+ // Subscribe to AppKit connect event
+ useEffect(() => {
+  const unsubscribe = appKitClient?.subscribeEvents?.((event) => {
+   if (
+    event?.data?.event === "CONNECT_SUCCESS" &&
+    address &&
+    !token &&
+    !tempToken
+   ) {
+    doLogin(address);
+   }
   });
 
-  const [profileSkipped, setProfileSkipped] = useState(false);
-
-  // Check if profile was skipped for current wallet address
-  const checkProfileSkipped = (walletAddress) => {
-    if (!walletAddress) return false;
-    return isWalletProfileSkipped(walletAddress);
+  return () => {
+   unsubscribe?.();
   };
+ }, [address, token, doLogin, tempToken]);
 
-  // Mark profile as skipped/completed for current wallet address
-  const markProfileAsSkipped = (walletAddress) => {
-    if (!walletAddress) return;
-    markWalletProfileAsSkipped(walletAddress);
-    setProfileSkipped(true);
-  };
+ // Handle 2FA success - token is already set by TwoFactorLogin component
+ const handle2FASuccess = useCallback(() => {
+  set2FAModalOpen(false);
+  // Show profile modal if not skipped
+  showProfileIfNeeded(address);
+ }, [address, showProfileIfNeeded]);
 
-  const handleLogin = useCallback(
-    async (walletAddress) => {
-      if (!walletAddress) {
-        return;
-      }
-      dispatch(setLoader(true));
-      try {
-        // Fetch country code from IP geolocation API
-        let countryCode = "IN";
-        try {
-          const geoResponse = await fetch(
-            THIRD_PARTY_API_ENDPOINTS.IP_GEOLOCATION.url
-          );
-          if (geoResponse.ok) {
-            const geoData = await geoResponse.json();
-            countryCode = geoData.country_code || "IN";
-          }
-        } catch (geoError) {
-          console.warn("Failed to detect country:", geoError);
-        }
+ // Handle 2FA cancel
+ const handle2FAClose = useCallback((isCancel) => {
+  set2FAModalOpen(false);
+  if (isCancel) {
+   disconnectWallet();
+   dispatch(setTempToken(null));
+  }
+ }, []);
 
-        const data = await login({
-          wallet: walletAddress,
-          country: countryCode,
-        }).unwrap();
-        console.log("login success", data);
-        dispatch(setLoader(false));
-        setWalletVerified(true);
-        dispatch(setLoggedIn(true));
-      } catch (error) {
-        console.error("Wallet login failed:", error);
-        setWalletVerified(false);
-        dispatch(setLoggedIn(false));
-        lastWalletRef.current = null;
-        connectionInitiatedRef.current = false;
-        disconnectWallet();
-      }
-      dispatch(setLoader(false));
-    },
-    [dispatch, login]
-  );
+ // Handle profile skip
+ const handleProfileSkip = useCallback(() => {
+  if (address) {
+   markWalletProfileAsSkipped(address);
+  }
+  setProfileModalOpen(false);
+ }, [address]);
 
-  useEffect(() => {
-    if (isConnected && address) {
-      const walletChanged = lastWalletRef.current !== address;
-      if (!token && walletChanged && !isLoginLoading) {
-        lastWalletRef.current = address;
-        handleLogin(address);
-        return;
-      }
+ // Handle profile submit
+ const handleProfileSubmit = useCallback(async () => {
+  if (address) {
+   markWalletProfileAsSkipped(address);
+  }
+  setProfileModalOpen(false);
+ }, [address]);
 
-      if (token) {
-        dispatch(setLoggedIn(true));
-        setWalletVerified(true);
-      }
+ const label =
+  token && address ? truncateAddress(address) : buttonText ?? "Wallet Connect";
 
-      if (walletProfile) {
-        setProfileCompleted(true);
-      }
+ return (
+  <>
+   {!token && (
+    <StyledRegisterModal className="register-modal">
+     {!isConnected && (
+      <button
+       type="button"
+       className="register-button uppercase"
+       onClick={() => openAppKitModal()}
+      >
+       <img
+        loading="lazy"
+        src={walletIcon}
+        alt="Wallet icon"
+        className="wallet-icon mr-2 drop-shadow-lg"
+       />
+       <span>{label}</span>
+      </button>
+     )}
+    </StyledRegisterModal>
+   )}
 
-      const wasSkipped = checkProfileSkipped(address);
-      setProfileSkipped(wasSkipped);
+   {/* 2FA Login Modal */}
+   <TwoFactorLogin
+    isOpen={is2FAModalOpen}
+    onClose={handle2FAClose}
+    onSuccess={handle2FASuccess}
+   />
 
-      if (
-        connectionInitiatedRef.current &&
-        !profileCompleted &&
-        !wasSkipped &&
-        !walletProfile
-      ) {
-        setProfileModalOpen(true);
-        connectionInitiatedRef.current = false;
-      }
-
-      if (!lastWalletRef.current) {
-        lastWalletRef.current = address;
-      }
-    } else {
-      const previousAddress = lastWalletRef.current;
-      dispatch(setLoggedIn(false));
-      setWalletVerified(false);
-      lastWalletRef.current = null;
-      setProfileModalOpen(false);
-      setProfileCompleted(false);
-      setProfileSkipped(false);
-      connectionInitiatedRef.current = false;
-      if (previousAddress) {
-        dispatch(clearWalletProfile({ address: previousAddress }));
-      }
-    }
-  }, [
-    isConnected,
-    address,
-    profileCompleted,
-    walletProfile,
-    dispatch,
-    token,
-    isLoginLoading,
-    handleLogin,
-  ]);
-
-  // TODO: Add login API logic in future
-  // useEffect(() => {
-  //   if (isConnected && address) {
-  //     // If token already exists, skip login API call
-  //     if (token) {
-  //       setWalletVerified(true);
-  //       lastWalletRef.current = address;
-  //       return;
-  //     }
-  //
-  //     // Only call login if wallet address has changed and no token exists
-  //     if (lastWalletRef.current !== address) {
-  //       lastWalletRef.current = address;
-  //       handleLogin(address);
-  //     }
-  //   }
-  // }, [isConnected, address, token]);
-
-  // useEffect(() => {
-  //   if (!isConnected || !token) {
-  //     setWalletVerified(false);
-  //     lastWalletRef.current = null;
-  //     setProfileModalOpen(false);
-  //     setProfileCompleted(false);
-  //   }
-  // }, [isConnected, token]);
-
-  const handleSkipProfile = () => {
-    setProfileModalOpen(false);
-    setProfileCompleted(true);
-    if (address) {
-      markProfileAsSkipped(address);
-    }
-  };
-
-  const handleProfileSubmit = async (values) => {
-    setProfileCompleted(true);
-    if (address) {
-      const trimmedProfile = {
-        ...values,
-        name: values.name?.trim() ?? "",
-      };
-      dispatch(
-        setWalletProfile({
-          address,
-          profile: trimmedProfile,
-        })
-      );
-    }
-    markProfileAsSkipped(address);
-    setProfileModalOpen(false);
-  };
-
-  const label =
-    walletVerified && address
-      ? walletProfile?.name?.trim() || truncateAddress(address)
-      : buttonText ?? "Wallet Connect";
-
-  return (
-    <>
-      {!token && (
-        <StyledRegisterModal className="register-modal">
-          {!isConnected && (
-            <button
-              type="button"
-              className={`${address ? "address-connected-button" : "register-button uppercase"
-                }`}
-              onClick={() => {
-                if (isConnected) {
-                  return;
-                }
-                connectionInitiatedRef.current = true;
-                openAppKitModal();
-              }}
-            >
-              <img
-                loading="lazy"
-                src={walletIcon}
-                alt="Wallet icon"
-                className="wallet-icon mr-2 drop-shadow-lg"
-              />
-              <span>{label}</span>
-            </button>
-          )}
-        </StyledRegisterModal>
-      )}
-
-      <WalletProfileModal
-        className="register-modal"
-        visible={isProfileModalOpen}
-        onClose={handleSkipProfile}
-        onSubmit={handleProfileSubmit}
-        initialValues={walletProfile}
-      />
-    </>
-  );
+   {/* Profile Details Modal */}
+   <WalletProfileModal
+    visible={isProfileModalOpen}
+    onClose={handleProfileSkip}
+    onSubmit={handleProfileSubmit}
+   />
+  </>
+ );
 };
 
 export default WalletConnectionModal;

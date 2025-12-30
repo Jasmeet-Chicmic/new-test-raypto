@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { StyledAccountDropdown } from "./styles";
-import { useAppDispatch } from "../../../store/hooks";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import {
   setLoggedIn,
   setOpenDropdown,
@@ -33,9 +33,10 @@ const LABEL_TO_TRANSLATION_KEY = {
 
 const AccountDropdown = ({ placement = "top" }) => {
   const { disconnect } = useDisconnect();
-  const { address, isConnected } = useAppKitAccount({});
+  const { address, isConnected } = useAppKitAccount();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const token = useAppSelector((state) => state.auth.token);
   const [logout, { isLoading: isLogoutLoading }] = useLogoutMutation();
   const { t } = useTranslation();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
@@ -113,8 +114,8 @@ const AccountDropdown = ({ placement = "top" }) => {
 
   return (
     <>
-      <StyledAccountDropdown className="account-dropdown" $placement={placement}>
-        {isConnected && address ? (
+      <StyledAccountDropdown  className="account-dropdown"  $placement={placement}>
+        {token ? (
           <div className="wallet-address-row">
             <span className="menu-icon">
               <img

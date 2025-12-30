@@ -1,4 +1,23 @@
 {
+  "auth": {
+    "2fa": {
+      "title": "Authentification à deux facteurs",
+      "description": "Entrez votre code de vérification pour terminer la connexion",
+      "authenticator": "Application Authenticator",
+      "backupCode": "Code de sauvegarde",
+      "authenticatorHint": "Entrez le code à 6 chiffres de votre application",
+      "backupCodeHint": "Entrez l'un de vos codes de sauvegarde",
+      "verify": "Vérifier",
+      "verifying": "Vérification...",
+      "cancel": "Annuler",
+      "success": "Connexion réussie !",
+      "errors": {
+        "enterCode": "Veuillez entrer un code",
+        "invalidCode": "Veuillez entrer un code valide à 6 chiffres",
+        "verifyFailed": "La vérification a échoué. Veuillez réessayer."
+      }
+    }
+  },
   "sidebar": {
     "casino": "Casino",
     "sports": "Sports",
@@ -1371,7 +1390,7 @@
       "referralCode": "Code de Parrainage",
       "enterReferralCode": "Entrez le code de parrainage",
       "claimed": "Réclamé",
-      "referralCodeApplied": "Le bonus de parrainage a été appliqué et ne peut pas être modifié.",
+      "referralCodeApplied": "Parrainage appliqué ou fenêtre de 24h expirée.",
       "referralCodeExpiry": "Le code de parrainage ne peut être appliqué que dans les 24 heures suivant la création du compte.",
       "detailsSaved": "Détails du profil enregistrés.",
       "usernameChanged": "Nom d'utilisateur modifié avec succès.",
@@ -1392,15 +1411,57 @@
       "enterNewEmail": "Entrez la nouvelle adresse e-mail",
       "change": "Changer",
       "sendVerification": "Envoyer l'e-mail de vérification",
+      "emailSent": "E-mail envoyé",
       "unverified": "Non vérifié",
       "verified": "Vérifié",
       "2fa": {
         "title": "Authentification à deux facteurs",
         "disabled": "Désactivé",
+        "enabled": "Activé",
         "description1": "L'utilisation de l'authentification à deux facteurs est fortement recommandée car elle protège votre compte avec votre mot de passe et votre téléphone.",
         "description2": "Tant que la 2FA est activée, vous ne pourrez pas vous connecter via Steam.",
         "enable": "Activer la 2FA",
-        "enabledToast": "Authentification à deux facteurs activée !"
+        "disable": "Désactiver la 2FA",
+        "enabledToast": "Authentification à deux facteurs activée !",
+        "disabledToast": "Authentification à deux facteurs désactivée",
+        "setup": {
+          "step1Title": "Étape 1 : Scanner le code QR",
+          "step1Description": "Scannez ce code QR avec votre application d'authentification (Google Authenticator, Authy, Microsoft Authenticator, etc.)",
+          "manualEntry": "Ou entrez ce code manuellement :",
+          "loadingQR": "Chargement du code QR...",
+          "continue": "Continuer",
+          "cancel": "Annuler",
+          "retry": "Réessayer",
+          "back": "Retour",
+          "step2Title": "Étape 2 : Entrer le code de vérification",
+          "step2Description": "Entrez le code à 6 chiffres de votre application d'authentification pour vérifier la configuration.",
+          "verifying": "Vérification...",
+          "verifyEnable": "Vérifier et Activer",
+          "step3Title": "2FA activée avec succès !",
+          "step3Description": "Enregistrez ces codes de sauvegarde dans un endroit sûr. Vous pouvez les utiliser pour accéder à votre compte si vous perdez votre appareil d'authentification.",
+          "copyBackupCodes": "Copier les codes de sauvegarde",
+          "done": "Terminé",
+          "codeCopied": "Codes de sauvegarde copiés !"
+        },
+        "backupCodes": {
+          "title": "Vos codes de sauvegarde",
+          "description": "Enregistrez ces codes dans un endroit sûr. Chaque code ne peut être utilisé qu'une seule fois.",
+          "warning": "Régénérez vos codes de sauvegarde avant de tous les utiliser !",
+          "regenerate": "Régénérer les codes de sauvegarde",
+          "regeneratedToast": "Codes de sauvegarde régénérés avec succès !",
+          "regenerateFailed": "Échec de la régénération des codes. Veuillez réessayer.",
+          "copyAll": "Copier tous les codes",
+          "copiedToast": "Tous les codes copiés !",
+          "codeCopiedToast": "Code copié !",
+          "close": "Fermer"
+        },
+        "errors": {
+          "qrFailed": "Échec de la génération du code QR. Veuillez réessayer.",
+          "enableFailed": "Échec de l'activation de la 2FA. Veuillez réessayer.",
+          "disableFailed": "Échec de la désactivation de la 2FA. Veuillez réessayer.",
+          "invalidCode": "Veuillez entrer un code valide à 6 chiffres",
+          "verifyFailed": "Code de vérification invalide. Veuillez réessayer."
+        }
       },
       "kyc": {
         "title": "Vérifiez votre identité (KYC)",
@@ -1420,13 +1481,28 @@
       "toasts": {
         "emailChanged": "E-mail modifié avec succès.",
         "passwordChanged": "Mot de passe modifié avec succès.",
-        "moreShown": "Plus affiché !"
+        "moreShown": "Plus affiché !",
+        "verificationEmailSent": "E-mail de vérification envoyé ! Veuillez vérifier votre boîte de réception.",
+        "verificationEmailFailed": "Échec de l'envoi de l'e-mail de vérification. Veuillez réessayer."
       },
       "validation": {
         "emailInvalid": "E-mail invalide",
         "emailRequired": "L'e-mail est requis",
         "oldPasswordRequired": "L'ancien mot de passe est requis",
         "newPasswordRequired": "Le nouveau mot de passe est requis"
+      },
+      "verifyEmail": {
+        "verifying": "Vérification de l'e-mail",
+        "pleaseWait": "Veuillez patienter pendant que nous vérifions votre adresse e-mail...",
+        "successTitle": "E-mail vérifié !",
+        "successMessage": "Votre e-mail a été vérifié avec succès. Vous pouvez maintenant profiter de toutes les fonctionnalités de votre compte.",
+        "successToast": "E-mail vérifié avec succès !",
+        "errorTitle": "Échec de la vérification",
+        "errorMessage": "Nous n'avons pas pu vérifier votre e-mail. Le lien a peut-être expiré ou n'est pas valide. Veuillez réessayer ou demander un nouvel e-mail de vérification.",
+        "errorToast": "Échec de la vérification de l'e-mail. Veuillez réessayer.",
+        "noToken": "Aucun jeton de vérification fourni.",
+        "goToSettings": "Aller aux paramètres",
+        "goHome": "Aller à la page d'accueil"
       }
     },
     "balances": {

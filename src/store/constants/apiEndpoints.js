@@ -5,6 +5,13 @@ export const HTTP_METHODS = {
  PATCH: "PATCH",
  DELETE: "DELETE",
 };
+
+// OTP Types for 2FA verification
+export const OTP_TYPE = {
+ AUTHENTICATOR: 1,
+ BACKUP_CODE: 2,
+};
+
 const API_VERSION = "v1";
 export const API_ENDPOINTS = {
  AUTH: {
@@ -17,6 +24,9 @@ export const API_ENDPOINTS = {
   CURRENT_USER: {
    url: `${API_VERSION}/user/me`,
   },
+  VERIFY_OTP: {
+   url: `${API_VERSION}/user/verify-otp`,
+  },
  },
  USER: {
   PROFILE: {
@@ -27,6 +37,24 @@ export const API_ENDPOINTS = {
   },
   GET_USERS: {
    url: `${API_VERSION}/user`,
+  },
+  TOGGLE_TWO_FACTOR: {
+   url: `${API_VERSION}/user/toggle-two-factor-authentication`,
+  },
+  VERIFY_TWO_FACTOR: {
+   url: `${API_VERSION}/user/verify-and-enable-two-factor-authentication`,
+  },
+  REGENERATE_BACKUP_CODES: {
+   url: `${API_VERSION}/user/regenerate-backup-codes`,
+  },
+  SEND_VERIFY_EMAIL: {
+   url: `${API_VERSION}/user/send-verify-email`,
+  },
+  VERIFY_EMAIL: {
+   url: `${API_VERSION}/user/verify-email`,
+  },
+  REFERRED_USERS: {
+   url: `${API_VERSION}/user/referred-users`,
   },
  },
  CHAT: {

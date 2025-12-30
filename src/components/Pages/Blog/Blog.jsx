@@ -3,12 +3,16 @@ import {useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import TabsGridLayout from "../../Common/TabsGridLayout/TabsGridLayout";
 import PromotionCard from "../../Common/PromotionCard/PromotionCard";
-import {BLOG_POSTS} from "../../../assets/MockData/blogPosts";
+import {
+ BLOG_POSTS,
+ getLocalizedContent,
+} from "../../../assets/MockData/blogPosts";
 
 const Blog = () => {
  const navigate = useNavigate();
- const {t} = useTranslation();
+ const {t, i18n} = useTranslation();
  const [activeTab, setActiveTab] = useState("all");
+ const currentLang = i18n.language?.split("-")[0] || "en"; // Handle 'en-US' format
 
  // Blog tabs with translation keys
  const BLOG_TABS = useMemo(
@@ -41,14 +45,14 @@ const Blog = () => {
   navigate(`/blog/${blog.slug}`);
  };
 
- // Transform blog data to promotion card format
+ // Transform blog data to promotion card format with localized content
  const renderBlogCard = (blog) => (
   <PromotionCard
    key={blog.id}
    promotion={{
     id: blog.id,
-    title: blog.title,
-    subtitle: blog.subtitle,
+    title: getLocalizedContent(blog.title, currentLang),
+    subtitle: getLocalizedContent(blog.subtitle, currentLang),
     date: blog.date,
     image: blog.image,
    }}
