@@ -16,8 +16,9 @@ const MobileNavBar = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate()
   const location = useLocation();
-  const { isChatBoxOpen, isLoggedIn, openDropdown, isSidebarOpen } = useAppSelector((state) => state.ui);
+  const { isChatBoxOpen, openDropdown, isSidebarOpen } = useAppSelector((state) => state.ui);
 
+  const token = useAppSelector((state) => state.auth.token);
   const handleSidebarToggle = () => {
     if (isSidebarOpen) {
       // If already open, just close it
@@ -47,19 +48,19 @@ const MobileNavBar = () => {
           <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" />
         </button>
         <SearchModal />
-        {!isLoggedIn && <div className={`gamepad-btn`}>
+        {!token && <div className={`gamepad-btn`}>
           <Button className="" onClick={handleGamepadOpen}>
             {/* <MESSAGE_ICON /> */}
             <img loading="lazy" src={IMAGES.gamepadIcon} alt="" />
           </Button>
         </div>}
-        {isLoggedIn && <div className={`chatbox-btn ${isChatBoxOpen ? "active" : ""}`}>
+        {token && <div className={`chatbox-btn ${isChatBoxOpen ? "active" : ""}`}>
           <Button className="" onClick={handleChatBoxOpen}>
             {/* <MESSAGE_ICON /> */}
             <img loading="lazy" src={IMAGES.ChatIcon} alt="" />
           </Button>
         </div>}
-        {isLoggedIn && (
+        {token && (
           <>
             {/* <AccountButton dropdownPlacement="bottom" /> */}
             {/* <CashierModal button={"Cashier"} /> */}

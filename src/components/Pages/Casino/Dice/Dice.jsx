@@ -60,7 +60,7 @@ const AUTO_GAME_STATUS = {
 
 const Dice = () => {
   const { socket } = useSocket();
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { t } = useTranslation();
   const diceFairnessContent = useDiceFairnessContent();
 
@@ -183,7 +183,7 @@ const Dice = () => {
   // Handle manual game roll
   const handleManualRoll = useCallback(() => {
     // Check if user is logged in
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return false;
     }
@@ -248,14 +248,15 @@ const Dice = () => {
     direction,
     rangeValue,
     playSound,
-    isLoggedIn,
+    token,
     currency,
   ]);
 
   // Start auto betting
-  const startAutoBet = useCallback(() => {
+  const startAutoBet = useCallback(
+    () => {
     // Check if user is logged in
-    if (!isLoggedIn) {
+    if (!token) {
       toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
       return;
     }
@@ -329,6 +330,7 @@ const Dice = () => {
     stopLossA,
     stopAutoBet,
     currency,
+    token
   ]);
 
   // Listen for auto game updates

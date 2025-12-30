@@ -87,7 +87,7 @@ const shuffleNumbers = () => {
 
 const KenoGame = () => {
   const { socket } = useSocket();
-  const { isLoggedIn } = useAppSelector((state) => state.ui);
+  const token = useAppSelector((state) => state.auth.token);
   const { t } = useTranslation();
   const kenoFairnessContent = useKenoFairnessContent();
   const cells = useMemo(() => createCells(), []);
@@ -387,7 +387,7 @@ const KenoGame = () => {
   const startAutoBet = useCallback(
     () => {
       // Check if user is logged in
-      if (!isLoggedIn) {
+      if (!token) {
         toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
         return;
       }
@@ -468,7 +468,7 @@ const KenoGame = () => {
   const startManualGame = useCallback(
     () => {
       // Check if user is logged in
-      if (!isLoggedIn) {
+      if (!token) {
         toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
         return;
       }

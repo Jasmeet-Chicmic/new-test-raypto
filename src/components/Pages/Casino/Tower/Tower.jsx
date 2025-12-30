@@ -95,7 +95,8 @@ const createId = () => {
 
 const Tower = () => {
     const { socket } = useSocket();
-    const { isLoggedIn } = useAppSelector((state) => state.ui);
+    
+    const token = useAppSelector((state) => state.auth.token);
     const { t } = useTranslation();
     const towerFairnessContent = useTowerFairnessContent();
 
@@ -203,7 +204,7 @@ const Tower = () => {
     // Handle manual game start
     const handleManualBet = useCallback(
         () => {
-            if (!isLoggedIn) {
+            if (!token) {
                 toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
                 return false;
             }
@@ -378,7 +379,7 @@ const Tower = () => {
     // Start auto betting
     const startAutoBet = useCallback(
         () => {
-            if (!isLoggedIn) {
+            if (!token) {
                 toast.error(TOAST_CONFIG.TOAST_MESSAGES.LOGIN_REQUIRED);
                 return false;
             }
