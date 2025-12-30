@@ -6,6 +6,7 @@ import {OTP_TYPE} from "../../../store/constants/apiEndpoints";
 import {useAppDispatch} from "../../../store/hooks";
 import {setAuthToken} from "../../../store/slices/authSlice";
 import "./TwoFactorLogin.css";
+import IMAGES from "../../../assets/images";
 
 // OTP Method constants
 const OTP_METHOD = {
@@ -67,7 +68,9 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
  return (
   <div className="two-fa-login-overlay">
    <div className="two-fa-login-content">
-    <div className="two-fa-login-icon">🔐</div>
+    <div className="two-fa-login-icon flex items-center justify-center">
+      <img src={IMAGES.lockImg} alt="lock" className="w-16 h-16"/>
+    </div>
     <h3 className="two-fa-login-title">{t("auth.2fa.title")}</h3>
     <p className="two-fa-login-description">{t("auth.2fa.description")}</p>
 
