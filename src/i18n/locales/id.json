@@ -1390,8 +1390,8 @@
       "referralCode": "Kode Referral",
       "enterReferralCode": "Masukkan kode referral",
       "claimed": "Diklaim",
-      "referralCodeApplied": "Referral diterapkan atau batas waktu 24 jam telah habis.",
-      "referralCodeExpiry": "Kode referral hanya dapat diterapkan dalam 24 jam setelah pembuatan akun.",
+      "referralCodeApplied": "Referral diterapkan atau batas waktu {{hours}} jam telah habis.",
+      "referralCodeExpiry": "Kode referral hanya dapat diterapkan dalam {{hours}} jam setelah pembuatan akun.",
       "emailVerified": "Email terverifikasi",
       "detailsSaved": "Detail profil disimpan.",
       "usernameChanged": "Nama pengguna berhasil diubah.",
@@ -1531,9 +1531,15 @@
       "table": {
         "user": "Pengguna",
         "joinedDate": "Tanggal Bergabung",
+        "rewardAmount": "Jumlah Hadiah",
+        "commission": "Komisi",
         "totalWagered": "Total Taruhan",
         "yourCommission": "Komisi Anda"
-      }
+      },
+      "searchPlaceholder": "Cari berdasarkan nama atau dompet",
+      "fromDate": "Dari",
+      "toDate": "Sampai",
+      "clearFilters": "Hapus Filter"
     },
     "navigation": {
       "profile": "Profil",

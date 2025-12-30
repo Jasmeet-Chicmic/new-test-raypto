@@ -56,10 +56,28 @@ export const userApi = baseApi.injectEndpoints({
    invalidatesTags: ["UserProfile"],
   }),
   getReferredUsers: builder.query({
-   query: ({skip = 0, limit = 10, sortDirection = -1} = {}) => ({
-    url: `${API_ENDPOINTS.USER.REFERRED_USERS.url}?skip=${skip}&limit=${limit}&sortDirection=${sortDirection}`,
-    method: HTTP_METHODS.GET,
-   }),
+   query: ({
+    skip = 0,
+    limit = 10,
+    sortKey,
+    sortDirection = -1,
+    searchString,
+    fromDate,
+    toDate,
+   } = {}) => {
+    const params = new URLSearchParams();
+    params.append("skip", skip);
+    params.append("limit", limit);
+    params.append("sortDirection", sortDirection);
+    if (sortKey) params.append("sortKey", sortKey);
+    if (searchString) params.append("searchString", searchString);
+    if (fromDate) params.append("fromDate", fromDate);
+    if (toDate) params.append("toDate", toDate);
+    return {
+     url: `${API_ENDPOINTS.USER.REFERRED_USERS.url}?${params.toString()}`,
+     method: HTTP_METHODS.GET,
+    };
+   },
   }),
  }),
  overrideExisting: false,
