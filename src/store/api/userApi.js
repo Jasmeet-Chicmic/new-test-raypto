@@ -79,6 +79,14 @@ export const userApi = baseApi.injectEndpoints({
     };
    },
   }),
+  pauseAccount: builder.mutation({
+   query: (body) => ({
+    url: API_ENDPOINTS.USER.PAUSE_ACCOUNT.url,
+    method: HTTP_METHODS.PUT,
+    body,
+   }),
+   invalidatesTags: ["UserProfile"],
+  }),
  }),
  overrideExisting: false,
 });
@@ -92,4 +100,5 @@ export const {
  useSendVerifyEmailMutation,
  useVerifyEmailMutation,
  useGetReferredUsersQuery,
+ usePauseAccountMutation,
 } = userApi;

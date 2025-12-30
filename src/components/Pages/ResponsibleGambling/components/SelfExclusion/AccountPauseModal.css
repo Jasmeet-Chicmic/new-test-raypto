@@ -1,0 +1,177 @@
+/* Account Pause Modal Styles */
+
+.account-pause-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: none;
+}
+
+.account-pause-modal-content {
+    width: 90%;
+    max-width: 400px;
+    padding: 24px;
+    box-sizing: border-box;
+    position: relative;
+    background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
+    border: 1px solid #355421;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(35px);
+    border-radius: 10px;
+}
+
+.account-pause-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.account-pause-modal-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.account-pause-modal-close-btn {
+    background: transparent;
+    border: none;
+    color: #97b588;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+}
+
+.account-pause-modal-close-btn:hover {
+    color: #ffffff;
+    background: rgba(64, 124, 56, 0.52);
+}
+
+.account-pause-modal-close-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.account-pause-modal-description {
+    color: #97B588;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* Dropdown wrapper */
+.account-pause-dropdown-wrapper {
+    margin-bottom: 24px;
+}
+
+/* Modal Buttons */
+.account-pause-modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.account-pause-modal-cancel-btn {
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #222b20 0%, #2c4928 50%, #2b4333 100%);
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid rgba(74, 175, 39, 0.5);
+    color: #d9f5dc;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.account-pause-modal-cancel-btn:hover {
+    background: rgba(64, 124, 56, 0.52);
+    color: #ffffff;
+}
+
+.account-pause-modal-cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.account-pause-modal-confirm-btn {
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
+    box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-shadow: 0px 1.62069px 2.43103px rgba(45, 114, 13, 0.6);
+}
+
+.account-pause-modal-confirm-btn:hover {
+    filter: brightness(1.1);
+}
+
+.account-pause-modal-confirm-btn:disabled {
+    background: #61706e;
+    box-shadow: none;
+    color: #abb2b1;
+    cursor: not-allowed;
+    text-shadow: none;
+}
+
+.account-pause-modal-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: account-pause-spin 1s linear infinite;
+}
+
+@keyframes account-pause-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .account-pause-modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .account-pause-modal-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .account-pause-modal-cancel-btn,
+    .account-pause-modal-confirm-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
