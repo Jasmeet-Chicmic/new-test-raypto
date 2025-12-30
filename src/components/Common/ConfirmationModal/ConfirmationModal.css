@@ -52,6 +52,8 @@
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
+    width: 30px;
+    height: 30px;
     border-radius: var(--r-sm);
 }
 
@@ -134,8 +136,8 @@
 
 /* Danger variant for logout/destructive actions */
 .confirmation-modal-buttons .confirmation-modal-confirm-btn.danger {
-    background: linear-gradient(180deg, #dc3545 3.17%, #ff6b6b 100%) !important;
-    box-shadow: 0 0 6px rgba(220, 53, 69, 0.25), inset 0 2px 4px rgba(255, 150, 150, 0.5), inset 0 -2px 0 #b02a37 !important;
+    /* background: linear-gradient(180deg, #dc3545 3.17%, #ff6b6b 100%) !important; */
+    /* box-shadow: 0 0 6px rgba(220, 53, 69, 0.25), inset 0 2px 4px rgba(255, 150, 150, 0.5), inset 0 -2px 0 #b02a37 !important; */
 }
 
 .confirmation-modal-buttons .confirmation-modal-confirm-btn.danger:hover {

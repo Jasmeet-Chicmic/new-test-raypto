@@ -113,7 +113,7 @@ const AccountDropdown = ({ placement = "top" }) => {
 
   return (
     <>
-      <StyledAccountDropdown $placement={placement}>
+      <StyledAccountDropdown className="account-dropdown" $placement={placement}>
         {isConnected && address ? (
           <div className="wallet-address-row">
             <span className="menu-icon">
