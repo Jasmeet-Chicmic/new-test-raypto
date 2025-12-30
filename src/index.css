@@ -3683,3 +3683,35 @@ html:has(.notifications-panel){
 body:has(w3m-modal.open) #tidio-chat {
   display: none !important;
 }
+
+.profile-details-label .section-title {
+  display: flex;
+  -webkit-box-align: center;
+  align-items: center;
+  margin-bottom: 24px;
+  color:#7AC753;
+  gap: 12px;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 16px;
+}
+
+.profile-details-label .title-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.profile-details-label .status {
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.profile-details-label svg {
+    fill: currentcolor;
+    width: 16px;
+    min-width: 16px;
+    height: auto;
+}
