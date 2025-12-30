@@ -70,7 +70,11 @@
     },
     "withdrawals": "Penarikan",
     "myBets": "Taruhan Saya",
-    "walletSettings": "Pengaturan Dompet"
+    "walletSettings": "Pengaturan Dompet",
+    "cancel": "Batal",
+    "submit": "Kirim",
+    "close": "Tutup",
+    "confirm": "Konfirmasi"
   },
   "wallet": {
     "searchCurrencies": "Cari Mata Uang"
@@ -869,7 +873,10 @@
       "requestSelfExclusion": "Minta Pengecualian Diri",
       "learnMoreAbout": "Pelajari lebih lanjut tentang",
       "missionStatement": "Pernyataan Misi",
-      "oddsProbability": "Peluang dan Probabilitas"
+      "oddsProbability": "Peluang dan Probabilitas",
+      "disablePause": "Nonaktifkan Jeda",
+      "disablePauseSuccess": "Jeda akun berhasil dinonaktifkan",
+      "disablePauseError": "Gagal menonaktifkan jeda akun"
     },
     "rayptoSmart": {
       "missionStatement": {
@@ -964,7 +971,25 @@
           "Tanpa Batas"
         ],
         "indefiniteNote": "Jika pengecualian tanpa batas ditetapkan, akses ke akun Anda akan tetap diblokir sampai Anda secara aktif meminta untuk mencabut pengecualian tersebut. Pengecualian tanpa batas memberlakukan periode pengecualian minimum setidaknya 6 bulan sejak tanggal pengajuan. Setelah periode 6 bulan berlalu, akun Anda dapat dipertimbangkan untuk diaktifkan kembali dengan tunduk pada tinjauan formal kembali bermain.",
-        "contactSupport": "Untuk memulai proses peninjauan, silakan hubungi tim dukungan kami melalui email support@raypto.com"
+        "contactSupport": "Untuk memulai proses peninjauan, silakan hubungi tim dukungan kami melalui email support@raypto.com",
+        "modal": {
+          "title": "Minta Pengecualian Diri",
+          "description": "Pengecualian diri akan menangguhkan semua akses ke akun Anda selama durasi yang dipilih. Tindakan ini tidak dapat dibatalkan sampai periode berakhir.",
+          "durationLabel": "Periode Pengecualian",
+          "selectDuration": "Pilih Periode Pengecualian",
+          "durations": {
+            "6months": "6 Bulan",
+            "1year": "1 Tahun",
+            "2years": "2 Tahun",
+            "3years": "3 Tahun",
+            "4years": "4 Tahun",
+            "5years": "5 Tahun",
+            "10years": "10 Tahun",
+            "indefinitely": "Tanpa Batas"
+          },
+          "success": "Pengecualian diri berhasil diaktifkan",
+          "error": "Gagal mengaktifkan pengecualian diri"
+        }
       },
       "breakInPlay": {
         "content": "Raypto juga menyediakan opsi alternatif untuk menangguhkan akun Anda sementara, yang dikenal sebagai Istirahat dalam Bermain. Apakah Anda ingin beristirahat sejenak dari perjudian untuk mengevaluasi kembali tujuan pribadi Anda, menabung uang, atau sekadar menghabiskan waktu untuk aktivitas lain, opsi ini tersedia untuk Anda.",
@@ -976,7 +1001,23 @@
           "2 Bulan",
           "3 Bulan"
         ],
-        "note": "Catatan: Raypto berhak untuk mengecualikan sendiri akun pelanggan jika kami menentukan bahwa perjudian mungkin tidak aman bagi Anda untuk dilanjutkan."
+        "note": "Catatan: Raypto berhak untuk mengecualikan sendiri akun pelanggan jika kami menentukan bahwa perjudian mungkin tidak aman bagi Anda untuk dilanjutkan.",
+        "modal": {
+          "title": "Minta Istirahat dalam Bermain",
+          "description": "Pilih berapa lama Anda ingin beristirahat dari bermain. Selama waktu ini, Anda tidak akan dapat bermain game.",
+          "durationLabel": "Durasi",
+          "selectDuration": "Pilih Durasi",
+          "durations": {
+            "24hours": "24 Jam",
+            "48hours": "48 Jam",
+            "7days": "7 Hari",
+            "30days": "30 Hari",
+            "2months": "2 Bulan",
+            "3months": "3 Bulan"
+          },
+          "success": "Istirahat dalam bermain berhasil diaktifkan",
+          "error": "Gagal mengaktifkan istirahat dalam bermain"
+        }
       },
       "applyingSelfExclusion": {
         "step1": "Navigasikan ke halaman Pengecualian Diri Raypto Smart kami",
@@ -1128,7 +1169,7 @@
       "a6": "Interaksi perjudian yang bertanggung jawab dikomunikasikan dalam bentuk email atau pesan perangkat lunak. Interaksi ini bertujuan untuk mempromosikan aktivitas perjudian yang sehat, membantu Anda memahami alat dan sumber daya yang tersedia untuk mengelola aktivitas perjudian Anda. Biasanya mencakup informasi tentang menetapkan batasan, mengenali tanda-tanda masalah perjudian, dan mengakses sumber daya pendukung."
     },
     "selfExclusion": {
-      "breakInPlayDescription": "Jika Anda ingin beristirahat sejenak dari taruhan dan permainan bersama kami, Anda dapat melakukannya dengan mengambil Waktu Istirahat (Time-Out) untuk periode 24 jam, 48 jam, 7 hari, 30 hari, 2 bulan, 3 bulan. Setelah Anda memulai Waktu Istirahat, Anda tidak akan dapat menggunakan akun Anda untuk bertaruh dan bermain, meskipun Anda masih dapat masuk untuk menarik saldo yang tersisa. Tidak mungkin untuk mengaktifkan kembali akun Anda sampai periode yang Anda pilih berakhir.",
+      "breakInPlayDescription": "Jika Anda ingin beristirahat sejenak dari taruhan dan permainan bersama kami, Anda dapat melakukannya dengan mengambil Waktu Istirahat (Time-Out) untuk periode 24 jam, 48 jam, 7 hari, 30 hari, 2 bulan, 3 bulan. Setelah Anda memulai Waktu Istirahat, Anda tidak akan dapat menggunakan akun Anda untuk bertaruh dan bermain, meskipun Anda masih dapat masuk untuk menarik saldo yang tersisa.",
       "selfExclusionDescription": "Jika Anda merasa berisiko mengalami masalah perjudian atau yakin Anda saat ini memiliki masalah perjudian, harap pertimbangkan untuk menggunakan Pengecualian Diri yang mencegah Anda berjudi dengan Raypto untuk periode tertentu selama 6 bulan, 1 tahun, 2 tahun, 3 tahun, 4 tahun, 5 tahun, 10 tahun, atau tanpa batas. Jika Anda ingin berhenti bermain karena alasan lain, harap pertimbangkan Waktu Istirahat atau menggunakan Penutupan Akun.",
       "breakInPlay": {
         "description": "Jika Anda ingin beristirahat sejenak dari taruhan dan permainan bersama kami, Anda dapat melakukannya dengan mengambil Waktu Istirahat (Time-Out) untuk periode 24 jam, 48 jam, 7 hari, 30 hari, 2 bulan, 3 bulan. Setelah Anda memulai Waktu Istirahat, Anda tidak akan dapat menggunakan akun Anda untuk bertaruh dan bermain, meskipun Anda masih dapat masuk untuk menarik saldo yang tersisa. Tidak mungkin untuk mengaktifkan kembali akun Anda sampai periode yang Anda pilih berakhir."

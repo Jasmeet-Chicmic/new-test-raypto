@@ -1,9 +1,45 @@
+import {useState} from "react";
 import {Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
+import {toast} from "react-toastify";
+import {
+ useGetProfileQuery,
+ usePauseAccountMutation,
+} from "../../../../../store/api/userApi";
+import AccountPauseModal, {ACCOUNT_PAUSE_TYPE} from "./AccountPauseModal";
 import "./SelfExclusion.css";
 
 const SelfExclusion = () => {
  const {t} = useTranslation();
+ const [isBreakInPlayModalOpen, setIsBreakInPlayModalOpen] = useState(false);
+ const [isSelfExclusionModalOpen, setIsSelfExclusionModalOpen] =
+  useState(false);
+
+ // Get profile data to check pause status
+ const {data: profileData} = useGetProfileQuery();
+ const [pauseAccount, {isLoading: isUnpausing}] = usePauseAccountMutation();
+
+ const profile = profileData?.data || {};
+ const isAccountPaused = profile.isAccountPaused;
+ const accountPauseType = profile.accountPauseType;
+
+ // Handle disable pause (unpause account)
+ const handleDisablePause = async () => {
+  try {
+   const response = await pauseAccount({
+    accountPauseType: ACCOUNT_PAUSE_TYPE.UNPAUSE_ACCOUNT,
+   }).unwrap();
+
+   if (response?.status) {
+    toast.success(t("responsibleGambling.sections.disablePauseSuccess"));
+   }
+  } catch (error) {
+   toast.error(
+    error?.data?.message || t("responsibleGambling.sections.disablePauseError")
+   );
+  }
+ };
+
  return (
   <div className="self-exclusion-page">
    {/* Hero Banner */}
@@ -32,7 +68,20 @@ const SelfExclusion = () => {
        {t("responsibleGambling.sections.breakInPlay")}
       </Link>
      </span>
-     <button className="btn-request">
+     {isAccountPaused &&
+      accountPauseType === ACCOUNT_PAUSE_TYPE.BREAK_IN_PLAY && (
+       <button
+        className="btn-request btn-disable-pause"
+        onClick={handleDisablePause}
+        disabled={isUnpausing}
+       >
+        {t("responsibleGambling.sections.disablePause")}
+       </button>
+      )}{" "}
+     <button
+      className="btn-request"
+      onClick={() => setIsBreakInPlayModalOpen(true)}
+     >
       {t("responsibleGambling.sections.requestBreakInPlay")}
      </button>
     </div>
@@ -55,11 +104,38 @@ const SelfExclusion = () => {
        {t("responsibleGambling.sections.selfExclusion")}
       </Link>
      </span>
-     <button className="btn-request btn-self-exclusion">
+     {isAccountPaused &&
+      accountPauseType === ACCOUNT_PAUSE_TYPE.SELF_EXCLUSION && (
+       <button
+        className="btn-request btn-disable-pause"
+        onClick={handleDisablePause}
+        disabled={isUnpausing}
+       >
+        {t("responsibleGambling.sections.disablePause")}
+       </button>
+      )}
+     <button
+      className="btn-request btn-self-exclusion"
+      onClick={() => setIsSelfExclusionModalOpen(true)}
+     >
       {t("responsibleGambling.sections.requestSelfExclusion")}
      </button>
     </div>
    </div>
+
+   {/* Break In Play Modal */}
+   <AccountPauseModal
+    isOpen={isBreakInPlayModalOpen}
+    onClose={() => setIsBreakInPlayModalOpen(false)}
+    type="breakInPlay"
+   />
+
+   {/* Self Exclusion Modal */}
+   <AccountPauseModal
+    isOpen={isSelfExclusionModalOpen}
+    onClose={() => setIsSelfExclusionModalOpen(false)}
+    type="selfExclusion"
+   />
   </div>
  );
 };

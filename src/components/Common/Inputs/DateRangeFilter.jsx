@@ -1,4 +1,5 @@
 import React from "react";
+import "./DateRangeFilter.css";
 
 /**
  * DateRangeFilter - A reusable date range picker component
@@ -33,23 +34,23 @@ const DateRangeFilter = ({
  };
 
  return (
-  <div className="referral-filter-dates">
-   <div className="referral-filter-date-group">
+  <div className="date-range-filter">
+   <div className="date-range-filter-group">
     <label>{labels.from}</label>
     <input
      type="date"
      value={fromDate}
      onChange={handleFromDateChange}
-     className="referral-filter-date"
+     className="date-range-filter-input"
     />
    </div>
-   <div className="referral-filter-date-group">
+   <div className="date-range-filter-group">
     <label>{labels.to}</label>
     <input
      type="date"
      value={toDate}
      onChange={(e) => onToDateChange(e.target.value)}
-     className="referral-filter-date"
+     className="date-range-filter-input"
      disabled={!fromDate}
      min={fromDate}
     />

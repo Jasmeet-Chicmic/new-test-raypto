@@ -1,0 +1,146 @@
+.login-history-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.login-history-modal-content {
+  background: linear-gradient(
+    270.03deg,
+    rgba(17, 95, 0, 0.15) -154.88%,
+    rgba(129, 129, 129, 0.15) -10.36%,
+    rgba(64, 150, 45, 0.15) 155.58%
+  );
+  border: 1px solid #355421;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-history-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.login-history-modal-title {
+  color: #7ac753;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.login-history-close-btn {
+  background: transparent;
+  border: none;
+  color: #97b588;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.login-history-close-btn:hover {
+  color: #fff;
+}
+
+/* Filters */
+.login-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: flex-end;
+}
+
+.login-history-clear-filters {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #97b588;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-history-clear-filters:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #7ac753;
+  color: #fff;
+}
+
+/* Table Container */
+.login-history-table-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 200px;
+}
+
+/* Country Cell */
+.login-history-country-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-history-country-flag {
+  font-size: 12px;
+  background: rgba(122, 199, 83, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #7ac753;
+  font-weight: 600;
+}
+
+/* Status Badge */
+.login-history-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-history-status-badge.active {
+  background: rgba(122, 199, 83, 0.2);
+  color: #7ac753;
+}
+
+.login-history-status-badge.inactive {
+  background: rgba(255, 99, 99, 0.2);
+  color: #ff6363;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .login-history-modal-content {
+    width: 95%;
+    padding: 16px;
+    max-height: 90vh;
+  }
+
+  .login-history-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .login-history-modal-title {
+    font-size: 18px;
+  }
+}
