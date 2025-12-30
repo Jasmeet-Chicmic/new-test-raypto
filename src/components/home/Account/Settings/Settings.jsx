@@ -282,7 +282,7 @@ const Settings = () => {
    </div>
 
    {/* TIPS */}
-   <div className="section-container">
+   {/* <div className="section-container">
     <div className="title-button">
      <h3 className="section-title" style={{margin: "0px auto 0px 0px"}}>
       {t("account.settings.tips.title")}
@@ -294,7 +294,7 @@ const Settings = () => {
       {t("account.settings.tips.show")}
      </button>
     </div>
-   </div>
+   </div> */}
 
    {/* 2FA Setup Modal */}
    <TwoFactorSetup
