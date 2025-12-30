@@ -185,7 +185,7 @@
     gap: 4px;
 }
 
-.referral-filter-date-group label {
+.referral-filter-date-group label, .referral-filter-label{
     font-size: 12px;
     color: #97B588;
 }

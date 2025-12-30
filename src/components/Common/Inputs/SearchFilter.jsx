@@ -13,7 +13,7 @@ import {Search, X} from "lucide-react";
 const SearchFilter = ({value, onChange, placeholder, className = ""}) => {
  return (
   <>
-  <div className="referral-filter">
+  <div className="referral-filter flex flex-col gap-1">
     <div className="referral-filter-label">Search</div>
     <div className={`referral-filter-search ${className}`}>
     <Search size={16} className="referral-filter-search-icon" />
