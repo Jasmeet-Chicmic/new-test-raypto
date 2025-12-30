@@ -59,6 +59,9 @@ export const API_ENDPOINTS = {
   PAUSE_ACCOUNT: {
    url: `${API_VERSION}/user/pause-account`,
   },
+  LOGIN_HISTORY: {
+   url: `${API_VERSION}/user/login-history`,
+  },
  },
  CHAT: {
   CHAT_ROOMS: {

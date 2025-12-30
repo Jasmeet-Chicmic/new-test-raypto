@@ -1513,7 +1513,18 @@
       "loginHistory": {
         "title": "Login History",
         "show": "Show",
-        "shownToast": "Login History!"
+        "shownToast": "Login History!",
+        "modal": {
+          "country": "Country",
+          "status": "Status",
+          "date": "Date & Time",
+          "active": "Active",
+          "inactive": "Inactive",
+          "fromDate": "From",
+          "toDate": "To",
+          "clearFilters": "Clear Filters",
+          "noData": "No login history found."
+        }
       },
       "tips": {
         "title": "Tips",

@@ -87,6 +87,28 @@ export const userApi = baseApi.injectEndpoints({
    }),
    invalidatesTags: ["UserProfile"],
   }),
+  getLoginHistory: builder.query({
+   query: ({
+    skip = 0,
+    limit = 10,
+    sortKey = "createdAt",
+    sortDirection = -1,
+    fromDate,
+    toDate,
+   } = {}) => {
+    const params = new URLSearchParams();
+    params.append("skip", skip);
+    params.append("limit", limit);
+    params.append("sortKey", sortKey);
+    params.append("sortDirection", sortDirection);
+    if (fromDate) params.append("fromDate", fromDate);
+    if (toDate) params.append("toDate", toDate);
+    return {
+     url: `${API_ENDPOINTS.USER.LOGIN_HISTORY.url}?${params.toString()}`,
+     method: HTTP_METHODS.GET,
+    };
+   },
+  }),
  }),
  overrideExisting: false,
 });
@@ -101,4 +123,5 @@ export const {
  useVerifyEmailMutation,
  useGetReferredUsersQuery,
  usePauseAccountMutation,
+ useGetLoginHistoryQuery,
 } = userApi;
