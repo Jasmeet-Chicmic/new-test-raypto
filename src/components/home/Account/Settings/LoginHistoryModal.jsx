@@ -5,6 +5,7 @@ import CustomTable from "../../../Common/CustomTable/CustomTable";
 import CustomPagination from "../../../Common/CustomPagination";
 import DateRangeFilter from "../../../Common/Inputs/DateRangeFilter";
 import {useGetLoginHistoryQuery} from "../../../../store/api/userApi";
+import {formatDate} from "../../../../utils/formatters";
 import "./LoginHistoryModal.css";
 
 const ITEMS_PER_PAGE = 10;
@@ -70,21 +71,6 @@ const LoginHistoryModal = ({isOpen, onClose}) => {
   setSortDirection(direction === "ASC" ? 1 : -1);
  };
 
- // Format date helper
- const formatDate = (dateString) => {
-  if (!dateString) return "-";
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-   year: "numeric",
-   month: "short",
-   day: "numeric",
-   hour: "2-digit",
-   minute: "2-digit",
-  });
- };
-
-
-
  // Column configuration for CustomTable
  const columns = useMemo(
   () => [
@@ -142,7 +128,7 @@ const LoginHistoryModal = ({isOpen, onClose}) => {
  if (!isOpen) return null;
 
  return (
-  <div className="login-history-modal-overlay" >
+  <div className="login-history-modal-overlay">
    <div
     className="login-history-modal-content"
     onClick={(e) => e.stopPropagation()}

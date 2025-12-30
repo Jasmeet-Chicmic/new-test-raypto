@@ -1,6 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {AlertTriangle, Wrench, Loader2} from "lucide-react";
+import {formatDate} from "../../../utils/formatters";
 import "./GameStatusOverlay.css";
 
 /**
@@ -20,19 +21,6 @@ const GameStatusOverlay = ({
  accountPausedUntil,
 }) => {
  const {t} = useTranslation();
-
- // Format date helper
- const formatDate = (dateString) => {
-  if (!dateString) return "-";
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-   year: "numeric",
-   month: "short",
-   day: "numeric",
-   hour: "2-digit",
-   minute: "2-digit",
-  });
- };
 
  // Determine what to show
  if (isAccountPaused) {

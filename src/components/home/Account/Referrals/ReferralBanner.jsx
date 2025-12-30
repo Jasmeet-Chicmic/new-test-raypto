@@ -15,23 +15,23 @@ const ReferralBanner = ({
  const getCurrencyIcon = (currId) => {
   if (currId && CURRENCY_INFO[currId]) {
    const iconKey = CURRENCY_INFO[currId].iconKey;
-   return IMAGES[iconKey] || IMAGES.bitcoincurrency;
+   return IMAGES[iconKey] || IMAGES.ethcurrency;
   }
-  return IMAGES.bitcoincurrency;
+  return IMAGES.ethcurrency;
  };
  return (
   <StyleReferralBanner>
    <div className="banner-title">{t("account.referrals.bannerTitle")}</div>
    <div className="content-section">
     <div>
-     <div className="text">{t("account.referrals.totalWagered")}</div>
+     <div className="text">{t("account.referrals.totalReward")}</div>
      <div className="referral-currency-cell">
       <img
        src={getCurrencyIcon(currencyId)}
        alt=""
        className="referral-currency-icon"
       />
-      <span className="value">{totalWagered.toFixed(2)}</span>
+      <span className="value">{claimableAmount.toFixed(2)}</span>
      </div>
     </div>
     <div>
