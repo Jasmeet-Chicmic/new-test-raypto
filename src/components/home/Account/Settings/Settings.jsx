@@ -164,7 +164,7 @@ const Settings = () => {
         <input
          type="text"
          name="email"
-         placeholder={t("account.settings.enterNewEmail")}
+        //  placeholder={t("account.settings.enterNewEmail")}
          id="rollbit-field-11414"
          value={emailFormik.values.email}
          onChange={emailFormik.handleChange}

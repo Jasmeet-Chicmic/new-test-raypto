@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
-import Skeleton from 'react-loading-skeleton';
-import 'react-loading-skeleton/dist/skeleton.css';
-import { StyleTableView } from '../../Common/TableView/styles';
+import { useState, useEffect } from "react";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import { StyleTableView } from "../../Common/TableView/styles";
 
 export const SortDirections = {
-    ASC: 'ASC',
-    DESC: 'DESC',
+    ASC: "ASC",
+    DESC: "DESC",
 };
 
 /**
@@ -32,10 +32,10 @@ export default function CustomTable({
     data: initialData,
     rowKey,
     handleSort,
-    noDataText = 'No records found.',
+    noDataText = "No records found.",
     isLoading = false,
     checkLoaderCondition = () => true,
-    className = '',
+    className = "",
     enableScrollAnimation = false,
     animationInterval = 1000,
     onDataChange,
@@ -90,9 +90,9 @@ export default function CustomTable({
 
     function isRenderable(value) {
         return (
-            typeof value === 'string' ||
-            typeof value === 'number' ||
-            typeof value === 'boolean' ||
+            typeof value === "string" ||
+            typeof value === "number" ||
+            typeof value === "boolean" ||
             value === null ||
             value === undefined
         );
@@ -106,29 +106,46 @@ export default function CustomTable({
             return col.render(row);
         }
 
-        if (typeof col.accessor === 'function') {
+        if (typeof col.accessor === "function") {
             return col.accessor(row);
         }
 
         const value = row[col.accessor];
 
-        return isRenderable(value) ? value : '-';
+        return isRenderable(value) ? value : "-";
+    }
+
+    // Show just the text when no data and not loading
+    if (!isLoading && data.length === 0) {
+        return (
+            <div className="leaderboard-lists">
+                <div className={`leaderboard-in ${hideOverlay ? "no-overlay" : ""}`}>
+                    <div
+                        className="no-text-outer"
+                        style={{ textAlign: "center", padding: "20px" }}
+                    >
+                        <h5 className="no-text text-[#97B588]">{noDataText}</h5>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     return (
         <div className="leaderboard-lists">
-            <div className={`leaderboard-in ${hideOverlay ? 'no-overlay' : ''}`}>
-                <StyleTableView className={`table-leader ${className}`} enableAnimation={enableScrollAnimation}>
+            <div className={`leaderboard-in ${hideOverlay ? "no-overlay" : ""}`}>
+                <StyleTableView
+                    className={`table-leader ${className}`}
+                    enableAnimation={enableScrollAnimation}
+                >
                     <table>
                         <thead>
                             <tr>
                                 {columns.map((col, index) => (
                                     <th
-                                        key={
-                                            typeof col.header === 'string' ? col.header : `col-${index}`
-                                        }
-                                        className={`${col.className || ''} ${col?.sortable ? 'pointer' : ''}`}
-                                        style={{ userSelect: 'none' }}
+                                        key={typeof col.header === "string" ? col.header : `col-${index}`}
+                                        className={`${col.className || ""} ${col?.sortable ? "pointer" : ""}`}
+                                        style={{ userSelect: "none" }}
                                         onClick={() =>
                                             col?.sortable
                                                 ? handleSortChange(col?.sortKey || col.accessor)
@@ -147,7 +164,7 @@ export default function CustomTable({
                                         {columns.map((col, colIndex) => (
                                             <td
                                                 key={`skeleton-${rowIndex}-${colIndex}`}
-                                                className={col.tdClassName || col.className || ''}
+                                                className={col.tdClassName || col.className || ""}
                                             >
                                                 <div className="tablecol-value">
                                                     <Skeleton />
@@ -157,30 +174,26 @@ export default function CustomTable({
                                     </tr>
                                 ))}
                             </tbody>
-                        ) : data.length > 0 ? (
+                        ) : (
                             <tbody>
                                 {data.map((row, rowIndex) => (
-                                    <tr key={enableScrollAnimation ? `${animationKey}-${rowIndex}` : rowKey(row, rowIndex)}>
+                                    <tr
+                                        key={
+                                            enableScrollAnimation
+                                                ? `${animationKey}-${rowIndex}`
+                                                : rowKey(row, rowIndex)
+                                        }
+                                    >
                                         {columns.map((col, colIndex) => (
                                             <td
                                                 key={`${rowIndex}-${String(col.accessor)}-${colIndex}`}
-                                                className={col.tdClassName || col.className || ''}
+                                                className={col.tdClassName || col.className || ""}
                                             >
                                                 <div className="tablecol-value">{renderCellValue(row, col)}</div>
                                             </td>
                                         ))}
                                     </tr>
                                 ))}
-                            </tbody>
-                        ) : (
-                            <tbody>
-                                <tr>
-                                    <td colSpan={columns.length} style={{ textAlign: 'center' }}>
-                                        <div className="no-text-outer">
-                                            <h5 className="no-text text-[#97B588]">{noDataText}</h5>
-                                        </div>
-                                    </td>
-                                </tr>
                             </tbody>
                         )}
                     </table>
