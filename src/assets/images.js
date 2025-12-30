@@ -190,8 +190,12 @@ import weeklygiveaway from "./promotions/weekly-giveaway.jpg"
 import foldjackpot from "./promotions/fold-jackpot.jpg"
 import holidayhunt from "./promotions/holiday-hunt.jpg" 
 
+
+import lockImg from "./icons/lock.svg" 
+
 const IMAGES = {
     festiveRush,
+    lockImg,
     christmasseries,
     stakeraces,
     weeklygiveaway,

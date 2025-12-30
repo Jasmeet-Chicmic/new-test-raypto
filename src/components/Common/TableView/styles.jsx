@@ -169,6 +169,8 @@ export const StyleTableView = styled.div`
   // display: table;
   width: 100%;
   padding: 0 0px;
+  color: #7AC753;
+  text-transform: uppercase;
  }
 
  tbody {
@@ -247,9 +249,11 @@ export const StyleTableView = styled.div`
  .sortable-header {
   cursor: pointer;
   transition: color 0.2s ease;
+  color: #7AC753;
+  text-transform: uppercase;
 
   &:hover {
-   color: #fff;
+   color: #7AC753;
 
    .sort-icon-inactive {
     opacity: 0.5;

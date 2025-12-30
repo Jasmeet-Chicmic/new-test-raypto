@@ -235,33 +235,39 @@ const Settings = () => {
     </p> */}
     {isTwoFAEnabled ? (
      <>
-      {/* Backup Codes Section when 2FA is enabled */}
-      <div className="backup-codes-section" style={{marginBottom: "16px"}}>
-       <p
-        className="description-text"
-        style={{color: "#ffc107", marginBottom: "12px"}}
-       >
-        ⚠️ {t("account.settings.2fa.backupCodes.warning")}
-       </p>
-       <button
-        className="submit-button"
-        onClick={handleRegenerateBackupCodes}
-        disabled={isRegenerating}
-        style={{background: "#6c757d", marginBottom: "12px"}}
-       >
-        {isRegenerating
-         ? "..."
-         : t("account.settings.2fa.backupCodes.regenerate")}
-       </button>
+      <div className="flex items-center gap-2 justify-between mt-6">
+          {/* Backup Codes Section when 2FA is enabled */}
+          <div className="backup-codes-section" style={{marginBottom: "16px"}}>
+          <button
+            className="submit-button"
+            onClick={handleRegenerateBackupCodes}
+            disabled={isRegenerating}
+            // style={{background: "#6c757d", marginBottom: "12px"}}
+          >
+            {isRegenerating
+            ? "..."
+            : t("account.settings.2fa.backupCodes.regenerate")}
+          </button>
+          </div>
+          <div className="button-disable2fa">
+            <button
+              className="submit-button"
+              onClick={handleDisable2FA}
+              disabled={isToggling}
+              //  style={{background: "#dc3545"}}
+            >
+            {isToggling ? "..." : t("account.settings.2fa.disable")}
+            </button>
+          </div>
       </div>
-      <button
-       className="submit-button"
-       onClick={handleDisable2FA}
-       disabled={isToggling}
-       style={{background: "#dc3545"}}
-      >
-       {isToggling ? "..." : t("account.settings.2fa.disable")}
-      </button>
+      <div>
+        <p
+              className="description-text"
+              style={{color: "#ffc107", marginBottom: "0px"}}
+            >
+              ⚠️ {t("account.settings.2fa.backupCodes.warning")}
+            </p>
+      </div>
      </>
     ) : (
      <button className="submit-button" onClick={() => setIs2FAModalOpen(true)}>

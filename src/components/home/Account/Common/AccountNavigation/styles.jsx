@@ -60,10 +60,10 @@ export const StyleAccountNavigation = styled.div`
 
   .nav-text {
     color: #97B588;
-    font-size: 14px;
+    font-size: 16px;
     margin: 0 15px;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 16.8px;
     display:flex;
     align-items: center;

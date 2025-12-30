@@ -42,7 +42,7 @@ const BackupCodesDisplay = ({
    </div>
 
    <button className="two-fa-btn two-fa-btn-primary" onClick={onCopy}>
-    📋 {t("account.settings.2fa.setup.copyBackupCodes")}
+    {t("account.settings.2fa.setup.copyBackupCodes")}
    </button>
 
    <button className="two-fa-btn two-fa-btn-secondary" onClick={onDone}>

@@ -3,23 +3,21 @@
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  bottom: 0; 
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.71) 0%, rgba(39, 39, 39, 0.71) 77.74%);
+  backdrop-filter: blur(12.5px);
 }
 
 .login-history-modal-content {
-  background: linear-gradient(
-    270.03deg,
-    rgba(17, 95, 0, 0.15) -154.88%,
-    rgba(129, 129, 129, 0.15) -10.36%,
-    rgba(64, 150, 45, 0.15) 155.58%
-  );
+  background: linear-gradient(270.03deg, rgba(17, 95, 0, 0.15) -154.88%, rgba(129, 129, 129, 0.15) -10.36%, rgba(64, 150, 45, 0.15) 155.58%);
   border: 1px solid #355421;
-  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(35px);
+  border-radius: 10px;
   padding: 24px;
   max-width: 700px;
   width: 90%;
@@ -70,26 +68,27 @@
 
 .login-history-clear-filters {
   padding: 10px 16px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  color: #97b588;
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s ease;
+  background: linear-gradient(90deg, #222b20 0%, #2c4928 50%, #2b4333 100%);
+  border-radius: 6px;
+  border: 1px solid rgba(74, 175, 39, 0.5) !important;
+  color: #7ac753;
 }
 
 .login-history-clear-filters:hover {
-  background: rgba(255, 255, 255, 0.05);
+  /* background: rgba(255, 255, 255, 0.05);
   border-color: #7ac753;
-  color: #fff;
+  color: #fff; */
+  filter: brightness(110%);
 }
 
 /* Table Container */
 .login-history-table-container {
   flex: 1;
   overflow-y: auto;
-  min-height: 200px;
+  /* min-height: 200px; */
 }
 
 /* Country Cell */

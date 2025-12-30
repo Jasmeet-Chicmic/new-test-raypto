@@ -261,10 +261,11 @@ const Referrals = () => {
     </h3>
 
     {/* Filter Section */}
-    <div className="referral-filters">
+    {1>0 &&  <div className="referral-filters">
      <SearchFilter
       value={searchInput}
       onChange={setSearchInput}
+      
       placeholder={t("account.referrals.searchPlaceholder")}
      />
 
@@ -293,7 +294,7 @@ const Referrals = () => {
        {t("account.referrals.clearFilters")}
       </button>
      )}
-    </div>
+    </div>}
 
     <CustomTable
      columns={columns}
