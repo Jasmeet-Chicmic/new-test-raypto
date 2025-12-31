@@ -76,6 +76,10 @@
     "close": "Tutup",
     "confirm": "Konfirmasi"
   },
+  "bonus": {
+    "claim": "Klaim",
+    "claimed": "Diklaim"
+  },
   "wallet": {
     "searchCurrencies": "Cari Mata Uang"
   },

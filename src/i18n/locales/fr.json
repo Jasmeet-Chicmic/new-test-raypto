@@ -76,6 +76,10 @@
     "close": "Fermer",
     "confirm": "Confirmer"
   },
+  "bonus": {
+    "claim": "Réclamer",
+    "claimed": "Réclamé"
+  },
   "wallet": {
     "searchCurrencies": "Rechercher des devises"
   },

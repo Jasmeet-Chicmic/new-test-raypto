@@ -76,6 +76,10 @@
     "close": "Close",
     "confirm": "Confirm"
   },
+  "bonus": {
+    "claim": "Claim",
+    "claimed": "Claimed"
+  },
   "wallet": {
     "searchCurrencies": "Search Currencies"
   },
