@@ -1350,7 +1350,10 @@
     "timeDate": "Waktu & Tanggal",
     "noBetsFound": "Tidak ada taruhan ditemukan",
     "anonymous": "Anonim",
-    "unknownGame": "Permainan Tidak Dikenal"
+    "unknownGame": "Permainan Tidak Dikenal",
+    "myBets": "TARUHAN SAYA",
+    "allGames": "Semua Permainan",
+    "loginToViewBets": "Silakan masuk untuk melihat taruhan Anda"
   },
   "gameCard": {
     "underMaintenance": "Sedang Dalam Pemeliharaan",

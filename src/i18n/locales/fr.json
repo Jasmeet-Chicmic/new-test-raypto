@@ -1350,7 +1350,10 @@
     "timeDate": "Heure et date",
     "noBetsFound": "Aucun pari trouvé",
     "anonymous": "Anonyme",
-    "unknownGame": "Jeu Inconnu"
+    "unknownGame": "Jeu Inconnu",
+    "myBets": "MES PARIS",
+    "allGames": "Tous les jeux",
+    "loginToViewBets": "Veuillez vous connecter pour voir vos paris"
   },
   "gameCard": {
     "underMaintenance": "En maintenance",

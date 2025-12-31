@@ -23,9 +23,9 @@ const currencyIcons = [
  IMAGES.bnbcurrency,
 ];
 
-// Game type options for dropdown filter - labels use game names directly (no translation)
+// Game type options for dropdown filter - labels use game names directly (no translation except All Games)
 const GAME_TYPE_OPTIONS = [
- {value: "", label: "All Games"},
+ {value: "", labelKey: "table.allGames"},
  {value: GAME_TYPES.DICE, label: "Dice"},
  {value: GAME_TYPES.MINES, label: "Mines"},
  {value: GAME_TYPES.KENO, label: "Keno"},
@@ -256,10 +256,13 @@ const MyBetsTable = () => {
     {/* Game Type Filter Dropdown */}
     <div className="my-bets-filter">
      <SelectDropdown
-      options={GAME_TYPE_OPTIONS}
+      options={GAME_TYPE_OPTIONS.map((opt) => ({
+       value: opt.value,
+       label: opt.labelKey ? t(opt.labelKey) : opt.label,
+      }))}
       value={selectedGameType}
       onChange={handleGameTypeChange}
-      placeholder="All Games"
+      placeholder={t("table.allGames")}
       size="md"
      />
     </div>
