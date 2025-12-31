@@ -1537,7 +1537,7 @@
           "status": "Status",
           "date": "Date & Time",
           "active": "Active",
-          "inactive": "Inactive",
+          "loggedOut": "Logged Out",
           "fromDate": "From",
           "toDate": "To",
           "clearFilters": "Clear Filters",
