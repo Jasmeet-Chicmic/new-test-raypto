@@ -79,6 +79,12 @@ export const userApi = baseApi.injectEndpoints({
     };
    },
   }),
+  getReferredUsersStats: builder.query({
+   query: () => ({
+    url: API_ENDPOINTS.USER.REFERRED_USERS_STATS.url,
+    method: HTTP_METHODS.GET,
+   }),
+  }),
   pauseAccount: builder.mutation({
    query: (body) => ({
     url: API_ENDPOINTS.USER.PAUSE_ACCOUNT.url,
@@ -122,6 +128,7 @@ export const {
  useSendVerifyEmailMutation,
  useVerifyEmailMutation,
  useGetReferredUsersQuery,
+ useGetReferredUsersStatsQuery,
  usePauseAccountMutation,
  useGetLoginHistoryQuery,
 } = userApi;

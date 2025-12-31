@@ -35,6 +35,17 @@ const ReferralBanner = ({
      </div>
     </div>
     <div>
+     <div className="text">{t("account.referrals.totalWagered")}</div>
+     <div className="referral-currency-cell">
+      <img
+       src={getCurrencyIcon(currencyId)}
+       alt=""
+       className="referral-currency-icon"
+      />
+      <span className="value">{totalWagered.toFixed(2)}</span>
+     </div>
+    </div>
+    <div>
      <div className="text">{t("account.referrals.totalCommission")}</div>
      <div className="referral-currency-cell">
       <img
