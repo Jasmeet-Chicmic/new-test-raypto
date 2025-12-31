@@ -47,7 +47,8 @@
   text-align: center;
 }
 
-.two-fa-qr-container {
+.two-fa-qr-container,
+.two-fa-qr-skeleton {
   display: flex;
   justify-content: center;
   margin-bottom: 16px;
@@ -59,17 +60,44 @@
   padding: 8px;
 }
 
-.two-fa-secret-code {
+.two-fa-secret-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   background: rgba(0, 0, 0, 0.3);
-  padding: 12px;
+  border: 1px solid #355421;
   border-radius: 8px;
-  font-family: monospace;
-  font-size: 12px;
-  color: #7ac753;
-  word-break: break-all;
+  padding: 12px 16px;
   margin-bottom: 16px;
-  text-align: center;
+  width: 100%;
 }
+
+.two-fa-secret-code {
+  font-family: monospace;
+  font-size: 14px;
+  color: #7ac753;
+  letter-spacing: 1px;
+  word-break: break-all;
+}
+
+.two-fa-copy-btn {
+  background: transparent;
+  border: none;
+  color: #97b588;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-left: 12px;
+  transition: all 0.2s ease;
+}
+
+.two-fa-copy-btn:hover {
+  color: #7ac753;
+  transform: scale(1.1);
+}
+
 
 .two-fa-otp-input {
   width: 100%;
@@ -190,3 +218,18 @@
   font-size: 12px;
   margin: 0 0 8px 0;
 }
+
+.two-fa-small-text-skeleton {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: left;
+}
+
+.two-fa-secret-skeleton {
+  margin-bottom: 16px;
+}
+
+.two-fa-btn-skeleton {
+  margin-bottom: 8px;
+}
+
