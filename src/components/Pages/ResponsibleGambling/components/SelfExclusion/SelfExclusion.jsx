@@ -8,12 +8,14 @@ import {
 } from "../../../../../store/api/userApi";
 import AccountPauseModal, {ACCOUNT_PAUSE_TYPE} from "./AccountPauseModal";
 import "./SelfExclusion.css";
+import { useAppSelector } from "../../../../../store/hooks";
 
 const SelfExclusion = () => {
  const {t} = useTranslation();
  const [isBreakInPlayModalOpen, setIsBreakInPlayModalOpen] = useState(false);
  const [isSelfExclusionModalOpen, setIsSelfExclusionModalOpen] =
   useState(false);
+  const token = useAppSelector((state) => state.auth.token);
 
  // Get profile data to check pause status
  const {data: profileData} = useGetProfileQuery();
@@ -81,6 +83,7 @@ const SelfExclusion = () => {
      <button
       className="btn-request"
       onClick={() => setIsBreakInPlayModalOpen(true)}
+      disabled={!token}
      >
       {t("responsibleGambling.sections.requestBreakInPlay")}
      </button>
@@ -117,6 +120,7 @@ const SelfExclusion = () => {
      <button
       className="btn-request btn-self-exclusion"
       onClick={() => setIsSelfExclusionModalOpen(true)}
+      disabled={!token}
      >
       {t("responsibleGambling.sections.requestSelfExclusion")}
      </button>
