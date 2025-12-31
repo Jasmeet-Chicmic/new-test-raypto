@@ -40,8 +40,10 @@
     "yup": "^1.3.2"
   },
   "scripts": {
-    "dev": "vite --host",
+    "start:dev": "vite --host ",
+    "start:prod": "vite --host --mode production",
     "build": "vite build",
+    "build:prod": "vite build --mode production",
     "preview": "vite preview"
   },
   "eslintConfig": {
