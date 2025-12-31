@@ -55,9 +55,9 @@ export const StyledModalSidebar = styled.div`
     user-select: none;
 
     &:hover {
-      // background: rgba(203, 215, 255, 0.03);
-      background: var(--grad-green);
-      box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
+      background: rgba(0, 0, 0, 0.3);
+      // background: var(--grad-green);
+      // box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
       border-radius: var(--r-sm);
       text-shadow: 0px 2px 4px rgba(45, 114, 13, 0.6);
       color: rgba(255,255,255,1);

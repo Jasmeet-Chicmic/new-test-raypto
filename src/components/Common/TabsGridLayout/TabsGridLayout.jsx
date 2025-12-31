@@ -53,7 +53,7 @@ const Tab = styled.button`
         props.$active
             ? "linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%)"
             : "transparent"};
-  border: ${(props) => (props.$active ? "none" : "1px solid #00000033")};
+  border: ${(props) => (props.$active ? "none" : "")};
   border-radius: var(--r-sm);
   box-shadow: ${(props) =>
         props.$active

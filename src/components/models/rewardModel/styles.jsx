@@ -102,6 +102,13 @@ export const StyledAccountDropdown = styled.div`
       object-fit: contain;
     }
   }
+  .menu-label{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
 
   .logout-button .menu-option {
     color: #ffb3b3;

@@ -4,7 +4,7 @@ import "./SidebarTabs.css";
 
 const SidebarTabs = ({ tabs, activeTab }) => {
     return (
-        <div className="responsible-gambling-sidebar p-4 max-w-[302px]">
+        <div className="responsible-gambling-sidebar p-4 max-w-[360px]">
             {tabs.map((tab) => (
                 <Link
                     key={tab.id}
