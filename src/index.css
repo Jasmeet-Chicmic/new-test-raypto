@@ -3716,3 +3716,20 @@ body:has(w3m-modal.open) #tidio-chat {
     min-width: 16px;
     height: auto;
 }
+
+/* Button loader spinner */
+.btn-loader {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: btn-spin 0.8s ease-in-out infinite;
+}
+
+@keyframes btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

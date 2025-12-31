@@ -193,11 +193,13 @@ const Settings = () => {
         isVerificationEmailSent
        }
       >
-       {isSendingVerification
-        ? "..."
-        : isVerificationEmailSent
-        ? t("account.settings.emailSent")
-        : t("account.settings.sendVerification")}
+       {isSendingVerification ? (
+        <span className="btn-loader"></span>
+       ) : isVerificationEmailSent ? (
+        t("account.settings.emailSent")
+       ) : (
+        t("account.settings.sendVerification")
+       )}
       </button>
      )}
     </form>
@@ -236,37 +238,43 @@ const Settings = () => {
     {isTwoFAEnabled ? (
      <>
       <div className="flex items-center gap-2 justify-between mt-6">
-          {/* Backup Codes Section when 2FA is enabled */}
-          <div className="backup-codes-section" style={{marginBottom: "16px"}}>
-          <button
-            className="submit-button"
-            onClick={handleRegenerateBackupCodes}
-            disabled={isRegenerating}
-            // style={{background: "#6c757d", marginBottom: "12px"}}
-          >
-            {isRegenerating
-            ? "..."
-            : t("account.settings.2fa.backupCodes.regenerate")}
-          </button>
-          </div>
-          <div className="button-disable2fa">
-            <button
-              className="submit-button"
-              onClick={handleDisable2FA}
-              disabled={isToggling}
-              //  style={{background: "#dc3545"}}
-            >
-            {isToggling ? "..." : t("account.settings.2fa.disable")}
-            </button>
-          </div>
+       {/* Backup Codes Section when 2FA is enabled */}
+       <div className="backup-codes-section" style={{marginBottom: "16px"}}>
+        <button
+         className="submit-button"
+         onClick={handleRegenerateBackupCodes}
+         disabled={isRegenerating}
+         // style={{background: "#6c757d", marginBottom: "12px"}}
+        >
+         {isRegenerating ? (
+          <span className="btn-loader"></span>
+         ) : (
+          t("account.settings.2fa.backupCodes.regenerate")
+         )}
+        </button>
+       </div>
+       <div className="button-disable2fa">
+        <button
+         className="submit-button"
+         onClick={handleDisable2FA}
+         disabled={isToggling||isRegenerating}
+         //  style={{background: "#dc3545"}}
+        >
+         {isToggling ? (
+          <span className="btn-loader"></span>
+         ) : (
+          t("account.settings.2fa.disable")
+         )}
+        </button>
+       </div>
       </div>
       <div>
-        <p
-              className="description-text"
-              style={{color: "#ffc107", marginBottom: "0px"}}
-            >
-              ⚠️ {t("account.settings.2fa.backupCodes.warning")}
-            </p>
+       <p
+        className="description-text"
+        style={{color: "#ffc107", marginBottom: "0px"}}
+       >
+        ⚠️ {t("account.settings.2fa.backupCodes.warning")}
+       </p>
       </div>
      </>
     ) : (

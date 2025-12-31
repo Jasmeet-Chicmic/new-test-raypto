@@ -1,6 +1,9 @@
 import React, {useState, useEffect} from "react";
 import {useTranslation} from "react-i18next";
+import Skeleton, {SkeletonTheme} from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import {toast} from "react-toastify";
+import {Copy} from "lucide-react";
 import {
  useToggleTwoFactorMutation,
  useVerifyTwoFactorMutation,
@@ -83,6 +86,14 @@ const TwoFactorSetup = ({isOpen, onClose, onSuccess}) => {
   toast.success(t("account.settings.2fa.setup.codeCopied"));
  };
 
+ // Copy 2FA secret to clipboard
+ const handleCopySecret = () => {
+  if (twoFASecret) {
+   navigator.clipboard.writeText(twoFASecret);
+   toast.success(t("account.settings.2fa.setup.codeCopied"));
+  }
+ };
+
  // Complete and close
  const handleComplete = () => {
   if (onSuccess) onSuccess();
@@ -118,9 +129,24 @@ const TwoFactorSetup = ({isOpen, onClose, onSuccess}) => {
    </p>
 
    {isToggling ? (
-    <p className="two-fa-description center">
-     {t("account.settings.2fa.setup.loadingQR")}
-    </p>
+    <>
+     <div className="two-fa-qr-skeleton">
+      <SkeletonTheme baseColor="#ffffff" highlightColor="#f5f5f5">
+       <Skeleton height={228} width={228} />
+      </SkeletonTheme>
+     </div>
+     <SkeletonTheme baseColor="#1a2e12" highlightColor="#355421">
+      <div className="two-fa-small-text-skeleton">
+       <Skeleton width={150} height={14} />
+      </div>
+      <div className="two-fa-secret-skeleton">
+       <Skeleton height={40} />
+      </div>
+      <div className="two-fa-btn-skeleton">
+       <Skeleton height={45} />
+      </div>
+     </SkeletonTheme>
+    </>
    ) : qrCode ? (
     <>
      <div className="two-fa-qr-container">
@@ -130,7 +156,12 @@ const TwoFactorSetup = ({isOpen, onClose, onSuccess}) => {
      <p className="two-fa-small-text">
       {t("account.settings.2fa.setup.manualEntry")}
      </p>
-     <div className="two-fa-secret-code">{twoFASecret}</div>
+     <div className="two-fa-secret-container">
+      <div className="two-fa-secret-code">{twoFASecret}</div>
+      <button className="two-fa-copy-btn" onClick={handleCopySecret}>
+       <Copy size={16} />
+      </button>
+     </div>
 
      <button
       className="two-fa-btn two-fa-btn-primary"
