@@ -76,6 +76,10 @@
     "close": "Close",
     "confirm": "Confirm"
   },
+  "bonus": {
+    "claim": "Claim",
+    "claimed": "Claimed"
+  },
   "wallet": {
     "searchCurrencies": "Search Currencies"
   },
@@ -1350,7 +1354,10 @@
     "timeDate": "Time & Date",
     "noBetsFound": "No bets found",
     "anonymous": "Anonymous",
-    "unknownGame": "Unknown Game"
+    "unknownGame": "Unknown Game",
+    "myBets": "MY BETS",
+    "allGames": "All Games",
+    "loginToViewBets": "Please login to view your bets"
   },
   "gameCard": {
     "underMaintenance": "Under Maintenance",

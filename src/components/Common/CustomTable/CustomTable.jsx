@@ -154,7 +154,7 @@ export default function CustomTable({
    <div className={`leaderboard-in ${hideOverlay ? "no-overlay" : ""}`}>
     <StyleTableView
      className={`table-leader ${className}`}
-     enableAnimation={enableScrollAnimation}
+     $enableAnimation={enableScrollAnimation}
     >
      <table>
       <thead>

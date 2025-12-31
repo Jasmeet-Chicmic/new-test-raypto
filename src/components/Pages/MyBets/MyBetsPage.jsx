@@ -1,7 +1,7 @@
 import React from "react";
-import NewTableView from "../../home/MainHome/NewTableView";
 import {ContentLayout} from "../../home/MainHome/styles";
 import {useAppSelector} from "../../../store/hooks";
+import MyBetsTable from "./MyBetsTable";
 
 const MyBetsPage = () => {
  const {isTabletScreen} = useAppSelector((state) => state.ui);
@@ -9,7 +9,7 @@ const MyBetsPage = () => {
  return (
   <ContentLayout isTabletScreen={isTabletScreen} className="container">
    <div style={{padding: "20px"}}>
-    <NewTableView showOnlyMyBets={true} showPagination={true} />
+    <MyBetsTable />
    </div>
   </ContentLayout>
  );
