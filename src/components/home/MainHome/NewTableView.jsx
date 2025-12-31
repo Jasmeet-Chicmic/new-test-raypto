@@ -37,7 +37,7 @@ const LOGGED_IN_FILTER_OPTIONS = [BET_FILTERS.MY_BETS, ...BASE_FILTER_OPTIONS];
 
 const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
  const {t} = useTranslation();
- const token  = useAppSelector((state) => state.auth.token);
+ const token = useAppSelector((state) => state.auth.token);
  const isMobile = useIsMobile();
  const {socket, joinRoom, leaveRoom} = useSocket();
 

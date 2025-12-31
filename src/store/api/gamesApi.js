@@ -16,6 +16,7 @@ export const gamesApi = baseApi.injectEndpoints({
     sortKey = "createdAt",
     sortDirection = -1,
     page = 0,
+    gameType,
    }) => {
     const params = new URLSearchParams({
      type: type.toString(),
@@ -23,6 +24,11 @@ export const gamesApi = baseApi.injectEndpoints({
      sortKey,
      sortDirection: sortDirection.toString(),
     });
+
+    // Add gameType filter if provided
+    if (gameType) {
+     params.append("gameType", gameType.toString());
+    }
 
     // Add pagination offset if page is provided
     if (page > 0) {

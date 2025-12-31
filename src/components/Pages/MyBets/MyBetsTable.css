@@ -1,0 +1,164 @@
+/* MyBetsTable Styles - Matching NewTableView UI */
+
+.my-bets-container {
+  margin-top: 30px;
+}
+
+.my-bets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.my-bets-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.my-bets-title h2 {
+  color: #7ac753;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.my-bets-tab {
+  display: flex;
+  align-items: center;
+}
+
+.my-bets-tab-button {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 18px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #3b9b00 3.17%, #9ef837 100%);
+  box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #c9ffb1,
+    inset 0px -4px 0px #48ae25;
+  border-radius: 6px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: default;
+}
+
+/* Game Type Filter */
+.my-bets-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-type-dropdown {
+  background: rgba(36, 50, 41, 0.8);
+  border: 1px solid #355421;
+  border-radius: 6px;
+  color: #97b588;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  min-width: 150px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2397b588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 35px;
+}
+
+.game-type-dropdown:hover {
+  border-color: #7ac753;
+}
+
+.game-type-dropdown:focus {
+  border-color: #7ac753;
+  box-shadow: 0 0 0 2px rgba(122, 199, 83, 0.2);
+}
+
+.game-type-dropdown option {
+  background: #1d2520;
+  color: #97b588;
+  padding: 10px;
+}
+
+/* Table container */
+.my-bets-table-wrapper {
+  background: linear-gradient(270.03deg,
+    rgba(17, 95, 0, 0.15) -154.88%,
+    rgba(129, 129, 129, 0.15) -10.36%,
+    rgba(64, 150, 45, 0.15) 155.58%);
+  backdrop-filter: blur(35px);
+  border-radius: 6px;
+}
+
+.my-bets-table-wrapper .leaderboard-in {
+  padding: 10px 26px 15px;
+}
+
+/* Table header styling */
+.my-bets-table-wrapper thead {
+  background: #243229 !important;
+  position: sticky !important;
+  top: 0;
+  z-index: 99;
+}
+
+.my-bets-table-wrapper thead .th-collection > div,
+.my-bets-table-wrapper thead .th-borrow > div {
+  font-size: 15px !important;
+  color: #7ac753;
+}
+
+/* Table cell styling */
+.my-bets-table-wrapper table .game > div > a,
+.my-bets-table-wrapper table .player > *,
+.my-bets-table-wrapper table .icon-name .name,
+.my-bets-table-wrapper table .table-value > div > * {
+  color: #97b588 !important;
+}
+
+/* Game icon styling */
+.my-bets-table-wrapper .game-icon {
+  position: relative;
+  width: 24px;
+  padding-bottom: 24px;
+  overflow: hidden;
+  display: block;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+.my-bets-table-wrapper .game-icon img {
+  position: absolute;
+  top: 0px;
+  left: -6%;
+  width: 112%;
+  height: 113%;
+  border-radius: 4px;
+}
+
+/* Pagination wrapper */
+.my-bets-pagination {
+  margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .my-bets-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .my-bets-table-wrapper .leaderboard-in {
+    padding: 10px 15px;
+  }
+}
