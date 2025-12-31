@@ -1593,6 +1593,7 @@
         "joinedDate": "Tanggal Bergabung",
         "rewardAmount": "Jumlah Hadiah",
         "commission": "Komisi",
+        "commissionPercentage": "Komisi %",
         "totalWagered": "Total Taruhan",
         "yourCommission": "Komisi Anda"
       },

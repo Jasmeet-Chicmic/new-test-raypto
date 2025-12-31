@@ -1593,6 +1593,7 @@
         "joinedDate": "Date d'inscription",
         "rewardAmount": "Montant de la récompense",
         "commission": "Commission",
+        "commissionPercentage": "Commission %",
         "totalWagered": "Total misé",
         "yourCommission": "Votre commission"
       },

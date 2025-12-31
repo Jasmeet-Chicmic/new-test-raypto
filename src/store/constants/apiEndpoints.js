@@ -56,6 +56,9 @@ export const API_ENDPOINTS = {
   REFERRED_USERS: {
    url: `${API_VERSION}/user/referred-users`,
   },
+  REFERRED_USERS_STATS: {
+   url: `${API_VERSION}/user/referred-users/stats`,
+  },
   PAUSE_ACCOUNT: {
    url: `${API_VERSION}/user/pause-account`,
   },

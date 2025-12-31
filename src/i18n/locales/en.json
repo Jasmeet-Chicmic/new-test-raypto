@@ -1604,6 +1604,7 @@
         "joinedDate": "Joined Date",
         "rewardAmount": "Reward Amount",
         "commission": "Commission",
+        "commissionPercentage": "Commission %",
         "totalWagered": "Total Wagered",
         "yourCommission": "Your Commission"
       },
