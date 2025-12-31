@@ -1531,7 +1531,18 @@
       "loginHistory": {
         "title": "Riwayat Masuk",
         "show": "Tampilkan",
-        "shownToast": "Riwayat Masuk!"
+        "shownToast": "Riwayat Masuk!",
+        "modal": {
+          "country": "Negara",
+          "status": "Status",
+          "date": "Tanggal & Waktu",
+          "active": "Aktif",
+          "loggedOut": "Keluar",
+          "fromDate": "Dari",
+          "toDate": "Sampai",
+          "clearFilters": "Hapus Filter",
+          "noData": "Tidak ada riwayat masuk ditemukan."
+        }
       },
       "tips": {
         "title": "Tips",

@@ -1531,7 +1531,18 @@
       "loginHistory": {
         "title": "Historique de connexion",
         "show": "Afficher",
-        "shownToast": "Historique de connexion !"
+        "shownToast": "Historique de connexion !",
+        "modal": {
+          "country": "Pays",
+          "status": "Statut",
+          "date": "Date et heure",
+          "active": "Actif",
+          "loggedOut": "Déconnecté",
+          "fromDate": "Du",
+          "toDate": "Au",
+          "clearFilters": "Effacer les filtres",
+          "noData": "Aucun historique de connexion trouvé."
+        }
       },
       "tips": {
         "title": "Conseils",

@@ -54,6 +54,7 @@ const LoginHistoryModal = ({isOpen, onClose}) => {
   queryArgs,
   {
    skip: !isOpen,
+   refetchOnMountOrArgChange: true,
   }
  );
 
@@ -97,7 +98,7 @@ const LoginHistoryModal = ({isOpen, onClose}) => {
      >
       {row.isActive
        ? t("account.settings.loginHistory.modal.active")
-       : t("account.settings.loginHistory.modal.inactive")}
+       : t("account.settings.loginHistory.modal.loggedOut")}
      </span>
     ),
    },
