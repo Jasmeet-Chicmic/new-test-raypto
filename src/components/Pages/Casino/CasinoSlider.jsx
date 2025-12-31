@@ -250,23 +250,53 @@ const FALLBACK_BACKGROUNDS = [
 // Card ID mappings for CSS classNames (to maintain UI styles)
 const cardIdMappings = ["lady", "coin", "chest", "panda"];
 
-// CountdownTimer component - uses useCountdown hook for live updates
-const CountdownTimer = ({expireAt}) => {
- const timeRemaining = useCountdown(expireAt);
-
- if (!timeRemaining || timeRemaining.isExpired) {
-  return null;
- }
+// CardTimerAndButton component - uses useCountdown hook for live updates and button state
+const CardTimerAndButton = ({
+ card,
+ onClaimBonus,
+ claimingBonusId,
+ claimedBonusIds,
+ token,
+ t,
+}) => {
+ const timeRemaining = useCountdown(card.expireAt);
+ const isExpired = !timeRemaining || timeRemaining.isExpired;
 
  return (
-  <>
-   <p>Time left</p>
-   <div className="timerbx">
-    <p className="timer"> {timeRemaining.hours}</p>
-    <p className="timer"> {timeRemaining.minutes}</p>
-    <p className="timer"> {timeRemaining.seconds}</p>
-   </div>
-  </>
+  <div className="timer-cta">
+   {card.expireAt && !isExpired && (
+    <>
+     <p>Time left</p>
+     <div className="timerbx">
+      <p className="timer"> {timeRemaining.hours}</p>
+      <p className="timer"> {timeRemaining.minutes}</p>
+      <p className="timer"> {timeRemaining.seconds}</p>
+     </div>
+    </>
+   )}
+   {card.ctaLabel ? (
+    <CardCta
+     type="button"
+     className="card-btn"
+     disabled={
+      card.isClaimed ||
+      claimedBonusIds.has(card.bonusId) ||
+      claimingBonusId === card.bonusId ||
+      !token ||
+      isExpired
+     }
+     onClick={() => onClaimBonus?.(card.bonusId)}
+    >
+     {claimingBonusId === card.bonusId ? (
+      <span className="btn-loader"></span>
+     ) : card.isClaimed || claimedBonusIds.has(card.bonusId) ? (
+      t("bonus.claimed")
+     ) : (
+      t("bonus.claim")
+     )}
+    </CardCta>
+   ) : null}
+  </div>
  );
 };
 
@@ -466,30 +496,14 @@ const PromoSlide = memo(
           className="timer-icon"
          />
         )}
-        <div className="timer-cta">
-         {card.expireAt && <CountdownTimer expireAt={card.expireAt} />}
-         {card.ctaLabel ? (
-          <CardCta
-           type="button"
-           className="card-btn"
-           disabled={
-            card.isClaimed ||
-            claimedBonusIds.has(card.bonusId) ||
-            claimingBonusId === card.bonusId ||
-            !token
-           }
-           onClick={() => onClaimBonus?.(card.bonusId)}
-          >
-           {claimingBonusId === card.bonusId ? (
-            <span className="btn-loader"></span>
-           ) : card.isClaimed || claimedBonusIds.has(card.bonusId) ? (
-            t("bonus.claimed")
-           ) : (
-            t("bonus.claim")
-           )}
-          </CardCta>
-         ) : null}
-        </div>
+        <CardTimerAndButton
+         card={card}
+         onClaimBonus={onClaimBonus}
+         claimingBonusId={claimingBonusId}
+         claimedBonusIds={claimedBonusIds}
+         token={token}
+         t={t}
+        />
        </CardContent>
       </PromoCard>
      ))}
