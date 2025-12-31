@@ -9,28 +9,29 @@ export const StyleReferralBanner = styled.div`
   background-size: cover;
   background-repeat: no-repeat;
   background-image: url(${BANNER});
-  padding: 32px;
+  // padding: 25px 40px 10px 40px;
   color: #b1b6c6;
   // box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
   border-radius: 6px;
   margin-bottom: 12px;
 
   .banner-title {
-    max-width: 400px;
+    max-width: 300px;
     padding-bottom: 4px;
     text-transform: uppercase;
     color: rgb(255, 255, 255);
     font-size: 28px;
     font-weight: 800;
     font-style: normal;
+    
   }
 
   .content-section {
     display: flex;
     -webkit-box-align: center;
     align-items: center;
-    gap: 16px 64px;
-    padding: 24px 0px 32px;
+    gap: 15px;
+    // padding: 14px 0px 30px;
   }
 
   .text {
@@ -41,9 +42,9 @@ export const StyleReferralBanner = styled.div`
   }
 
   .value {
-    color: rgb(255, 255, 255);
-    font-size: 18px;
-    font-weight: 700;
+    // color: rgb(255, 255, 255);
+    // font-size: 18px;
+    // font-weight: 700;
     font-style: normal;
   }
 

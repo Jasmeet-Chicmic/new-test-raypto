@@ -3733,3 +3733,19 @@ body:has(w3m-modal.open) #tidio-chat {
         transform: rotate(360deg);
     }
 }
+.reward-bg {
+    background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
+    border-radius: 6px;
+    border: 1px solid #38722C;
+    padding: 10px 16px;
+    color: #fff;
+    width: 100%;
+}
+
+.referral-table{
+  width: 100%;
+  overflow-x: auto;
+}
+.referral-table table{
+  min-width: 1080px;
+}
