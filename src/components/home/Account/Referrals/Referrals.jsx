@@ -118,9 +118,9 @@ const Referrals = () => {
  const getCurrencyIcon = (currencyId) => {
   if (currencyId && CURRENCY_INFO[currencyId]) {
    const iconKey = CURRENCY_INFO[currencyId].iconKey;
-   return IMAGES[iconKey] || IMAGES.bitcoincurrency;
+   return IMAGES[iconKey] || IMAGES.ethcurrency;
   }
-  return IMAGES.bitcoincurrency;
+  return IMAGES.ethcurrency;
  };
 
  // Column configuration for CustomTable
