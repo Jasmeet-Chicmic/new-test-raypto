@@ -8,7 +8,7 @@ import {useGetLoginHistoryQuery} from "../../../../store/api/userApi";
 import {formatDate} from "../../../../utils/formatters";
 import "./LoginHistoryModal.css";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 6;
 
 const LoginHistoryModal = ({isOpen, onClose}) => {
  const {t} = useTranslation();
