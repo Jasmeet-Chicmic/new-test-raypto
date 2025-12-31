@@ -10,6 +10,7 @@ import {
  useDeleteDepositLimitMutation,
 } from "../../../../../store/api/responsibleGamblingApi";
 import "./DepositLimits.css";
+import { useAppSelector } from "../../../../../store/hooks";
 
 // Initial form state
 const INITIAL_FORM_STATE = {
@@ -24,7 +25,7 @@ const INITIAL_FORM_STATE = {
  */
 const DepositLimits = () => {
  const {t} = useTranslation();
-
+ const {token} = useAppSelector((state) => state.auth);
  // Constants for dropdown options
  const LIMIT_PERIOD_OPTIONS = [
   {value: "daily", label: t("responsibleGambling.depositLimits.options.daily")},
@@ -317,7 +318,7 @@ const DepositLimits = () => {
        <h3 className="limits-title">
         {t("responsibleGambling.depositLimits.sectionTitle")}
        </h3>
-       <button className="btn-add-limit" onClick={handleOpenAddModal}>
+       <button className="btn-add-limit" onClick={handleOpenAddModal} disabled={!token}>
         {t("responsibleGambling.depositLimits.addLimit")}
        </button>
       </div>

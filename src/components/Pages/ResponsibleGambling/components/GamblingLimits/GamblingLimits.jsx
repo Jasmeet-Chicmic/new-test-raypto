@@ -8,6 +8,7 @@ import {
  useDeleteGamblingLimitMutation,
 } from "../../../../../store/api/responsibleGamblingApi";
 import "./GamblingLimits.css";
+import { useAppSelector } from "../../../../../store/hooks";
 
 // Initial form state
 const INITIAL_FORM_STATE = {
@@ -23,7 +24,7 @@ const INITIAL_FORM_STATE = {
  */
 const GamblingLimits = () => {
  const {t} = useTranslation();
-
+ const {token} = useAppSelector((state) => state.auth);
  // Constants for dropdown options
  const LIMIT_TYPE_OPTIONS = [
   {value: "loss", label: t("responsibleGambling.gamblingLimits.options.loss")},
@@ -303,7 +304,7 @@ const GamblingLimits = () => {
      <button
       className="btn-add-limit"
       onClick={handleSubmit}
-      disabled={isSubmitting}
+      disabled={isSubmitting || !token}
      >
       {isAddingLimit
        ? t("responsibleGambling.gamblingLimits.form.adding")

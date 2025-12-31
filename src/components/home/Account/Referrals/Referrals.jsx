@@ -67,8 +67,6 @@ const Referrals = () => {
         [currentPage, sortKey, sortDirection, searchString, fromDate, toDate]
     );
 
-    console.log("Referrals: Fetching with args:", queryArgs);
-
     // Fetch referred users from API with filters
     const { data: referredUsersData, isLoading } =
         useGetReferredUsersQuery(queryArgs);
@@ -97,8 +95,6 @@ const Referrals = () => {
             referralCurrency: referredUsers[0]?.rewardAmount?.currency,
         };
     }, [referredUsers]);
-
-    console.log("Referrals: Calculated totals:", calculatedTotals);
 
     const handleCopyCode = async () => {
         if (!referralCode) return;
@@ -251,7 +247,7 @@ const Referrals = () => {
                 </h3>
 
                 {/* Filter Section */}
-                {referredUsers.length > 0 && (
+                {
                     <div className="referral-filters">
                         <SearchFilter
                             value={searchInput}
@@ -285,7 +281,7 @@ const Referrals = () => {
                             </button>
                         )}
                     </div>
-                )}
+                }
 
                 <CustomTable
                     columns={columns}
