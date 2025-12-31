@@ -1,80 +1,100 @@
 /**
  * CasinoSection Component
- * 
- * Displays a horizontal slider of game cards.
+ *
+ * Displays a horizontal slider of game cards using Swiper.
  * Uses the centralized gamesConfig and useGamesData hook for data.
  */
 
-import React, { useMemo } from "react";
-import SectionHeader from "../SectionHeader/SectionHeader";
+import React, {useMemo, useRef} from "react";
+import {Swiper, SwiperSlide} from "swiper/react";
+import {Navigation} from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
 
-import { ReactComponent as CASINO } from "../../../assets/images/Frame (9).svg?react";
-import useSlider from "../../../hooks/useSlider";
+import SectionHeader from "../SectionHeader/SectionHeader";
+import {ReactComponent as CASINO} from "../../../assets/images/Frame (9).svg?react";
 import useGamesData from "../../../hooks/useGamesData";
 import GameCard from "../GameCard/GameCard";
-import Slider from "../Slider/Slider";
-import { StyledCasinoSection } from "./StyledCasinoSection";
-import { CasinoSectionSkeleton } from "../GameCardSkeleton";
+import {StyledCasinoSection} from "./StyledCasinoSection";
+import {CasinoSectionSkeleton} from "../GameCardSkeleton";
 
 const CasinoSection = ({
-    title = "CASINO",
-    icon: Icon = CASINO,
-    buttonLabel,
-    buttonLink,
-    showRecommended = true,
-    showArrows = true,
-    gameTypes = [], // Optional: filter by specific game types
-    limit, // Optional: limit number of games
-    route = "",
+ title = "CASINO",
+ icon: Icon = CASINO,
+ buttonLabel,
+ buttonLink,
+ showRecommended = true,
+ showArrows = true,
+ gameTypes = [], // Optional: filter by specific game types
+ limit, // Optional: limit number of games
+ route = "",
 }) => {
-    const { containerRef, scrollLeft, scrollRight } = useSlider();
+ const swiperRef = useRef(null);
 
-    // Use the centralized games data hook
-    const { games, isLoading } = useGamesData({
-        gameTypes: gameTypes.length > 0 ? gameTypes : undefined,
-        limit,
-    });
+ // Use the centralized games data hook
+ const {games, isLoading} = useGamesData({
+  gameTypes: gameTypes.length > 0 ? gameTypes : undefined,
+  limit,
+ });
 
-    // Memoize CardsComponent to prevent recreating on every render
-    const CardsComponent = useMemo(() => {
-        return games.map((game, index) => (
-            <GameCard
-                key={`${game.gameType}-${index}`}
-                coverImage={game.coverImage}
-                name={game.name}
-                route={game.disabled || game.isMaintenance ? "" : game.route}
-                disabled={game.disabled}
-                isMaintenance={game.isMaintenance}
-                playingCount={game.playingCount}
-            />
-        ));
-    }, [games]);
+ // Scroll functions for arrow buttons
+ const scrollLeft = () => {
+  if (swiperRef.current?.swiper) {
+   swiperRef.current.swiper.slidePrev();
+  }
+ };
 
-    return (
-        <StyledCasinoSection className="slider-section">
-            <SectionHeader
-                iconHeader={Icon}
-                casinoText={title}
-                sideButton={buttonLabel}
-                sideButtonLink={buttonLink}
-                hasRecommended={showRecommended}
-                hasArrows={showArrows}
-                scrollLeft={scrollLeft}
-                scrollRight={scrollRight}
-                iconRoute={route}
-            />
+ const scrollRight = () => {
+  if (swiperRef.current?.swiper) {
+   swiperRef.current.swiper.slideNext();
+  }
+ };
 
-            {isLoading ? (
-                <CasinoSectionSkeleton />
-            ) : (
-                <Slider
-                    className="game-slider-component"
-                    CardsComponent={CardsComponent}
-                    containerRef={containerRef}
-                />
-            )}
-        </StyledCasinoSection>
-    );
+ // Swiper breakpoints for responsive slidesPerView
+ 
+
+ return (
+  <StyledCasinoSection className="slider-section">
+   <SectionHeader
+    iconHeader={Icon}
+    casinoText={title}
+    sideButton={buttonLabel}
+    sideButtonLink={buttonLink}
+    hasRecommended={showRecommended}
+    hasArrows={showArrows}
+    scrollLeft={scrollLeft}
+    scrollRight={scrollRight}
+    iconRoute={route}
+   />
+
+   {isLoading ? (
+    <CasinoSectionSkeleton />
+   ) : (
+    <Swiper
+     ref={swiperRef}
+     className="game-slider-swiper"
+     modules={[Navigation]}
+     slidesPerView="auto"
+     spaceBetween={12}
+     grabCursor={true}
+     slidesPerGroup={1}
+    >
+     {games.map((game, index) => (
+      <SwiperSlide key={`${game.gameType}-${index}`} className="game-slide">
+       <GameCard
+        coverImage={game.coverImage}
+        name={game.name}
+        route={game.disabled || game.isMaintenance ? "" : game.route}
+        disabled={game.disabled}
+        isMaintenance={game.isMaintenance}
+        playingCount={game.playingCount}
+       />
+      </SwiperSlide>
+     ))}
+    </Swiper>
+   )}
+  </StyledCasinoSection>
+ );
 };
 
 export default React.memo(CasinoSection);
