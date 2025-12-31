@@ -174,21 +174,20 @@ export const StyleTableView = styled.div`
  }
 
  tbody {
+  ${({$enableAnimation}) =>
+   $enableAnimation &&
+   css`
+    > tr:nth-of-type(2n + 1) {
+     animation: 0.5s ease-out 0s 1 normal none running ${fadeAndSlideDown};
+    }
+    > tr:nth-of-type(2n) {
+     animation: 0.5s ease-out 0s 1 normal none running ${moveDown};
+    }
+   `}
   padding: 0 20px;
   // display: table;
   width: 100%;
-
-  /* Animation for new rows when data is added */
-  > tr.new-row {
-   animation: 0.4s ease-out 0s 1 normal none running ${fadeAndSlideDown};
-  }
-
-  /* Push down animation for existing rows when new row is added */
-  > tr.push-down {
-   animation: 0.4s ease-out 0s 1 normal none running ${moveDown};
-  }
  }
-
  .th-collection {
   text-transform: uppercase;
   color: rgb(103, 109, 124);

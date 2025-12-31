@@ -58,33 +58,36 @@ export default function CustomTable({
  // Update internal data when initialData changes
  useEffect(() => {
   setData(initialData);
- }, [initialData]);
+  if (enableScrollAnimation) {
+   setAnimationKey((prevKey) => prevKey + 1);
+  }
+ }, [initialData, enableScrollAnimation]);
 
  // Scroll animation effect
- useEffect(() => {
-  if (!enableScrollAnimation || !data.length) return;
+ //  useEffect(() => {
+ //   if (!enableScrollAnimation || !data.length) return;
 
-  const intervalId = setInterval(() => {
-   setData((prevData) => {
-    if (!prevData.length) return prevData;
-    const updatedData = [...prevData];
-    const lastItem = updatedData.pop();
-    updatedData.unshift(lastItem);
+ //   const intervalId = setInterval(() => {
+ //    setData((prevData) => {
+ //     if (!prevData.length) return prevData;
+ //     const updatedData = [...prevData];
+ //     const lastItem = updatedData.pop();
+ //     updatedData.unshift(lastItem);
 
-    // Notify parent of data change
-    if (onDataChange) {
-     onDataChange(updatedData);
-    }
+ //     // Notify parent of data change
+ //     if (onDataChange) {
+ //      onDataChange(updatedData);
+ //     }
 
-    return updatedData;
-   });
-   setAnimationKey((prevKey) => prevKey + 1);
-  }, animationInterval);
+ //     return updatedData;
+ //    });
+ //    setAnimationKey((prevKey) => prevKey + 1);
+ //   }, animationInterval);
 
-  return () => {
-   clearInterval(intervalId);
-  };
- }, [enableScrollAnimation, animationInterval, data.length, onDataChange]);
+ //   return () => {
+ //    clearInterval(intervalId);
+ //   };
+ //  }, [enableScrollAnimation, animationInterval, data.length, onDataChange]);
 
  const handleSortChange = (sortKey) => {
   console.log("CustomTable: handleSortChange called for key:", sortKey);

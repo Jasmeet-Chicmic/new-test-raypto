@@ -381,7 +381,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
     rowKey={(row, index) => row._id || `${index}`}
     noDataText={t("table.noBetsFound")}
     isLoading={isLoading}
-    enableScrollAnimation={false}
+    enableScrollAnimation={true}
     animationInterval={1000}
    />
 
