@@ -349,7 +349,7 @@ const PromoSlide = memo(
  }) => {
   const {t} = useTranslation();
   const gridRef = useRef(null);
-
+  const token = useAppSelector((state) => state.auth.token);
   useEffect(() => {
    if (!isMobile || !gridRef.current) return;
 
@@ -475,7 +475,8 @@ const PromoSlide = memo(
            disabled={
             card.isClaimed ||
             claimedBonusIds.has(card.bonusId) ||
-            claimingBonusId === card.bonusId
+            claimingBonusId === card.bonusId ||
+            !token
            }
            onClick={() => onClaimBonus?.(card.bonusId)}
           >
@@ -501,11 +502,12 @@ const PromoSlide = memo(
 const CasinoSlider = () => {
  const isChatBoxOpen = useAppSelector((state) => state.ui.isChatBoxOpen);
  const isSidebarOpen = useAppSelector((state) => state.ui.isSidebarOpen);
+ const token = useAppSelector((state) => state.auth.token);
  const swiperRef = useRef(null);
 
- // Fetch bonus slides from API (refetch when component mounts/user navigates to page)
+ // Fetch bonus slides from API (refetch when component mounts or token changes)
  const {data: apiResponse, isLoading} = useGetBonusSlidesForUserQuery(
-  undefined,
+  {token}, // Pass token as arg so query refetches when user logs in
   {
    refetchOnMountOrArgChange: true,
   }
