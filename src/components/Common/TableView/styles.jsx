@@ -1,4 +1,4 @@
-import styled, {keyframes} from "styled-components";
+import styled, {keyframes, css} from "styled-components";
 
 const fadeAndSlideDown = keyframes`
   0% {
@@ -169,26 +169,24 @@ export const StyleTableView = styled.div`
   // display: table;
   width: 100%;
   padding: 0 0px;
-  color: #7AC753;
+  color: #7ac753;
   text-transform: uppercase;
  }
 
  tbody {
-  > tr:nth-of-type(2n + 1) {
-   animation: ${({enableAnimation}) =>
-    enableAnimation
-     ? `0.5s ease-out 0s 1 normal none running ${fadeAndSlideDown}`
-     : "none"};
-  }
-  > tr:nth-of-type(2n) {
-   animation: ${({enableAnimation}) =>
-    enableAnimation
-     ? `0.5s ease-out 0s 1 normal none running ${moveDown}`
-     : "none"};
-  }
   padding: 0 20px;
   // display: table;
   width: 100%;
+
+  /* Animation for new rows when data is added */
+  > tr.new-row {
+   animation: 0.4s ease-out 0s 1 normal none running ${fadeAndSlideDown};
+  }
+
+  /* Push down animation for existing rows when new row is added */
+  > tr.push-down {
+   animation: 0.4s ease-out 0s 1 normal none running ${moveDown};
+  }
  }
 
  .th-collection {
@@ -249,11 +247,11 @@ export const StyleTableView = styled.div`
  .sortable-header {
   cursor: pointer;
   transition: color 0.2s ease;
-  color: #7AC753;
+  color: #7ac753;
   text-transform: uppercase;
 
   &:hover {
-   color: #7AC753;
+   color: #7ac753;
 
    .sort-icon-inactive {
     opacity: 0.5;
