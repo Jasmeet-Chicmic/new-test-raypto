@@ -283,7 +283,7 @@ const CardTimerAndButton = ({
       claimedBonusIds.has(card.bonusId) ||
       claimingBonusId === card.bonusId ||
       !token ||
-      isExpired
+      (card.expireAt && isExpired)
      }
      onClick={() => onClaimBonus?.(card.bonusId)}
     >
