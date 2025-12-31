@@ -1,4 +1,5 @@
 import {useState, useEffect} from "react";
+import {createPortal} from "react-dom";
 import {useTranslation} from "react-i18next";
 import {X} from "lucide-react";
 import {toast} from "react-toastify";
@@ -221,12 +222,9 @@ const AccountPauseModal = ({isOpen = false, onClose, type = "breakInPlay"}) => {
   }
  };
 
- return (
-  <div className="account-pause-modal-overlay" >
-   <div
-    className="account-pause-modal-content"
-    onClick={(e) => e.stopPropagation()}
-   >
+ return createPortal(
+  <div className="account-pause-modal-overlay">
+   <div className="account-pause-modal-content">
     <div className="account-pause-modal-header">
      <h2 className="account-pause-modal-title">{config.title}</h2>
      <button
@@ -274,7 +272,8 @@ const AccountPauseModal = ({isOpen = false, onClose, type = "breakInPlay"}) => {
      </button>
     </div>
    </div>
-  </div>
+  </div>,
+  document.body
  );
 };
 
