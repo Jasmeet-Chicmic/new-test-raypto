@@ -229,7 +229,7 @@ const Referrals = () => {
     <h3 className="referral-section-title">
      {t("account.referrals.yourReferralCode")}
     </h3>
-    <div className="referral-code-container">
+    <div className="referral-code-container w-full">
      <input
       type="text"
       className="referral-code-input"
@@ -238,7 +238,7 @@ const Referrals = () => {
      />
      <button
       type="button"
-      className="referral-copy-button"
+      className="referral-copy-button lg:absolute m-auto top-[3px] right-2 h-10"
       onClick={handleCopyCode}
      >
       {copied ? (
@@ -299,17 +299,20 @@ const Referrals = () => {
      </div>
     }
 
-    <CustomTable
-     columns={columns}
-     data={referredUsers}
-     rowKey={(row) => row._id || row.id}
-     noDataText={t("account.referrals.noReferredUsers")}
-     isLoading={isLoading}
-     hideOverlay={true}
-     handleSort={handleTableSort}
-     activeSortKey={sortKey}
-     sortDirection={sortDirection === 1 ? "ASC" : "DESC"}
-    />
+    <div className="w-full lg:max-w-[600px] xl:max-w-[800px] overflow-x-auto">
+        <CustomTable
+        columns={columns}
+        data={referredUsers}
+        rowKey={(row) => row._id || row.id}
+        noDataText={t("account.referrals.noReferredUsers")}
+        isLoading={isLoading}
+        hideOverlay={true}
+        handleSort={handleTableSort}
+        activeSortKey={sortKey}
+        sortDirection={sortDirection === 1 ? "ASC" : "DESC"}
+        className="w-full referral-table"
+        />
+    </div>
 
     {totalPages > 1 && (
      <CustomPagination

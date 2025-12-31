@@ -66,7 +66,7 @@ const AccountNavigation = () => {
 
     return (
         <>
-            <div className="w-full bg-[linear-gradient(90deg,rgba(87,142,74,0.15)_0%,rgba(123,130,122,0.15)_100%)] rounded-[6px] p-4 border border-[#355421] shadow-glass lg:max-w-[300px]">
+            <div className="w-full bg-[linear-gradient(90deg,rgba(87,142,74,0.15)_0%,rgba(123,130,122,0.15)_100%)] rounded-[6px] p-4 border border-[#355421] shadow-glass max-w-[300px]">
                 <StyleAccountNavigation>
                     {links.map((button, index) => (
                         <Link

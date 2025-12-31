@@ -3,6 +3,7 @@ import {useTranslation} from "react-i18next";
 import IMAGES from "../../../../assets/images";
 import {CURRENCY_INFO} from "../../../../constants/constants";
 import {StyleReferralBanner} from "./styles";
+import { formatCurrency } from "../../../../utils/formatters";
 
 const ReferralBanner = ({
  totalWagered = 0,
@@ -20,41 +21,41 @@ const ReferralBanner = ({
   return IMAGES.ethcurrency;
  };
  return (
-  <StyleReferralBanner>
-   <div className="banner-title">{t("account.referrals.bannerTitle")}</div>
-   <div className="content-section">
-    <div>
-     <div className="text">{t("account.referrals.totalReward")}</div>
+  <StyleReferralBanner className=" p-6 lg:p-10">
+   <div className="banner-title mb-4">{t("account.referrals.bannerTitle")}</div>
+   <div className="content-section flex flex-col max-w-xs justify-items-start align-items-start">
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+     <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalReward")}</div>
      <div className="referral-currency-cell">
       <img
        src={getCurrencyIcon(currencyId)}
        alt=""
        className="referral-currency-icon"
       />
-      <span className="value">{claimableAmount.toFixed(2)}</span>
+      <span className="value text-[15px] font-[600] text-white">{formatCurrency(claimableAmount)}</span>
      </div>
     </div>
-    <div>
-     <div className="text">{t("account.referrals.totalWagered")}</div>
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+     <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalWagered")}</div>
      <div className="referral-currency-cell">
       <img
        src={getCurrencyIcon(currencyId)}
        alt=""
        className="referral-currency-icon"
       />
-      <span className="value">{totalWagered.toFixed(2)}</span>
+      <span className="value text-[15px] font-[600] text-white">{formatCurrency(totalWagered)}</span>
      </div>
     </div>
-    <div>
-     <div className="text">{t("account.referrals.totalCommission")}</div>
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+     <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalCommission")}</div>
      <div className="referral-currency-cell">
       <img
        src={getCurrencyIcon(currencyId)}
        alt=""
        className="referral-currency-icon"
       />
-      <span className="value" style={{color: "#7AC753"}}>
-       {totalCommission.toFixed(2)}
+      <span className="value text-[15px] font-[600] text-[#7AC753]">
+       {formatCurrency(totalCommission)}
       </span>
      </div>
     </div>
