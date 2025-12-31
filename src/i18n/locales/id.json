@@ -78,7 +78,8 @@
   },
   "bonus": {
     "claim": "Klaim",
-    "claimed": "Diklaim"
+    "claimed": "Diklaim",
+    "expired": "Kedaluwarsa"
   },
   "wallet": {
     "searchCurrencies": "Cari Mata Uang"

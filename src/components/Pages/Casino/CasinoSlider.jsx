@@ -291,6 +291,8 @@ const CardTimerAndButton = ({
       <span className="btn-loader"></span>
      ) : card.isClaimed || claimedBonusIds.has(card.bonusId) ? (
       t("bonus.claimed")
+     ) : card.expireAt && isExpired ? (
+      t("bonus.expired")
      ) : (
       t("bonus.claim")
      )}

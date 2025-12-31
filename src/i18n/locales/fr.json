@@ -78,7 +78,8 @@
   },
   "bonus": {
     "claim": "Réclamer",
-    "claimed": "Réclamé"
+    "claimed": "Réclamé",
+    "expired": "Expiré"
   },
   "wallet": {
     "searchCurrencies": "Rechercher des devises"
