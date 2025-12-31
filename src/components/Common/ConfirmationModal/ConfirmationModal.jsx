@@ -65,14 +65,14 @@ const ConfirmationModal = ({
                 <p className="confirmation-modal-message">{message}</p>
 
                 <div className="confirmation-modal-buttons">
-                    <button
+                    {/* <button
                         type="button"
                         className="confirmation-modal-cancel-btn"
                         onClick={handleCancel}
                         disabled={isLoading}
                     >
                         {cancelText || t("confirmationModal.cancel")}
-                    </button>
+                    </button> */}
                     <button
                         type="button"
                         className={`confirmation-modal-confirm-btn ${isDanger ? "danger" : ""}`}
