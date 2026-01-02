@@ -374,7 +374,7 @@ const Referrals = () => {
      </div>
     }
 
-    <div className="w-full lg:max-w-[600px] xl:max-w-[800px] overflow-x-auto">
+    <div className="w-full lg:max-w-[600px] xl:max-w-[720px] overflow-x-auto">
      <CustomTable
       columns={columns}
       data={referredUsers}
