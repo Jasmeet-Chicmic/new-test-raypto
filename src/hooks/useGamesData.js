@@ -1,10 +1,10 @@
 /**
  * useGamesData Hook
- * 
+ *
  * A custom hook that provides games data by merging:
  * 1. Frontend configuration (GAMES_CONFIG)
  * 2. Backend API response (maintenance status, enabled status)
- * 
+ *
  * This hook is the single access point for games data across all components.
  */
 
@@ -26,7 +26,7 @@ import { GAMES_CONFIG } from "../constants/gamesConfig";
 
 /**
  * Hook to get games data merged with backend config
- * 
+ *
  * @param {Object} options - Options for filtering games
  * @param {number[]} [options.gameTypes] - Specific game types to include (optional)
  * @param {boolean} [options.enabledOnly=false] - Only return enabled games
@@ -37,11 +37,18 @@ const useGamesData = (options = {}) => {
     const { gameTypes, enabledOnly = false, limit } = options;
 
     // Fetch game configs from API (RTK Query handles caching)
-    const { data: configsData, isLoading, error } = useGetGameConfigsListForUserQuery({
-        limit: 50,
-        sortKey: "createdAt",
-        sortDirection: -1,
-    });
+    const {
+        data: configsData,
+        isLoading,
+        error,
+    } = useGetGameConfigsListForUserQuery(
+        {
+            limit: 50,
+            sortKey: "createdAt",
+            sortDirection: -1,
+        },
+        { refetchOnMountOrArgChange: true }
+    );
 
     // Create a map for quick lookup of backend configs
     const configsMap = useMemo(() => {
