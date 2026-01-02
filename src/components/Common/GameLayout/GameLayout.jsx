@@ -58,7 +58,7 @@ const GameLayout = ({
 
  // Fetch game config to check maintenance/enabled status
  const {data: gameConfigResponse, isLoading: isConfigLoading} =
-  useGetGameConfigForUserQuery({gameType}, {skip: !gameType});
+  useGetGameConfigForUserQuery({gameType}, {skip: !gameType,refetchOnMountOrArgChange:true});
 
  // Fetch user profile to check account pause status
  const {data: profileResponse} = useGetProfileQuery();
