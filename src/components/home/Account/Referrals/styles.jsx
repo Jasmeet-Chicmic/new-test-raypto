@@ -15,6 +15,10 @@ export const StyleReferralBanner = styled.div`
   border-radius: 6px;
   margin-bottom: 12px;
 
+  @media screen and (max-width: 768px) {
+    background-position: center left;
+  }
+
   .banner-title {
     max-width: 300px;
     padding-bottom: 4px;

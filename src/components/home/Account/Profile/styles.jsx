@@ -14,6 +14,10 @@ export const StyleProfile = styled.div`
   border-radius: 6px;
   padding: 24px;
 
+  @media screen and (max-width: 768px) {
+    padding: 12px;
+  }
+
   .register-button{
     background: linear-gradient(180deg, #3B9B00 3.17%, #9EF837 100%);
     box-shadow: 0px 0px 6px rgba(132, 23, 201, 0.25), inset 0px 2px 4px #C9FFB1, inset 0px -4px 0px #48AE25;
@@ -34,6 +38,10 @@ export const StyleProfile = styled.div`
     backdrop-filter: blur(35px);
     border-radius: 10px;
     padding: 24px;
+    
+    @media screen and (max-width: 768px) {
+      padding: 12px;
+    }
 
     .section-title {
       display: flex;
