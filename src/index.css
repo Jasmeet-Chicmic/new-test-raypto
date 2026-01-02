@@ -3760,3 +3760,14 @@ body:has(w3m-modal.open) #tidio-chat {
 .referral-table table{
   min-width: 1080px;
 }
+
+.my-bets-table-wrapper .leaderboard-in::before{
+  opacity: 0;
+}
+.my-bets-table-wrapper .leaderboard-in table{
+  opacity: 1;
+  padding: 0 !important;
+} 
+/* html:has(.sidebar-container){
+    overflow: hidden !important;
+} */
