@@ -48,7 +48,7 @@
     top: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
+    z-index: 9;
     min-width: 280px;
     padding: 16px;
     background: #1a1a1a;
@@ -65,6 +65,7 @@
     transform: translateX(-50%);
     border-left: 6px solid transparent;
     border-right: 6px solid transparent;
+    opacity: 0;
     border-bottom: 6px solid #355421;
 }
 
@@ -359,6 +360,11 @@
 }
 
 /* Responsive filters */
+@media (max-width: 480px) {
+    .referral-info-popover{
+        transform: translateX(-62%);
+    }
+}
 @media (max-width: 768px) {
     .referral-filters {
         flex-direction: column;
