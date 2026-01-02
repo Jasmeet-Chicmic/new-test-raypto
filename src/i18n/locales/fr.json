@@ -643,7 +643,7 @@
           "Si vous n'avez pas encore rejoint le club VIP Raypto, découvrez comment rejoindre ce club exclusif sur notre blog, notre page FAQ et découvrez comment vous pourriez gagner des récompenses réservées aux membres telles que avoir votre propre hôte VIP dédié et des bonus comme le rakeback et les rechargements."
         ]
       },
-      "selectTileForPath": "Veuillez sélectionner au moins une tuile pour le chemin de pari automatique"
+      "selectTileForPath": "Veuillez sélectionner au moins une case pour le pari automatique"
     },
     "coinflip": {
       "title": "Pile ou Face",

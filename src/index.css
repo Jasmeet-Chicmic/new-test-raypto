@@ -1332,6 +1332,13 @@ button.logo.mobile-logo {
   display: none !important;
 }
 
+/* Show pagination dots for mainbanner slider */
+.slider-wrapper.mainbanner .swiper-pagination {
+  display: flex !important;
+  justify-content: center;
+  bottom: 10px !important;
+}
+
 #root {
   overflow: hidden;
 }
