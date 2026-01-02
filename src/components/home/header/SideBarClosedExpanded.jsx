@@ -85,7 +85,7 @@ const SideBarClosedExpanded = () => {
     <React.Fragment key={sectionIndex}>
      <div className="section">
       {section.options.map((option, optionIndex) => {
-       const isActive = option.sidebarUrl === selectedOption;
+       const isActive = selectedOption?.startsWith(option.sidebarUrl);
        const hasSubOptions = option?.dropdownOptions?.length;
        const usesCasinoButton = Boolean(option.useCasinoToggleButton);
        const belongsToCasinoGroup = option.expandGroup === "casino";

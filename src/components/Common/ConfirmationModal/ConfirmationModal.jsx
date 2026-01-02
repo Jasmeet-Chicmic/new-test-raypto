@@ -25,6 +25,7 @@ const ConfirmationModal = ({
     cancelText,
     isLoading = false,
     isDanger = false,
+    showCloseButton = true,
 }) => {
     const { t } = useTranslation();
 
@@ -51,7 +52,7 @@ const ConfirmationModal = ({
                     <h2 className="confirmation-modal-title">
                         {title || t("confirmationModal.defaultTitle")}
                     </h2>
-                    <button
+                  {showCloseButton&&  <button
                         type="button"
                         className="confirmation-modal-close-btn"
                         onClick={handleCancel}
@@ -59,7 +60,7 @@ const ConfirmationModal = ({
                         aria-label={t("confirmationModal.close")}
                     >
                         <X size={18} />
-                    </button>
+                    </button>}
                 </div>
 
                 <p className="confirmation-modal-message">{message}</p>

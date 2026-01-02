@@ -80,7 +80,7 @@ const StyledDropdown = styled.div`
 
 const CurrencyDropdown = ({ selectedValue, onChange, isDisabled }) => {
   // selectedValue is now a numeric CURRENCY value
-  const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES.find(c => c.value === CURRENCY.BTC) || CURRENCIES[0];
+  const selected = CURRENCIES.find(c => c.value === selectedValue) || CURRENCIES.find(c => c.value === CURRENCY.ETH) || CURRENCIES[0];
 
   return (
     <StyledDropdown>

@@ -1,7 +1,7 @@
 import React, {useMemo} from "react";
 import {useTranslation} from "react-i18next";
 import {useFormik} from "formik";
-import PhoneInput from "react-phone-number-input";
+import PhoneInput from "react-phone-number-input/min";
 import "react-phone-number-input/style.css";
 import {toast} from "react-toastify";
 import {
@@ -120,29 +120,31 @@ const ProfileDetailsForm = ({
       <label className="text-[14px] text-[#97B588] profile-details-label flex justify-between mb-2">
        {t("account.profile.email")}
        <div className="status">
-       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        x="0px"
-        y="0px"
-        width="52px"
-        height="52px"
-        viewBox="0 0 52 52"
-        enableBackground="new 0 0 52 52"
-        color="currentColor"
-        size="16"
-        style={{
-         color: profileData?.isEmailVerified ? "#7ac753" : "rgb(94, 98, 111)",
-         marginRight: "8px",
-        }}
-       >
-        <path d="M26,2C12.7,2,2,12.7,2,26s10.7,24,24,24s24-10.7,24-24S39.3,2,26,2z M39.4,20L24.1,35.5 c-0.6,0.6-1.6,0.6-2.2,0L13.5,27c-0.6-0.6-0.6-1.6,0-2.2l2.2-2.2c0.6-0.6,1.6-0.6,2.2,0l4.4,4.5c0.4,0.4,1.1,0.4,1.5,0L35,15.5 c0.6-0.6,1.6-0.6,2.2,0l2.2,2.2C40.1,18.3,40.1,19.3,39.4,20z"></path>
-       </svg>
-       <div style={{color: profileData?.isEmailVerified ? "#7ac753" : undefined}}>
-        {profileData?.isEmailVerified
-         ? t("account.settings.verified")
-         : t("account.settings.unverified")}
+        <svg
+         xmlns="http://www.w3.org/2000/svg"
+         x="0px"
+         y="0px"
+         width="52px"
+         height="52px"
+         viewBox="0 0 52 52"
+         enableBackground="new 0 0 52 52"
+         color="currentColor"
+         size="16"
+         style={{
+          color: profileData?.isEmailVerified ? "#7ac753" : "rgb(94, 98, 111)",
+          marginRight: "8px",
+         }}
+        >
+         <path d="M26,2C12.7,2,2,12.7,2,26s10.7,24,24,24s24-10.7,24-24S39.3,2,26,2z M39.4,20L24.1,35.5 c-0.6,0.6-1.6,0.6-2.2,0L13.5,27c-0.6-0.6-0.6-1.6,0-2.2l2.2-2.2c0.6-0.6,1.6-0.6,2.2,0l4.4,4.5c0.4,0.4,1.1,0.4,1.5,0L35,15.5 c0.6-0.6,1.6-0.6,2.2,0l2.2,2.2C40.1,18.3,40.1,19.3,39.4,20z"></path>
+        </svg>
+        <div
+         style={{color: profileData?.isEmailVerified ? "#7ac753" : undefined}}
+        >
+         {profileData?.isEmailVerified
+          ? t("account.settings.verified")
+          : t("account.settings.unverified")}
+        </div>
        </div>
-      </div>
       </label>
       <input
        name="email"
@@ -160,8 +162,6 @@ const ProfileDetailsForm = ({
         {t("account.profile.emailVerified")}
        </p>
       )} */}
-      
-      
      </div>
 
      <div className="flex flex-col gap-1">

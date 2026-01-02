@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import CurrencyIcon from "./CurrencyIcon";
 import CurrencyDropdown from "./CurrencyDropdown";
 import Input from "./Input";
-import { CURRENCY } from "../../../../../constants/constants";
+import { CURRENCY, DEFAULT_CURRENCY } from "../../../../../constants/constants";
 
 const AmountInput = ({ onChange, disabled, value, className, label, amount }) => {
-  const [currency, setCurrency] = useState(CURRENCY.BTC);
+  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   const [inputValue, setInputValue] = useState(value.toString());
 
   React.useEffect(() => {

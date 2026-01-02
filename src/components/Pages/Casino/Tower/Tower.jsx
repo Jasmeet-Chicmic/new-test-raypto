@@ -11,7 +11,7 @@ import { TOWER_GAME_STATE_CONFIG } from "./constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
 import { CURRENCIES } from "../../../Common/Inputs/CurrencyDropdown";
-import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY, DEFAULT_CURRENCY } from "../../../../constants/constants";
 import { useAppSelector } from "../../../../store/hooks";
 import GameLayout from "../../../Common/GameLayout";
 import { useTowerFairnessContent } from "./fairnessContent";
@@ -129,7 +129,7 @@ const Tower = () => {
     const [onLossP, setOnLossP] = useState(0);
     const [profitA, setProfitA] = useState(0);
     const [lossA, setLossA] = useState(0);
-    const [currency, setCurrency] = useState(CURRENCY.BTC);
+    const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
     const [isAutoBetting, setIsAutoBetting] = useState(false);
     const autoBetTimerRef = useRef(null);
     const autoRoundsRef = useRef(0);

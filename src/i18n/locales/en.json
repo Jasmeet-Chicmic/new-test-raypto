@@ -959,6 +959,7 @@
           "item3": "Decrease a deposit limit",
           "item4": "Remove a deposit limit"
         },
+        "coolingOffTitle": "Cooling Off Period",
         "coolingOff": "Setting or decreasing your deposit limit is effective immediately. Increasing or removing your existing deposit limit is subject to a 24-hour cooling off period.",
         "importantNote": "Important Notes: Deposit limits apply only to deposits, not to wagers or losses. To set a wager or loss limit, see here."
       },
