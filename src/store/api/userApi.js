@@ -115,6 +115,12 @@ export const userApi = baseApi.injectEndpoints({
     };
    },
   }),
+  getReferralConfig: builder.query({
+   query: (type = 3) => ({
+    url: `${API_ENDPOINTS.CONFIG.FETCH_FOR_USER.url}?type=${type}`,
+    method: HTTP_METHODS.GET,
+   }),
+  }),
  }),
  overrideExisting: false,
 });
@@ -131,4 +137,5 @@ export const {
  useGetReferredUsersStatsQuery,
  usePauseAccountMutation,
  useGetLoginHistoryQuery,
+ useGetReferralConfigQuery,
 } = userApi;

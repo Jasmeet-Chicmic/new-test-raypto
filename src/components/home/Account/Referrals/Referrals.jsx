@@ -1,6 +1,6 @@
-import React, {useState, useMemo, useEffect, useCallback} from "react";
+import React, {useState, useMemo, useEffect, useCallback, useRef} from "react";
 import {useTranslation} from "react-i18next";
-import {Copy, Check, User, Search, X} from "lucide-react";
+import {Copy, Check, User, Search, X, Info} from "lucide-react";
 
 // assets
 import {ReactComponent as FLOW} from "../../../../assets/images/Frame (49).svg?react";
@@ -17,8 +17,10 @@ import {
  useGetReferredUsersQuery,
  useGetReferredUsersStatsQuery,
  useGetProfileQuery,
+ useGetReferralConfigQuery,
 } from "../../../../store/api/userApi";
 import {formatDate} from "../../../../utils/formatters";
+import {useClickOutside} from "../../../../hooks/useClickOutside";
 import "./Referrals.css";
 
 const ITEMS_PER_PAGE = 10;
@@ -27,6 +29,8 @@ const Referrals = () => {
  const {t} = useTranslation();
  const [copied, setCopied] = useState(false);
  const [currentPage, setCurrentPage] = useState(0);
+ const [showInfoPopover, setShowInfoPopover] = useState(false);
+ const popoverRef = useRef(null);
 
  // Filter states
  const [searchInput, setSearchInput] = useState("");
@@ -85,6 +89,18 @@ const Referrals = () => {
  const totalReward = referralStats.totalReward || 0;
  const totalWagered = referralStats.totalWagered || 0;
  const referralCurrency = referredUsers[0]?.rewardAmount?.currency;
+
+ // Fetch referral config for info popover
+ const {data: referralConfigData} = useGetReferralConfigQuery(3);
+ const referralConfig =
+  referralConfigData?.data?.referralRewardConfig?.[0] || {};
+ const minimumBetCount = referralConfig.betCount || 0;
+ const minimumBetAmount = referralConfig.minimumBetAmount || 0;
+ const rewardAmount = referralConfig.rewardAmountNonWithdrawable || 0;
+ const commissionPercentage = referralConfig.commissionPercentage || 0;
+
+ // Close popover when clicking outside
+ useClickOutside(popoverRef, () => setShowInfoPopover(false));
 
  const handleCopyCode = async () => {
   if (!referralCode) return;
@@ -226,9 +242,68 @@ const Referrals = () => {
 
    {/* Referral Code Section */}
    <div className="referral-code-section">
-    <h3 className="referral-section-title">
-     {t("account.referrals.yourReferralCode")}
-    </h3>
+    <div className="referral-title-with-info">
+     <h3 className="referral-section-title">
+      {t("account.referrals.yourReferralCode")}
+     </h3>
+     <div className="referral-info-container" ref={popoverRef}>
+      <button
+       type="button"
+       className="referral-info-button"
+       onClick={() => setShowInfoPopover(!showInfoPopover)}
+       aria-label="Referral Info"
+      >
+       <Info size={16} />
+      </button>
+      {showInfoPopover && (
+       <div className="referral-info-popover">
+        <h4>{t("account.referrals.infoPopover.title")}</h4>
+        <p className="referral-reward-info">
+         {
+          t("account.referrals.infoPopover.rewardInfo", {
+           commission: commissionPercentage,
+          }).split("%REWARD%")[0]
+         }
+         <img
+          src={getCurrencyIcon(referralConfig.currency)}
+          alt="Currency"
+          className="referral-info-currency-icon inline"
+         />
+         {rewardAmount}
+         {
+          t("account.referrals.infoPopover.rewardInfo", {
+           commission: commissionPercentage,
+          }).split("%REWARD%")[1]
+         }
+        </p>
+        <p>{t("account.referrals.infoPopover.description")}</p>
+        <div className="referral-info-items">
+         <div className="referral-info-item">
+          <span className="referral-info-label">
+           {t("account.referrals.infoPopover.minimumBets")}:
+          </span>
+          <span className="referral-info-value">
+           {minimumBetCount} {t("account.referrals.infoPopover.bets")}
+          </span>
+         </div>
+         <div className="referral-info-item">
+          <span className="referral-info-label">
+           {t("account.referrals.infoPopover.minimumBetAmount")}:
+          </span>
+          <span className="referral-info-value">
+           <img
+            src={getCurrencyIcon(referralConfig.currency)}
+            alt="Currency"
+            className="referral-info-currency-icon"
+           />
+           {minimumBetAmount}
+          </span>
+         </div>
+        </div>
+       </div>
+      )}
+     </div>
+    </div>
     <div className="referral-code-container w-full">
      <input
       type="text"
@@ -300,18 +375,18 @@ const Referrals = () => {
     }
 
     <div className="w-full lg:max-w-[600px] xl:max-w-[800px] overflow-x-auto">
-        <CustomTable
-        columns={columns}
-        data={referredUsers}
-        rowKey={(row) => row._id || row.id}
-        noDataText={t("account.referrals.noReferredUsers")}
-        isLoading={isLoading}
-        hideOverlay={true}
-        handleSort={handleTableSort}
-        activeSortKey={sortKey}
-        sortDirection={sortDirection === 1 ? "ASC" : "DESC"}
-        className="w-full referral-table"
-        />
+     <CustomTable
+      columns={columns}
+      data={referredUsers}
+      rowKey={(row) => row._id || row.id}
+      noDataText={t("account.referrals.noReferredUsers")}
+      isLoading={isLoading}
+      hideOverlay={true}
+      handleSort={handleTableSort}
+      activeSortKey={sortKey}
+      sortDirection={sortDirection === 1 ? "ASC" : "DESC"}
+      className="w-full referral-table"
+     />
     </div>
 
     {totalPages > 1 && (

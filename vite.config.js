@@ -70,7 +70,7 @@ export default defineConfig(({ mode }) => {
             forms: [
               "formik",
               "yup",
-              "react-phone-number-input",
+              "react-phone-input-2",
               "react-select",
               "react-select-country-list",
             ],

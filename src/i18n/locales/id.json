@@ -1612,7 +1612,15 @@
       "searchPlaceholder": "Cari berdasarkan nama atau dompet",
       "fromDate": "Dari",
       "toDate": "Sampai",
-      "clearFilters": "Hapus Filter"
+      "clearFilters": "Hapus Filter",
+      "infoPopover": {
+        "title": "Persyaratan Hadiah Referensi",
+        "description": "Untuk menerima hadiah referensi Anda, pengguna yang Anda referensikan harus memenuhi persyaratan berikut:",
+        "rewardInfo": "Anda akan mendapatkan hadiah %REWARD% dan komisi {{commission}}% untuk referensi",
+        "minimumBets": "Minimum Taruhan yang Diperlukan",
+        "minimumBetAmount": "Jumlah Taruhan Minimum",
+        "bets": "taruhan"
+      }
     },
     "navigation": {
       "profile": "Profil",
