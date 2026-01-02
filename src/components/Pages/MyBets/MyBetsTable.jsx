@@ -279,6 +279,7 @@ const MyBetsTable = () => {
      handleSort={handleSort}
      activeSortKey="createdAt"
      sortDirection={sortDirection === 1 ? "ASC" : "DESC"}
+     className="p-0 m-0 w-full overflow-auto"
     />
    </div>
 

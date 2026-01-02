@@ -63,7 +63,7 @@ const SelfExclusion = () => {
       {t("responsibleGambling.selfExclusion.breakInPlayDescription")}
      </p>
     </div>
-    <div className="card-footer">
+    <div className="card-footer flex-wrap gap-3">
      <span className="learn-more">
       {t("responsibleGambling.sections.learnMoreAbout")}{" "}
       <Link to="/responsible-gambling/raypto-smart" className="text-link-bold">
@@ -100,7 +100,7 @@ const SelfExclusion = () => {
       {t("responsibleGambling.selfExclusion.selfExclusionDescription")}
      </p>
     </div>
-    <div className="card-footer">
+    <div className="card-footer flex-wrap gap-3">
      <span className="learn-more">
       {t("responsibleGambling.sections.learnMoreAbout")}{" "}
       <Link to="/responsible-gambling/raypto-smart" className="text-link-bold">

@@ -32,6 +32,7 @@ const TabsContainer = styled.div`
   border: 1px solid #667066;
   border-radius: var(--r-sm);
   padding: 10px;
+  scrollbar-width: none;
 
   &::-webkit-scrollbar {
     height: 4px;
@@ -135,8 +136,9 @@ const TabsGridLayout = ({
             <PageContainer className={`custom-container ${containerClassName}`}>
                 <Header>
                     <Title className="page-title">{title}</Title>
-                    <TabsContainer className="page-tabs">
-                        {tabs.map((tab) => (
+                    <TabsContainer className="page-tabs flex overflow-x-auto max-w-full">
+                        
+                          {tabs.map((tab) => (
                             <Tab
                                 key={tab.id}
                                 $active={activeTab === tab.id}
@@ -145,6 +147,7 @@ const TabsGridLayout = ({
                                 {tab.label}
                             </Tab>
                         ))}
+                        
                     </TabsContainer>
                 </Header>
 

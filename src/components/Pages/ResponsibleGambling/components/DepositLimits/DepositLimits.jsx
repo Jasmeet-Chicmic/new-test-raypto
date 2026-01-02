@@ -313,8 +313,8 @@ const DepositLimits = () => {
      </p>
 
      {/* Your Deposit Limits Section */}
-     <div className="limits-section">
-      <div className="limits-header">
+     <div className="limits-section w-full overflow-x-auto">
+      <div className="limits-header flex-wrap gap-3">
        <h3 className="limits-title">
         {t("responsibleGambling.depositLimits.sectionTitle")}
        </h3>

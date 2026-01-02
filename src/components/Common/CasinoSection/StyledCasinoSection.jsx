@@ -6,6 +6,7 @@ export const StyledCasinoSection = styled.div`
  .game-slider-swiper {
   width: 100%;
   padding: 4px 0;
+  margin-inline: 0;
  }
 
  .game-slide {
