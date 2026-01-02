@@ -751,8 +751,8 @@ html {
 .game-slider .game {
   position: relative;
   width: 100%;
-  /* min-height: 186px; */
-  /* min-width: 140px; */
+  min-height: 186px;
+  min-width: 140px;
 }
 
 .game-slider .game::after {

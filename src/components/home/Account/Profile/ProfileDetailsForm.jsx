@@ -40,6 +40,7 @@ const ProfileDetailsForm = ({
   refetch,
  } = useGetProfileQuery(undefined, {
   skip: !token,
+  refetchOnMountOrArgChange: true,
  });
  const profileData = profileResponse?.data;
 
