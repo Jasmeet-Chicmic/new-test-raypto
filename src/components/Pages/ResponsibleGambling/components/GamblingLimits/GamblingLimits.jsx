@@ -286,13 +286,13 @@ const GamblingLimits = () => {
       </div>
 
       {/* Error Message */}
-      {(formError || fetchError) && (
+      {/* {(formError || fetchError) && (
        <div className="error-message">
         {formError ||
          fetchError?.data?.message ||
          t("responsibleGambling.gamblingLimits.form.errorGeneric")}
        </div>
-      )}
+      )} */}
      </div>
     </div>
 

@@ -159,6 +159,15 @@ input[type="number"]::-webkit-outer-spin-button {
   .custom-container {
     max-width: 100%;
   }
+  table tbody tr td.player {
+  padding-left: 10px !important;
+}
+.leaderboard-in table{
+  padding: 0px 8px !important;
+}
+table tbody tr td.player .tablecol-value{
+
+}
 
   input,
   textarea,

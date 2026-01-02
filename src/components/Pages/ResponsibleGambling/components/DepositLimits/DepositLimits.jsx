@@ -548,7 +548,7 @@ const DepositLimits = () => {
       </div>
 
       {/* Error Message */}
-      {formError && <div className="error-message">{formError}</div>}
+      {/* {formError && <div className="error-message">{formError}</div>} */}
 
       <p className="modal-note">
        {t("responsibleGambling.depositLimits.modal.note")}

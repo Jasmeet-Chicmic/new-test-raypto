@@ -1,4 +1,4 @@
-import React, {useState, useMemo} from "react";
+import React, {useState, useMemo, useEffect} from "react";
 import styled from "styled-components";
 import {ChevronDown, ChevronRight} from "lucide-react";
 import Skeleton from "react-loading-skeleton";
@@ -12,6 +12,7 @@ import {
 import {GAME_TYPES, CURRENCY} from "../../../constants/constants";
 import {useTranslation} from "react-i18next";
 import {formatDate} from "../../../utils/formatters";
+import useIsMobile from "../../../hooks/useIsMobile";
 
 const AccordionContainer = styled.div`
  // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
@@ -271,6 +272,9 @@ const GameStatsAccordion = ({
  const {t} = useTranslation();
  const [isOpen, setIsOpen] = useState(false);
  const [activeTab, setActiveTab] = useState(tabs[0]);
+ const isMobile = useIsMobile();
+
+
 
  const tabKeys = {
   "Big Wins": "bigWins",
@@ -346,8 +350,8 @@ const GameStatsAccordion = ({
  }, [apiData, gameType]);
 
  // Define columns configuration for CustomTable
- const columns = useMemo(
-  () => [
+ const columns = useMemo(() => {
+  const allColumns = [
    {
     header: t("games.stats.table.rank"),
     accessor: "rank",
@@ -407,9 +411,17 @@ const GameStatsAccordion = ({
      </div>
     ),
    },
-  ],
-  [currencyIcons, t]
- );
+  ];
+
+  // On mobile, show only User, Bet Amount, and Payout
+  if (isMobile) {
+   return allColumns.filter((col) =>
+    ["user", "bet", "payout"].includes(col.accessor)
+   );
+  }
+
+  return allColumns;
+ }, [currencyIcons, t, isMobile]);
 
  const renderContent = () => {
   if (activeTab === "Description") {
