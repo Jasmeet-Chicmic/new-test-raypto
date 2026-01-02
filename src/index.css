@@ -1906,7 +1906,12 @@ body:has(.emoji-popover) #tidio-chat {
   .fullscreen-mode {
     max-width: 100vw;
   }
-
+  .swiper { 
+    overflow: unset !important;
+  }
+.slider-wrapper.mainbanner .swiper-pagination {
+    bottom: -10px !important;
+}
   /* .mainbanner.mobile-slider .slideritem-mobile-6 .mobile-layout .card-content {
     top: 40%;
     position: absolute;

@@ -157,7 +157,7 @@ const SideBar = () => {
                           }
                           {...option}
                           text={t(getTranslationKey(option.text))}
-                          isActive={option.sidebarUrl === selectedOption}
+                          isActive={selectedOption?.startsWith(option.sidebarUrl)}
                         />
                       )}
 

@@ -25,6 +25,7 @@ import {
   TOAST_CONFIG,
   GAME_TYPES,
   CURRENCY,
+  DEFAULT_CURRENCY,
 } from "../../../../constants/constants";
 import GameLayout from "../../../Common/GameLayout";
 
@@ -95,7 +96,7 @@ const Dice = () => {
   const [onLossP, setOnLossP] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState(CURRENCY.BTC);
+  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   const [isAutoBetting, setIsAutoBetting] = useState(false);
   const autoBetTimerRef = useRef(null);
   const autoRoundsRef = useRef(0);

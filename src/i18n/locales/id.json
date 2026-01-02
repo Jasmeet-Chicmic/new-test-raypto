@@ -959,6 +959,7 @@
           "item3": "Mengurangi batas deposit",
           "item4": "Menghapus batas deposit"
         },
+        "coolingOffTitle": "Periode Pendinginan",
         "coolingOff": "Menetapkan atau mengurangi batas deposit Anda akan segera berlaku. Meningkatkan atau menghapus batas deposit Anda yang ada tunduk pada periode pendinginan selama 24 jam.",
         "importantNote": "Catatan Penting: Batas deposit hanya berlaku untuk deposit, bukan untuk taruhan atau kerugian. Untuk menetapkan batas taruhan atau kerugian, lihat di sini."
       },

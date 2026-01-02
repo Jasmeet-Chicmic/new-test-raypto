@@ -13,7 +13,7 @@ import { useKenoFairnessContent } from "./fairnessContent";
 import GameStatsAccordion from "../../../Common/GameStatsAccordion/GameStatsAccordion";
 import { KENO_GAME_STATE_CONFIG } from "./constants";
 import { useAppSelector } from "../../../../store/hooks";
-import { TOAST_CONFIG, GAME_TYPES, CURRENCY } from "../../../../constants/constants";
+import { TOAST_CONFIG, GAME_TYPES, CURRENCY, DEFAULT_CURRENCY } from "../../../../constants/constants";
 import GameResultModal from "../../../Common/GameResultModal";
 import IMAGES from "../../../../assets/images";
 import CurrencyIcon from "../Mines/components/CurrencyIcon";
@@ -110,7 +110,7 @@ const KenoGame = () => {
   const [stopLossA, setStopLossA] = useState(0);
   const [profitA, setProfitA] = useState(0);
   const [lossA, setLossA] = useState(0);
-  const [currency, setCurrency] = useState(CURRENCY.BTC);
+  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   const [autoGameId, setAutoGameId] = useState(null);
   const [showResultModal, setShowResultModal] = useState(false);
   const [gameResultData, setGameResultData] = useState(null);

@@ -959,6 +959,7 @@
           "item3": "Diminuer une limite de dépôt",
           "item4": "Supprimer une limite de dépôt"
         },
+        "coolingOffTitle": "Période de Réflexion",
         "coolingOff": "La définition ou la diminution de votre limite de dépôt est effective immédiatement. L'augmentation ou la suppression de votre limite de dépôt existante est soumise à une période de réflexion de 24 heures.",
         "importantNote": "Notes importantes : Les limites de dépôt s'appliquent uniquement aux dépôts, pas aux mises ou aux pertes. Pour fixer une limite de mise ou de perte, voir ici."
       },

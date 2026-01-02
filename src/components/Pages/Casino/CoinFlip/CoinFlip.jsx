@@ -50,7 +50,7 @@ const CoinFlip = () => {
 
   // Common state
   const [betAmount, setBetAmount] = useState(0);
-  const [currency, setCurrency] = useState(CURRENCY.BTC);
+  const [currency, setCurrency] = useState(CURRENCY.ETH);
   const [gamePhase, setGamePhase] = useState(GamePhase.IDLE);
   const [history, setHistory] = useState([]);
   const [showResultModal, setShowResultModal] = useState(false);

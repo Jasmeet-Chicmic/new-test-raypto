@@ -122,6 +122,7 @@ export const CURRENCY = {
  TRX: 5,
  BNB: 6,
 };
+export const DEFAULT_CURRENCY = CURRENCY.ETH;
 
 // Currency info lookup by CURRENCY value - icons are imported where needed
 export const CURRENCY_INFO = {

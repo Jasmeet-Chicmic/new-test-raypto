@@ -165,6 +165,7 @@ const AccountDropdown = ({ placement = "top" }) => {
         cancelText={t("confirmationModal.cancel")}
         isLoading={isLogoutLoading}
         isDanger={true}
+        showCloseButton={true}
       />
     </>
   );
