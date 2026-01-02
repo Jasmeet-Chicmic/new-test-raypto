@@ -22,6 +22,7 @@ import {
  SOCKET_EVENTS,
  SOCKET_ROOMS,
 } from "../../../constants/constants";
+import { truncateAddress } from "../../../utils/formatters";
 
 const currencyIcons = [
  IMAGES.ethcurrency,
@@ -257,8 +258,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
   ];
 
   // Add User column only if NOT mobile AND NOT in MY BETS view
-  const shouldShowUserColumn =
-   !isMobile && activeOption !== BET_FILTERS.MY_BETS;
+  const shouldShowUserColumn = activeOption !== BET_FILTERS.MY_BETS;
 
   // Add User column conditionally
   if (shouldShowUserColumn) {
@@ -270,8 +270,8 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
     render: (row) => (
      <div className="icon-name" size="14">
       <div className="name" style={{color: "white", fontWeight: "500"}}>
-       {row.user?.name ||
-        row.user?.wallet?.slice(0, 6) + "..." ||
+       {
+        truncateAddress(row.user?.wallet)||
         t("table.anonymous")}
       </div>
      </div>
@@ -308,23 +308,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
       </span>
      ),
     },
-    {
-     header: t("table.betAmount"),
-     className: "th-borrow",
-     tdClassName: "table-value",
-     accessor: "betAmount",
-     render: (row) => (
-      <div className="flex items-center gap-1">
-       <img
-        loading="lazy"
-        src={currencyIcons[0]}
-        alt="currency"
-        className="w-[14px] h-[14px]"
-       />
-       <span>{row.betAmount.toFixed(2)}</span>
-      </div>
-     ),
-    },
+
     {
      header: t("table.multiplier"),
      className: "th-borrow",
@@ -336,6 +320,7 @@ const NewTableView = ({showOnlyMyBets = false, showPagination = false}) => {
     }
    );
   }
+  
 
   // Always add payout column
   baseColumns.push({

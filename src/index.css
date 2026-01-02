@@ -177,6 +177,18 @@ input[type="number"]::-webkit-outer-spin-button {
   .image-cards {
     grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
   }
+  table tbody tr td.player {
+    padding-left: 10px !important;
+  }
+  .leaderboard-in table{
+    padding: 0px 8px !important;
+  }
+  table tbody tr td.player .tablecol-value{
+
+  }
+  table tbody tr td{
+    padding: 4px !important;
+  }
 }
 
 
@@ -3767,12 +3779,14 @@ body:has(w3m-modal.open) #tidio-chat {
 
 .my-bets-table-wrapper .leaderboard-in::before,
 .referral-users-section .leaderboard-in::before,
-.login-history-table-container .leaderboard-in::before{
+.login-history-table-container .leaderboard-in::before,
+.raypto-original-table .leaderboard-in::before{
   opacity: 0;
 }
 .my-bets-table-wrapper .leaderboard-in table,
 .referral-users-section .leaderboard-in table,
-.login-history-table-container .leaderboard-in table{
+.login-history-table-container .leaderboard-in table,
+.raypto-original-table .leaderboard-in table{
   opacity: 1;
   padding: 0 !important;
 } 
