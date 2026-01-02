@@ -54,7 +54,7 @@ const ReferralBanner = ({
        alt=""
        className="referral-currency-icon"
       />
-      <span className="value text-[15px] font-[600] text-[#7AC753]">
+      <span className="value text-[15px] font-[600] text-white">
        {formatCurrency(totalCommission)}
       </span>
      </div>
