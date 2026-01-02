@@ -69,7 +69,7 @@ const ResponsibleGambling = () => {
      <SidebarTabs tabs={translatedTabs} activeTab={activeTab} />
 
      {/* Main Content Area */}
-     <div className="responsible-gambling-content">
+     <div className="responsible-gambling-content max-w-[100%] overflow-x-hidden">
       <ContentComponent />
      </div>
     </div>

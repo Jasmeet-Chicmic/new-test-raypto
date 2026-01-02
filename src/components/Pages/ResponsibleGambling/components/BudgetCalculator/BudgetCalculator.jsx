@@ -276,7 +276,7 @@ const BudgetCalculator = () => {
       {t("responsibleGambling.budgetCalculator.description")}
      </p>
 
-     <div className="calculator-grid">
+     <div className="calculator-grid grid-cols-1 md:grid-cols-2 gap-4">
       {/* Income Column */}
       <div className="calculator-column">
        <h3 className="column-title">

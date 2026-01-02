@@ -297,7 +297,7 @@ const GamblingLimits = () => {
     </div>
 
     {/* Card Footer */}
-    <div className="card-footer">
+    <div className="card-footer flex-wrap gap-3">
      <span className="footer-note">
       {t("responsibleGambling.gamblingLimits.form.footerNote")}
      </span>

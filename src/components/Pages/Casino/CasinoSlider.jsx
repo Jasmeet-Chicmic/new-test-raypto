@@ -309,7 +309,7 @@ const CardTimerAndButton = ({
    {card.ctaLabel ? (
     <CardCta
      type="button"
-     className="card-btn"
+     className={`card-btn ${(card.expireAt && isExpired) ? "expired grayscale" : ""}`}
      disabled={
       card.isClaimed ||
       claimedBonusIds.has(card.bonusId) ||
