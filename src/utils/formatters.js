@@ -91,8 +91,8 @@ export const formatCurrency = (amount, options = {}) => {
   else if (absAmount >= 1e6) {
    formatted = `${(amount / 1e6).toFixed(decimals)}M`;
   }
-  // Thousand
-  else if (absAmount >= 1e3) {
+  // Thousand (only compact for values >= 10K for better UX)
+  else if (absAmount >= 1e4) {
    formatted = `${(amount / 1e3).toFixed(decimals)}K`;
   }
   // Very small numbers (less than 0.01)
@@ -179,5 +179,39 @@ export const formatDate = (dateString) => {
   day: "numeric",
   hour: "2-digit",
   minute: "2-digit",
+ });
+};
+
+/**
+ * Format balance to always show full value with thousand separators
+ * Used in dropdown lists where users need to see exact amounts
+ *
+ * @param {number} amount - The amount to format
+ * @param {number} [decimals=2] - Number of decimal places
+ * @returns {string} Formatted balance string with thousand separators
+ *
+ * @example
+ * formatFullBalance(1039.15) // "1,039.15"
+ * formatFullBalance(12345678.90) // "12,345,678.90"
+ * formatFullBalance(0.000012, 6) // "0.000012"
+ */
+export const formatFullBalance = (amount, decimals = 2) => {
+ if (amount === null || amount === undefined || isNaN(amount)) {
+  return "0.00";
+ }
+
+ const absAmount = Math.abs(amount);
+
+ // For very small numbers, use more decimal places
+ if (absAmount < 0.01 && absAmount > 0) {
+  return amount.toLocaleString("en-US", {
+   minimumFractionDigits: 8,
+   maximumFractionDigits: 8,
+  });
+ }
+
+ return amount.toLocaleString("en-US", {
+  minimumFractionDigits: decimals,
+  maximumFractionDigits: decimals,
  });
 };
