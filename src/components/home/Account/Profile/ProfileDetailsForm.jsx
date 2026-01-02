@@ -1,8 +1,9 @@
 import React, {useMemo} from "react";
 import {useTranslation} from "react-i18next";
 import {useFormik} from "formik";
-import PhoneInput from "react-phone-number-input/min";
-import "react-phone-number-input/style.css";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+import "./ProfileDetailsForm.css";
 import {toast} from "react-toastify";
 import {
  useGetProfileQuery,
@@ -169,20 +170,15 @@ const ProfileDetailsForm = ({
       <label className="text-[14px] text-[#97B588]">
        {t("account.profile.phone")}
       </label>
-      <div className="bg-black/20 border border-white/20 rounded-md focus-within:border-white/70 px-2 py-1">
-       <PhoneInput
-        international
-        defaultCountry="ID"
-        name="phoneNumber"
-        value={formik.values.phoneNumber}
-        onChange={(value) => formik.setFieldValue("phoneNumber", value || "")}
-        className="phone-input-field text-black"
-        numberInputProps={{
-         className:
-          "bg-transparent border-none text-white focus:outline-none text-sm w-full py-2",
-        }}
-       />
-      </div>
+      <PhoneInput
+       country="id"
+       value={formik.values.phoneNumber?.replace("+", "")}
+       onChange={(value) =>
+        formik.setFieldValue("phoneNumber", value ? `+${value}` : "")
+       }
+       enableSearch
+       searchPlaceholder="Search country..."
+      />
      </div>
 
      <div className="flex flex-col gap-1">

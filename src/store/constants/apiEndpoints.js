@@ -87,6 +87,11 @@ export const API_ENDPOINTS = {
    url: `${API_VERSION}/bonus/claim`,
   },
  },
+ CONFIG: {
+  FETCH_FOR_USER: {
+   url: `${API_VERSION}/config/fetch-for-user`,
+  },
+ },
  GAME_CONFIGS: {
   FETCH_FOR_USER: {
    url: `${API_VERSION}/game-configs/fetch-for-user`,

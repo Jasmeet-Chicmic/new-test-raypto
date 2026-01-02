@@ -1612,7 +1612,15 @@
       "searchPlaceholder": "Rechercher par nom ou portefeuille",
       "fromDate": "Du",
       "toDate": "Au",
-      "clearFilters": "Effacer les filtres"
+      "clearFilters": "Effacer les filtres",
+      "infoPopover": {
+        "title": "Exigences de récompense de parrainage",
+        "description": "Pour recevoir votre récompense de parrainage, votre utilisateur parrainé doit répondre aux exigences suivantes :",
+        "rewardInfo": "Vous recevrez une récompense de parrainage %REWARD% et {{commission}}% de commission sur le parrainage",
+        "minimumBets": "Nombre minimum de paris requis",
+        "minimumBetAmount": "Montant minimum du pari",
+        "bets": "paris"
+      }
     },
     "navigation": {
       "profile": "Profil",

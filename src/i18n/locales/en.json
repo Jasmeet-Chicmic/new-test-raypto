@@ -1612,7 +1612,15 @@
       "searchPlaceholder": "Search by name or wallet",
       "fromDate": "From",
       "toDate": "To",
-      "clearFilters": "Clear Filters"
+      "clearFilters": "Clear Filters",
+      "infoPopover": {
+        "title": "Referral Reward Requirements",
+        "description": "To receive your referral reward, your referred user must meet the following requirements:",
+        "rewardInfo": "You will get reward %REWARD% and {{commission}}% commission on referred",
+        "minimumBets": "Minimum Bets Required",
+        "minimumBetAmount": "Minimum Bet Amount",
+        "bets": "bets"
+      }
     },
     "navigation": {
       "profile": "Profile",

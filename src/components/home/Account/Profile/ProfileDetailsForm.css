@@ -1,0 +1,175 @@
+/* =======================
+   PROFILE DETAILS FORM STYLES
+======================= */
+
+/* =======================
+   REACT-PHONE-INPUT-2 CUSTOM STYLES
+======================= */
+.react-tel-input {
+  font-family: "Inter", sans-serif !important;
+}
+
+/* Container */
+.react-tel-input .form-control {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 14px !important;
+  height: 48px !important;
+  width: 100% !important;
+  padding-left: 58px !important;
+}
+
+.react-tel-input .form-control:focus {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.react-tel-input .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Flag Button */
+.react-tel-input .flag-dropdown {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px 0 0 6px !important;
+}
+
+.react-tel-input .flag-dropdown:hover,
+.react-tel-input .flag-dropdown:focus,
+.react-tel-input .flag-dropdown.open {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.react-tel-input .selected-flag {
+  background: transparent !important;
+  padding: 0 8px 0 12px !important;
+}
+
+.react-tel-input .selected-flag:hover,
+.react-tel-input .selected-flag:focus {
+  background: transparent !important;
+}
+
+.react-tel-input .selected-flag .arrow {
+  border-top-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.react-tel-input .selected-flag .arrow.up {
+  border-bottom-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Dropdown Menu */
+.react-tel-input .country-list {
+  background: #1a1a1a !important;
+  border: 1px solid #355421 !important;
+  border-radius: 6px !important;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5) !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  z-index: 99999 !important;
+}
+
+/* Fix for modal overflow - allow dropdown to render outside */
+.wallet-profilie-modal,
+.complete-profile .modal-panel,
+.complete-profile .overflow-modal {
+  overflow: visible !important;
+}
+
+/* Ensure dropdown is above modal backdrop */
+.react-tel-input .flag-dropdown.open .country-list {
+  z-index: 99999 !important;
+}
+
+.react-tel-input .country-list::-webkit-scrollbar {
+  width: 6px;
+  border-radius: 6px;
+}
+
+.react-tel-input .country-list::-webkit-scrollbar-track {
+  background: #7ac753;
+  border-radius: 6px;
+}
+
+.react-tel-input .country-list::-webkit-scrollbar-thumb {
+  background: #426e2c;
+  border-radius: 6px;
+}
+
+/* Search Box */
+.react-tel-input .country-list .search {
+  background: #222324 !important;
+  padding: 10px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+}
+
+.react-tel-input .country-list .search-box {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 14px !important;
+  padding: 8px 12px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.react-tel-input .country-list .search-box:focus {
+  border-color: #7ac753 !important;
+  outline: none !important;
+}
+
+.react-tel-input .country-list .search-box::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Country List Items */
+.react-tel-input .country-list .country {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: background 0.2s ease !important;
+}
+
+.react-tel-input .country-list .country:hover {
+  background: rgba(122, 199, 83, 0.15) !important;
+  color: #7ac753 !important;
+}
+
+.react-tel-input .country-list .country.highlight {
+  background: rgba(122, 199, 83, 0.2) !important;
+  color: #7ac753 !important;
+}
+
+.react-tel-input .country-list .country .country-name {
+  color: inherit !important;
+  margin-right: auto !important;
+}
+
+.react-tel-input .country-list .country .dial-code {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* No entries found */
+.react-tel-input .country-list .no-entries-message {
+  color: rgba(255, 255, 255, 0.5) !important;
+  padding: 16px !important;
+  text-align: center !important;
+}
+
+/* Divider */
+.react-tel-input .country-list .divider {
+  background: rgba(255, 255, 255, 0.1) !important;
+  margin: 8px 0 !important;
+}
