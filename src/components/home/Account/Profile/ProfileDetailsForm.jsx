@@ -176,10 +176,10 @@ const ProfileDetailsForm = ({
         name="phoneNumber"
         value={formik.values.phoneNumber}
         onChange={(value) => formik.setFieldValue("phoneNumber", value || "")}
-        className="phone-input-field text-white/90"
+        className="phone-input-field text-black"
         numberInputProps={{
          className:
-          "bg-transparent border-none text-white/90 focus:outline-none text-sm w-full py-2",
+          "bg-transparent border-none text-white focus:outline-none text-sm w-full py-2",
         }}
        />
       </div>

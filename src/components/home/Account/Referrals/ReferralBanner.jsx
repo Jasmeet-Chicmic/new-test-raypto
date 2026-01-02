@@ -24,7 +24,7 @@ const ReferralBanner = ({
   <StyleReferralBanner className=" p-6 lg:p-10">
    <div className="banner-title mb-4">{t("account.referrals.bannerTitle")}</div>
    <div className="content-section flex flex-col max-w-xs justify-items-start align-items-start">
-    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg p-4">
      <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalReward")}</div>
      <div className="referral-currency-cell">
       <img
@@ -35,7 +35,7 @@ const ReferralBanner = ({
       <span className="value text-[15px] font-[600] text-white">{formatCurrency(claimableAmount)}</span>
      </div>
     </div>
-    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg p-4">
      <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalWagered")}</div>
      <div className="referral-currency-cell">
       <img
@@ -46,7 +46,7 @@ const ReferralBanner = ({
       <span className="value text-[15px] font-[600] text-white">{formatCurrency(totalWagered)}</span>
      </div>
     </div>
-    <div className="flex flex-row justify-between gap-4 items-center reward-bg">
+    <div className="flex flex-row justify-between gap-4 items-center reward-bg p-4">
      <div className="text-[15px] font-[600] text-white m-0 !p-0">{t("account.referrals.totalCommission")}</div>
      <div className="referral-currency-cell">
       <img

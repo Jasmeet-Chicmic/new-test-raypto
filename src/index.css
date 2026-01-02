@@ -3749,7 +3749,6 @@ body:has(w3m-modal.open) #tidio-chat {
     background: linear-gradient(90deg, #222B20 0%, #2C4928 50%, #2B4333 100%);
     border-radius: 6px;
     border: 1px solid #38722C;
-    padding: 10px 16px;
     color: #fff;
     width: 100%;
 }
