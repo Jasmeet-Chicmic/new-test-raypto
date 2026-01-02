@@ -77,51 +77,53 @@ const BudgetInput = ({
   if (intervalRef.current) clearInterval(intervalRef.current);
  };
 
- return (
-  <div className="input-group">
-   <div className="label-row">
-    <label>{label}</label>
-    <span className="value-display">{formatCurrency(value || 0)}</span>
-   </div>
-   <div className="input-wrapper">
-    <input
-     type="text"
-     value={value}
-     onChange={(e) => onInputChange(field, e.target.value)}
-     placeholder="0.00"
-    />
-    <div className="input-controls">
-     <div className="spin-buttons">
-      <button
-       className="spin-btn up"
-       onMouseDown={() => startAdjusting(1)}
-       onMouseUp={stopAdjusting}
-       onMouseLeave={stopAdjusting}
-       type="button"
-       title={t("responsibleGambling.budgetCalculator.tooltips.increase")}
-      >
-       <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-        <path d="M7 14l5-5 5 5z" />
-       </svg>
-      </button>
-      <button
-       className="spin-btn down"
-       onMouseDown={() => startAdjusting(-1)}
-       onMouseUp={stopAdjusting}
-       onMouseLeave={stopAdjusting}
-       type="button"
-       title={t("responsibleGambling.budgetCalculator.tooltips.decrease")}
-      >
-       <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-        <path d="M7 10l5 5 5-5z" />
-       </svg>
-      </button>
-     </div>
-     <span className="currency-symbol">$</span>
-    </div>
-   </div>
-  </div>
- );
+    return (
+        <div className="input-group">
+            <div className="label-row">
+                <label>{label}</label>
+                <span className="value-display">{formatCurrency(value || 0)}</span>
+            </div>
+            <div className="input-wrapper">
+                <input
+                    type="text"
+                    inputMode="decimal"
+                    pattern="[0-9]*\.?[0-9]*"
+                    value={value}
+                    onChange={(e) => onInputChange(field, e.target.value)}
+                    placeholder="0.00"
+                />
+                <div className="input-controls">
+                    <div className="spin-buttons">
+                        <button
+                            className="spin-btn up"
+                            onMouseDown={() => startAdjusting(1)}
+                            onMouseUp={stopAdjusting}
+                            onMouseLeave={stopAdjusting}
+                            type="button"
+                            title={t("responsibleGambling.budgetCalculator.tooltips.increase")}
+                        >
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                                <path d="M7 14l5-5 5 5z" />
+                            </svg>
+                        </button>
+                        <button
+                            className="spin-btn down"
+                            onMouseDown={() => startAdjusting(-1)}
+                            onMouseUp={stopAdjusting}
+                            onMouseLeave={stopAdjusting}
+                            type="button"
+                            title={t("responsibleGambling.budgetCalculator.tooltips.decrease")}
+                        >
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                                <path d="M7 10l5 5 5-5z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <span className="currency-symbol">$</span>
+                </div>
+            </div>
+        </div>
+    );
 };
 
 /**
