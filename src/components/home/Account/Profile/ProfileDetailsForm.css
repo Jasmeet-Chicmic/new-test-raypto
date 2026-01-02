@@ -69,10 +69,22 @@
   border: 1px solid #355421 !important;
   border-radius: 6px !important;
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5) !important;
-  margin-top: 4px !important;
-  max-height: 250px !important;
+  max-height: 300px !important;
   overflow-y: auto !important;
   scrollbar-width: thin;
+  z-index: 99999 !important;
+}
+
+/* Fix for modal overflow - allow dropdown to render outside */
+.wallet-profilie-modal,
+.complete-profile .modal-panel,
+.complete-profile .overflow-modal {
+  overflow: visible !important;
+}
+
+/* Ensure dropdown is above modal backdrop */
+.react-tel-input .flag-dropdown.open .country-list {
+  z-index: 99999 !important;
 }
 
 .react-tel-input .country-list::-webkit-scrollbar {
