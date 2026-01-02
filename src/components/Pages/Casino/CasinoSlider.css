@@ -6,11 +6,38 @@
 }
 .timer-cta {
     position: absolute;
-    right: 20px;
-    bottom: 10px;
     display: flex;
     gap: 20px;
     flex-direction: column;
+}
+
+/* Position classes for timer and button */
+.timer-cta.position-top-left {
+    top: 20px;
+    left: 20px;
+    right: auto;
+    bottom: auto;
+}
+
+.timer-cta.position-top-right {
+    top: 20px;
+    right: 20px;
+    left: auto;
+    bottom: auto;
+}
+
+.timer-cta.position-bottom-left {
+    bottom: 10px;
+    left: 20px;
+    right: auto;
+    top: auto;
+}
+
+.timer-cta.position-bottom-right {
+    bottom: 10px;
+    right: 20px;
+    left: auto;
+    top: auto;
 }
 img.left-image {
     border: none !important;
@@ -46,11 +73,25 @@ img.left-image {
     margin-top: 15px;
 }
 @media screen and (max-width: 1024px) { 
-    .timer-cta{
+    .timer-cta {
+        gap: 5px;
+    }
+    .timer-cta.position-top-left {
+        top: 15px;
+        left: 10px;
+    }
+    .timer-cta.position-top-right {
+        top: 15px;
+        right: 10px;
+    }
+    .timer-cta.position-bottom-left {
+        bottom: 30px;
+        left: 10px;
+    }
+    .timer-cta.position-bottom-right {
         bottom: 30px;
         right: 10px;
-        gap: 5px;
-    } 
+    }
     .timerbx .timer{
         padding: 12px;
     }
@@ -59,30 +100,72 @@ img.left-image {
     .card-btn {
         padding: 10px 20px;
     }
-    .timer-cta{
+    .timer-cta {
+        gap: 5px;
+    }
+    .timer-cta.position-top-left {
+        top: 15px;
+        left: 10px;
+    }
+    .timer-cta.position-top-right {
+        top: 15px;
+        right: 10px;
+    }
+    .timer-cta.position-bottom-left {
+        bottom: 30px;
+        left: 10px;
+    }
+    .timer-cta.position-bottom-right {
         bottom: 30px;
         right: 10px;
-        gap: 5px;
-    } 
+    }
 }
 @media screen and (max-width: 640px) {
     .card-btn {
         padding: 10px 20px;
     }
-    .timer-cta{
+    .timer-cta {
+        gap: 5px;
+    }
+    .timer-cta.position-top-left {
+        top: 15px;
+        left: 10px;
+    }
+    .timer-cta.position-top-right {
+        top: 15px;
+        right: 10px;
+    }
+    .timer-cta.position-bottom-left {
+        bottom: 30px;
+        left: 10px;
+    }
+    .timer-cta.position-bottom-right {
         bottom: 30px;
         right: 10px;
-        gap: 5px;
-    } 
+    }
 }
 @media screen and (max-width: 480px) {
     .card-btn {
         padding: 6px 12px;
         font-size: 0.75em;
     }
-    .timer-cta{
-        bottom: 20px;
-        right: 20px;
+    .timer-cta {
         gap: 5px;
+    }
+    .timer-cta.position-top-left {
+        top: 10px;
+        left: 10px;
+    }
+    .timer-cta.position-top-right {
+        top: 10px;
+        right: 10px;
+    }
+    .timer-cta.position-bottom-left {
+        bottom: 20px;
+        left: 10px;
+    }
+    .timer-cta.position-bottom-right {
+        bottom: 20px;
+        right: 10px;
     }
 }

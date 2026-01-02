@@ -643,7 +643,7 @@
           "If you haven't already joined the Raypto VIP Club, read up on how to join this exclusive club on our blog, our FAQs page and discover how you could earn members-only rewards such as having your very own dedicated VIP Host and bonuses like rakeback and reloads."
         ]
       },
-      "selectTileForPath": "Please select at least one tile for auto betting path"
+      "selectTileForPath": "Please select at least one tile for auto betting"
     },
     "coinflip": {
       "title": "Coin Flip",

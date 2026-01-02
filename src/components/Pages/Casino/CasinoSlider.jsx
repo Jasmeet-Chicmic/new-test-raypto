@@ -43,11 +43,11 @@ const SliderWrapper = styled.section`
 
  .swiper-pagination-bullet {
   background: #3e536d;
-  opacity: 0;
+  opacity: 1;
  }
 
  .swiper-pagination-bullet-active {
-  background: #f7f24a;
+  background: #78d423;
  }
 
  /* Mobile-specific styles */
@@ -153,11 +153,19 @@ const CardImage = styled.img`
 `;
 
 const CardContent = styled.div`
- position: relative;
+ position: absolute;
  z-index: 1;
  display: flex;
+ top: 0;
  flex-direction: column;
  gap: 0.65rem;
+ width: calc(100% - 40px);
+ height: calc(100% - 30px);
+
+ @media (max-width: 640px) {
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+ }
 
  h3 {
   font-size: 1.25rem;
@@ -250,6 +258,29 @@ const FALLBACK_BACKGROUNDS = [
 // Card ID mappings for CSS classNames (to maintain UI styles)
 const cardIdMappings = ["lady", "coin", "chest", "panda"];
 
+// Button and Timer position constants
+const BUTTON_TIMER_POSITION = {
+ TOP_LEFT: 1,
+ TOP_RIGHT: 2,
+ BOTTOM_LEFT: 3,
+ BOTTOM_RIGHT: 4,
+};
+
+// Helper to get position class name
+const getPositionClassName = (position) => {
+ switch (position) {
+  case BUTTON_TIMER_POSITION.TOP_LEFT:
+   return "position-top-left";
+  case BUTTON_TIMER_POSITION.TOP_RIGHT:
+   return "position-top-right";
+  case BUTTON_TIMER_POSITION.BOTTOM_LEFT:
+   return "position-bottom-left";
+  case BUTTON_TIMER_POSITION.BOTTOM_RIGHT:
+  default:
+   return "position-bottom-right";
+ }
+};
+
 // CardTimerAndButton component - uses useCountdown hook for live updates and button state
 const CardTimerAndButton = ({
  card,
@@ -261,9 +292,10 @@ const CardTimerAndButton = ({
 }) => {
  const timeRemaining = useCountdown(card.expireAt);
  const isExpired = !timeRemaining || timeRemaining.isExpired;
+ const positionClass = getPositionClassName(card.buttonAndTimerPosition);
 
  return (
-  <div className="timer-cta">
+  <div className={`timer-cta ${positionClass}`}>
    {card.expireAt && !isExpired && (
     <>
      <p>Time left</p>
@@ -327,6 +359,8 @@ const transformToPromoSlides = (apiData) => {
    expireAt: bonus.expireAt, // Pass expireAt for CountdownTimer component
    ctaLabel: bonus.buttonText || undefined,
    isClaimed: bonus.isClaimed,
+   buttonAndTimerPosition:
+    bonus.buttonAndTimerPosition || BUTTON_TIMER_POSITION.BOTTOM_RIGHT,
   })),
  }));
 };
@@ -354,6 +388,8 @@ const transformToMobileSlides = (apiData) => {
       expireAt: bonus.expireAt, // Pass expireAt for CountdownTimer component
       ctaLabel: bonus.buttonText || undefined,
       isClaimed: bonus.isClaimed,
+      buttonAndTimerPosition:
+       bonus.buttonAndTimerPosition || BUTTON_TIMER_POSITION.BOTTOM_RIGHT,
      },
     ],
    });
