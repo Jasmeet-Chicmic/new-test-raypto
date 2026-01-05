@@ -13,7 +13,7 @@ import {GAME_TYPES} from "../../../constants/constants";
 import {useTranslation} from "react-i18next";
 import {formatDate, getCurrencyIcon} from "../../../utils/formatters";
 import useIsMobile from "../../../hooks/useIsMobile";
-
+import PropTypes from "prop-types";
 const AccordionContainer = styled.div`
  // background: linear-gradient(270.86deg, rgba(32, 19, 82, 0.65) -34.88%, rgba(47, 82, 43, 0.65) 11.84%, rgba(32, 36, 31, 0.65) 116.59%, rgba(75, 15, 117, 0.65) 158.08%);
  background: linear-gradient(
@@ -100,7 +100,7 @@ const TrophyIcon = styled.span`
 const ArrowIcon = styled.div`
  color: #ffffff;
  transition: transform 0.3s;
- transform: ${(props) => (props.$isOpen ? "rotate(0deg)" : "rotate(0deg)")};
+ transform: rotate(0deg);
 `;
 
 const AccordionContent = styled.div`
@@ -171,7 +171,7 @@ const RankBadge = styled.div`
  // height: 32px;
  border-radius: var(--r-sm);
  font-weight: 600;
- color: ${(props) => (props.$rank <= 3 ? "#96B487" : "#96B487")};
+ color: #96b487;
  font-size: 14px;
 `;
 
@@ -416,7 +416,7 @@ const GameStatsAccordion = ({
     <DescriptionContainer>
      <DescriptionHeader>
       <div className="game game-preview">
-       <img loading="lazy" src={gameIcon} className="image-card" />
+       <img loading="lazy" src={gameIcon} alt="game" className="image-card" />
       </div>
       <GameInfo>
        <GameTags>
@@ -500,5 +500,15 @@ const GameStatsAccordion = ({
   </AccordionContainer>
  );
 };
-
+GameStatsAccordion.propTypes = {
+ gameName: PropTypes.string,
+ gameSubtitle: PropTypes.string,
+ maxWin: PropTypes.string,
+ maxWinUser: PropTypes.string,
+ gameIcon: PropTypes.string,
+ tabs: PropTypes.array,
+ data: PropTypes.object,
+ description: PropTypes.object,
+ gameType: PropTypes.string,
+};
 export default GameStatsAccordion;

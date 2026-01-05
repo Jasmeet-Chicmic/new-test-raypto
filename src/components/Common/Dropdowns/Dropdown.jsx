@@ -6,7 +6,7 @@ import {ReactComponent as ARROW_UP} from "../../../assets/images/Arrow-Up.svg?re
 import {SearchInput} from "../SearchAndFilters/styles";
 import {StyleDropdown} from "./styles";
 import IMAGES from "../../../assets/images";
-
+import PropTypes from "prop-types";
 const Dropdown = ({
  options,
  label,
@@ -112,4 +112,16 @@ const Dropdown = ({
  );
 };
 
+Dropdown.propTypes = {
+ options: PropTypes.arrayOf(
+  PropTypes.shape({
+   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+   label: PropTypes.string.isRequired,
+  })
+ ).isRequired,
+ label: PropTypes.string.isRequired,
+ selectedOption: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+ onSelectOption: PropTypes.func.isRequired,
+ hasSearchInput: PropTypes.bool,
+};
 export default Dropdown;

@@ -2,6 +2,7 @@ import React from "react";
 import { formatCurrency } from "../../../utils/formatters";
 import IMAGES from "../../../assets/images";
 import { CURRENCY_INFO } from "../../../constants/constants";
+import PropTypes from "prop-types";
 
 const GameResultModal = ({ visible, data }) => {
 
@@ -43,4 +44,8 @@ const GameResultModal = ({ visible, data }) => {
     );
 };
 
+GameResultModal.propTypes = {
+    visible: PropTypes.bool,
+    data: PropTypes.object,
+};
 export default GameResultModal;

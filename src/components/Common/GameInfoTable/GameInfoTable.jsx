@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-
+import PropTypes from "prop-types";
 const TableContainer = styled.div`
   margin-top: 20px;
   
@@ -117,4 +117,9 @@ const GameInfoTable = ({
     );
 };
 
+GameInfoTable.propTypes = {
+    title: PropTypes.string,
+    data: PropTypes.array.isRequired,
+    columns: PropTypes.array.isRequired,
+};
 export default GameInfoTable;

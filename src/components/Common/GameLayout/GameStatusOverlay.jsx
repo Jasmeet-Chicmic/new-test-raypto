@@ -3,7 +3,7 @@ import {useTranslation} from "react-i18next";
 import {AlertTriangle, Wrench, Loader2} from "lucide-react";
 import {formatDate} from "../../../utils/formatters";
 import "./GameStatusOverlay.css";
-
+import PropTypes from "prop-types";
 /**
  * GameStatusOverlay - Displays overlay for loading, maintenance, or disabled game states
  *
@@ -92,4 +92,11 @@ const GameStatusOverlay = ({
  return null;
 };
 
+GameStatusOverlay.propTypes = {
+ isLoading: PropTypes.bool,
+ isMaintenance: PropTypes.bool,
+ isDisabled: PropTypes.bool,
+ isAccountPaused: PropTypes.bool,
+ accountPausedUntil: PropTypes.string,
+};
 export default GameStatusOverlay;

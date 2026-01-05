@@ -5,7 +5,7 @@ import GameInfoModal from "../GameInfoModal";
 import GameStatusOverlay from "./GameStatusOverlay";
 import {useGetGameConfigForUserQuery} from "../../../store/api/gamesApi";
 import {useGetProfileQuery} from "../../../store/api/userApi";
-
+import PropTypes from "prop-types";
 const StyledGameLayout = styled.div`
  position: relative;
 
@@ -58,7 +58,10 @@ const GameLayout = ({
 
  // Fetch game config to check maintenance/enabled status
  const {data: gameConfigResponse, isLoading: isConfigLoading} =
-  useGetGameConfigForUserQuery({gameType}, {skip: !gameType,refetchOnMountOrArgChange:true});
+  useGetGameConfigForUserQuery(
+   {gameType},
+   {skip: !gameType, refetchOnMountOrArgChange: true}
+  );
 
  // Fetch user profile to check account pause status
  const {data: profileResponse} = useGetProfileQuery();
@@ -150,4 +153,17 @@ const GameLayout = ({
  );
 };
 
+GameLayout.propTypes = {
+ betPanel: PropTypes.node.isRequired,
+ gameContent: PropTypes.node.isRequired,
+ headerContent: PropTypes.node,
+ customLayout: PropTypes.node,
+ fairnessContent: PropTypes.array,
+ gameType: PropTypes.number.isRequired,
+ wrapperClassName: PropTypes.string,
+ betPanelClassName: PropTypes.string,
+ gameAreaClassName: PropTypes.string,
+ children: PropTypes.node,
+ pageClassName: PropTypes.string,
+};
 export default GameLayout;

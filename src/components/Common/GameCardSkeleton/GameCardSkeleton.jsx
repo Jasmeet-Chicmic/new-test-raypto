@@ -1,7 +1,7 @@
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import styled from "styled-components";
-
+import PropTypes from "prop-types";
 // Wrapper with custom skeleton colors
 const SkeletonWrapper = styled.div`
  .react-loading-skeleton {
@@ -118,6 +118,9 @@ export const CasinoSectionSkeleton = ({count = 7}) => {
  );
 };
 
+CasinoSectionSkeleton.propTypes = {
+ count: PropTypes.number,
+};
 /**
  * Skeleton loader for ImagesSection - displays a grid of skeleton cards
  */
@@ -132,5 +135,7 @@ export const ImagesSectionSkeleton = ({count = 12}) => {
   </div>
  );
 };
-
+ImagesSectionSkeleton.propTypes = {
+ count: PropTypes.number,
+};
 export default GameCardSkeleton;

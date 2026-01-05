@@ -1,49 +1,48 @@
 import React from "react";
 import styled from "styled-components";
-import { useTranslation } from "react-i18next";
-
+import {useTranslation} from "react-i18next";
+import PropTypes from "prop-types";
 const StyledGameBetPanel = styled.div`
-  
-  .tab-switcher {
-    display: flex;
-    // background: rgba(15, 17, 26, 0.6);
-    border-radius: 8px;
-    padding: 9px;
-    gap: 4px;
-    backdrop-filter:blur(8px);
+ .tab-switcher {
+  display: flex;
+  // background: rgba(15, 17, 26, 0.6);
+  border-radius: 8px;
+  padding: 9px;
+  gap: 4px;
+  backdrop-filter: blur(8px);
 
-    button {
-      flex: 1;
-      padding: 10px 16px;
-      border: none;
-      border-radius: var(--r-sm);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: transparent;
-      color: #97B588;
+  button {
+   flex: 1;
+   padding: 10px 16px;
+   border: none;
+   border-radius: var(--r-sm);
+   font-size: 14px;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.2s ease;
+   background: transparent;
+   color: #97b588;
 
-      &.active {
-        // background: #7AC753;
-        // color: #0F111A;
-      }
+   &.active {
+    // background: #7AC753;
+    // color: #0F111A;
+   }
 
-      &:hover:not(.active) {
-        background: rgba(122, 199, 83, 0.1);
-      }
-    }
+   &:hover:not(.active) {
+    background: rgba(122, 199, 83, 0.1);
+   }
   }
+ }
 
-  .panel-content {
-    // display: flex;
-    // flex-direction: column;
-    // gap: 16px;
-  }
+ .panel-content {
+  // display: flex;
+  // flex-direction: column;
+  // gap: 16px;
+ }
 
-  @media (max-width: 768px) {
-    max-width: 100%;
-  }
+ @media (max-width: 768px) {
+  max-width: 100%;
+ }
 `;
 
 /**
@@ -55,44 +54,53 @@ const StyledGameBetPanel = styled.div`
  * @param {boolean} disabled - Disable tab switching
  */
 const GameBetPanel = ({
-  activeTab = "manual",
-  onTabChange,
-  manualContent,
-  autoContent,
-  disabled = false,
-  showManual = true,
-  showAuto = true,
+ activeTab = "manual",
+ onTabChange,
+ manualContent,
+ autoContent,
+ disabled = false,
+ showManual = true,
+ showAuto = true,
 }) => {
-  const { t } = useTranslation();
+ const {t} = useTranslation();
 
-  return (
-    <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
-      <div className="tab-switcher">
-        {showManual && (
-          <button
-            className={activeTab === "manual" ? "active" : ""}
-            onClick={() => !disabled && onTabChange("manual")}
-            disabled={disabled}
-          >
-            {t("games.common.manual")}
-          </button>
-        )}
-        {showAuto && (
-          <button
-            className={activeTab === "auto" ? "active" : ""}
-            onClick={() => !disabled && onTabChange("auto")}
-            disabled={disabled}
-          >
-            {t("games.common.auto")}
-          </button>
-        )}
-      </div>
+ return (
+  <StyledGameBetPanel className="game-settings-in flex flex-col gap-3">
+   <div className="tab-switcher">
+    {showManual && (
+     <button
+      className={activeTab === "manual" ? "active" : ""}
+      onClick={() => !disabled && onTabChange("manual")}
+      disabled={disabled}
+     >
+      {t("games.common.manual")}
+     </button>
+    )}
+    {showAuto && (
+     <button
+      className={activeTab === "auto" ? "active" : ""}
+      onClick={() => !disabled && onTabChange("auto")}
+      disabled={disabled}
+     >
+      {t("games.common.auto")}
+     </button>
+    )}
+   </div>
 
-      <div className="panel-content mt-0">
-        {activeTab === "manual" ? manualContent : autoContent}
-      </div>
-    </StyledGameBetPanel>
-  );
+   <div className="panel-content mt-0">
+    {activeTab === "manual" ? manualContent : autoContent}
+   </div>
+  </StyledGameBetPanel>
+ );
 };
 
+GameBetPanel.propTypes = {
+ activeTab: PropTypes.string,
+ onTabChange: PropTypes.func,
+ manualContent: PropTypes.node,
+ autoContent: PropTypes.node,
+ disabled: PropTypes.bool,
+ showManual: PropTypes.bool,
+ showAuto: PropTypes.bool,
+};
 export default GameBetPanel;
