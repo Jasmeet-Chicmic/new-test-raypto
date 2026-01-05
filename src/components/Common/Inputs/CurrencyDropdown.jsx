@@ -3,7 +3,7 @@ import { Menu, Transition } from "@headlessui/react";
 import styled from "styled-components";
 import IMAGES from "../../../assets/images";
 import { CURRENCY, CURRENCY_INFO } from "../../../constants/constants";
-
+import PropTypes from "prop-types";
 // Build CURRENCIES array with numeric values and icons
 export const CURRENCIES = Object.entries(CURRENCY).map(([code, value]) => ({
   value,
@@ -117,6 +117,12 @@ const CurrencyDropdown = ({ selectedValue, onChange, isDisabled }) => {
       </Menu>
     </StyledDropdown>
   );
+};
+
+CurrencyDropdown.propTypes = {
+  selectedValue: PropTypes.number.isRequired,
+  onChange: PropTypes.func.isRequired,
+  isDisabled: PropTypes.bool,
 };
 
 export default CurrencyDropdown;

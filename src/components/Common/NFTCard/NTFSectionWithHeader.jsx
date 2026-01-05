@@ -7,7 +7,7 @@ import { NFTS_DATA } from "../../../assets/MockData/mockData";
 import { ReactComponent as NFT_IMG } from "../../../assets/images/Frame (11).svg?react";
 import useSlider from "../../../hooks/useSlider";
 import Slider from "../Slider/Slider";
-
+import PropTypes from "prop-types";
 const NFTSectionWithHeader = ({ isLootbox, title, buttonText, buttonLink }) => {
   const { containerRef, scrollLeft, scrollRight } = useSlider();
 
@@ -43,5 +43,10 @@ const NFTSectionWithHeader = ({ isLootbox, title, buttonText, buttonLink }) => {
     </>
   );
 };
-
+NFTSectionWithHeader.propTypes = {
+  isLootbox: PropTypes.bool,
+  title: PropTypes.string,
+  buttonText: PropTypes.string,
+  buttonLink: PropTypes.string,
+};
 export default NFTSectionWithHeader;

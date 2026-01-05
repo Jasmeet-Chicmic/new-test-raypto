@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleStats } from "./styles";
-
+import PropTypes from "prop-types";
 const Stats = ({ stats }) => {
   return (
     <StyleStats>
@@ -15,5 +15,7 @@ const Stats = ({ stats }) => {
     </StyleStats>
   );
 };
-
+Stats.propTypes = {
+ stats: PropTypes.array,
+};
 export default Stats;

@@ -1,5 +1,5 @@
 import React from "react";
-
+import PropTypes from "prop-types";
 const Description = ({ description, className }) => {
   const {
     descriptionLink,
@@ -27,5 +27,8 @@ const Description = ({ description, className }) => {
     </div>
   );
 };
-
+Description.propTypes = {
+  description: PropTypes.object,
+  className: PropTypes.string,
+};
 export default Description;

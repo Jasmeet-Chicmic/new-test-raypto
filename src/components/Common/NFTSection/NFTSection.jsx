@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import Button from "../Buttons/Button";
 import NotFound from "../NotFound/NotFound";
 import { useAppSelector } from "../../../store/hooks";
-
+import PropTypes from "prop-types";
 const useNFTsLoadMore = (initialItems, itemsPerPage = 14) => {
   const [visibleItems, setVisibleItems] = useState(itemsPerPage);
   const [allItems, setAllItems] = useState(initialItems);
@@ -91,6 +91,10 @@ const NFTSection = ({ isLootbox }) => {
       {filteredNFTs.length === 0 ? <NotFound text="NO NFTS FOUND" /> : null}
     </StyledNFTSection>
   );
+};
+
+NFTSection.propTypes = {
+ isLootbox: PropTypes.bool,
 };
 
 export default NFTSection;

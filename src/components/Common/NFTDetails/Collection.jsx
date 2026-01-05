@@ -33,10 +33,7 @@ const Collection = () => {
           className="author"
           style={{ margin: "0px" }}
         >
-          Created By
-          <span style={{ color: "rgb(255, 255, 255)", marginLeft: "4px" }}>
-            Rollbots
-          </span>
+          Created By Repto
         </a>
       </div>
       <div className="description">

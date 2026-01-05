@@ -1,6 +1,6 @@
 import React from "react";
 import { StyledTopSection } from "./styles";
-
+import PropTypes from "prop-types";
 const InfoSvg = () => (
   <svg
     width="16"
@@ -34,4 +34,7 @@ const ManageTopSection = ({ data }) => {
   );
 };
 
+ManageTopSection.propTypes = {
+ data: PropTypes.array,
+};
 export default ManageTopSection;

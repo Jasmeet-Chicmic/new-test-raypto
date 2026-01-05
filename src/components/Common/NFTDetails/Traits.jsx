@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleTraits } from "./styles";
-
+import PropTypes from "prop-types";
 const Traits = ({ traits }) => {
   return (
     <StyleTraits>
@@ -17,5 +17,7 @@ const Traits = ({ traits }) => {
     </StyleTraits>
   );
 };
-
+Traits.propTypes = {
+ traits: PropTypes.array,
+};
 export default Traits;

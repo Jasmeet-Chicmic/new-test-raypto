@@ -5,15 +5,15 @@ import { StyledNoBetsFound } from "../../Pages/Sports/Common/NoBetsFound/styles"
 const PageIsInDevelopmentStage = () => {
   return (
     <StyledNoBetsFound>
-      <div class="container">
-        <div class="content-block" data-editor-id="emptyBetsBlock">
+      <div className="container">
+        <div className="content-block" data-editor-id="emptyBetsBlock">
           <NO_BETS_FOUND />
-          <div class="info-text">
+          <div className="info-text">
             Page in Development Stage <br /> Come back later
           </div>
           <a href="/">
             <button
-              class="button"
+              className="button"
               data-editor-id="homePageButton"
               style={{ fontSize: "12px", padding: "7px 28px" }}
             >

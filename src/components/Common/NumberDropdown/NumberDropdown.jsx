@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { StyledNumberDropdown } from "./styles";
-
+import PropTypes from "prop-types";
 const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10, onChange }) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isOpen, setIsOpen] = useState(false);
@@ -63,5 +63,11 @@ const NumberDropdown = ({ defaultValue = 6, min = 1, max = 10, onChange }) => {
   );
 };
 
+NumberDropdown.propTypes = {
+ defaultValue: PropTypes.number,
+ min: PropTypes.number,
+ max: PropTypes.number,
+ onChange: PropTypes.func,
+};
 export default NumberDropdown;
 

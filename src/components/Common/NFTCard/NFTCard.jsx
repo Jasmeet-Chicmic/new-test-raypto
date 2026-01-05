@@ -2,7 +2,7 @@ import React from "react";
 import { ReactComponent as ARROW_DOWN } from "../../../assets/images/Arrow-Down.svg?react";
 import NFT from "../../../assets/images/IMAGE.svg";
 import { StyledNFTCard } from "./styles";
-
+import PropTypes from "prop-types";
 export const calculateArrowMargin = (prices, currentPrice) => {
   if (!prices || prices.length < 3) return "28px";
 
@@ -45,9 +45,9 @@ const NFTCard = ({
         <div className="image-section">
           <img loading="lazy" src={imageSrc} alt="cart" />
           {hasPercentageText && (
-            <div class="img-percentage-text">
+            <div className="img-percentage-text">
               <div style={{ height: "3px" }}></div>
-              <div class="percentage-text">
+              <div className="percentage-text">
                 <span>4.5%</span>
                 <span>·</span>
                 <span>10% </span>
@@ -103,6 +103,18 @@ const NFTCard = ({
       </StyledNFTCard>
     </div>
   );
+};
+NFTCard.propTypes = {
+  imageSrc: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  subTitle: PropTypes.string.isRequired,
+  amount: PropTypes.string.isRequired,
+  buttonText: PropTypes.string.isRequired,
+  isLootbox: PropTypes.bool,
+  prices: PropTypes.arrayOf(PropTypes.number).isRequired,
+  currentPrice: PropTypes.number.isRequired,
+  hasPercentageText: PropTypes.bool,
+  isSliderElement: PropTypes.bool,
 };
 
 export default NFTCard;

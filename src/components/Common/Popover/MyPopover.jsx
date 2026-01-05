@@ -6,7 +6,7 @@ import { StyledPopover } from "./styles";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { setSelectedOption } from "../../../store/slices/uiSlice";
 import IMAGES from "../../../assets/images";
-
+import PropTypes from "prop-types";
 const MyPopover = ({
   parentOption,
   icon,
@@ -59,7 +59,7 @@ const MyPopover = ({
             {/* <img loading="lazy" src={IMAGES.hamburgerIcon} alt="treasure" /> */}
           </Link>
         ) : (
-          <div className="link" onClick={onClick}>
+          <div className="link" onClick={onClick} role="button" tabIndex={0} onKeyUp={()=>{}}>
             {icon}
           </div>
         )}
@@ -76,9 +76,9 @@ const MyPopover = ({
           }}
         >
           {subOptions.length ? (
-            <div class="container-popover">
+            <div className="container-popover">
               <div style={{ paddingBottom: "8px" }}>
-                <div class="title">{parentOption.text}</div>
+                <div className="title">{parentOption.text}</div>
                 {parentOption.text === "Crypto Futures" ? (
                   <div style={{ padding: "0 8px 0" }}>
                     <CryptoFuturesCoins />
@@ -91,7 +91,7 @@ const MyPopover = ({
                       onClick={() => dispatch(setSelectedOption(option.sidebarUrl))}
                     >
                       {option.icon && (
-                        <div class="icon">
+                        <div className="icon">
                           {typeof option.icon === "string" ? (
                             <img loading="lazy"
                               src={option.icon}
@@ -122,10 +122,10 @@ const MyPopover = ({
               </div>
             </div>
           ) : (
-            <div class="simple-popover">
+            <div className="simple-popover">
               {parentOption ? parentOption.text : title}
               <div
-                class={`arrow ${position === "left" ? "arrow-left" : "arrow-right"
+                className={`arrow ${position === "left" ? "arrow-left" : "arrow-right"
                   }`}
                 style={{ top: "6.60001px" }}
               ></div>
@@ -137,4 +137,12 @@ const MyPopover = ({
   );
 };
 
+MyPopover.propTypes = {
+ parentOption: PropTypes.object,
+ icon: PropTypes.node,
+ title: PropTypes.string,
+ position: PropTypes.string,
+ subOptions: PropTypes.array,
+ onClick: PropTypes.func,
+};
 export default MyPopover;

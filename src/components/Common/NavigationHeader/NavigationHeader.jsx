@@ -8,7 +8,7 @@ import {
  BUTTONS_CASINO,
  BUTTONS_NFT,
 } from "../../../constants/navigationButtons";
-
+import PropTypes from "prop-types";
 const NavigationHeader = ({isNftPage}) => {
  const {t} = useTranslation();
  const dispatch = useAppDispatch();
@@ -59,4 +59,7 @@ const NavigationHeader = ({isNftPage}) => {
  );
 };
 
+NavigationHeader.propTypes = {
+ isNftPage: PropTypes.bool,
+};
 export default memo(NavigationHeader);

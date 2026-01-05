@@ -4,7 +4,7 @@ import {useNavigate} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import PromotionCard from "../PromotionCard/PromotionCard";
 import {PROMOTIONAL_GAMES} from "../../../assets/MockData/promotionalGames";
-
+import PropTypes from "prop-types";
 const SectionContainer = styled.div`
  margin-top: 40px;
  padding: 20px 0;
@@ -99,4 +99,8 @@ const OtherPopularArticles = ({excludeGameType, title}) => {
  );
 };
 
+OtherPopularArticles.propTypes = {
+ excludeGameType: PropTypes.string,
+ title: PropTypes.string,
+};
 export default OtherPopularArticles;

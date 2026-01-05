@@ -1,7 +1,7 @@
 import React from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import { StylePreviewExternalWallet } from "./styles";
-
+import PropTypes from "prop-types";
 const PreviewExternalWallet = ({ isCashierModal = false }) => {
   return (
     <>
@@ -45,5 +45,7 @@ const PreviewExternalWallet = ({ isCashierModal = false }) => {
     </>
   );
 };
-
+PreviewExternalWallet.propTypes = {
+ isCashierModal: PropTypes.bool,
+};
 export default PreviewExternalWallet;

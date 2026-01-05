@@ -186,6 +186,11 @@ AmountInput.propTypes = {
   className: PropTypes.string,
   onCurrencyChange: PropTypes.func,
   controlledCurrency: PropTypes.string,
+  amount: PropTypes.number,
+  currency: PropTypes.string,
+  maxValue: PropTypes.number,
+  gameType: PropTypes.string,
+  
 };
 
 export default AmountInput;
