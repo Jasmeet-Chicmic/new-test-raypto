@@ -1,7 +1,7 @@
 /* GamblingLimits Page Styles */
 
 .gambling-limits-page {
-    /* color: #ffffff; */
+    min-height: 100%;
 }
 
 /* Hero Banner */
@@ -363,4 +363,193 @@
 
 .btn-remove-limit:hover {
     background: rgba(244, 67, 54, 0.1);
+}
+
+.btn-remove-limit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Edit Button */
+.btn-edit-limit {
+    background: transparent;
+    color: #7ac753;
+    border: 1px solid #7ac753;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-edit-limit:hover {
+    background: rgba(122, 199, 83, 0.1);
+}
+
+.btn-edit-limit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Limit Actions Container */
+.limit-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Limit Item Editing State */
+.limit-item-editing {
+    border: 1px solid #7ac753;
+    background: rgba(122, 199, 83, 0.1);
+}
+
+/* Cancel Edit Button */
+.btn-cancel-edit {
+    background: transparent;
+    color: #97B588;
+    border: 1px solid #97B588;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel-edit:hover {
+    background: rgba(151, 181, 136, 0.1);
+}
+
+.btn-cancel-edit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Footer Buttons Container */
+.footer-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    .limit-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .limit-item {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .limit-actions {
+        width: 100%;
+    }
+    
+    .btn-edit-limit,
+    .btn-remove-limit {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .footer-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .btn-cancel-edit {
+        width: 100%;
+    }
+}
+
+/* Existing Limit Display - Shows when user has a limit and is not editing */
+.existing-limit-display {
+    padding: 0;
+}
+
+.limit-summary {
+    background: rgba(22, 21, 23, 0.5);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(74, 175, 39, 0.3);
+}
+
+.limit-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.limit-summary-title {
+    color: #7ac753;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.limit-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.limit-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.limit-summary-row .limit-label {
+    color: #97B588;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.limit-summary-row .limit-value {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.limit-summary-row .limit-amount {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.limit-summary-row .limit-currency-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Error message outside form */
+.existing-limit-display .error-message {
+    color: #f44336;
+    font-size: 14px;
+    padding: 12px;
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .limit-summary-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .limit-summary-row .limit-value {
+        font-size: 16px;
+    }
 }

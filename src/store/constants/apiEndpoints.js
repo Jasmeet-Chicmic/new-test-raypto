@@ -101,15 +101,9 @@ export const API_ENDPOINTS = {
   },
  },
  RESPONSIBLE_GAMBLING: {
-  // Gambling Limits
-  GET_LIMITS: {
-   url: `${API_VERSION}/responsible-gambling/limits`,
-  },
-  ADD_LIMIT: {
-   url: `${API_VERSION}/responsible-gambling/limits`,
-  },
-  DELETE_LIMIT: {
-   url: (limitId) => `${API_VERSION}/responsible-gambling/limits/${limitId}`,
+  // User Settings (Gambling Limits)
+  USER_SETTING: {
+   url: `${API_VERSION}/user-setting`,
   },
   // Deposit Limits
   GET_DEPOSIT_LIMITS: {

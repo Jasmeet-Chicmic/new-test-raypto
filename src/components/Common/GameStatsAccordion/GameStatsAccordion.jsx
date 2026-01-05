@@ -9,9 +9,9 @@ import {
  useGetBetsHistoryQuery,
  GAME_HISTORY_TYPE,
 } from "../../../store/api/gamesApi";
-import {GAME_TYPES, CURRENCY} from "../../../constants/constants";
+import {GAME_TYPES} from "../../../constants/constants";
 import {useTranslation} from "react-i18next";
-import {formatDate} from "../../../utils/formatters";
+import {formatDate, getCurrencyIcon} from "../../../utils/formatters";
 import useIsMobile from "../../../hooks/useIsMobile";
 
 const AccordionContainer = styled.div`
@@ -274,8 +274,6 @@ const GameStatsAccordion = ({
  const [activeTab, setActiveTab] = useState(tabs[0]);
  const isMobile = useIsMobile();
 
-
-
  const tabKeys = {
   "Big Wins": "bigWins",
   "Lucky Wins": "luckyWins",
@@ -296,24 +294,6 @@ const GameStatsAccordion = ({
    skip: !isOpen || activeTab !== "Big Wins", // Only fetch when accordion is open and Big Wins tab active
   }
  );
-
- // Currency icons mapping using CURRENCY constants
- const currencyIcons = useMemo(
-  () => ({
-   [CURRENCY.ETH]: IMAGES.ethcurrency,
-   [CURRENCY.BTC]: IMAGES.bitcoincurrency,
-   [CURRENCY.SOL]: IMAGES.solcurrency,
-   [CURRENCY.DOGE]: IMAGES.dogecurrency,
-   [CURRENCY.TRX]: IMAGES.trxcurrency,
-   [CURRENCY.BNB]: IMAGES.bnbcurrency,
-  }),
-  []
- );
-
- // Get currency icon by currency ID
- const getCurrencyIcon = (currencyId) => {
-  return currencyIcons[currencyId] || IMAGES.bitcoincurrency;
- };
 
  // Map game type to game name
  const getGameName = (type) => {
@@ -421,7 +401,7 @@ const GameStatsAccordion = ({
   }
 
   return allColumns;
- }, [currencyIcons, t, isMobile]);
+ }, [t, isMobile]);
 
  const renderContent = () => {
   if (activeTab === "Description") {

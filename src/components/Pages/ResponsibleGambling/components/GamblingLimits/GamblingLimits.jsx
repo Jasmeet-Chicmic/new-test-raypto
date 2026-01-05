@@ -5,10 +5,20 @@ import CustomSelectDropdown from "../../../../Common/Dropdowns/CustomSelectDropd
 import {
  useGetGamblingLimitsQuery,
  useAddGamblingLimitMutation,
+ useUpdateGamblingLimitMutation,
  useDeleteGamblingLimitMutation,
 } from "../../../../../store/api/responsibleGamblingApi";
+import {
+ USER_SETTINGS_TYPE,
+ mapLimitTypeToApi,
+ mapApiToLimitType,
+ mapPeriodToApi,
+ mapApiToPeriod,
+} from "../../../../../store/constants/gamblingConstants";
+import {CURRENCY} from "../../../../../constants/constants";
+import {getCurrencyIcon} from "../../../../../utils/formatters";
 import "./GamblingLimits.css";
-import { useAppSelector } from "../../../../../store/hooks";
+import {useAppSelector} from "../../../../../store/hooks";
 
 // Initial form state
 const INITIAL_FORM_STATE = {
@@ -19,12 +29,13 @@ const INITIAL_FORM_STATE = {
 
 /**
  * GamblingLimits Component
- * Allows users to set loss and wager limits on their gambling activity.
- * Integrates with RTK Query API for data management.
+ * Allows users to set a single loss or wager limit on their gambling activity.
+ * Users can only have one limit - add, edit, and delete are handled within the form.
  */
 const GamblingLimits = () => {
  const {t} = useTranslation();
  const {token} = useAppSelector((state) => state.auth);
+
  // Constants for dropdown options
  const LIMIT_TYPE_OPTIONS = [
   {value: "loss", label: t("responsibleGambling.gamblingLimits.options.loss")},
@@ -46,6 +57,9 @@ const GamblingLimits = () => {
  // Form state
  const [formData, setFormData] = useState(INITIAL_FORM_STATE);
 
+ // Edit mode state
+ const [isEditMode, setIsEditMode] = useState(false);
+
  // Local error state for form validation
  const [formError, setFormError] = useState(null);
 
@@ -55,20 +69,24 @@ const GamblingLimits = () => {
   isLoading: isLoadingLimits,
   isFetching: isFetchingLimits,
   error: fetchError,
-  refetch: refetchLimits,
- } = useGetGamblingLimitsQuery();
+ } = useGetGamblingLimitsQuery(undefined, {skip: !token});
 
  const [addGamblingLimit, {isLoading: isAddingLimit}] =
   useAddGamblingLimitMutation();
+ const [updateGamblingLimit, {isLoading: isUpdatingLimit}] =
+  useUpdateGamblingLimitMutation();
  const [deleteGamblingLimit, {isLoading: isDeletingLimit}] =
   useDeleteGamblingLimitMutation();
 
- // Extract limits from API response
- const limits = limitsResponse?.data || limitsResponse?.limits || [];
+ // Extract limit from API response
+ const limitData = limitsResponse?.data;
+ const existingLimit = limitData?.gamblingLimit;
+ const hasExistingLimit =
+  existingLimit && Object.keys(existingLimit).length > 0;
+ const limitId = limitData?._id;
 
  /**
   * Handle limit type change
-  * @param {string} value - Selected limit type
   */
  const handleLimitTypeChange = useCallback((value) => {
   setFormData((prev) => ({...prev, limitType: value}));
@@ -77,11 +95,9 @@ const GamblingLimits = () => {
 
  /**
   * Handle limit amount change
-  * @param {Event} e - Input change event
   */
  const handleLimitAmountChange = useCallback((e) => {
   const value = e.target.value;
-  // Allow only numbers and decimal point
   if (value === "" || /^\d*\.?\d*$/.test(value)) {
    setFormData((prev) => ({...prev, limitAmount: value}));
    setFormError(null);
@@ -90,7 +106,6 @@ const GamblingLimits = () => {
 
  /**
   * Handle limit period change
-  * @param {string} value - Selected limit period
   */
  const handleLimitPeriodChange = useCallback((value) => {
   setFormData((prev) => ({...prev, limitPeriod: value}));
@@ -99,7 +114,6 @@ const GamblingLimits = () => {
 
  /**
   * Validate form data before submission
-  * @returns {boolean} - True if valid, false otherwise
   */
  const validateForm = useCallback(() => {
   const amount = parseFloat(formData.limitAmount);
@@ -115,7 +129,22 @@ const GamblingLimits = () => {
  }, [formData.limitAmount, t]);
 
  /**
-  * Handle form submission - calls API to add new limit
+  * Build the API payload from form data
+  */
+ const buildApiPayload = useCallback(() => {
+  return {
+   type: USER_SETTINGS_TYPE.GAMBLING_LIMIT,
+   gamblingLimit: {
+    limitType: mapLimitTypeToApi(formData.limitType),
+    amount: parseFloat(formData.limitAmount),
+    currency: CURRENCY.ETH, // Always use ETH
+    limitPeriod: mapPeriodToApi(formData.limitPeriod),
+   },
+  };
+ }, [formData]);
+
+ /**
+  * Handle form submission - calls API to add or update limit
   */
  const handleSubmit = useCallback(async () => {
   if (!validateForm()) return;
@@ -123,71 +152,110 @@ const GamblingLimits = () => {
   setFormError(null);
 
   try {
-   const payload = {
-    type: formData.limitType,
-    amount: parseFloat(formData.limitAmount),
-    period: formData.limitPeriod,
-   };
+   const payload = buildApiPayload();
 
-   const result = await addGamblingLimit(payload).unwrap();
+   if (isEditMode && hasExistingLimit) {
+    await updateGamblingLimit(payload).unwrap();
+    console.log("Limit updated successfully");
+   } else {
+    await addGamblingLimit(payload).unwrap();
+    console.log("Limit added successfully");
+   }
 
    // Reset form on success
    setFormData(INITIAL_FORM_STATE);
-
-   console.log("Limit added successfully:", result);
+   setIsEditMode(false);
   } catch (err) {
    const errorMessage =
     err?.data?.message ||
     err?.message ||
     t("responsibleGambling.gamblingLimits.form.errorAddFailed");
    setFormError(errorMessage);
-   console.error("Error adding limit:", err);
+   console.error("Error saving limit:", err);
   }
- }, [formData, validateForm, addGamblingLimit, t]);
+ }, [
+  validateForm,
+  buildApiPayload,
+  isEditMode,
+  hasExistingLimit,
+  addGamblingLimit,
+  updateGamblingLimit,
+  t,
+ ]);
 
  /**
-  * Handle limit deletion - calls API to delete limit
-  * @param {number|string} limitId - ID of the limit to delete
+  * Handle edit limit - populates form with existing limit data
   */
- const handleDeleteLimit = useCallback(
-  async (limitId) => {
-   try {
-    await deleteGamblingLimit(limitId).unwrap();
-    console.log("Limit deleted successfully:", limitId);
-   } catch (err) {
-    const errorMessage =
-     err?.data?.message ||
-     err?.message ||
-     t("responsibleGambling.gamblingLimits.form.errorDeleteFailed");
-    setFormError(errorMessage);
-    console.error("Error deleting limit:", err);
-   }
-  },
-  [deleteGamblingLimit, t]
- );
+ const handleEditLimit = useCallback(() => {
+  if (!existingLimit) return;
+
+  setFormData({
+   limitType: mapApiToLimitType(existingLimit.limitType),
+   limitAmount: String(existingLimit.amount || ""),
+   limitPeriod: mapApiToPeriod(existingLimit.limitPeriod),
+  });
+  setIsEditMode(true);
+  setFormError(null);
+ }, [existingLimit]);
+
+ /**
+  * Cancel edit mode - resets form to initial state
+  */
+ const handleCancelEdit = useCallback(() => {
+  setFormData(INITIAL_FORM_STATE);
+  setIsEditMode(false);
+  setFormError(null);
+ }, []);
+
+ /**
+  * Handle limit deletion
+  */
+ const handleDeleteLimit = useCallback(async () => {
+  if (!limitId) return;
+
+  try {
+   await deleteGamblingLimit(limitId).unwrap();
+   console.log("Limit deleted successfully");
+   setFormData(INITIAL_FORM_STATE);
+   setIsEditMode(false);
+  } catch (err) {
+   const errorMessage =
+    err?.data?.message ||
+    err?.message ||
+    t("responsibleGambling.gamblingLimits.form.errorDeleteFailed");
+   setFormError(errorMessage);
+   console.error("Error deleting limit:", err);
+  }
+ }, [deleteGamblingLimit, limitId, t]);
 
  /**
   * Get display label for limit type
-  * @param {string} type - Limit type value
-  * @returns {string} - Display label
   */
  const getLimitTypeLabel = (type) => {
-  const option = LIMIT_TYPE_OPTIONS.find((opt) => opt.value === type);
-  return option ? option.label : type;
+  const frontendType =
+   typeof type === "number" ? mapApiToLimitType(type) : type;
+  const option = LIMIT_TYPE_OPTIONS.find((opt) => opt.value === frontendType);
+  return option ? option.label : frontendType;
  };
 
  /**
   * Get display label for limit period
-  * @param {string} period - Limit period value
-  * @returns {string} - Display label
   */
  const getLimitPeriodLabel = (period) => {
-  const option = LIMIT_PERIOD_OPTIONS.find((opt) => opt.value === period);
-  return option ? option.label : period;
+  const frontendPeriod =
+   typeof period === "number" ? mapApiToPeriod(period) : period;
+  const option = LIMIT_PERIOD_OPTIONS.find(
+   (opt) => opt.value === frontendPeriod
+  );
+  return option ? option.label : frontendPeriod;
  };
 
  // Check if any operation is in progress
- const isSubmitting = isAddingLimit || isDeletingLimit;
+ const isSubmitting = isAddingLimit || isUpdatingLimit || isDeletingLimit;
+ const isLoading = isLoadingLimits || isFetchingLimits;
+
+ // Determine if we should show the form (no existing limit or in edit mode)
+ const showForm = !hasExistingLimit || isEditMode;
 
  return (
   <div className="gambling-limits-page">
@@ -208,7 +276,9 @@ const GamblingLimits = () => {
    <div className="limits-card">
     <div className="card-content">
      <h2 className="card-title">
-      {t("responsibleGambling.gamblingLimits.title")}
+      {isEditMode
+       ? t("responsibleGambling.gamblingLimits.editTitle")
+       : t("responsibleGambling.gamblingLimits.title")}
      </h2>
      <p className="card-description">
       {t("responsibleGambling.gamblingLimits.description1")}
@@ -223,77 +293,133 @@ const GamblingLimits = () => {
 
      <div className="limits-divider" />
 
-     {/* Form Section */}
-     <div className="limits-form">
-      {/* Limit Type Dropdown */}
-      <div className="form-group">
-       <label className="form-label">
-        {t("responsibleGambling.gamblingLimits.form.limitType")}
-       </label>
-       <CustomSelectDropdown
-        options={LIMIT_TYPE_OPTIONS}
-        value={formData.limitType}
-        onChange={handleLimitTypeChange}
-        disabled={isSubmitting}
-        className="limits-dropdown"
-       />
+     {isLoading ? (
+      <div className="limits-loading">
+       <span>{t("responsibleGambling.gamblingLimits.list.loading")}</span>
       </div>
-
-      {/* Limit Amount Input */}
-      <div className="form-group">
-       <div className="form-label-row">
+     ) : showForm ? (
+      /* Form Section - Show when no limit exists or in edit mode */
+      <div className="limits-form">
+       {/* Limit Type Dropdown */}
+       <div className="form-group">
         <label className="form-label">
-         {t("responsibleGambling.gamblingLimits.form.limitAmount")}{" "}
-         <span className="required">
-          {t("responsibleGambling.gamblingLimits.form.required")}
-         </span>
+         {t("responsibleGambling.gamblingLimits.form.limitType")}
         </label>
-        <span className="amount-display">
-         $
-         {formData.limitAmount
-          ? parseFloat(formData.limitAmount).toFixed(2)
-          : "0.00"}
-        </span>
-       </div>
-       <div className="amount-input-wrapper">
-        <input
-         type="text"
-         inputMode="decimal"
-         className="amount-input"
-         placeholder={t("responsibleGambling.gamblingLimits.form.placeholder")}
-         value={formData.limitAmount}
-         onChange={handleLimitAmountChange}
+        <CustomSelectDropdown
+         options={LIMIT_TYPE_OPTIONS}
+         value={formData.limitType}
+         onChange={handleLimitTypeChange}
          disabled={isSubmitting}
+         className="limits-dropdown"
         />
-        <div className="currency-icon">
-         <span className="dollar-sign">$</span>
+       </div>
+
+       {/* Limit Amount Input */}
+       <div className="form-group">
+        <div className="form-label-row">
+         <label className="form-label">
+          {t("responsibleGambling.gamblingLimits.form.limitAmount")}{" "}
+          <span className="required">
+           {t("responsibleGambling.gamblingLimits.form.required")}
+          </span>
+         </label>
+         <span className="amount-display">
+          ETH{" "}
+          {formData.limitAmount
+           ? parseFloat(formData.limitAmount).toFixed(2)
+           : "0.00"}
+         </span>
+        </div>
+        <div className="amount-input-wrapper">
+         <input
+          type="text"
+          inputMode="decimal"
+          className="amount-input"
+          placeholder={t("responsibleGambling.gamblingLimits.form.placeholder")}
+          value={formData.limitAmount}
+          onChange={handleLimitAmountChange}
+          disabled={isSubmitting}
+         />
+         <div className="currency-icon">
+          <img
+           src={getCurrencyIcon(CURRENCY.ETH)}
+           alt="ETH"
+           style={{width: "20px", height: "20px"}}
+          />
+         </div>
         </div>
        </div>
-      </div>
 
-      {/* Limit Period Dropdown */}
-      <div className="form-group">
-       <label className="form-label">
-        {t("responsibleGambling.gamblingLimits.form.limitPeriod")}
-       </label>
-       <CustomSelectDropdown
-        options={LIMIT_PERIOD_OPTIONS}
-        value={formData.limitPeriod}
-        onChange={handleLimitPeriodChange}
-        disabled={isSubmitting}
-        className="limits-dropdown"
-       />
-      </div>
-
-      {/* Error Message */}
-      {/* {(formError || fetchError) && (
-       <div className="error-message">
-        {formError ||
-         fetchError?.data?.message ||
-         t("responsibleGambling.gamblingLimits.form.errorGeneric")}
+       {/* Limit Period Dropdown */}
+       <div className="form-group">
+        <label className="form-label">
+         {t("responsibleGambling.gamblingLimits.form.limitPeriod")}
+        </label>
+        <CustomSelectDropdown
+         options={LIMIT_PERIOD_OPTIONS}
+         value={formData.limitPeriod}
+         onChange={handleLimitPeriodChange}
+         disabled={isSubmitting}
+         className="limits-dropdown"
+        />
        </div>
-      )} */}
-     </div>
+
+       {/* Error Message */}
+       {(formError || fetchError) && (
+        <div className="error-message">
+         {formError ||
+          fetchError?.data?.message ||
+          t("responsibleGambling.gamblingLimits.form.errorGeneric")}
+        </div>
+       )}
+      </div>
+     ) : (
+      /* Existing Limit Display - Show when limit exists and not in edit mode */
+      <div className="existing-limit-display">
+       <div className="limit-summary">
+        <div className="limit-summary-header">
+         <h3 className="limit-summary-title">
+          {t("responsibleGambling.gamblingLimits.list.title")}
+         </h3>
+        </div>
+        <div className="limit-summary-content">
+         <div className="limit-summary-row">
+          <span className="limit-label">
+           {t("responsibleGambling.gamblingLimits.form.limitType")}:
+          </span>
+          <span className="limit-value">
+           {getLimitTypeLabel(existingLimit.limitType)}
+          </span>
+         </div>
+         <div className="limit-summary-row">
+          <span className="limit-label">
+           {t("responsibleGambling.gamblingLimits.form.limitAmount")}:
+          </span>
+          <span className="limit-value limit-amount">
+           <img
+            src={getCurrencyIcon(existingLimit.currency)}
+            // alt={getCurrencyLabel(existingLimit.currency)}
+            className="limit-currency-icon"
+           />
+           {existingLimit.amount?.toFixed(2)}{" "}
+           {/* {getCurrencyLabel(existingLimit.currency)} */}
+          </span>
+         </div>
+         <div className="limit-summary-row">
+          <span className="limit-label">
+           {t("responsibleGambling.gamblingLimits.form.limitPeriod")}:
+          </span>
+          <span className="limit-value">
+           {getLimitPeriodLabel(existingLimit.limitPeriod)}
+          </span>
+         </div>
+        </div>
+       </div>
+
+       {/* Error Message */}
+       {formError && <div className="error-message">{formError}</div>}
+      </div>
+     )}
     </div>
 
     {/* Card Footer */}
@@ -301,66 +427,54 @@ const GamblingLimits = () => {
      <span className="footer-note">
       {t("responsibleGambling.gamblingLimits.form.footerNote")}
      </span>
-     <button
-      className="btn-add-limit"
-      onClick={handleSubmit}
-      disabled={isSubmitting || !token}
-     >
-      {isAddingLimit
-       ? t("responsibleGambling.gamblingLimits.form.adding")
-       : t("responsibleGambling.gamblingLimits.form.addLimit")}
-     </button>
-    </div>
-   </div>
-
-   {/* Existing Limits Section */}
-   <div className="existing-limits-section">
-    {isLoadingLimits || isFetchingLimits ? (
-     <div className="limits-loading">
-      <span>{t("responsibleGambling.gamblingLimits.list.loading")}</span>
-     </div>
-    ) : limits.length === 0 ? (
-     <div className="no-limits">
-      <div className="no-limits-icon">
-       <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
-        <path d="M4 9h4v11H4V9zm6-5h4v16h-4V4zm6 8h4v8h-4v-8z" fill="#71D200" />
-        <circle cx="20" cy="6" r="3" fill="#71D200" />
-       </svg>
-      </div>
-      <p className="no-limits-text">
-       {t("responsibleGambling.gamblingLimits.list.noLimits")}
-      </p>
-     </div>
-    ) : (
-     <div className="limits-list">
-      <h3 className="limits-list-title">
-       {t("responsibleGambling.gamblingLimits.list.title")}
-      </h3>
-      {limits.map((limit) => (
-       <div key={limit.id || limit._id} className="limit-item">
-        <div className="limit-info">
-         <span className="limit-type">
-          {getLimitTypeLabel(limit.type)}{" "}
-          {t("responsibleGambling.gamblingLimits.list.limitSuffix")}
-         </span>
-         <span className="limit-details">
-          ${(limit.amount || 0).toFixed(2)} /{" "}
-          {getLimitPeriodLabel(limit.period)}
-         </span>
-        </div>
+     <div className="footer-buttons">
+      {showForm ? (
+       /* Form buttons - Add/Update and Cancel */
+       <>
+        {isEditMode && (
+         <button
+          className="btn-cancel-edit"
+          onClick={handleCancelEdit}
+          disabled={isSubmitting}
+         >
+          {t("responsibleGambling.gamblingLimits.form.cancel")}
+         </button>
+        )}
+        <button
+         className="btn-add-limit"
+         onClick={handleSubmit}
+         disabled={isSubmitting || !token}
+        >
+         {isSubmitting
+          ? t("responsibleGambling.gamblingLimits.form.saving")
+          : isEditMode
+          ? t("responsibleGambling.gamblingLimits.form.updateLimit")
+          : t("responsibleGambling.gamblingLimits.form.addLimit")}
+        </button>
+       </>
+      ) : (
+       /* Existing limit buttons - Edit and Delete */
+       <>
+        <button
+         className="btn-edit-limit"
+         onClick={handleEditLimit}
+         disabled={isSubmitting}
+        >
+         {t("responsibleGambling.gamblingLimits.list.edit")}
+        </button>
         <button
          className="btn-remove-limit"
-         onClick={() => handleDeleteLimit(limit.id || limit._id)}
+         onClick={handleDeleteLimit}
          disabled={isDeletingLimit}
         >
          {isDeletingLimit
           ? t("responsibleGambling.gamblingLimits.list.removing")
           : t("responsibleGambling.gamblingLimits.list.remove")}
         </button>
-       </div>
-      ))}
+       </>
+      )}
      </div>
-    )}
+    </div>
    </div>
   </div>
  );

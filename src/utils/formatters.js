@@ -1,3 +1,6 @@
+import IMAGES from "../assets/images";
+import {CURRENCY, CURRENCY_INFO} from "../constants/constants";
+
 export const truncateAddress = (address, startLength = 6, endLength = 4) => {
  if (!address) return "";
  if (address.length <= startLength + endLength) return address;
@@ -214,4 +217,46 @@ export const formatFullBalance = (amount, decimals = 2) => {
   minimumFractionDigits: decimals,
   maximumFractionDigits: decimals,
  });
+};
+
+/**
+ * Currency icons mapping
+ * Maps CURRENCY constant values to their corresponding icon images
+ * Import IMAGES where you use this, or use getCurrencyIcon helper
+ */
+export const CURRENCY_ICONS = {
+ [CURRENCY.ETH]: IMAGES.ethcurrency,
+ [CURRENCY.BTC]: IMAGES.bitcoincurrency,
+ [CURRENCY.SOL]: IMAGES.solcurrency,
+ [CURRENCY.DOGE]: IMAGES.dogecurrency,
+ [CURRENCY.TRX]: IMAGES.trxcurrency,
+ [CURRENCY.BNB]: IMAGES.bnbcurrency,
+};
+
+/**
+ * Get currency icon by currency ID
+ *
+ * @param {number} currencyId - Currency ID from CURRENCY constant
+ * @returns {string} Path to the currency icon image
+ *
+ * @example
+ * getCurrencyIcon(CURRENCY.ETH) // returns ETH icon path
+ * getCurrencyIcon(1) // returns ETH icon path
+ */
+export const getCurrencyIcon = (currencyId) => {
+ return CURRENCY_ICONS[currencyId] || IMAGES.ethcurrency;
+};
+
+/**
+ * Get currency label/code by currency ID
+ *
+ * @param {number} currencyId - Currency ID from CURRENCY constant
+ * @returns {string} Currency code (e.g., "ETH", "BTC")
+ *
+ * @example
+ * getCurrencyLabel(CURRENCY.ETH) // "ETH"
+ * getCurrencyLabel(2) // "BTC"
+ */
+export const getCurrencyLabel = (currencyId) => {
+ return CURRENCY_INFO[currencyId]?.code || "ETH";
 };

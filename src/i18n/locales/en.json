@@ -1186,6 +1186,7 @@
     },
     "gamblingLimits": {
       "title": "Set Your Gambling Limits",
+      "editTitle": "Edit Your Gambling Limit",
       "description1": "Gain control over your play or betting by using loss or wagering limits. These limits allow you to control the maximum loss or wagered amount over a daily, weekly or monthly period. Your limit will apply immediately and will reset when that time is reached. E.g. If you set a $100 daily loss limit at 2pm today, the limit will reset at 2pm tomorrow. Any changes to remove your limits requires a 24-hour cool off period.",
       "description2": "Further information and details about the limits can be found in",
       "form": {
@@ -1195,7 +1196,10 @@
         "required": "*",
         "placeholder": "0.00",
         "addLimit": "Add Limit",
+        "updateLimit": "Update Limit",
         "adding": "Adding...",
+        "saving": "Saving...",
+        "cancel": "Cancel",
         "footerNote": "Please allow up to 30 seconds for update to take effect.",
         "errorInvalidAmount": "Please enter a valid limit amount greater than 0",
         "errorGeneric": "An error occurred",
@@ -1214,6 +1218,7 @@
         "loading": "Loading limits...",
         "noLimits": "No limits to show",
         "limitSuffix": "Limit",
+        "edit": "Edit",
         "remove": "Remove",
         "removing": "Removing..."
       }
