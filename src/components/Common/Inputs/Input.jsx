@@ -1,5 +1,5 @@
 import React from "react";
-
+import PropTypes from "prop-types";
 const Input = ({ icon, type = "number", value, onChange, disabled, className }) => (
   <div
     className={`flex ${disabled ? "bg-inputborader" : "bg-panel"
@@ -17,6 +17,15 @@ const Input = ({ icon, type = "number", value, onChange, disabled, className }) 
     />
   </div>
 );
+
+Input.propTypes = {
+ icon: PropTypes.node,
+ type: PropTypes.string,
+ value: PropTypes.string,
+ onChange: PropTypes.func,
+ disabled: PropTypes.bool,
+ className: PropTypes.string,
+};
 
 export default Input;
 

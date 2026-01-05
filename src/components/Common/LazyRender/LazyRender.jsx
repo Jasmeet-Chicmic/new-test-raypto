@@ -1,5 +1,6 @@
 import React from "react";
 import useLazyRender from "../../../hooks/useLazyRender";
+import PropTypes from "prop-types";
 
 /**
  * Wrapper component that lazy-renders its children only when they scroll into view.
@@ -28,6 +29,14 @@ const LazyRender = ({
             {isVisible ? children : fallback}
         </div>
     );
+};
+
+LazyRender.propTypes = {
+ children: PropTypes.node.isRequired,
+ fallback: PropTypes.node,
+ rootMargin: PropTypes.string,
+ minHeight: PropTypes.string,
+ className: PropTypes.string,
 };
 
 export default LazyRender;

@@ -19,7 +19,7 @@ import {
 } from "../../../utils/walletProfileStorage";
 import WalletProfileModal from "./WalletProfileModal";
 import TwoFactorLogin from "./TwoFactorLogin";
-
+import PropTypes from "prop-types";
 const WalletConnectionModal = ({buttonText}) => {
  const {address, isConnected} = useAppKitAccount({});
  const dispatch = useAppDispatch();
@@ -193,6 +193,10 @@ const WalletConnectionModal = ({buttonText}) => {
    />
   </>
  );
+};
+
+WalletConnectionModal.propTypes = {
+ buttonText: PropTypes.string,
 };
 
 export default WalletConnectionModal;

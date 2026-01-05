@@ -1,6 +1,6 @@
 import React from "react";
 import "./DateRangeFilter.css";
-
+import PropTypes from "prop-types";
 /**
  * DateRangeFilter - A reusable date range picker component
  *
@@ -59,4 +59,14 @@ const DateRangeFilter = ({
  );
 };
 
+DateRangeFilter.propTypes = {
+ fromDate: PropTypes.string,
+ toDate: PropTypes.string,
+ onFromDateChange: PropTypes.func.isRequired,
+ onToDateChange: PropTypes.func.isRequired,
+ labels: PropTypes.shape({
+  from: PropTypes.string,
+  to: PropTypes.string,
+ }),
+};
 export default DateRangeFilter;

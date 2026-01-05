@@ -3,7 +3,7 @@ import Modal from "../../Modals/Modal";
 import { StyledRegisterModal } from "./StyledRegisterModal";
 import IMAGES from "../../../assets/images";
 import ProfileDetailsForm from "../../home/Account/Profile/ProfileDetailsForm";
-
+import PropTypes from "prop-types";
 const WalletProfileModal = ({
   visible,
   onClose,
@@ -38,6 +38,13 @@ const WalletProfileModal = ({
       </StyledRegisterModal>
     </Modal>
   );
+};
+
+WalletProfileModal.propTypes = {
+  visible: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
+  initialValues: PropTypes.object,
 };
 
 export default WalletProfileModal;

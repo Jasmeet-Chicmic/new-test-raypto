@@ -4,7 +4,7 @@ import { ReactComponent as NFT_LOANS } from "../../../assets/images/NFT_Loans.sv
 import { ReactComponent as ARROW_RIGHT } from "../../../assets/images/arrow-line-right.svg?react";
 import LOANS_BANNER from "../../../assets/images/nft-loans-banner.webp";
 import { StyledButtonsBanner, StyledNFTBanner } from "./styles";
-
+import PropTypes from "prop-types";
 const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
   const [activeOption, setActiveOption] = useState(0);
 
@@ -37,28 +37,28 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
                 </button>
               </Link>
             )}
-            {subTitle && <div class="subtitle-banner">{subTitle}</div>}
+            {subTitle && <div className="subtitle-banner">{subTitle}</div>}
             {infoGraphics && (
-              <div class="container-info-graphics">
-                <div class="info-graphic">
-                  <div class="info-value">{infoGraphics.loans}</div>
-                  <div class="info-title">Loans</div>
+              <div className="container-info-graphics">
+                <div className="info-graphic">
+                  <div className="info-value">{infoGraphics.loans}</div>
+                  <div className="info-title">Loans</div>
                 </div>
-                <div class="info-graphic">
-                  <div class="info-value">{infoGraphics.totalLoanValue}</div>
-                  <div class="info-title">Total Loan Value</div>
+                <div className="info-graphic">
+                  <div className="info-value">{infoGraphics.totalLoanValue}</div>
+                  <div className="info-title">Total Loan Value</div>
                 </div>
-                <div class="info-graphic">
-                  <div class="info-value">{infoGraphics.activeLoans}</div>
-                  <div class="info-title">Active Loans</div>
+                <div className="info-graphic">
+                  <div className="info-value">{infoGraphics.activeLoans}</div>
+                  <div className="info-title">Active Loans</div>
                 </div>
                 <Link to={"/nft/my-loans"}>
-                  <div class="info-graphic hover">
-                    <div class="info-value">
+                  <div className="info-graphic hover">
+                    <div className="info-value">
                       <NFT_LOANS />
                       <ARROW_RIGHT />
                     </div>
-                    <div class="info-title">View My Loans</div>
+                    <div className="info-title">View My Loans</div>
                   </div>
                 </Link>
               </div>
@@ -93,6 +93,9 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
               className="btn-switch"
               onClick={() => handleOptionChange(index)}
               style={{ cursor: activeOption === index ? "default" : "pointer" }}
+              role="button"
+              tabIndex={0}
+              onKeyDown={()=>{}}
             >
               <div
                 className={`btn-${activeOption === index ? "active" : "default"
@@ -104,6 +107,11 @@ const NFTBanner = ({ bannerOptions, isLoansBanner = false }) => {
       ) : null}
     </>
   );
+};
+
+NFTBanner.propTypes = {
+  bannerOptions: PropTypes.array.isRequired,
+  isLoansBanner: PropTypes.bool,
 };
 
 export default NFTBanner;

@@ -1,5 +1,6 @@
 import React from "react";
 import {Search, X} from "lucide-react";
+import PropTypes from "prop-types";
 
 /**
  * SearchFilter - A reusable search input component
@@ -37,6 +38,13 @@ const SearchFilter = ({value, onChange, placeholder, className = ""}) => {
   </div>
   </>
  );
+};
+
+SearchFilter.propTypes = {
+ value: PropTypes.string,
+ onChange: PropTypes.func.isRequired,
+ placeholder: PropTypes.string,
+ className: PropTypes.string,
 };
 
 export default SearchFilter;

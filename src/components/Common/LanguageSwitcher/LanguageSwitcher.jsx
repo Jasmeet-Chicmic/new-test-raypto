@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { LANGUAGES, changeLanguage } from "../../../i18n";
 import IMAGES from "../../../assets/images";
 import "./LanguageSwitcher.css";
-
+import PropTypes from "prop-types";
 /**
  * LanguageSwitcher component with two variants:
  * - 'dropdown': Full dropdown with label (for open sidebar)
@@ -103,6 +103,10 @@ const LanguageSwitcher = ({ variant = "dropdown" }) => {
             )}
         </div>
     );
+};
+
+LanguageSwitcher.propTypes = {
+ variant: PropTypes.string,
 };
 
 export default LanguageSwitcher;

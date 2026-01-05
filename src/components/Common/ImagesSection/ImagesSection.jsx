@@ -13,7 +13,7 @@ import { useAppSelector } from "../../../store/hooks";
 import { ImagesSectionSkeleton } from "../GameCardSkeleton";
 import useGamesData from "../../../hooks/useGamesData";
 import GameCard from "../GameCard/GameCard";
-
+import PropTypes from "prop-types";
 const ImagesSection = ({ onClick }) => {
   const searchState = useAppSelector((state) => state.search);
   const navigate = useNavigate();
@@ -66,6 +66,9 @@ const ImagesSection = ({ onClick }) => {
                 style={{
                   cursor: game.disabled || game.isMaintenance ? "not-allowed" : "pointer",
                 }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={() => {}}
               >
                 <GameCard
                   coverImage={game.coverImage}
@@ -84,6 +87,10 @@ const ImagesSection = ({ onClick }) => {
       )}
     </StyledImageSection>
   );
+};
+
+ImagesSection.propTypes = {
+  onClick: PropTypes.func,
 };
 
 export default ImagesSection;

@@ -7,7 +7,7 @@ import {useAppDispatch} from "../../../store/hooks";
 import {setAuthToken} from "../../../store/slices/authSlice";
 import "./TwoFactorLogin.css";
 import IMAGES from "../../../assets/images";
-
+import PropTypes from "prop-types";
 // OTP Method constants
 const OTP_METHOD = {
  AUTHENTICATOR: "authenticator",
@@ -69,7 +69,7 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
   <div className="two-fa-login-overlay">
    <div className="two-fa-login-content">
     <div className="two-fa-login-icon flex items-center justify-center">
-      <img src={IMAGES.lockImg} alt="lock" className="w-16 h-16"/>
+     <img src={IMAGES.lockImg} alt="lock" className="w-16 h-16" />
     </div>
     <h3 className="two-fa-login-title">{t("auth.2fa.title")}</h3>
     <p className="two-fa-login-description">{t("auth.2fa.description")}</p>
@@ -109,7 +109,7 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
        className="two-fa-login-input"
        value={otpCode}
        onChange={(e) =>
-        setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+        setOtpCode(e.target.value.replaceAll(/\D/g, "").slice(0, 6))
        }
        placeholder="000000"
        maxLength={6}
@@ -141,7 +141,9 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
 
     <button
      className="two-fa-login-btn secondary"
-     onClick={()=>{handleClose(true)}}
+     onClick={() => {
+      handleClose(true);
+     }}
      disabled={isLoading}
     >
      {t("auth.2fa.cancel")}
@@ -151,4 +153,9 @@ const TwoFactorLogin = ({isOpen, onClose, onSuccess}) => {
  );
 };
 
+TwoFactorLogin.propTypes = {
+ isOpen: PropTypes.bool,
+ onClose: PropTypes.func,
+ onSuccess: PropTypes.func,
+};
 export default TwoFactorLogin;

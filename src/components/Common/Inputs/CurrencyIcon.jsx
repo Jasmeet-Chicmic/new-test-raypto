@@ -1,5 +1,5 @@
 import React from "react";
-
+import PropTypes from "prop-types";
 const CurrencyIcon = (props) => {
   if (props.src) {
     return <img loading="lazy" src={props.src} alt="currency" {...props} />;
@@ -18,5 +18,8 @@ const CurrencyIcon = (props) => {
   );
 };
 
+CurrencyIcon.propTypes = {
+  src: PropTypes.string,
+};
 export default CurrencyIcon;
 

@@ -7,7 +7,7 @@ import { formatInputValue, MIN_INPUT_VALUE } from "../../../utils/formatters";
 import { useAppSelector } from "../../../store/hooks";
 import { selectGameSettings } from "../../../store/slices/gameSettingsSlice";
 import { useGetGameConfigForUserQuery } from "../../../store/api/gamesApi";
-
+import PropTypes from "prop-types";
 const AmountInput = ({
   onChange,
   disabled,
@@ -176,6 +176,16 @@ const AmountInput = ({
       </div>
     </div>
   );
+};
+
+AmountInput.propTypes = {
+  onChange: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
+  value: PropTypes.number.isRequired,
+  label: PropTypes.string,
+  className: PropTypes.string,
+  onCurrencyChange: PropTypes.func,
+  controlledCurrency: PropTypes.string,
 };
 
 export default AmountInput;
