@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import { ReactComponent as VISA_IMG } from "../../../assets/images/Frame (18).svg?react";
-import { ReactComponent as DEBIT_IMG } from "../../../assets/images/Frame (19).svg?react";
-import { ReactComponent as PAY_IMG } from "../../../assets/images/Frame (20).svg?react";
-import { ReactComponent as GOOGLE_IMG } from "../../../assets/images/Frame (21).svg?react";
+import React, {useState} from "react";
+import {ReactComponent as VISA_IMG} from "../../../assets/images/Frame (18).svg?react";
+import {ReactComponent as DEBIT_IMG} from "../../../assets/images/Frame (19).svg?react";
+import {ReactComponent as PAY_IMG} from "../../../assets/images/Frame (20).svg?react";
+import {ReactComponent as GOOGLE_IMG} from "../../../assets/images/Frame (21).svg?react";
 import BitcoinContent from "./BitcoinContent";
 import BuyCryptoContent from "./BuyCryptoContent";
 import ERC20Content from "./ERC20Content";
@@ -11,46 +11,46 @@ import LitecoinContent from "./LitecoinContent";
 import NFTContent from "./NFTContent";
 import RollbitContent from "./RollbitContent";
 import SolanaContent from "./SolanaContent";
-import { StyledModalContent } from "./styles";
+import {StyledModalContent} from "./styles";
 
 import PropTypes from "prop-types";
-const DepositWithdrawContent = ({ option }) => {
-  const [selectedOption, setSelectedOption] = useState(null); // Use null instead of a boolean
+const DepositWithdrawContent = ({option}) => {
+ const [selectedOption, setSelectedOption] = useState(null); // Use null instead of a boolean
 
-  const handleOptionClick = (option) => {
-    setSelectedOption(option);
-  };
+ const handleOptionClick = (option) => {
+  setSelectedOption(option);
+ };
 
-  const handleBack = () => {
-    setSelectedOption("");
-  };
+ const handleBack = () => {
+  setSelectedOption("");
+ };
 
-  const renderComponent = () => {
-    switch (selectedOption) {
-      case "Bitcoin":
-        return <BitcoinContent handleBack={handleBack} />;
-      case "Ethereum":
-        return <EthereumContent handleBack={handleBack} />;
-      case "Litecoin":
-        return <LitecoinContent handleBack={handleBack} />;
-      case "Solana":
-        return <SolanaContent handleBack={handleBack} />;
-      case "Rollbit Coin":
-        return <RollbitContent handleBack={handleBack} />;
-      case "ERC-20":
-        return <ERC20Content handleBack={handleBack} />;
-      case "NFT":
-        return <NFTContent handleBack={handleBack} />;
-      case "Buy Crypto":
-        return <BuyCryptoContent handleBack={handleBack} />;
-      default:
-        return null;
-    }
-  };
+ const renderComponent = () => {
+  switch (selectedOption) {
+   case "Bitcoin":
+    return <BitcoinContent handleBack={handleBack} />;
+   case "Ethereum":
+    return <EthereumContent handleBack={handleBack} />;
+   case "Litecoin":
+    return <LitecoinContent handleBack={handleBack} />;
+   case "Solana":
+    return <SolanaContent handleBack={handleBack} />;
+   case "Rollbit Coin":
+    return <RollbitContent handleBack={handleBack} />;
+   case "ERC-20":
+    return <ERC20Content handleBack={handleBack} />;
+   case "NFT":
+    return <NFTContent handleBack={handleBack} />;
+   case "Buy Crypto":
+    return <BuyCryptoContent handleBack={handleBack} />;
+   default:
+    return null;
+  }
+ };
 
-  return (
-    <StyledModalContent>
-      {/* {selectedOption ? (
+ return (
+  <StyledModalContent>
+   {/* {selectedOption ? (
         renderComponent()
       ) : (
         <>
@@ -126,10 +126,10 @@ const DepositWithdrawContent = ({ option }) => {
                     height: "auto",
                   }}
                 >
-                  <g fill="none" fill-rule="evenodd">
+                  <g fill="none" fillRule="evenodd">
                     <rect
                       fill="#fea101"
-                      fill-rule="nonzero"
+                      fillRule="nonzero"
                       height="128"
                       rx="64"
                       width="128"
@@ -205,12 +205,12 @@ const DepositWithdrawContent = ({ option }) => {
           </div>
         </>
       )} */}
-      <div></div>
-    </StyledModalContent>
-  );
+   <div></div>
+  </StyledModalContent>
+ );
 };
 DepositWithdrawContent.propTypes = {
-  option: PropTypes.string.isRequired,
+ option: PropTypes.string.isRequired,
 };
 
 export default DepositWithdrawContent;

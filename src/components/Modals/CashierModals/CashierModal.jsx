@@ -51,7 +51,7 @@ const CashierModal = ({ button }) => {
           </div>
         ) : (
           <div
-            onClick={handleOpenModal}
+            // onClick={handleOpenModal}
             style={{
               display: "inline-flex",
               padding: "10px 16px",
@@ -78,13 +78,16 @@ const CashierModal = ({ button }) => {
           </div>
         )
       ) : (
-        <button className="button" onClick={handleOpenModal}>
+        <button className="button"
+         onClick={handleOpenModal}
+         >
           <PORTFOLIO_IMG />
         </button>
       )}
 
       <Modal maxWidth={805} isOpen={isOpen} onClose={setIsOpen}>
-        <CloseButtonModal onClick={() => setIsOpen(false)} />
+        <CloseButtonModal 
+        onClick={() => setIsOpen(false)} />
         <StyledCashierModal>
           <NavigationCashier />
 
