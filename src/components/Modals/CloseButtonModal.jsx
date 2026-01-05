@@ -1,10 +1,10 @@
 import React from "react";
 import {StyledCloseButton} from "./styles";
-
+import PropTypes from "prop-types";
 const CloseButtonModal = ({onClick}) => {
  return (
   <StyledCloseButton onClick={onClick}>
-   <div class="button-close">
+   <div className="button-close">
     <svg
      width="20px"
      height="20px"
@@ -16,7 +16,7 @@ const CloseButtonModal = ({onClick}) => {
      <g
       id="cross"
       stroke="none"
-      stroke-width="1"
+      strokeWidth="1"
       fill="none"
       fillRule="evenodd"
      >
@@ -30,6 +30,10 @@ const CloseButtonModal = ({onClick}) => {
    </div>
   </StyledCloseButton>
  );
+};
+
+CloseButtonModal.propTypes = {
+ onClick: PropTypes.func,
 };
 
 export default CloseButtonModal;

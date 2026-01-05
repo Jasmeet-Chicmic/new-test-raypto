@@ -1,13 +1,15 @@
 import React from "react";
 
 import {StyledBitcoinContent} from "./styles";
-
+import PropTypes from "prop-types";
 const LitecoinContent = ({handleBack}) => {
  return (
   <StyledBitcoinContent>
-   <h1 class="title-actions">
-    <div class="back-button" onClick={handleBack}>
-     <svg viewBox="0 0 8 14" size="9" color="#fff" class="css-181vsso">
+   <h1 className="title-actions">
+    <div className="back-button" 
+    // onClick={handleBack}
+    >
+     <svg viewBox="0 0 8 14" size="9" color="#fff" className="css-181vsso">
       <title>arrow</title>
       <g id="arrow" fillRule="currentColor">
        <path
@@ -21,20 +23,20 @@ const LitecoinContent = ({handleBack}) => {
      loading="lazy"
      src="https://s2.coinmarketcap.com/static/img/coins/64x64/2.webp"
      size="32"
-     class="coin-img"
+     className="coin-img"
      alt=""
     />
-    Deposit Litecoin<div class="underline-text">View Transactions</div>
+    Deposit Litecoin<div className="underline-text">View Transactions</div>
    </h1>
 
-   <div class="qr-code-container">
-    <div class="flex">
+   <div className="qr-code-container">
+    <div className="flex">
      <div>
-      <div class="info-text">
+      <div className="info-text">
        Send the amount of Litecoin of your choice to the following address to
        receive the equivalent in Coins.
       </div>
-      <div class="warning-text">
+      <div className="warning-text">
        <svg
         width="21"
         height="19"
@@ -54,28 +56,28 @@ const LitecoinContent = ({handleBack}) => {
      </div>
      <img
       loading="lazy"
-      class="qr-code"
+      className="qr-code"
       src="data:image/png;base64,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"
       alt="qrcode"
      />
     </div>
     <label
-     class="label"
+     className="label"
      style={{color: "rgb(255, 255, 255)", margin: "16px 0px 12px"}}
     >
      Your personal LITECOIN deposit address
     </label>
-    <div class="address-container">
+    <div className="address-container">
      <div style={{margin: "0px 12px 0px 8px"}}>
       3A4vRCzguS7ewTUwqQz1Qjp4HPfzKehWZ2
      </div>
-     <button class="copy-button">Copy Address</button>
+     <button className="copy-button">Copy Address</button>
     </div>
    </div>
 
-   <div class="exchange-rate-container">
-    <div class="inputs-container">
-     <div class="input">
+   <div className="exchange-rate-container">
+    <div className="inputs-container">
+     <div className="input">
       <img
        loading="lazy"
        src="https://rollbit.com/static/media/coin.c832c5bf7167a98755e1.webp"
@@ -83,13 +85,13 @@ const LitecoinContent = ({handleBack}) => {
        style={{marginRight: "10px", marginBottom: "-2px"}}
        alt=""
       />
-      <div class="dollar-sign" style={{fontSize: "14px"}}>
+      <div className="dollar-sign" style={{fontSize: "14px"}}>
        $
       </div>
       <input type="text" value="0" />
      </div>
-     <div class="equal-sign">=</div>
-     <div class="input">
+     <div className="equal-sign">=</div>
+     <div className="input">
       <img
        loading="lazy"
        src="https://s2.coinmarketcap.com/static/img/coins/64x64/2.webp"
@@ -100,9 +102,9 @@ const LitecoinContent = ({handleBack}) => {
       <input type="text" value="" />
      </div>
     </div>
-    {/* <div class="css-p4d75u">Insufficient amount to cover deposit fee</div> */}
+    {/* <div className="css-p4d75u">Insufficient amount to cover deposit fee</div> */}
     <div
-     class="info-text"
+     className="info-text"
      style={{
       fontSize: "12px",
       margin: "16px 0px 0px",
@@ -114,17 +116,17 @@ const LitecoinContent = ({handleBack}) => {
     </div>
    </div>
 
-   <div class="buy-crypto-container">
+   <div className="buy-crypto-container">
     <span>Don't have any Litecoin?</span>
-    <button class="buy-button">Buy Crypto</button>
-    <div class="payment-methods">
+    <button className="buy-button">Buy Crypto</button>
+    <div className="payment-methods">
      <svg
       height="26"
       viewBox="0 0 79 26"
       width="79"
       xmlns="http://www.w3.org/2000/svg"
       size="47"
-      class="css-7c4ibv"
+      className="css-7c4ibv"
      >
       <g fill="none" fillRule="evenodd">
        <g fill="#1767ee">
@@ -148,7 +150,7 @@ const LitecoinContent = ({handleBack}) => {
       width="68"
       xmlns="http://www.w3.org/2000/svg"
       size="33"
-      class="css-18wrt4l"
+      className="css-18wrt4l"
      >
       <g fill="none" fillRule="evenodd">
        <path
@@ -177,7 +179,7 @@ const LitecoinContent = ({handleBack}) => {
       viewBox="0 0 512 210.2"
       xmlns="http://www.w3.org/2000/svg"
       size="48"
-      class="css-sraeil"
+      className="css-sraeil"
      >
       <path d="m93.6 27.1c-6 7.1-15.6 12.7-25.2 11.9-1.2-9.6 3.5-19.8 9-26.1 6-7.3 16.5-12.5 25-12.9 1 10-2.9 19.8-8.8 27.1m8.7 13.8c-13.9-.8-25.8 7.9-32.4 7.9-6.7 0-16.8-7.5-27.8-7.3-14.3.2-27.6 8.3-34.9 21.2-15 25.8-3.9 64 10.6 85 7.1 10.4 15.6 21.8 26.8 21.4 10.6-.4 14.8-6.9 27.6-6.9 12.9 0 16.6 6.9 27.8 6.7 11.6-.2 18.9-10.4 26-20.8 8.1-11.8 11.4-23.3 11.6-23.9-.2-.2-22.4-8.7-22.6-34.3-.2-21.4 17.5-31.6 18.3-32.2-10-14.8-25.6-16.4-31-16.8m80.3-29v155.9h24.2v-53.3h33.5c30.6 0 52.1-21 52.1-51.4s-21.1-51.2-51.3-51.2zm24.2 20.4h27.9c21 0 33 11.2 33 30.9s-12 31-33.1 31h-27.8zm129.8 136.7c15.2 0 29.3-7.7 35.7-19.9h.5v18.7h22.4v-77.6c0-22.5-18-37-45.7-37-25.7 0-44.7 14.7-45.4 34.9h21.8c1.8-9.6 10.7-15.9 22.9-15.9 14.8 0 23.1 6.9 23.1 19.6v8.6l-30.2 1.8c-28.1 1.7-43.3 13.2-43.3 33.2 0 20.2 15.7 33.6 38.2 33.6zm6.5-18.5c-12.9 0-21.1-6.2-21.1-15.7 0-9.8 7.9-15.5 23-16.4l26.9-1.7v8.8c0 14.6-12.4 25-28.8 25zm82 59.7c23.6 0 34.7-9 44.4-36.3l42.5-119.2h-24.6l-28.5 92.1h-.5l-28.5-92.1h-25.3l41 113.5-2.2 6.9c-3.7 11.7-9.7 16.2-20.4 16.2-1.9 0-5.6-.2-7.1-.4v18.7c1.4.4 7.4.6 9.2.6z"></path>
      </svg>
@@ -186,7 +188,7 @@ const LitecoinContent = ({handleBack}) => {
       viewBox="0 0 435.97 173.13"
       xmlns="http://www.w3.org/2000/svg"
       size="51"
-      class="css-1j51kmf"
+      className="css-1j51kmf"
      >
       <g fill="#fff">
        <path d="m206.2 84.58v50.75h-16.1v-125.33h42.7a38.61 38.61 0 0 1 27.65 10.85 34.88 34.88 0 0 1 11.55 26.45 34.72 34.72 0 0 1 -11.55 26.6q-11.2 10.68-27.65 10.67h-26.6zm0-59.15v43.75h27a21.28 21.28 0 0 0 15.93-6.48 21.36 21.36 0 0 0 0-30.63 21 21 0 0 0 -15.93-6.65h-27z"></path>
@@ -215,5 +217,7 @@ const LitecoinContent = ({handleBack}) => {
   </StyledBitcoinContent>
  );
 };
-
+LitecoinContent.propTypes = {
+ handleBack: PropTypes.func.isRequired,
+};
 export default LitecoinContent;

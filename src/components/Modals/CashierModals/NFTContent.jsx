@@ -2,13 +2,18 @@ import React from "react";
 
 import PreviewExternalWallet from "../../Common/PreviewExternalWallet/PreviewExternalWallet";
 import {StyledBitcoinContent} from "./styles";
-
+import PropTypes from "prop-types";
 const NFTContent = ({handleBack}) => {
  return (
   <StyledBitcoinContent>
-   <h1 class="title-actions">
-    <div class="back-button" onClick={handleBack}>
-     <svg viewBox="0 0 8 14" size="9" color="#fff" class="css-181vsso">
+   <h1 className="title-actions">
+    <div className="back-button" 
+    onClick={handleBack}
+    role="button"
+    tabIndex={0}
+    onKeyDown={()=>{}}
+    >
+     <svg viewBox="0 0 8 14" size="9" color="#fff" className="css-181vsso">
       <title>arrow</title>
       <g id="arrow" fillRule="currentColor">
        <path
@@ -22,14 +27,18 @@ const NFTContent = ({handleBack}) => {
      loading="lazy"
      src="https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp"
      size="32"
-     class="coin-img"
+     className="coin-img"
      alt=""
     />
-    Deposit NFT'S<div class="underline-text">View Transactions</div>
+    Deposit NFT'S<div className="underline-text">View Transactions</div>
    </h1>
    <PreviewExternalWallet isCashierModal={true} />
   </StyledBitcoinContent>
  );
+};
+
+NFTContent.propTypes = {
+ handleBack: PropTypes.func.isRequired,
 };
 
 export default NFTContent;

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CheckboxToggle from "../Common/SwitchToggle/CheckboxToggle";
 import Modal from "./Modal";
 import { StyleBonusBattleWelcome } from "./styles";
-
+import PropTypes from "prop-types";
 const CryptoTradingRisky = ({ isOpen, onClose }) => {
   const [isChecked, setIsChecked] = useState(false);
   return (
@@ -70,6 +70,11 @@ const CryptoTradingRisky = ({ isOpen, onClose }) => {
       </StyleBonusBattleWelcome>
     </Modal>
   );
+};
+
+CryptoTradingRisky.propTypes = {
+ isOpen: PropTypes.bool,
+ onClose: PropTypes.func,
 };
 
 export default CryptoTradingRisky;
