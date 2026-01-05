@@ -43,21 +43,21 @@ const cardsData = [
 const SupportedCollectionTable = () => {
   return (
     <StyleSupportedCollectionTable>
-      <table class="css-wcq858">
-        <thead class="css-oe1okv">
+      <table className="css-wcq858">
+        <thead className="css-oe1okv">
           <tr>
-            <th class="th-collection">
+            <th className="th-collection">
               <div>Collection</div>
             </th>
-            <th class="th-borrow">
+            <th className="th-borrow">
               <div>Borrow amount range</div>
             </th>
-            <th class="th-borrow">
+            <th className="th-borrow">
               <div>Fee %</div>
             </th>
           </tr>
         </thead>
-        <tbody class="css-13107in">
+        <tbody className="css-13107in">
           {cardsData.map((card, index) => (
             <TableCard key={index} card={card} />
           ))}

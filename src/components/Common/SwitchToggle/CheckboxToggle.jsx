@@ -1,7 +1,7 @@
 import { Switch } from "@headlessui/react";
 import React from "react";
 import { StyledSwitch } from "./styles";
-
+import PropTypes from "prop-types";
 const CheckboxToggle = ({ checked, toggle, label }) => {
   return (
     <StyledSwitch onClick={() => toggle(!checked)}>
@@ -30,10 +30,10 @@ const CheckboxToggle = ({ checked, toggle, label }) => {
           <path
             transform="translate(-3 -3)"
             stroke="currentColor"
-            stroke-width="2"
+            strokeWidth="2"
             fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             d="M4.2 6.112L6.4147281 9.28 9.96 4"
           ></path>
         </svg>
@@ -43,6 +43,12 @@ const CheckboxToggle = ({ checked, toggle, label }) => {
       </label>
     </StyledSwitch>
   );
+};
+
+CheckboxToggle.propTypes = {
+  checked: PropTypes.bool.isRequired,
+  toggle: PropTypes.func.isRequired,
+  label: PropTypes.string.isRequired,
 };
 
 export default CheckboxToggle;

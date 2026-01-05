@@ -15,7 +15,7 @@ const PreviewExternalWallet = ({ isCashierModal = false }) => {
       )}
 
       <StylePreviewExternalWallet>
-        <div class="content-container">
+        <div className="content-container">
           <svg
             width="18"
             height="17"
@@ -24,7 +24,7 @@ const PreviewExternalWallet = ({ isCashierModal = false }) => {
             xmlns="http://www.w3.org/2000/svg"
             size="30"
             color="hsl(225.70000000000005, 15.6%, 58.8%)"
-            class="css-117mxj0"
+            className="css-117mxj0"
           >
             <path
               fill-rule="evenodd"
@@ -33,12 +33,12 @@ const PreviewExternalWallet = ({ isCashierModal = false }) => {
               fill="currentColor"
             ></path>
           </svg>
-          <div class="info-text" style={{ padding: "24px 0px 32px" }}>
+          <div className="info-text" style={{ padding: "24px 0px 32px" }}>
             Install Ethereum wallet browser extension to preview your NFTs loan
             value.
           </div>
           <a href="https://metamask.io/" target="_blank" rel="noreferrer">
-            <button class="install-button">Install Metamask</button>
+            <button className="install-button">Install Metamask</button>
           </a>
         </div>
       </StylePreviewExternalWallet>

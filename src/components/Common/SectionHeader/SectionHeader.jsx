@@ -83,9 +83,20 @@ const SectionHeader = ({
 };
 
 SectionHeader.propTypes = {
-  casinoText: PropTypes.string.isRequired,
-  icon1Src: PropTypes.string.isRequired,
-  icon2Src: PropTypes.string.isRequired,
+  iconHeader: PropTypes.element,
+  sideButton: PropTypes.string,
+  sideButtonLink: PropTypes.string,
+  casinoText: PropTypes.string,
+  hasRecommended: PropTypes.bool,
+  hasArrows: PropTypes.bool,
+  hasFilterOptions: PropTypes.bool,
+  onOptionChange: PropTypes.func,
+  filterOptions: PropTypes.array,
+  activeOption: PropTypes.string,
+  scrollLeft: PropTypes.func,
+  scrollRight: PropTypes.func,
+  style: PropTypes.object,
+  iconRoute: PropTypes.string,
 };
 
 export default SectionHeader;

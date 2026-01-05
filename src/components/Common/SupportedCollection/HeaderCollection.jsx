@@ -6,7 +6,7 @@ const HeaderCollection = () => {
   return (
     <StyledHeaderCollection>
       Supported Collections
-      <div class="input-style">
+      <div className="input-style">
         <SearchInput type="text" placeholder={`Search by name`} />
       </div>
     </StyledHeaderCollection>

@@ -1,6 +1,6 @@
 import React from "react";
 import { StyledStepSection } from "./StyledStepSection";
-
+import PropTypes from "prop-types";
 const StepsSection = ({ steps, className, hasMarginBottom = false }) => {
   return (
     <StyledStepSection
@@ -11,12 +11,12 @@ const StepsSection = ({ steps, className, hasMarginBottom = false }) => {
       }}
       className={className || ""}
     >
-      <div class="class-1">
-        <div class="class-2">
+      <div className="class-1">
+        <div className="class-2">
           {steps.map((step) => (
-            <div class="step-account">
-              <div class="step-content">
-                <div class="step-number">{step.number}</div> {step.text}
+            <div className="step-account">
+              <div className="step-content">
+                <div className="step-number">{step.number}</div> {step.text}
               </div>
             </div>
           ))}
@@ -24,6 +24,12 @@ const StepsSection = ({ steps, className, hasMarginBottom = false }) => {
       </div>
     </StyledStepSection>
   );
+};
+
+StepsSection.propTypes = {
+  steps: PropTypes.array.isRequired,
+  className: PropTypes.string,
+  hasMarginBottom: PropTypes.bool,
 };
 
 export default StepsSection;

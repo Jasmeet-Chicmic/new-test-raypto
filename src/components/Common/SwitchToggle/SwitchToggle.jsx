@@ -1,7 +1,7 @@
 import { Switch } from "@headlessui/react";
 import React from "react";
 import { StyledSwitch } from "./styles";
-
+import PropTypes from "prop-types";
 const SwitchToggle = ({ checked, toggle, label }) => {
   return (
     <StyledSwitch onClick={() => toggle(!checked)}>
@@ -27,6 +27,12 @@ const SwitchToggle = ({ checked, toggle, label }) => {
       </label>
     </StyledSwitch>
   );
+};
+
+SwitchToggle.propTypes = {
+  checked: PropTypes.bool.isRequired,
+  toggle: PropTypes.func.isRequired,
+  label: PropTypes.string.isRequired,
 };
 
 export default SwitchToggle;

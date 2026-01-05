@@ -22,7 +22,7 @@ import {
 } from "../../../store/slices/searchSlice";
 import IMAGES from "../../../assets/images";
 import { useTranslation } from "react-i18next";
-
+import PropTypes from "prop-types";
 const SearchAndFilters = ({
   hasSwitchToggle = false,
   labelSwitchToggle,
@@ -57,7 +57,7 @@ const SearchAndFilters = ({
 
     if (selectedOption) {
       return selectedOption
-        .replace(/[^a-zA-Z]/g, " ")
+        .replaceAll(/[^a-zA-Z]/g, " ")
         .split("-")
         .join(" ")
         .trim();
@@ -200,4 +200,16 @@ const SearchAndFilters = ({
   );
 };
 
+SearchAndFilters.propTypes = {
+ hasSwitchToggle: PropTypes.bool,
+ labelSwitchToggle: PropTypes.string,
+ hasProviderOptions: PropTypes.bool,
+ hasSortByOptions: PropTypes.bool,
+ hasCollectionOptions: PropTypes.bool,
+ hasTraitsOptions: PropTypes.bool,
+ providerOptions: PropTypes.array,
+ sortByOptions: PropTypes.array,
+ collectionOptions: PropTypes.array,
+ traitsOptions: PropTypes.array,
+};
 export default SearchAndFilters;
