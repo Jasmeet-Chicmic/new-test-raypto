@@ -3,7 +3,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import {StyleTableView} from "../../Common/TableView/styles";
 import {ChevronUp, ChevronDown} from "lucide-react";
-
+import PropTypes from "prop-types";
 export const SortDirections = {
  ASC: "ASC",
  DESC: "DESC",
@@ -243,6 +243,32 @@ export default function CustomTable({
  );
 }
 
+CustomTable.propTypes = {
+ columns: PropTypes.arrayOf(
+  PropTypes.shape({
+   header: PropTypes.node,
+   accessor: PropTypes.oneOfType([PropTypes.string, PropTypes.func]).isRequired,
+   className: PropTypes.string,
+   tdClassName: PropTypes.string,
+   render: PropTypes.func,
+   sortable: PropTypes.bool,
+   sortKey: PropTypes.string,
+  })
+ ).isRequired,
+ data: PropTypes.array.isRequired,
+ rowKey: PropTypes.func.isRequired,
+ handleSort: PropTypes.func,
+ noDataText: PropTypes.string,
+ isLoading: PropTypes.bool,
+ checkLoaderCondition: PropTypes.func,
+ className: PropTypes.string,
+ enableScrollAnimation: PropTypes.bool,
+ animationInterval: PropTypes.number,
+ onDataChange: PropTypes.func,
+ hideOverlay: PropTypes.bool,
+ activeSortKey: PropTypes.string,
+ sortDirection: PropTypes.string,
+};
 /**
  * @typedef {Object} TableColumn
  * @template T

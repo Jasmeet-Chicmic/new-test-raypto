@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import { StyledBoxCard } from "./styles";
 
 const BoxCard = ({ imageSrc, title, amount }) => {
@@ -13,6 +14,12 @@ const BoxCard = ({ imageSrc, title, amount }) => {
       </div>
     </StyledBoxCard>
   );
+};
+
+BoxCard.propTypes = {
+  imageSrc: PropTypes.string,
+  title: PropTypes.string,
+  amount: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
 export default BoxCard;

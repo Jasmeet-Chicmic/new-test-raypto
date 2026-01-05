@@ -1,5 +1,6 @@
 import React from "react";
 import { StyledCryptoCard } from "./styles";
+import PropTypes from "prop-types";
 
 const CryptoCard = ({ imageSrc, symbol, value, percentage }) => {
   return (
@@ -17,6 +18,13 @@ const CryptoCard = ({ imageSrc, symbol, value, percentage }) => {
       </div>
     </StyledCryptoCard>
   );
+};
+
+CryptoCard.propTypes = {
+    imageSrc: PropTypes.string,
+    symbol: PropTypes.string,
+    value: PropTypes.string,
+    percentage: PropTypes.string,
 };
 
 export default CryptoCard;

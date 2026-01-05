@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import "./ConfirmationModal.css";
+import PropTypes from "prop-types";
 
 /**
  * ConfirmationModal - A reusable confirmation dialog component with i18n support.
@@ -87,6 +88,19 @@ const ConfirmationModal = ({
             </div>
         </div>
     );
+};
+
+ConfirmationModal.propTypes = {
+    isOpen: PropTypes.bool,
+    onClose: PropTypes.func,
+    onConfirm: PropTypes.func,
+    title: PropTypes.string,
+    message: PropTypes.string,
+    confirmText: PropTypes.string,
+    cancelText: PropTypes.string,
+    isLoading: PropTypes.bool,
+    isDanger: PropTypes.bool,
+    showCloseButton: PropTypes.bool,
 };
 
 export default ConfirmationModal;

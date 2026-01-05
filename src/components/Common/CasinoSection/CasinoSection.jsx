@@ -17,7 +17,7 @@ import useGamesData from "../../../hooks/useGamesData";
 import GameCard from "../GameCard/GameCard";
 import {StyledCasinoSection} from "./StyledCasinoSection";
 import {CasinoSectionSkeleton} from "../GameCardSkeleton";
-
+import PropTypes from "prop-types";
 const CasinoSection = ({
  title = "CASINO",
  icon: Icon = CASINO,
@@ -51,7 +51,6 @@ const CasinoSection = ({
  };
 
  // Swiper breakpoints for responsive slidesPerView
- 
 
  return (
   <StyledCasinoSection className="slider-section">
@@ -95,6 +94,18 @@ const CasinoSection = ({
    )}
   </StyledCasinoSection>
  );
+};
+
+CasinoSection.propTypes = {
+ title: PropTypes.string,
+ icon: PropTypes.any,
+ buttonLabel: PropTypes.string,
+ buttonLink: PropTypes.string,
+ showRecommended: PropTypes.bool,
+ showArrows: PropTypes.bool,
+ gameTypes: PropTypes.arrayOf(PropTypes.string),
+ limit: PropTypes.number,
+ route: PropTypes.string,
 };
 
 export default React.memo(CasinoSection);

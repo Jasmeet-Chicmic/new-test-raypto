@@ -1,22 +1,25 @@
 import PropTypes from "prop-types";
 import React from "react";
-import { ReactComponent as ARROW_1 } from "../../../assets/images/Frame (25).svg?react";
-import { ReactComponent as ARROW_2 } from "../../../assets/images/Frame (26).svg?react";
-import { StyledArrowIcons } from "./StyledArrowIcons";
+import {ReactComponent as ARROW_1} from "../../../assets/images/Frame (25).svg?react";
+import {ReactComponent as ARROW_2} from "../../../assets/images/Frame (26).svg?react";
+import {StyledArrowIcons} from "./StyledArrowIcons";
 
-const ArrowIcons = ({ scrollLeft, scrollRight }) => {
-  return (
-    <StyledArrowIcons>
-      <button onClick={scrollLeft} className="arrow-style">
-        <ARROW_1 />
-      </button>
-      <button onClick={scrollRight} className="arrow-style">
-        <ARROW_2 />
-      </button>
-    </StyledArrowIcons>
-  );
+const ArrowIcons = ({scrollLeft, scrollRight}) => {
+ return (
+  <StyledArrowIcons>
+   <button onClick={scrollLeft} className="arrow-style">
+    <ARROW_1 />
+   </button>
+   <button onClick={scrollRight} className="arrow-style">
+    <ARROW_2 />
+   </button>
+  </StyledArrowIcons>
+ );
 };
 
-
+ArrowIcons.propTypes = {
+ scrollLeft: PropTypes.func,
+ scrollRight: PropTypes.func,
+};
 
 export default ArrowIcons;

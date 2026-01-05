@@ -309,7 +309,9 @@ const CardTimerAndButton = ({
    {card.ctaLabel ? (
     <CardCta
      type="button"
-     className={`card-btn ${(card.expireAt && isExpired) ? "expired grayscale" : ""}`}
+     className={`card-btn ${
+      card.expireAt && isExpired ? "expired grayscale" : ""
+     }`}
      disabled={
       card.isClaimed ||
       claimedBonusIds.has(card.bonusId) ||
@@ -594,21 +596,7 @@ const CasinoSlider = () => {
   [claimBonus, isClaiming]
  );
 
- // Calculate breakpoint based on sidebar and chat box states
- const breakpoint = useMemo(() => {
-  if (isChatBoxOpen && isSidebarOpen) {
-   // Both open: highest breakpoint
-   return 1024;
-  } else if (isChatBoxOpen || isSidebarOpen) {
-   // One open: medium breakpoint
-   return 1024;
-  } else {
-   // Neither open: default breakpoint
-   return 1024;
-  }
- }, [isChatBoxOpen, isSidebarOpen]);
-
- const isMobile = useIsMobile(breakpoint);
+ const isMobile = useIsMobile(1024);
 
  // Transform API data based on viewport
  const transformedSlides = useMemo(() => {
