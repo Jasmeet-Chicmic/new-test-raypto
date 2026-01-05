@@ -106,8 +106,8 @@ const Login = (props) => {
             )}
           </div>
 
-          <div class="info-text-container">
-            <p class="info-text">
+          <div className="info-text-container">
+            <p className="info-text">
               This site is protected by reCAPTCHA and the Google Privacy Policy
               and Terms of Service apply.
             </p>

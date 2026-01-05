@@ -1,6 +1,6 @@
 import React from "react";
 import { StyledWinnerCard } from "./styles";
-
+import PropTypes from "prop-types";
 const WinnerCard = ({ imgSrc, cartIconSrc, username, price }) => {
   return (
     <StyledWinnerCard>
@@ -16,4 +16,10 @@ const WinnerCard = ({ imgSrc, cartIconSrc, username, price }) => {
   );
 };
 
+WinnerCard.propTypes = {
+    imgSrc: PropTypes.string,
+    cartIconSrc: PropTypes.string,
+    username: PropTypes.string,
+    price: PropTypes.number,
+};
 export default WinnerCard;

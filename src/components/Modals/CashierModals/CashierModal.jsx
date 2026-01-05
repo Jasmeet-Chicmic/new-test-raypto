@@ -7,7 +7,7 @@ import DepositWithdrawContent from "./DepositWithdrawContent";
 import NavigationCashier from "./NavigationCashier";
 import { StyledCashierModal } from "./styles";
 import { useAppSelector } from "../../../store/hooks";
-
+import PropTypes from "prop-types";
 const CashierModal = ({ button }) => {
   const { selectedOptionCashier, isTabletScreen } = useAppSelector((state) => ({
     selectedOptionCashier: state.ui.selectedOptionCashier,
@@ -24,7 +24,6 @@ const CashierModal = ({ button }) => {
       {!isTabletScreen ? (
         button === "Cashier" ? (
           <div
-            onClick={handleOpenModal}
             style={{
               display: "inline-flex",
               padding: "10px 16px",
@@ -108,6 +107,10 @@ const CashierModal = ({ button }) => {
       </Modal>
     </>
   );
+};
+
+CashierModal.propTypes = {
+  button: PropTypes.string.isRequired,
 };
 
 export default CashierModal;

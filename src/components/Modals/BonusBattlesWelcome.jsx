@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CheckboxToggle from "../Common/SwitchToggle/CheckboxToggle";
 import Modal from "./Modal";
 import { StyleBonusBattleWelcome } from "./styles";
-
+import PropTypes from "prop-types";
 const BonusBattlesWelcome = ({ isOpen, onClose }) => {
   const [isChecked, setIsChecked] = useState(false);
   return (
@@ -63,4 +63,8 @@ const BonusBattlesWelcome = ({ isOpen, onClose }) => {
   );
 };
 
+BonusBattlesWelcome.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+};
 export default BonusBattlesWelcome;

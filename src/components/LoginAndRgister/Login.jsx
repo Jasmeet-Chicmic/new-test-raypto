@@ -86,13 +86,16 @@ const Login = (props) => {
 
           <div className="form-group">
             <div
-              class="toggle-fa-code-input"
+              className="toggle-fa-code-input"
               onClick={() => setFaCodeInput(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={()=>{}}
             >
-              <span class="toggle-fa-code-text">2FA CODE</span>
+              <span className="toggle-fa-code-text">2FA CODE</span>
               {FaCodeInput ? null : (
                 <img loading="lazy"
-                  class="toggle-fa-code-image"
+                  className="toggle-fa-code-image"
                   src={TringleButton}
                   alt="triangle-btn"
                 />
@@ -100,18 +103,18 @@ const Login = (props) => {
             </div>
 
             {FaCodeInput ? (
-              <input type="text" class="fa-code-input" placeholder="Code" />
+              <input type="text" className="fa-code-input" placeholder="Code" />
             ) : null}
 
             {FaCodeInput ? (
-              <span class="required-message">
+              <span className="required-message">
                 Required if you enabled two-factor authentication
               </span>
             ) : null}
           </div>
 
-          <div class="info-text-container">
-            <p class="info-text">
+          <div className="info-text-container">
+            <p className="info-text">
               This site is protected by reCAPTCHA and the Google Privacy Policy
               and Terms of Service apply.
             </p>

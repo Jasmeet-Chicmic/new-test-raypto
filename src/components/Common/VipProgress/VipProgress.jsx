@@ -4,7 +4,7 @@ import { useAppKitAccount } from "@reown/appkit/react";
 import { useAppSelector } from "../../../store/hooks";
 import { truncateAddress } from "../../../utils/formatters";
 import { useTranslation } from "react-i18next";
-
+import PropTypes from "prop-types";
 const clampProgress = (value) => {
   if (Number.isNaN(value)) {
     return 0;
@@ -91,5 +91,11 @@ const VipProgress = ({
   );
 };
 
+VipProgress.propTypes = {
+    profileName: PropTypes.string,
+    currentTier: PropTypes.string,
+    nextTier: PropTypes.string,
+    progress: PropTypes.number,
+};
 export default VipProgress;
 

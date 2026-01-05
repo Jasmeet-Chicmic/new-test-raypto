@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { X } from "lucide-react";
 import IMAGES_ALIAS from "../../../assets/images";
-
+import PropTypes from "prop-types";
 const ModalOverlay = styled.div`
   position: fixed;
   top: 0;
@@ -200,4 +200,8 @@ const PromotionModal = ({ promotion, onClose }) => {
   );
 };
 
+PromotionModal.propTypes = {
+  promotion: PropTypes.object,
+  onClose: PropTypes.func,
+};
 export default PromotionModal;

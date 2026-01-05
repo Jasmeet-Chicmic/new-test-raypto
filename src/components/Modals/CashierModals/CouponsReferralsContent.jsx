@@ -1,6 +1,6 @@
 import React from "react";
 import { StyledCouponsContent } from "./styles";
-
+import PropTypes from "prop-types";
 const CouponsReferralsContent = ({ option }) => {
   return (
     <form>
@@ -105,5 +105,7 @@ const CouponsReferralsContent = ({ option }) => {
     </form>
   );
 };
-
+CouponsReferralsContent.propTypes = {
+  option: PropTypes.string.isRequired,
+};
 export default CouponsReferralsContent;

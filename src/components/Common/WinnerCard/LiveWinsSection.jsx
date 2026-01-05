@@ -5,8 +5,7 @@ import { WINNER_CARDS } from "../../../assets/MockData/mockData";
 import FilterButtonGroup from "../Buttons/FilterButtonGroup";
 import WinnerCard from "./WinnerCard";
 import { LiveWinsSectionStyled, StyledCardsContainer } from "./styles";
-
-const LiveWinsSection = ({ icon: Icon, title, hasFilters }) => {
+const LiveWinsSection = () => {
   const timeFilterOptions = ["Live", "Month", "Week", "Day"];
 
   const [activeOption, setActiveOption] = useState(timeFilterOptions[0]);

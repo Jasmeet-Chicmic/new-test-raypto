@@ -13,6 +13,7 @@ import RollbitContent from "./RollbitContent";
 import SolanaContent from "./SolanaContent";
 import { StyledModalContent } from "./styles";
 
+import PropTypes from "prop-types";
 const DepositWithdrawContent = ({ option }) => {
   const [selectedOption, setSelectedOption] = useState(null); // Use null instead of a boolean
 
@@ -49,69 +50,69 @@ const DepositWithdrawContent = ({ option }) => {
 
   return (
     <StyledModalContent>
-      {selectedOption ? (
+      {/* {selectedOption ? (
         renderComponent()
       ) : (
         <>
-          <h1 class="title">Deposit options</h1>
-          <div class="options">
-            <div class="option" onClick={() => handleOptionClick("Bitcoin")}>
-              <div class="icons-container">
+          <h1 className="title">Deposit options</h1>
+          <div className="options">
+            <div className="option">
+              <div className="icons-container">
                 <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/1.webp"
                   size="32"
-                  class="icon-img"
+                  className="icon-img"
                   alt=""
                 />
               </div>
-              <div class="option-title">
-                Bitcoin<div class="option-subtitle">BTC</div>
+              <div className="option-title">
+                Bitcoin<div className="option-subtitle">BTC</div>
               </div>
             </div>
-            <div class="option" onClick={() => handleOptionClick("Ethereum")}>
-              <div class="icons-container">
+            <div className="option">
+              <div className="icons-container">
                 <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.webp"
                   size="32"
-                  class="icon-img"
+                  className="icon-img"
                   alt=""
                 />
               </div>
-              <div class="option-title">
-                Ethereum<div class="option-subtitle">ETH</div>
+              <div className="option-title">
+                Ethereum<div className="option-subtitle">ETH</div>
               </div>
             </div>
-            <div class="option" onClick={() => handleOptionClick("Litecoin")}>
-              <div class="icons-container">
+            <div className="option" onClick={() => handleOptionClick("Litecoin")}>
+              <div className="icons-container">
                 <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/2.webp"
                   size="32"
-                  class="icon-img"
+                  className="icon-img"
                   alt=""
                 />
               </div>
-              <div class="option-title">
-                Litecoin<div class="option-subtitle">LTC</div>
+              <div className="option-title">
+                Litecoin<div className="option-subtitle">LTC</div>
               </div>
             </div>
-            <div class="option" onClick={() => handleOptionClick("Solana")}>
-              <div class="icons-container">
+            <div className="option" onClick={() => handleOptionClick("Solana")}>
+              <div className="icons-container">
                 <img loading="lazy"
                   src="https://s2.coinmarketcap.com/static/img/coins/64x64/16116.webp"
                   size="32"
-                  class="icon-img"
+                  className="icon-img"
                   alt=""
                 />
               </div>
-              <div class="option-title">
-                Solana<div class="option-subtitle">SOL</div>
+              <div className="option-title">
+                Solana<div className="option-subtitle">SOL</div>
               </div>
             </div>
             <div
-              class="option"
+              className="option"
               onClick={() => handleOptionClick("Rollbit Coin")}
             >
-              <div class="icons-container">
+              <div className="icons-container">
                 <svg
                   height="128"
                   viewBox="0 0 128 128"
@@ -140,72 +141,76 @@ const DepositWithdrawContent = ({ option }) => {
                   </g>
                 </svg>
               </div>
-              <div class="option-title">
-                Raypto Coin<div class="option-subtitle">RLB</div>
+              <div className="option-title">
+                Raypto Coin<div className="option-subtitle">RLB</div>
               </div>
             </div>
-            <div class="option" onClick={() => handleOptionClick("ERC-20")}>
-              <div class="icons-container">
-                <div class="multiple-icons">
+            <div className="option" onClick={() => handleOptionClick("ERC-20")}>
+              <div className="icons-container">
+                <div className="multiple-icons">
                   <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/18876.webp"
                     size="32"
-                    class="icon-img"
+                    className="icon-img"
                     alt=""
                   />
                   <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/18852.webp"
                     size="32"
-                    class="icon-img"
+                    className="icon-img"
                     alt=""
                   />
                   <img loading="lazy"
                     src="https://s2.coinmarketcap.com/static/img/coins/64x64/1975.webp"
                     size="32"
-                    class="icon-img"
+                    className="icon-img"
                     alt=""
                   />
                 </div>
               </div>
-              <div class="option-title">
+              <div className="option-title">
                 <div>
-                  ERC-20<div class="option-subtitle">(USDx, APE, and more)</div>
+                  ERC-20<div className="option-subtitle">(USDx, APE, and more)</div>
                 </div>
               </div>
             </div>
-            <div class="option" onClick={() => handleOptionClick("NFT")}>
-              <div class="icons-container">
+            <div className="option" onClick={() => handleOptionClick("NFT")}>
+              <div className="icons-container">
                 <img loading="lazy"
                   src="https://rollbit.com/static/media/nfts-small-row-3.16563e82f1d06c321a44.webp"
                   alt=""
                   className="nft-img"
                 />
               </div>
-              <div class="option-title">
-                NFT<div class="option-subtitle">1000+ Collections</div>
+              <div className="option-title">
+                NFT<div className="option-subtitle">1000+ Collections</div>
               </div>
             </div>
             {option === "Withdraw" ? (
               <div
-                class="option"
+                className="option"
                 onClick={() => handleOptionClick("Buy Crypto")}
               >
-                <div class="icons-container">
-                  <div class="paying-methods">
+                <div className="icons-container">
+                  <div className="paying-methods">
                     <VISA_IMG />
                     <PAY_IMG />
                     <DEBIT_IMG />
                     <GOOGLE_IMG />
                   </div>
                 </div>
-                <div class="option-title">Buy Crypto</div>
+                <div className="option-title">Buy Crypto</div>
               </div>
             ) : null}
           </div>
         </>
-      )}
+      )} */}
+      <div></div>
     </StyledModalContent>
   );
+};
+DepositWithdrawContent.propTypes = {
+  option: PropTypes.string.isRequired,
 };
 
 export default DepositWithdrawContent;

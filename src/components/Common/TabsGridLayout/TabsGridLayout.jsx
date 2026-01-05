@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-
+import PropTypes from "prop-types";
 const PageContainer = styled.div`
   @media (max-width: 768px) {
     padding: 16px;
@@ -161,6 +161,22 @@ const TabsGridLayout = ({
             </PageContainer>
         </div>
     );
+};
+
+TabsGridLayout.propTypes = {
+    title: PropTypes.string.isRequired,
+    tabs: PropTypes.arrayOf(
+        PropTypes.shape({
+            id: PropTypes.string.isRequired,
+            label: PropTypes.string.isRequired,
+        })
+    ).isRequired,
+    activeTab: PropTypes.string.isRequired,
+    onTabChange: PropTypes.func.isRequired,
+    items: PropTypes.array.isRequired,
+    renderCard: PropTypes.func.isRequired,
+    emptyMessage: PropTypes.string,
+    containerClassName: PropTypes.string,
 };
 
 export default TabsGridLayout;

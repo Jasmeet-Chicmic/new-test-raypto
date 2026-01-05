@@ -3,7 +3,7 @@ import IMG3 from "../../../assets/images/IMAGE (12).webp";
 import IMG2 from "../../../assets/images/IMAGE (32).webp";
 import { StyleGameItem } from "./styles";
 import IMAGES from "../../../assets/images";
-
+import PropTypes from "prop-types";
 const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
   const { name, player, time, bet, multiplier, payout, betIcon, payoutIcon } = gameInfo;
 
@@ -11,10 +11,10 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
     <>
       <StyleGameItem index={index} key={uniqueKey} className="game-itm">
         {name && (
-          <td class="game">
+          <td className="game">
             <div>
               <a href="/game/pragmaticexternal:FruitParty1">
-                <div class="game-icon">
+                <div className="game-icon">
                   <img loading="lazy" width={18} height={16} src={IMAGES.slotIcon} alt="Fruit Party" />
                 </div>
               </a>
@@ -28,13 +28,13 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           </td>
         )}
         {player && (
-          <td class="player">
+          <td className="player">
             <div>
-              <div class="icon-name" size="14">
-                {/* <div size="21" class="icon">
+              <div className="icon-name" size="14">
+                {/* <div size="21" className="icon">
                     <img loading="lazy" src={IMG3} alt="Platinum 1" scale="0.72" />
                   </div> */}
-                <div class="name" style={{ color: "white", fontWeight: "500" }}>
+                <div className="name" style={{ color: "white", fontWeight: "500" }}>
                   {player}
                 </div>
               </div>
@@ -42,12 +42,12 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           </td>
         )}
         {time && (
-          <td class="table-value">
+          <td className="table-value">
             <div>{time}s</div>
           </td>
         )}
         {bet && (
-          <td class="table-value">
+          <td className="table-value">
             <div className="flex items-center gap-1">
               {betIcon ? (
                 <img loading="lazy" width={14} height={14} src={betIcon} alt="Bet currency" className="w-[14px] h-[14px]" />
@@ -57,14 +57,14 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
           </td>
         )}
         {multiplier && (
-          <td class="table-value">
+          <td className="table-value">
             <div>
               <span>{multiplier}x</span>
             </div>
           </td>
         )}
         {payout && (
-          <td class="table-value">
+          <td className="table-value">
             <div className="flex items-center gap-1">
               {payoutIcon ? (
                 <img loading="lazy" width={14} height={14} src={payoutIcon} alt="Payout currency" className="w-[14px] h-[14px]" />
@@ -77,6 +77,12 @@ const GameInfoItem = ({ gameInfo, index, uniqueKey }) => {
       </StyleGameItem>
     </>
   );
+};
+
+GameInfoItem.propTypes = {
+  gameInfo: PropTypes.object,
+  index: PropTypes.number,
+  uniqueKey: PropTypes.string,
 };
 
 export default GameInfoItem;

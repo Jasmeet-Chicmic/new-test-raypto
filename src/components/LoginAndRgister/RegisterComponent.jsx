@@ -2,7 +2,7 @@ import { useFormik } from "formik";
 import React from "react";
 import * as Yup from "yup";
 
-const RegisterComponent = ({ history }) => {
+const RegisterComponent = () => {
   const validationSchema = Yup.object().shape({
     first_name: Yup.string()
       .required("First Name is Required.")
